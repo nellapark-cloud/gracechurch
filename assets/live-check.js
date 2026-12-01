@@ -238,7 +238,7 @@
 // "더 그레이스" 라이브 방송 알림 띠
 // 방송 시간대(화요일 밤)에 홈페이지를 열면, 비컴퍼니 채널에서 지금 실제로
 // '더 그레이스' 생방송이 진행 중인지 확인해서 화면 아래에 알림 띠를 띄웁니다.
-// 방송 중인 동안 3분마다 다시 확인하고, 방송이 끝나면 띠가 저절로 사라져요.
+// 방송 중인 동안 2분마다 다시 확인하고, 방송이 끝나면 띠가 저절로 사라져요.
 //
 // 바꿀 곳
 //  - channelId : 비컴퍼니 유튜브 채널 ID ("UC"로 시작하는 24글자). 비어 있으면 이 기능은 쉬어요.
@@ -250,13 +250,13 @@
     {
       key: 'the-grace',
       name: '더 그레이스',
-      channelId: '', // ← 비컴퍼니(@BeecompanyCCM) 채널 ID
-      day: 2, start: '21:30', end: '00:30',
-      match: /더\s*그레이스|the\s*grace/i,
+      channelId: 'UCI8vZWRSzUmJAMveJTxOo9g', // 비컴퍼니(@BeecompanyCCM) 채널 ID
+      day: 2, start: '21:59', end: '01:00', // 화요일 밤 10시 정각 시작 → 예약 화면이 미리 '방송 중'으로 뜨지 않게 10시 직전부터 확인
+      match: /그레이스|grace/i, // 비컴퍼니의 다른 생방송과 구분
       url: 'https://www.youtube.com/@BeecompanyCCM/live'
     }
   ];
-  var RECHECK_MS = 3 * 60 * 1000;
+  var RECHECK_MS = 2 * 60 * 1000;
   var TIMEOUT_MS = 9000;
 
   function koreaNow() {
@@ -339,6 +339,7 @@
     '@keyframes onairPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}50%{box-shadow:0 0 0 6px rgba(229,72,77,0)}}' +
     '.onair-bar .oa-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}' +
     '.onair-bar .oa-txt b{font-weight:700}' +
+    '@media (max-width:480px){.onair-bar .oa-txt{white-space:normal}}' +
     '.onair-bar .oa-go{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#E5484D;color:#fff;' +
     'font-weight:700;font-size:13px;text-decoration:none}' +
     '.onair-bar .oa-x{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#7A8699;font-size:18px;line-height:1;cursor:pointer}' +
@@ -358,7 +359,7 @@
     el.className = 'onair-bar';
     el.setAttribute('role', 'status');
     el.innerHTML = '<span class="oa-dot" aria-hidden="true"></span>' +
-      '<span class="oa-txt"><b>' + pr.name + '</b> <span class="oa-label">라이브 </span>방송 중이에요</span>' +
+      '<span class="oa-txt"><b>' + pr.name + '</b> 라이브가 진행되고 있습니다</span>' +
       '<a class="oa-go" href="' + pr.url + '" target="_blank" rel="noopener">함께 보기</a>' +
       '<button type="button" class="oa-x" aria-label="알림 닫기">×</button>';
     el.querySelector('.oa-x').addEventListener('click', function () {
