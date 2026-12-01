@@ -215,7 +215,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SI
 const homePageTags = [
   '<link rel="canonical" href="' + SITE + '/">',
   '<meta name="robots" content="index, follow">',
-  '<meta name="keywords" content="은혜교회, 대전 은혜교회, 유성 은혜교회, 대전 유성구 교회, 안산동 교회, 대전 침례교회, 기독교한국침례회 은혜교회, 세종 은혜교회, 대전 교회 추천">',
+  '<meta name="keywords" content="은혜교회, 세종 은혜교회, 세종은혜교회, 세종 교회, 세종 침례교회, 세종시 교회, 세종 교회 추천, 대전 은혜교회, 유성 은혜교회, 대전 유성구 교회, 대전 침례교회, 기독교한국침례회 은혜교회">',
   '<meta property="og:site_name" content="' + esc(CHURCH) + '">',
   '<meta property="og:locale" content="ko_KR">',
   '<link rel="alternate" type="application/rss+xml" title="' + esc(SITE_NAME) + ' 새 자료" href="' + SITE + '/rss.xml">',
