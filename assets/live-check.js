@@ -232,3 +232,168 @@
   if (document.readyState === 'complete') setTimeout(precheck, 800);
   else window.addEventListener('load', function () { setTimeout(precheck, 800); });
 })();
+
+
+// =====================================================================
+// "더 그레이스" 라이브 방송 알림 띠
+// 방송 시간대(화요일 밤)에 홈페이지를 열면, 비컴퍼니 채널에서 지금 실제로
+// '더 그레이스' 생방송이 진행 중인지 확인해서 화면 아래에 알림 띠를 띄웁니다.
+// 방송 중인 동안 3분마다 다시 확인하고, 방송이 끝나면 띠가 저절로 사라져요.
+//
+// 바꿀 곳
+//  - channelId : 비컴퍼니 유튜브 채널 ID ("UC"로 시작하는 24글자). 비어 있으면 이 기능은 쉬어요.
+//  - day/start/end : 확인하는 시간대 (day 2 = 화요일, end가 start보다 작으면 자정을 넘김)
+//  - match : 방송 제목에 이 말이 들어 있어야 '더 그레이스'로 인정 (다른 생방송과 구분)
+// =====================================================================
+(function () {
+  var PROGRAMS = [
+    {
+      key: 'the-grace',
+      name: '더 그레이스',
+      channelId: '', // ← 비컴퍼니(@BeecompanyCCM) 채널 ID
+      day: 2, start: '21:30', end: '00:30',
+      match: /더\s*그레이스|the\s*grace/i,
+      url: 'https://www.youtube.com/@BeecompanyCCM/live'
+    }
+  ];
+  var RECHECK_MS = 3 * 60 * 1000;
+  var TIMEOUT_MS = 9000;
+
+  function koreaNow() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+  }
+  function toMin(hm) { var p = hm.split(':'); return +p[0] * 60 + +p[1]; }
+  function inWindow(pr) {
+    var n = koreaNow(), a = toMin(pr.start), b = toMin(pr.end);
+    if (b > a) return n.day === pr.day && n.min >= a && n.min <= b;
+    // 자정을 넘기는 방송: 시작 요일 밤 + 다음 날 새벽
+    return (n.day === pr.day && n.min >= a) || (n.day === (pr.day + 1) % 7 && n.min <= b);
+  }
+
+  // 화면 밖 임베드로 채널의 지금 생방송을 확인 → cb({live, videoId, title})
+  function probe(channelId, cb) {
+    var done = false, frame, player, poll, timer;
+    function finish(r) {
+      if (done) return; done = true;
+      clearInterval(poll); clearTimeout(timer);
+      setTimeout(function () {
+        try { player && player.destroy(); } catch (e) {}
+        if (frame && frame.parentNode) frame.parentNode.removeChild(frame);
+      }, 0);
+      cb(r);
+    }
+    timer = setTimeout(function () { finish(null); }, TIMEOUT_MS);
+    function start() {
+      frame = document.createElement('iframe');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('tabindex', '-1');
+      frame.title = 'live check';
+      frame.allow = 'autoplay; encrypted-media';
+      frame.style.cssText = 'position:fixed;left:-9999px;top:0;width:320px;height:180px;border:0;opacity:0;pointer-events:none';
+      frame.src = 'https://www.youtube.com/embed/live_stream?channel=' + channelId +
+        '&enablejsapi=1&mute=1&autoplay=0&controls=0&origin=' + encodeURIComponent(location.origin);
+      document.body.appendChild(frame);
+      function inspect() {
+        var d;
+        try { d = player.getVideoData && player.getVideoData(); } catch (e) { return false; }
+        if (!d || !d.video_id) return false;
+        var live = typeof d.isLive === 'boolean' ? d.isLive
+          : (function () { try { return player.getDuration() === 0; } catch (e) { return false; } })();
+        finish({ live: live, videoId: d.video_id, title: d.title || '' });
+        return true;
+      }
+      try {
+        player = new YT.Player(frame, {
+          events: {
+            onReady: function () {
+              if (inspect()) return;
+              var tries = 0;
+              poll = setInterval(function () { if (inspect()) return; if (++tries >= 8) finish({ live: false }); }, 250);
+            },
+            onError: function () { finish({ live: false }); }
+          }
+        });
+      } catch (e) { finish(null); }
+    }
+    if (window.YT && window.YT.Player) return start();
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () { if (prev) try { prev(); } catch (e) {} start(); };
+    if (!document.getElementById('yt-iframe-api')) {
+      var s = document.createElement('script');
+      s.id = 'yt-iframe-api';
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.onerror = function () { finish(null); };
+      document.head.appendChild(s);
+    }
+  }
+
+  // ---------- 알림 띠 ----------
+  var css =
+    '.onair-bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:2147483000;display:flex;align-items:center;gap:10px;' +
+    'max-width:calc(100% - 28px);padding:9px 8px 9px 16px;border-radius:999px;background:rgba(255,255,255,.96);' +
+    'box-shadow:0 10px 30px rgba(11,59,92,.18);border:1px solid #DCEAF2;font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;' +
+    'color:#0B3B5C;font-size:14px;line-height:1.3;opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}' +
+    '.onair-bar.show{transform:translate(-50%,0);opacity:1}' +
+    '.onair-bar .oa-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#E5484D;animation:onairPulse 1.4s ease-in-out infinite}' +
+    '@keyframes onairPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}50%{box-shadow:0 0 0 6px rgba(229,72,77,0)}}' +
+    '.onair-bar .oa-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}' +
+    '.onair-bar .oa-txt b{font-weight:700}' +
+    '.onair-bar .oa-go{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#E5484D;color:#fff;' +
+    'font-weight:700;font-size:13px;text-decoration:none}' +
+    '.onair-bar .oa-x{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#7A8699;font-size:18px;line-height:1;cursor:pointer}' +
+    '.onair-bar .oa-x:hover{background:#EEF4F8}' +
+    '@media (max-width:480px){.onair-bar{font-size:13px;bottom:12px}.onair-bar .oa-label{display:none}}' +
+    '@media (prefers-reduced-motion:reduce){.onair-bar,.onair-bar .oa-dot{transition:none;animation:none}}';
+
+  var bars = {};
+  function dismissed(pr) { try { return sessionStorage.getItem('onair-x-' + pr.key) === '1'; } catch (e) { return false; } }
+  function show(pr) {
+    document.documentElement.classList.add('onair-' + pr.key);
+    if (bars[pr.key] || dismissed(pr)) return;
+    if (!document.getElementById('onair-css')) {
+      var st = document.createElement('style'); st.id = 'onair-css'; st.textContent = css; document.head.appendChild(st);
+    }
+    var el = document.createElement('div');
+    el.className = 'onair-bar';
+    el.setAttribute('role', 'status');
+    el.innerHTML = '<span class="oa-dot" aria-hidden="true"></span>' +
+      '<span class="oa-txt"><b>' + pr.name + '</b> <span class="oa-label">라이브 </span>방송 중이에요</span>' +
+      '<a class="oa-go" href="' + pr.url + '" target="_blank" rel="noopener">함께 보기</a>' +
+      '<button type="button" class="oa-x" aria-label="알림 닫기">×</button>';
+    el.querySelector('.oa-x').addEventListener('click', function () {
+      try { sessionStorage.setItem('onair-x-' + pr.key, '1'); } catch (e) {}
+      hide(pr);
+    });
+    document.body.appendChild(el);
+    bars[pr.key] = el;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('show'); }); });
+  }
+  function hide(pr) {
+    document.documentElement.classList.remove('onair-' + pr.key);
+    var el = bars[pr.key]; if (!el) return;
+    delete bars[pr.key];
+    el.classList.remove('show');
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 500);
+  }
+
+  function check(pr) {
+    if (!pr.channelId || !inWindow(pr)) { hide(pr); return; }
+    probe(pr.channelId, function (r) {
+      if (!r) return; // 확인 실패 → 이전 상태 유지
+      if (r.live && (!pr.match || pr.match.test(r.title))) {
+        if (r.videoId) pr.url = 'https://www.youtube.com/watch?v=' + r.videoId;
+        show(pr);
+      } else hide(pr);
+    });
+  }
+  function run() {
+    PROGRAMS.forEach(function (pr, i) { setTimeout(function () { check(pr); }, 1500 + i * 2500); });
+  }
+  function boot() {
+    run();
+    setInterval(function () { if (!document.hidden) run(); }, RECHECK_MS);
+  }
+  if (document.readyState === 'complete') boot();
+  else window.addEventListener('load', boot);
+})();
