@@ -215,6 +215,7 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SI
 const homePageTags = [
   '<link rel="canonical" href="' + SITE + '/">',
   '<meta name="robots" content="index, follow">',
+  '<meta name="keywords" content="은혜교회, 대전 은혜교회, 유성 은혜교회, 대전 유성구 교회, 안산동 교회, 대전 침례교회, 기독교한국침례회 은혜교회, 세종 은혜교회, 대전 교회 추천">',
   '<meta property="og:site_name" content="' + esc(CHURCH) + '">',
   '<meta property="og:locale" content="ko_KR">',
   '<link rel="alternate" type="application/rss+xml" title="' + esc(SITE_NAME) + ' 새 자료" href="' + SITE + '/rss.xml">',
@@ -224,13 +225,28 @@ const homePageTags = [
 home = injectHead(home, '\n<!-- 검색 최적화 (배포 시 자동 추가) -->\n' + homePageTags.join('\n') + '\n');
 fs.writeFileSync('index.html', home);
 
+// ---------- 교회 홈페이지 메뉴 페이지: 대표 주소(canonical)·og:url ----------
+// 같은 페이지가 여러 주소로 잡히지 않도록, 메뉴 페이지마다 대표 주소를 알려 줌
+const MAIN_PAGES = ['about.html', 'worship.html', 'visit.html', 'groups.html', 'education.html', 'ministry.html', 'mission.html',
+  'partner.html', 'events.html', 'sermons.html', 'bulletin.html', 'questions.html', 'todak.html', 'give.html']
+  .filter((f) => fs.existsSync(f));
+for (const f of MAIN_PAGES) {
+  let h = fs.readFileSync(f, 'utf8');
+  const t = [];
+  if (!/<link[^>]+rel\s*=\s*["']canonical["']/i.test(h)) t.push('<link rel="canonical" href="' + SITE + '/' + f + '">');
+  if (!metaContent(h, 'property', 'og:url')) t.push('<meta property="og:url" content="' + SITE + '/' + f + '">');
+  if (!metaContent(h, 'property', 'og:site_name')) t.push('<meta property="og:site_name" content="' + esc(CHURCH) + '">');
+  if (!metaContent(h, 'property', 'og:locale')) t.push('<meta property="og:locale" content="ko_KR">');
+  if (t.length) fs.writeFileSync(f, injectHead(h, '\n<!-- 검색 최적화 (배포 시 자동 추가) -->\n' + t.join('\n') + '\n'));
+}
+
 // ---------- sitemap.xml ----------
 const archiveDate = publicDocs.reduce((a, d) => (d.date > a ? d.date : a), lastmod[ARCHIVE] || '');
 const urls = [
   { loc: SITE + '/', date: lastmod['index.html'] || today, pr: '1.0', freq: 'weekly' },
   { loc: SITE + '/' + ARCHIVE, date: archiveDate || today, pr: '0.9', freq: 'daily' },
 ]
-  .concat(['about.html', 'ministry.html', 'groups.html', 'events.html', 'mission.html', 'partner.html', 'visit.html', 'bulletin.html']
+  .concat(MAIN_PAGES
     .map((f) => ({ loc: SITE + '/' + f, date: lastmod[f] || lastmod['index.html'] || today, pr: '0.8', freq: 'weekly' })))
   .concat(publicDocs.map((d) => ({ loc: urlOf(d.file), date: d.date, pr: '0.7', freq: 'monthly' })));
 fs.writeFileSync('sitemap.xml',
