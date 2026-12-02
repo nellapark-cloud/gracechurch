@@ -256,6 +256,24 @@ footer{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(10,104,204,.2
  .wd-r{padding-top:52px}.wd-r::before{left:20px;top:6px;font-size:72px}.wd-r p{font-size:16.5px}
 }
 @media (prefers-reduced-motion:reduce){.wd-pan{animation:none}.wd-t b,.wd-t::after{transition:none}}
+/* 일정 목록 (assets/events-data.js가 채움) */
+.ev-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;border-top:1px solid #D3E1F1}
+.ev-item{display:flex;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid #D3E1F1;color:#023265;text-decoration:none}
+a.ev-item:hover .ev-t{color:#0360C2}
+.evd{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:5px 0;border-radius:8px;background:#E7F0F9}
+.evd small{font-family:Montserrat,sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;color:#0360C2}
+.evd b{font-family:Montserrat,sans-serif;font-size:17px;font-weight:600;color:#023265;white-space:nowrap}
+.ev-b{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ev-t{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ev-w{font-size:13px;color:#0360C2}
+.ev-d{font-size:12.5px;color:#5B6478;line-height:1.5}
+.ev-dday,.ev-now{font-family:Montserrat,sans-serif;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#0360C2;color:#FFFFFF}
+.ev-now{background:#2E9E6A}
+.ev-empty{grid-column:1/-1;margin:0;padding:18px 0;font-size:14px;color:#5B6478}
+@media (max-width:760px){.ev-list{grid-template-columns:1fr}}
+.ev-home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ev-home-head h2{margin:4px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#023265}
+.ev-more{font-size:13.5px;font-weight:600;color:#0360C2;white-space:nowrap}
 </style>
 <style>.signwrap{position:absolute;z-index:3;top:372px;right:calc(max(0px,(100% - 1200px) / 2) + 46px);display:inline-block;padding-top:34px}.signwrap svg.cord{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:38px;overflow:visible}.plate{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 30px 14px;background:linear-gradient(160deg,#FFFFFF,#EAF3FC 75%);border:1.5px solid #9CC6F5;border-radius:14px;color:#023265;box-shadow:0 14px 30px rgba(0,20,45,.22),inset 0 0 0 4px rgba(81,156,236,.10);transform-origin:50% -34px;animation:gswing 5s ease-in-out infinite}.plate small{font-family:var(--en);font-size:10.5px;letter-spacing:.32em;color:#0360C2;font-weight:700}.plate strong{font-size:20px;font-weight:800;letter-spacing:.02em;margin:1px 0;line-height:1.45}.plate strong+strong{color:#0360C2}.plate span{font-size:12.5px;color:#3F4A60}.plate em{font-family:var(--en);font-style:italic;font-size:11px;letter-spacing:.06em;color:#5B7FA6;margin-top:6px;padding-top:6px;border-top:1px solid rgba(81,156,236,.28)}.plate i{position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:#519CEC}.plate i.l{left:10px}.plate i.r{right:10px}@keyframes gswing{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}@media (prefers-reduced-motion:reduce){.plate{animation:none}}@media (max-width:900px){.signwrap{top:118px;right:14px;transform:scale(.8);transform-origin:top right}}
 /* 모바일: 청년을 왼쪽으로, 간판은 오른쪽 위(청년이 올려다보는 쪽)에 작게 — 얼굴을 가리지 않게 */
@@ -284,6 +302,7 @@ footer{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(10,104,204,.2
 <a href="partner.html" class="gnav-util">커넥트 사역</a>
 <a href="give.html" class="gnav-util">후원</a>
 <a href="visit.html" class="gnav-util">오시는 길</a>
+<a href="events.html" class="gnav-util">일정</a>
 <a href="bulletin.html" class="gnav-util">주보</a>
 <a href="sermons.html" class="gnav-util">설교</a>
 <a href="archive.html" class="gnav-util">자료실</a>
@@ -302,6 +321,7 @@ footer{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(10,104,204,.2
 <a href="partner.html" data-close-menu>커넥트 사역<span aria-hidden="true">›</span></a>
 <a href="give.html" data-close-menu>후원<span aria-hidden="true">›</span></a>
 <a href="visit.html" data-close-menu>오시는 길<span aria-hidden="true">›</span></a>
+<a href="events.html" data-close-menu>일정<span aria-hidden="true">›</span></a>
 <a href="bulletin.html" data-close-menu>주보<span aria-hidden="true">›</span></a>
 <a href="sermons.html" data-close-menu>설교<span aria-hidden="true">›</span></a>
 <a href="archive.html" data-close-menu>자료실<span aria-hidden="true">›</span></a>
@@ -346,6 +366,14 @@ footer{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(10,104,204,.2
 </div>
 <a href="visit.html" class="svc-more"><small>VISIT</small><b>오시는 길 ›</b></a>
 </div>
+</div>
+</section>
+
+<!-- 다가오는 일정 -->
+<section id="upcoming" style="padding: 48px 0 84px">
+<div class="wrap">
+<div class="ev-home-head"><div><span class="en">UPCOMING · 일정</span><h2>다가오는 일정</h2></div><a class="ev-more" href="events.html">전체 일정 ›</a></div>
+<div class="ev-list" data-events="8"></div>
 </div>
 </section>
 
@@ -564,5 +592,6 @@ var el=document.querySelector(sel);if(!el||!window.fetch)return;
 fetch('education.html',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(h){
 if(h.indexOf('data-date="'+t+'" data-off')<0)return;var s=document.createElement('small');s.className='svc-off';s.textContent='오늘은 휴강';el.appendChild(s);}).catch(function(){});})();
 </script>
+<script src="assets/events-data.js"></script>
 </body>
 </html>
