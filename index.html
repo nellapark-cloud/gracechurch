@@ -274,6 +274,18 @@ a.ev-item:hover .ev-t{color:#0360C2}
 .ev-home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
 .ev-home-head h2{margin:4px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#023265}
 .ev-more{font-size:13.5px;font-weight:600;color:#0360C2;white-space:nowrap}
+
+/* 무료 3D 아이콘(Microsoft Fluent Emoji · MIT)과 장식 */
+.ql a img{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.ql a:hover img{transform:translateY(-3px) rotate(-8deg) scale(1.1)}
+.svc-ic{width:18px;height:18px;vertical-align:-4px;margin-right:5px;display:inline-block}
+.vision{position:relative;overflow:hidden}
+.vision>*:not(.vis-deco){position:relative;z-index:1}
+.vis-deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vis-deco .tw{animation:vtw 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.vis-deco .t2{animation-delay:1.1s}.vis-deco .t3{animation-delay:2s}
+@keyframes vtw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.95;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.vis-deco .tw{animation:none}}
 </style>
 <style>.signwrap{position:absolute;z-index:3;top:372px;right:calc(max(0px,(100% - 1200px) / 2) + 46px);display:inline-block;padding-top:34px}.signwrap svg.cord{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:38px;overflow:visible}.plate{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 30px 14px;background:linear-gradient(160deg,#FFFFFF,#EAF3FC 75%);border:1.5px solid #9CC6F5;border-radius:14px;color:#023265;box-shadow:0 14px 30px rgba(0,20,45,.22),inset 0 0 0 4px rgba(81,156,236,.10);transform-origin:50% -34px;animation:gswing 5s ease-in-out infinite}.plate small{font-family:var(--en);font-size:10.5px;letter-spacing:.32em;color:#0360C2;font-weight:700}.plate strong{font-size:20px;font-weight:800;letter-spacing:.02em;margin:1px 0;line-height:1.45}.plate strong+strong{color:#0360C2}.plate span{font-size:12.5px;color:#3F4A60}.plate em{font-family:var(--en);font-style:italic;font-size:11px;letter-spacing:.06em;color:#5B7FA6;margin-top:6px;padding-top:6px;border-top:1px solid rgba(81,156,236,.28)}.plate i{position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:#519CEC}.plate i.l{left:10px}.plate i.r{right:10px}@keyframes gswing{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}@media (prefers-reduced-motion:reduce){.plate{animation:none}}@media (max-width:900px){.signwrap{top:118px;right:14px;transform:scale(.8);transform-origin:top right}}
 /* 모바일: 청년을 왼쪽으로, 간판은 오른쪽 위(청년이 올려다보는 쪽)에 작게 — 얼굴을 가리지 않게 */
@@ -358,11 +370,11 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <div class="svc-box">
 <div class="svc-head"><span class="en">SERVICE TIMES</span><b>예배 시간</b></div>
 <div class="svc-grid">
-<a class="svc-item" href="https://www.youtube.com/@sjgrace/streams" target="_blank" rel="noopener"><span>주일예배</span><b>오전 11시</b></a>
-<a class="svc-item" href="education.html#koinonia"><span>화요말씀코이노니아</span><b>오후 7:30</b></a>
-<a class="svc-item" href="education.html#koinonia-thu"><span>목요말씀코이노니아</span><b>밤 10시 · 온라인</b></a>
-<div class="svc-item"><span>금요기도</span><b>오후 9시</b></div>
-<a class="svc-item" data-qt-today href="archive.html?room=room-1&amp;open=bible_qt"><span>말씀통독 · <span data-qt-day>365일 통독</span></span><b>오전 7시</b></a>
+<a class="svc-item" href="https://www.youtube.com/@sjgrace/streams" target="_blank" rel="noopener"><span><img class="svc-ic" src="assets/ic/church.webp" alt="" aria-hidden="true">주일예배</span><b>오전 11시</b></a>
+<a class="svc-item" href="education.html#koinonia"><span><img class="svc-ic" src="assets/ic/open-book.webp" alt="" aria-hidden="true">화요말씀코이노니아</span><b>오후 7:30</b></a>
+<a class="svc-item" href="education.html#koinonia-thu"><span><img class="svc-ic" src="assets/ic/laptop.webp" alt="" aria-hidden="true">목요말씀코이노니아</span><b>밤 10시 · 온라인</b></a>
+<div class="svc-item"><span><img class="svc-ic" src="assets/ic/folded-hands.webp" alt="" aria-hidden="true">금요기도</span><b>오후 9시</b></div>
+<a class="svc-item" data-qt-today href="archive.html?room=room-1&amp;open=bible_qt"><span><img class="svc-ic" src="assets/ic/sunrise.webp" alt="" aria-hidden="true">말씀통독 · <span data-qt-day>365일 통독</span></span><b>오전 7시</b></a>
 </div>
 <a href="visit.html" class="svc-more"><small>VISIT</small><b>오시는 길 ›</b></a>
 </div>
@@ -428,12 +440,12 @@ document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='E
 <div class="wrap">
 <p class="en" style="margin: 0 0 16px">QUICK LINKS</p>
 <div class="ql">
-<a href="https://www.youtube.com/@sjgrace/live" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0360C2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"></path></svg>실시간 예배</a>
-<a href="https://www.youtube.com/@sjgrace" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0360C2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M10 9l5 3-5 3z"></path></svg>유튜브</a>
-<a href="events.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0360C2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>일정</a>
-<a href="archive.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0360C2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H2zM22 5h-7a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H22z"></path></svg>자료실</a>
-<a href="https://nellapark-cloud.github.io/grace-worship/" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0360C2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>그레이스워십</a>
-<a href="https://givenministry.com" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0360C2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg>기븐미니스트리</a>
+<a href="https://www.youtube.com/@sjgrace/live" target="_blank" rel="noopener"><img src="assets/ic/video-camera.webp" alt="" width="28" height="28" aria-hidden="true" style="width:28px;height:28px;display:block">실시간 예배</a>
+<a href="https://www.youtube.com/@sjgrace" target="_blank" rel="noopener"><img src="assets/ic/television.webp" alt="" width="28" height="28" aria-hidden="true" style="width:28px;height:28px;display:block">유튜브</a>
+<a href="events.html"><img src="assets/ic/spiral-calendar.webp" alt="" width="28" height="28" aria-hidden="true" style="width:28px;height:28px;display:block">일정</a>
+<a href="archive.html"><img src="assets/ic/books.webp" alt="" width="28" height="28" aria-hidden="true" style="width:28px;height:28px;display:block">자료실</a>
+<a href="https://nellapark-cloud.github.io/grace-worship/" target="_blank" rel="noopener"><img src="assets/ic/musical-notes.webp" alt="" width="28" height="28" aria-hidden="true" style="width:28px;height:28px;display:block">그레이스워십</a>
+<a href="https://givenministry.com" target="_blank" rel="noopener"><img src="assets/ic/heart-with-ribbon.webp" alt="" width="28" height="28" aria-hidden="true" style="width:28px;height:28px;display:block">기븐미니스트리</a>
 </div>
 </div>
 </section>
@@ -472,6 +484,7 @@ document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='E
 <section class="sec">
 <div class="wrap">
 <div class="vision">
+<svg class="vis-deco" aria-hidden="true" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="vray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff" stop-opacity=".32"/><stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/></linearGradient></defs><g fill="url(#vray)"><path d="M600 -20 L520 420 H560 Z"/><path d="M600 -20 L640 420 H690 Z"/><path d="M600 -20 L380 420 H430 Z"/><path d="M600 -20 L790 420 H830 Z"/><path d="M600 -20 L240 420 H270 Z"/><path d="M600 -20 L940 420 H970 Z"/></g><g fill="#ffffff"><path class="tw" d="M190 90 l3 9 9 3 -9 3 -3 9 -3-9 -9-3 9-3z"/><path class="tw t2" d="M1010 70 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5-7.5 -7.5-2.5 7.5-2.5z"/><path class="tw t3" d="M1080 290 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2z"/><circle class="tw t2" cx="130" cy="300" r="2"/><circle class="tw" cx="300" cy="200" r="1.6"/><circle class="tw t3" cx="900" cy="180" r="1.6"/></g></svg>
 <span class="en en-light">VISION · 비전</span>
 <p class="v">예배로 세워지고,<br class="mbr"> 은혜로 살아가며,<br>다음세대와 함께<br class="mbr"> 세상을 품는 교회</p>
 <span class="bar" aria-hidden="true"></span>
@@ -546,7 +559,7 @@ document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='E
 <div class="ft-info"><span>기독교한국침례회 · 담임목사 박동준 · 전도사 임도형</span><span><a class="ft-map" href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%EC%95%88%EA%B8%88%EB%A1%9C15%EB%B2%88%EA%B8%B8%2049-26%20%EC%9D%80%ED%98%9C%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">대전 유성구 안금로15번길 49-26</a><a class="ft-map-k" href="https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%EC%95%88%EA%B8%88%EB%A1%9C15%EB%B2%88%EA%B8%B8%2049-26%20%EC%9D%80%ED%98%9C%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">카카오맵</a></span><span>주일예배 오전 11시 · 주차: 교회 앞, 아트원주차장</span></div>
 <div class="ft-links"><a href="visit.html">오시는 길</a><a href="https://www.youtube.com/@sjgrace" target="_blank" rel="noopener">유튜브</a></div>
 </div>
-<div class="ft-copy">© Grace Baptist Church · 은혜교회. All rights reserved.</div>
+<div class="ft-copy">© Grace Baptist Church · 은혜교회. All rights reserved.<span style="display:block;margin-top:4px;opacity:.6;font-size:11px">3D 아이콘: Microsoft Fluent Emoji (MIT License)</span></div>
 </footer>
 
 </div>
