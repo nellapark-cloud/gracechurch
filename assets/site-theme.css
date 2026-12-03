@@ -121,3 +121,14 @@ a.ev-item:hover .ev-t{color:#0360C2}
 .ev-home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
 .ev-home-head h2{margin:4px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#023265}
 .ev-more{font-size:13.5px;font-weight:600;color:#0360C2;white-space:nowrap}
+
+/* ===== 자료실 메뉴 강조 (은은하게) ===== */
+.gnav a.gnav-lib{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 11px!important;border-radius:999px;border:1px solid rgba(149,200,255,.5);background:rgba(149,200,255,.10);color:#FFFFFF!important;font-weight:600;transition:background .25s,border-color .25s,transform .25s}
+.gnav a.gnav-lib .lib-ic{color:#95C8FF;flex:none}
+.gnav a.gnav-lib:hover{background:rgba(149,200,255,.22);border-color:rgba(191,222,255,.85);transform:translateY(-1px);color:#FFFFFF!important}
+.gnav a.gnav-lib::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:libShine 7s ease-in-out 2s infinite;pointer-events:none}
+@keyframes libShine{0%,82%{left:-60%}100%{left:130%}}
+.mnav a.mnav-lib{margin:8px 0 2px;padding:0 14px;border-radius:10px;border:1px solid rgba(149,200,255,.35)!important;background:rgba(149,200,255,.10);font-weight:600}
+.mnav a.mnav-lib .lib-ic{color:#95C8FF;margin-right:8px;vertical-align:-2px}
+.mnav a.mnav-lib .lib-note{margin-left:auto;margin-right:10px;font-size:12px;font-weight:400;color:rgba(220,235,255,.7)}
+@media (prefers-reduced-motion:reduce){.gnav a.gnav-lib::after{animation:none;display:none}}

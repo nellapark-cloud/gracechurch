@@ -290,6 +290,18 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <style>.signwrap{position:absolute;z-index:3;top:372px;right:calc(max(0px,(100% - 1200px) / 2) + 46px);display:inline-block;padding-top:34px}.signwrap svg.cord{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:38px;overflow:visible}.plate{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 30px 14px;background:linear-gradient(160deg,#FFFFFF,#EAF3FC 75%);border:1.5px solid #9CC6F5;border-radius:14px;color:#023265;box-shadow:0 14px 30px rgba(0,20,45,.22),inset 0 0 0 4px rgba(81,156,236,.10);transform-origin:50% -34px;animation:gswing 5s ease-in-out infinite}.plate small{font-family:var(--en);font-size:10.5px;letter-spacing:.32em;color:#0360C2;font-weight:700}.plate strong{font-size:20px;font-weight:800;letter-spacing:.02em;margin:1px 0;line-height:1.45}.plate strong+strong{color:#0360C2}.plate span{font-size:12.5px;color:#3F4A60}.plate em{font-family:var(--en);font-style:italic;font-size:11px;letter-spacing:.06em;color:#5B7FA6;margin-top:6px;padding-top:6px;border-top:1px solid rgba(81,156,236,.28)}.plate i{position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:#519CEC}.plate i.l{left:10px}.plate i.r{right:10px}@keyframes gswing{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}@media (prefers-reduced-motion:reduce){.plate{animation:none}}@media (max-width:900px){.signwrap{top:118px;right:14px;transform:scale(.8);transform-origin:top right}}
 /* 모바일: 청년을 왼쪽으로, 간판은 오른쪽 위(청년이 올려다보는 쪽)에 작게 — 얼굴을 가리지 않게 */
 @media (max-width:700px){.hero-img img{object-position:42% 22%}.signwrap{top:40px;right:10px;transform:scale(.66);transform-origin:top right}}</style>
+<style>
+/* ===== 자료실 메뉴 강조 (은은하게) ===== */
+.gnav a.gnav-lib{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px 0 11px!important;border-radius:999px;border:1px solid rgba(149,200,255,.5);background:rgba(149,200,255,.10);color:#FFFFFF!important;font-weight:600;transition:background .25s,border-color .25s,transform .25s}
+.gnav a.gnav-lib .lib-ic{color:#95C8FF;flex:none}
+.gnav a.gnav-lib:hover{background:rgba(149,200,255,.22);border-color:rgba(191,222,255,.85);transform:translateY(-1px);color:#FFFFFF!important}
+.gnav a.gnav-lib::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:libShine 7s ease-in-out 2s infinite;pointer-events:none}
+@keyframes libShine{0%,82%{left:-60%}100%{left:130%}}
+.mnav a.mnav-lib{margin:8px 0 2px;padding:0 14px;border-radius:10px;border:1px solid rgba(149,200,255,.35)!important;background:rgba(149,200,255,.10);font-weight:600}
+.mnav a.mnav-lib .lib-ic{color:#95C8FF;margin-right:8px;vertical-align:-2px}
+.mnav a.mnav-lib .lib-note{margin-left:auto;margin-right:10px;font-size:12px;font-weight:400;color:rgba(220,235,255,.7)}
+@media (prefers-reduced-motion:reduce){.gnav a.gnav-lib::after{animation:none;display:none}}
+</style>
 </head>
 <body>
 <div style="font-family: 'Noto Sans KR', Pretendard, system-ui, sans-serif; color: #023265; background: #F1F5FA; width: 100%; line-height: 1.6">
@@ -317,7 +329,7 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <a href="events.html" class="gnav-util">일정</a>
 <a href="bulletin.html" class="gnav-util">주보</a>
 <a href="sermons.html" class="gnav-util">설교</a>
-<a href="archive.html" class="gnav-util">자료실</a>
+<a href="archive.html" class="gnav-util gnav-lib"><svg class="lib-ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>자료실</a>
 <a href="https://www.youtube.com/@sjgrace/live" target="_blank" rel="noopener" aria-label="실시간 예배 (라이브)" class="gnav-live"><span class="live-dot" aria-hidden="true"></span>라이브</a>
 </nav>
 </div>
@@ -336,7 +348,7 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <a href="events.html" data-close-menu>일정<span aria-hidden="true">›</span></a>
 <a href="bulletin.html" data-close-menu>주보<span aria-hidden="true">›</span></a>
 <a href="sermons.html" data-close-menu>설교<span aria-hidden="true">›</span></a>
-<a href="archive.html" data-close-menu>자료실<span aria-hidden="true">›</span></a>
+<a href="archive.html" data-close-menu class="mnav-lib"><svg class="lib-ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>자료실<span class="lib-note">말씀·교재·통독</span><span aria-hidden="true">›</span></a>
 <a href="https://www.youtube.com/@sjgrace/live" target="_blank" rel="noopener" data-close-menu class="mnav-live"><span class="live-dot" aria-hidden="true"></span>라이브 예배</a>
 </nav>
 </div>
