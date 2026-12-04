@@ -1523,7 +1523,7 @@ footer{margin-top:56px}
   <p class="fname">은혜교회</p>
   <p><span class="fgold">기독교한국침례회</span></p>
   <p>이 자료실의 모든 문헌은 은혜교회 성도와 이웃을 위해 열려 있습니다.</p>
-  <p class="visit-count" id="visitCount" aria-label="방문자 수">방문자 <span>오늘 <b id="vcToday">-</b></span><span>전체 <b id="vcTotal">-</b></span></p>
+  <p class="visit-count" id="visitCount" aria-label="방문자 수">방문자 <span>이번 주 <b id="vcWeek">-</b></span><span>전체 <b id="vcTotal">-</b></span></p>
 </footer>
 <style>
 footer .visit-count{margin-top:.9rem !important;font-size:.72rem !important;letter-spacing:.02em;color:rgba(174,181,196,.6) !important;display:flex;gap:.7rem;align-items:center}
@@ -1531,23 +1531,28 @@ footer .visit-count span{display:inline-flex;gap:.3rem}
 footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
 </style>
 <script>
-// 자료실 방문자 수 (오늘 / 전체) — 같은 창에서 칸을 옮겨 다녀도 한 번만 셉니다.
+// 자료실 방문자 수 (이번 주 / 전체) — 같은 창에서 칸을 옮겨 다녀도 하루 한 번만 셉니다.
 (function(){
   var api='https://abacus.jasoncameron.dev/', ns='sejonggrace';
-  var d=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10).replace(/-/g,'');
-  var keys={total:'archive-total', today:'archive-'+d};
+  var now=new Date(Date.now()+9*3600*1000);               // 한국 시간
+  var d=now.toISOString().slice(0,10).replace(/-/g,'');
+  var mon=new Date(now); mon.setUTCDate(now.getUTCDate()-((now.getUTCDay()+6)%7)); // 이번 주 월요일
+  var w=mon.toISOString().slice(0,10).replace(/-/g,'');
+  // 카운터를 달기 전 방문자 수(2026-12-04 기준): 전체 1,254명, 그 주(11/30~) 25명
+  var BASE={total:1254}; BASE['week-'+w]=(w==='20261130')?25:0;
+  var keys={total:'archive-total', week:'archive-week-'+w};
   var counted=false;
   try{ counted=sessionStorage.getItem('vc-'+d)==='1'; }catch(e){}
   function fmt(n){ return (n>0?n:0).toLocaleString('ko-KR'); }
-  function load(key,el,mode){
+  function load(key,base,el,mode){
     fetch(api+mode+'/'+ns+'/'+key).then(function(r){return r.json();}).then(function(j){
-      if(mode==='get' && (j.value==null || j.value<0)) j.value=0;
-      document.getElementById(el).textContent=fmt(j.value);
+      var v=(j.value==null||j.value<0)?0:j.value;
+      document.getElementById(el).textContent=fmt(v+base);
     }).catch(function(){ document.getElementById('visitCount').style.display='none'; });
   }
   var mode=counted?'get':'hit';
-  load(keys.today,'vcToday',mode);
-  load(keys.total,'vcTotal',mode);
+  load(keys.week,BASE['week-'+w],'vcWeek',mode);
+  load(keys.total,BASE.total,'vcTotal',mode);
   if(!counted){ try{ sessionStorage.setItem('vc-'+d,'1'); }catch(e){} }
 })();
 </script>
