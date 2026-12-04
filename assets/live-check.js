@@ -128,11 +128,11 @@
     '.gnav-live,.mnav-live{position:relative;transition:filter .3s ease,box-shadow .3s ease}' +
     'html:not(.grace-on-air) .gnav-live,html:not(.grace-on-air) .mnav-live{filter:saturate(.55) brightness(.97)}' +
     'html:not(.grace-on-air) .live-dot{background:transparent!important;box-shadow:inset 0 0 0 1.6px #8C99AB!important}' +
-    // 방송 중: 빨간 점이 켜지고 깜빡임 + '방송중입니다' 작은 표시
+    // 방송 중: 빨간 점이 켜지고 깜빡임 + 'ON AIR' 작은 표시
     '.grace-on-air .live-dot{background:#E5484D!important;width:8px!important;height:8px!important;animation:graceLivePulse 1.4s ease-in-out infinite}' +
     '.grace-on-air .gnav-live{box-shadow:0 0 0 2px rgba(229,72,77,.55),0 6px 18px rgba(229,72,77,.35)!important}' +
-    '.grace-on-air .gnav-live::after{content:"방송중입니다";position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:#E5484D;color:#FFFFFF;font-size:10.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1.5;box-shadow:0 4px 10px rgba(229,72,77,.3);pointer-events:none}' +
-    '.grace-on-air .mnav-live::after{content:"방송중입니다";margin-left:2px;padding:1px 7px;border-radius:999px;background:#E5484D;color:#FFFFFF;font-size:11px;font-weight:700;line-height:1.5}' +
+    '.grace-on-air .gnav-live::after{content:"ON AIR";position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:#E5484D;color:#FFFFFF;font-family:Montserrat,Pretendard,sans-serif;font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap;line-height:1.5;box-shadow:0 4px 10px rgba(229,72,77,.3);pointer-events:none}' +
+    '.grace-on-air .mnav-live::after{content:"ON AIR";margin-left:2px;padding:1px 7px;border-radius:999px;background:#E5484D;color:#FFFFFF;font-family:Montserrat,Pretendard,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.08em;line-height:1.5}' +
     '@keyframes graceLivePulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}50%{box-shadow:0 0 0 5px rgba(229,72,77,0)}}' +
     '#live-modal{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,27,61,.42)}' +
     '#live-modal.open{display:flex}' +
