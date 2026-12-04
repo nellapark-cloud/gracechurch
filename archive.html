@@ -1523,7 +1523,34 @@ footer{margin-top:56px}
   <p class="fname">은혜교회</p>
   <p><span class="fgold">기독교한국침례회</span></p>
   <p>이 자료실의 모든 문헌은 은혜교회 성도와 이웃을 위해 열려 있습니다.</p>
+  <p class="visit-count" id="visitCount" aria-label="방문자 수">방문자 <span>오늘 <b id="vcToday">-</b></span><span>전체 <b id="vcTotal">-</b></span></p>
 </footer>
+<style>
+footer .visit-count{margin-top:.9rem !important;font-size:.72rem !important;letter-spacing:.02em;color:rgba(174,181,196,.6) !important;display:flex;gap:.7rem;align-items:center}
+footer .visit-count span{display:inline-flex;gap:.3rem}
+footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
+</style>
+<script>
+// 자료실 방문자 수 (오늘 / 전체) — 같은 창에서 칸을 옮겨 다녀도 한 번만 셉니다.
+(function(){
+  var api='https://abacus.jasoncameron.dev/', ns='sejonggrace';
+  var d=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10).replace(/-/g,'');
+  var keys={total:'archive-total', today:'archive-'+d};
+  var counted=false;
+  try{ counted=sessionStorage.getItem('vc-'+d)==='1'; }catch(e){}
+  function fmt(n){ return (n>0?n:0).toLocaleString('ko-KR'); }
+  function load(key,el,mode){
+    fetch(api+mode+'/'+ns+'/'+key).then(function(r){return r.json();}).then(function(j){
+      if(mode==='get' && (j.value==null || j.value<0)) j.value=0;
+      document.getElementById(el).textContent=fmt(j.value);
+    }).catch(function(){ document.getElementById('visitCount').style.display='none'; });
+  }
+  var mode=counted?'get':'hit';
+  load(keys.today,'vcToday',mode);
+  load(keys.total,'vcTotal',mode);
+  if(!counted){ try{ sessionStorage.setItem('vc-'+d,'1'); }catch(e){} }
+})();
+</script>
 
 <script>
 // 자료실 하위 페이지: archive.html?room=room-1 처럼 열면 그 칸 하나만 보여 줍니다.
