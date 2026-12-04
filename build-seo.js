@@ -175,7 +175,7 @@ const ld = {
       url: SITE + '/',
       logo: SITE + '/assets/favicon.png',
       image: SITE + '/assets/og-image.jpeg',
-      sameAs: ['https://www.youtube.com/@sjgrace'].concat(config.sameAs || []),
+      sameAs: ['https://www.youtube.com/@sejonggrace'].concat(config.sameAs || []),
     },
     {
       '@type': 'WebSite',

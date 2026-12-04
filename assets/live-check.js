@@ -1,9 +1,9 @@
 // "실시간 예배 / 라이브" 버튼 안내
-// 유튜브 라이브(@sjgrace/live)로 가는 모든 링크에 자동 적용됩니다.
+// 유튜브 라이브(@sejonggrace/live)로 가는 모든 링크에 자동 적용됩니다.
 //
 // 동작 방식
 // 1) 버튼을 누르면 은혜교회 유튜브 채널이 "지금 실제로 생방송 중인지" 확인합니다.
-//    - 생방송 중이면 → 공식 채널 라이브(@sjgrace/live)로 바로 이동
+//    - 생방송 중이면 → 공식 채널 라이브(@sejonggrace/live)로 바로 이동
 //    - 중계가 없으면 → "지금은 방송시간이 아닙니다" 안내 창 (다시 보기 버튼 포함)
 //    - 확인이 안 되면(인터넷 문제 등) → 유튜브 라이브 페이지로 이동할 수 있는 버튼 안내
 // 2) 정해진 예배 시간(SCHEDULE) 근처에는 페이지를 열 때 미리 확인해 두어서
@@ -15,9 +15,9 @@
   var SCHEDULE = [
     { day: 0, start: '10:30', end: '13:00', label: '주일 오전 11시' }
   ];
-  var CHANNEL_ID = 'UC9eeeH1zEoFUlecGfQeFwQQ'; // 은혜교회 [GRACE CHURCH] @sjgrace
-  var LIVE_URL = 'https://www.youtube.com/@sjgrace/live';
-  var REPLAY_URL = 'https://www.youtube.com/@sjgrace/streams';
+  var CHANNEL_ID = 'UC9eeeH1zEoFUlecGfQeFwQQ'; // 은혜교회 [GRACE CHURCH] @sejonggrace
+  var LIVE_URL = 'https://www.youtube.com/@sejonggrace/live';
+  var REPLAY_URL = 'https://www.youtube.com/@sejonggrace/streams';
   var CACHE_KEY = 'grace-live-status';
   var CACHE_MS = 2 * 60 * 1000; // 2분 동안은 다시 확인하지 않음
   var TIMEOUT_MS = 8000;
@@ -46,7 +46,7 @@
     document.documentElement.classList.toggle('grace-on-air', status === 'live');
   }
   function fresh() { return state.status && Date.now() - state.at < CACHE_MS; }
-  function watchUrl() { return LIVE_URL; } // 방송 중일 때도 항상 공식 채널(@sjgrace)의 라이브로 연결
+  function watchUrl() { return LIVE_URL; } // 방송 중일 때도 항상 공식 채널(@sejonggrace)의 라이브로 연결
   if (fresh() && state.status === 'live') document.documentElement.classList.add('grace-on-air');
 
   // ---------- 유튜브 생방송 확인 ----------
@@ -209,7 +209,7 @@
   // ---------- 버튼 연결 ----------
   function isLiveLink(a) {
     var h = (a.getAttribute('href') || '').replace(/[?#].*$/, '').replace(/\/$/, '');
-    return h === LIVE_URL || h === 'https://youtube.com/@sjgrace/live' || h === 'https://m.youtube.com/@sjgrace/live';
+    return h === LIVE_URL || h === 'https://youtube.com/@sejonggrace/live' || h === 'https://m.youtube.com/@sejonggrace/live';
   }
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button > 0) return;
