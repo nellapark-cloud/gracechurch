@@ -15,7 +15,7 @@ window.GRACE_EVENTS = [
   {date:"2027-01-19", title:"화요말씀코이노니아 책걸이", time:"오후 7:30", desc:"빌립보서·골로새서를 마치며 함께 감사해요", href:"education.html#koinonia"},
   {date:"2027-01-29", end:"2027-01-30", title:"세종옹달샘 청년·청소년 연합 캠프", time:"금 저녁 ~ 토 저녁 · 세종생명샘교회", desc:"강사 김관성 목사 · 콘서트 히노디버 · 세종 9개 교회 연합", tag:"youth", href:"education.html#youth"},
   {date:"2027-02-20", end:"2027-02-21", title:"청청부 수련회", time:"1박 2일", desc:"말씀과 찬양으로 새해를 단단히 세워요", tag:"youth", href:"education.html#youth"},
-  {date:"2028-01-14", end:"2028-01-17", title:"일본 가고시마 선교 & 비전트립", time:"2028년 · 3박 4일", desc:"청청부가 함께 땅끝을 향한 꿈을 품고 떠나요", tag:"youth", href:"education.html#youth"}
+  {date:"2028-01-14", end:"2028-01-17", title:"일본 가고시마 선교 & 비전트립", time:"3박 4일", desc:"청청부가 함께 땅끝을 향한 꿈을 품고 떠나요", tag:"youth", href:"education.html#youth"}
 ];
 
 (function(){
@@ -25,17 +25,19 @@ window.GRACE_EVENTS = [
   function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function label(e){
-    var a=d(e.date),s=(a.getMonth()+1)+"월 "+a.getDate()+"일("+WD[a.getDay()]+")";
+    var a=d(e.date),s=(a.getFullYear()!==today().getFullYear()?a.getFullYear()+"년 ":"")+(a.getMonth()+1)+"월 "+a.getDate()+"일("+WD[a.getDay()]+")";
     if(e.end){var b=d(e.end);s+=" ~ "+(b.getMonth()!==a.getMonth()?(b.getMonth()+1)+"월 ":"")+b.getDate()+"일("+WD[b.getDay()]+")";}
     return s;
   }
   function badge(e){
     var a=d(e.date),day=("0"+a.getDate()).slice(-2);
     if(e.end){var b=d(e.end);if(b.getMonth()===a.getMonth())day=a.getDate()+"–"+b.getDate();}
-    return '<span class="evd"><small>'+MON[a.getMonth()]+'</small><b>'+day+'</b></span>';
+    var y=a.getFullYear()!==today().getFullYear()?'<i style="display:block;font-style:normal;font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;color:#FFFFFF;background:#0360C2;border-radius:5px;padding:1px 5px;margin:0 auto 2px;width:max-content">'+a.getFullYear()+'</i>':'';
+    return '<span class="evd">'+y+'<small>'+MON[a.getMonth()]+'</small><b>'+day+'</b></span>';
   }
   function soon(e){
     var t=today(),a=d(e.date),b=d(e.end||e.date);
+    if(a.getFullYear()-t.getFullYear()>=2)return '<span class="ev-dday" style="background:#E8A33D">'+a.getFullYear()+'년 일정</span>';
     if(t>=a&&t<=b)return '<span class="ev-now">진행 중</span>';
     var n=Math.round((a-t)/864e5);
     if(n===0)return '<span class="ev-now">오늘</span>';
