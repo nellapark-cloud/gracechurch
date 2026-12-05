@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신본에서 인본으로</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+/* VOICE 교양 강의 — 차분하고 공정하게, 역사의 큰 흐름을 짚는 해설
+   IDEA 무게중심의 이동: 하나님 중심의 세계관에서 인간 중심의 세계관으로 옮겨 간 500년
+   PICTURE 퍼블릭 도메인 명화(안개 바다 위의 방랑자 등)와 시대별 그림, HTML 도식
+   COLOUR 흰 바탕, 먹색, 자두색(신본), 청록(인본), 금색 포인트
+   TYPE IBM Plex Sans KR 제목 + Pretendard 본문
+   LAYOUT 노트북: 제목·요약과 세로 그림 나란히 / 폰: 제목→그림→수치 */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#16181c,#eceef1);--mut:light-dark(#5d6470,#a3aab5);--line:light-dark(#e3e6ea,#2a2f36);--soft:light-dark(#f5f7f8,#171a1f);--teal:light-dark(#0b7f78,#3cc4ba);--tealS:light-dark(#e3f4f2,#12302e);--plum:light-dark(#8a2f73,#d77cbf);--plumS:light-dark(#f7e9f3,#33182c);--gold:light-dark(#b8862b,#d9ac58)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Pretendard Variable",sans-serif;line-height:1.2;letter-spacing:-.03em;text-wrap:balance;font-weight:700;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}h3{font-size:20px}
+p{margin:0 0 12px}.mut{color:var(--mut)}.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.band.alt{background:var(--soft)}
+.lead{font-size:18px;max-width:62ch}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.pt{background:var(--tealS);color:var(--teal)}.pp{background:var(--plumS);color:var(--plum)}.pg{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.nav{justify-content:safe center}
+.hfig{margin:22px 0 0;position:relative}
+.himg{width:114%;margin-left:-7%;background-color:#efe4d6;height:clamp(220px,32vw,400px);border-radius:18px;background:linear-gradient(120deg,#f3e9dc,#e6d3bd 50%,#d9c3a5) center/cover no-repeat;background-size:cover;background-position:center 40%;animation:kb 14s ease-in-out infinite alternate;transform-origin:50% 45%;will-change:transform}
+.hclip{overflow:hidden;border-radius:18px;box-shadow:0 18px 40px -24px rgba(60,40,20,.45)}
+.hfig figcaption{position:relative;z-index:1;background:var(--bg);padding-top:8px}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.04)}}
+.hfig figcaption,.eimg figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.45}
+.eimg{margin:0 0 12px}
+.eimg div{background-color:#efe4d6;height:150px;border-radius:12px;background:var(--soft) center/cover no-repeat;transition:transform .5s;box-shadow:0 10px 24px -18px rgba(0,0,0,.5)}
+.era:hover .eimg div{transform:scale(1.04)}
+.eimg.blank{height:150px;border-radius:12px;display:flex;align-items:flex-end;padding:14px;background:linear-gradient(135deg,var(--tealS),var(--plumS))}
+.eimg.blank span{font:700 30px/1 "IBM Plex Sans KR",sans-serif;color:var(--ink);opacity:.25}
+.era{grid-template-columns:240px minmax(0,1fr)!important}
+.c5 .hd{position:relative;overflow:hidden}
+.c5:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 14px 30px -20px rgba(0,0,0,.4)}
+.c5{transition:transform .25s,box-shadow .25s,border-color .25s}
+@media(max-width:820px){.era{grid-template-columns:1fr!important}.eimg div,.eimg.blank{height:180px}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:5.5em 1fr;gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}.stack td:first-child{display:block;color:var(--ink);font-size:15px}.stack td:first-child::before{display:none}}
+.cards5{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}
+.c5{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.c5 .hd{padding:14px 18px;color:#fff}.c5 .hd h3{color:#fff;font-size:18px}
+.c5 .bd{padding:14px 18px;font-size:15px;display:flex;flex-direction:column;gap:10px;flex:1}
+.c5 .bd p{margin:0}
+.c5 .law{margin-top:auto;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.c5 .law b{color:var(--teal);display:block;font-size:13.5px}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.rd{border-radius:14px;padding:18px 20px;font-size:15.5px}.rd.p{background:var(--plumS)}.rd.t{background:var(--tealS)}
+.rd h3{font-size:17px;margin-bottom:6px}
+.sent{margin-top:30px;border:2px solid var(--ink);border-radius:16px;padding:20px 22px}
+.sent blockquote{margin:10px 0 0;font:700 clamp(18px,2.2vw,22px)/1.45 "IBM Plex Sans KR",sans-serif;letter-spacing:-.02em}
+.src{font-size:14px}.src ul{columns:2;column-gap:32px;padding-left:18px}.src li{break-inside:avoid;margin-bottom:6px}.src a{color:var(--teal);overflow-wrap:anywhere}
+@media(max-width:760px){.two2{grid-template-columns:1fr}.src ul{columns:1}}
+.nav a.navback{color:var(--teal);border:1px solid var(--line);background:var(--bg)}
+.nav a.navback:hover{border-color:var(--teal)}
+</style>
+<style>
+.nav{justify-content:safe center}
+.nav a.navback{color:var(--teal);border:1px solid var(--line);background:var(--bg)}
+.nav a.navback:hover{border-color:var(--teal)}
+.hero2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,48px);align-items:center}
+.pclip{overflow:hidden;border-radius:18px;box-shadow:0 18px 40px -24px rgba(30,40,60,.5)}
+.pimg{height:clamp(320px,40vw,460px);background:#dfe3e6 center 30%/cover no-repeat;animation:kb2 14s ease-in-out infinite alternate;transform-origin:50% 40%}
+@keyframes kb2{from{transform:scale(1)}to{transform:scale(1.035)}}
+.pcap{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.45}
+.hero .kpis{margin-top:28px}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:22px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.big2>div{padding:22px 24px}
+.big2 h3{font-size:19px;margin-bottom:12px}
+.flow2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+.flow2 span{background:#fff;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.flow2 i{font-style:normal;color:var(--mut)}
+.big2 dl{margin:0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px 12px;font-size:15px}
+.big2 dt{font-weight:700;color:var(--mut);font-size:14px}.big2 dd{margin:0}
+.ages{margin-top:24px;display:grid;gap:0;border-top:2px solid var(--ink)}
+.age{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.age h3{font-size:19px}.age h3 small{display:block;font:600 13.5px/1.4 "Pretendard Variable",sans-serif;color:var(--mut);margin-top:4px}
+.age .k{margin-top:10px;font-size:14.5px;color:var(--plum);font-weight:700;line-height:1.5}
+.aimg{margin:0 0 12px}.aimg .c{overflow:hidden;border-radius:12px}
+.aimg .c div{height:170px;background:#e9e4dc center/cover no-repeat;transition:transform .5s}
+.age:hover .aimg .c div{transform:scale(1.04)}
+.aimg figcaption{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.45}
+.ablank{height:110px;border-radius:12px;margin-bottom:12px;display:flex;align-items:flex-end;padding:12px 14px;background:linear-gradient(135deg,var(--plumS),var(--tealS))}
+.ablank span{font:700 34px/1 "IBM Plex Sans KR",sans-serif;opacity:.22}
+.ev2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;align-items:start}
+.ev2 div{background:var(--soft);border-radius:10px;padding:11px 13px;font-size:14.5px;line-height:1.55;transition:transform .2s,box-shadow .2s}
+.ev2 div:hover{transform:translateY(-2px);box-shadow:0 10px 20px -16px rgba(0,0,0,.5)}
+.ev2 b{display:block;color:var(--teal);font-size:14px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:22px}
+.rc{border-radius:16px;border:1px solid var(--line);background:var(--bg);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.rc:hover{transform:translateY(-3px);box-shadow:0 16px 30px -22px rgba(0,0,0,.45)}
+.rc .hd{padding:14px 18px;background:var(--plum);color:#fff}.rc .hd h3{color:#fff;font-size:18px}.rc .hd small{display:block;opacity:.85;font-size:13px;margin-top:2px}
+.rc .bd{padding:14px 18px;font-size:15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rc .bd p{margin:0}
+.rc .an{margin-top:auto;background:var(--tealS);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.rc .an b{display:block;color:var(--teal);font-size:13px}
+.bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.bal div{border-radius:14px;padding:18px 20px;font-size:15px}
+.bal h3{font-size:17px;margin-bottom:8px}.bal ul{margin:0;padding-left:18px}.bal li{margin-bottom:8px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.stat div{border-top:3px solid var(--ink);padding-top:10px}
+.stat b{display:block;font:700 clamp(28px,3.4vw,40px)/1.1 "IBM Plex Sans KR",sans-serif;letter-spacing:-.02em}
+.stat span{font-size:14px;color:var(--mut)}
+.hb2{margin-top:18px}
+.hb2 .r{display:grid;grid-template-columns:70px minmax(0,1fr) 60px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.hb2 .t{height:24px;background:var(--soft);border-radius:5px;overflow:hidden}.hb2 i{display:block;height:100%;width:0;border-radius:5px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.hb2 .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.qs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.qs2 div{border-radius:14px;padding:18px;background:var(--tealS);font-size:15px}
+.qs2 b{display:block;font-size:16.5px;margin-bottom:6px}
+.src{font-size:14px}.src ul{columns:2;column-gap:32px;padding-left:18px}.src li{break-inside:avoid;margin-bottom:6px}.src a{color:var(--teal);overflow-wrap:anywhere}
+@media(max-width:820px){.hero2,.big2,.bal,.stat,.qs2{grid-template-columns:1fr}.age{grid-template-columns:1fr;gap:10px}.src ul{columns:1}.pimg{height:340px}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="목차">
+ <a href="https://sejonggrace.com/archive.html#room-0" class="navback" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html#room-0'}}catch(x){}">← 자료실로 돌아가기</a><a href="#two">두 역사관</a><a href="#ages">500년의 흐름</a><a href="#resist">저항의 방식</a><a href="#balance">공정하게 보기</a><a href="#today">오늘의 자리</a><a href="#src">출처</a>
+</nav>
+
+<style>
+.hero{margin-top:58px;padding:clamp(28px,4vw,56px) max(5vw,16px) 0;background:linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%)}
+.hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:700}
+.htop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.scene{width:100%;height:clamp(260px,34vw,400px);display:block;margin-top:12px}
+.beam{transform-origin:400px 120px;animation:tilt 7s ease-in-out infinite}
+.panL{animation:holdL 7s ease-in-out infinite}.panR{animation:holdR 7s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes holdL{0%,100%{transform:translateY(27px)}50%{transform:translateY(-27px)}}
+@keyframes holdR{0%,100%{transform:translateY(-27px)}50%{transform:translateY(27px)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));border-top:2px solid var(--ink);margin-top:0}
+.kpi{padding:16px 14px 20px 0;border-right:1px solid var(--line)}.kpi:last-child{border-right:0}
+.kpi b{display:block;font:700 clamp(30px,3.6vw,42px)/1.1 "IBM Plex Sans KR","Pretendard Variable",sans-serif;letter-spacing:-.02em}
+.kpi span{font-size:14px;color:var(--mut)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);outline:2px solid var(--teal)}
+@media(max-width:760px){.htop{grid-template-columns:1fr}.kpi{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div class="hero2">
+   <div>
+    <h1>하나님 중심에서 인간 중심으로</h1>
+    <p class="lead" style="margin-top:16px">서양의 지난 500년은 진리와 역사의 무게중심이 <b style="color:var(--plum)">하나님과 계시</b>에서 <b style="color:var(--teal)">인간의 이성과 자율</b>로 옮겨 간 시간이었습니다. 르네상스 인문주의, 과학혁명, 계몽주의, 자유주의, 19세기 ‘의심의 철학’을 거치며 기독교의 가르침에 정면으로 맞서는 흐름이 거듭 나타났습니다. 이 페이지는 그 흐름을 시대 순으로 짚고, 공정하게 읽는 법까지 함께 정리합니다.</p>
+    <p class="mut" style="font-size:14px">「성은 왜 이토록 오래 쟁점이 되는가」·「차별금지법, 무엇을 두고 다투는가」의 바탕이 되는 사상사 해설 · 2026년 12월</p>
+   </div>
+   <figure style="margin:0"><div class="pclip"><div class="pimg" style="background-image:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Caspar%20David%20Friedrich%20-%20Wanderer%20above%20the%20sea%20of%20fog.jpg?width=900&quot;)" role="img" aria-label="카스파르 다비트 프리드리히 「안개 바다 위의 방랑자」"></div></div><figcaption class="pcap">카스파르 다비트 프리드리히 「안개 바다 위의 방랑자」(1818년경) · 퍼블릭 도메인. 하늘 대신 끝없는 풍경 앞에 홀로 선 근대적 개인의 상징으로 자주 쓰입니다.</figcaption></figure>
+  </div>
+  <div class="kpis">
+   <div class="kpi"><b>1486</b><span>피코 「인간 존엄에 관한 연설」</span></div>
+   <div class="kpi"><b>1784</b><span>칸트 「계몽이란 무엇인가」</span></div>
+   <div class="kpi"><b>1882</b><span>니체 「신은 죽었다」</span></div>
+   <div class="kpi"><b>46.2%</b><span>2021년 잉글랜드·웨일스 기독교인 비율, 처음 절반 아래로</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="two">
+ <div class="wrap">
+  <h2>두 개의 역사관: 무엇이 바뀌었나</h2>
+  <p class="lead">기독교 역사관에서 역사는 <b>하나님이 시작하시고 완성하시는 이야기</b>였습니다. 근대 인본주의 역사관에서 역사는 <b>인간이 무지와 억압을 벗고 스스로 진보해 가는 이야기</b>가 되었습니다. 진리의 근거, 인간의 위치, 역사의 목적이 함께 자리를 옮겼습니다.</p>
+  <div class="big2">
+   <div style="background:var(--plumS)"><h3>기독교적 역사관 (신본)</h3>
+    <div class="flow2"><span>창조</span><i>→</i><span>타락</span><i>→</i><span>구속</span><i>→</i><span>완성</span></div>
+    <dl><dt>진리의 근거</dt><dd>하나님의 계시, 성경</dd><dt>인간</dt><dd>하나님의 형상, 그러나 죄로 무너진 존재</dd><dt>역사의 주인</dt><dd>하나님의 섭리</dd><dt>목적</dt><dd>하나님 나라의 완성</dd><dt>자유</dt><dd>죄에서 풀려나 하나님께 순종하는 자유</dd></dl></div>
+   <div style="background:var(--tealS)"><h3>근대 인본주의 역사관 (인본)</h3>
+    <div class="flow2"><span>무지·미신</span><i>→</i><span>이성</span><i>→</i><span>과학·진보</span><i>→</i><span>해방</span></div>
+    <dl><dt>진리의 근거</dt><dd>인간의 이성과 경험, 과학적 검증</dd><dt>인간</dt><dd>본래 선하거나 스스로 나아질 수 있는 존재</dd><dt>역사의 주인</dt><dd>인간과 사회 자신</dd><dt>목적</dt><dd>지상의 행복, 진보, 자기실현</dd><dt>자유</dt><dd>외부 권위(교회·전통)로부터 벗어나는 자유</dd></dl></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="ages">
+ <div class="wrap">
+  <h2>500년의 흐름: 무게중심은 이렇게 옮겨 갔다</h2>
+  <p class="lead">한 번에 무너진 것이 아니라, 시대마다 한 걸음씩 권위의 자리가 이동했습니다. 각 시대 왼쪽의 자두색 문장은 그 시대가 기독교 세계관에 던진 핵심 질문입니다.</p>
+  <div class="ages" id="agesBox"></div>
+ </div>
+</section>
+
+<section class="band" id="resist">
+ <div class="wrap">
+  <h2>기독교에 대한 저항은 어떤 모습으로 나타났나</h2>
+  <p class="lead">저항은 크게 여섯 가지 방식으로 반복되었습니다. 카드 아래 청록 칸은 같은 시대 기독교 쪽에서 나온 대표적인 응답입니다.</p>
+  <div class="res" id="resBox"></div>
+ </div>
+</section>
+
+<section class="band alt" id="balance">
+ <div class="wrap">
+  <h2>공정하게 보기: ‘빛과 어둠’의 이야기만은 아니다</h2>
+  <p class="lead">근대를 ‘이성이 종교를 물리친 승리’로만 보는 것도, ‘인간이 하나님께 반역한 몰락’으로만 보는 것도 역사의 절반만 보는 것입니다.</p>
+  <div class="bal">
+   <div style="background:var(--tealS)"><h3>근대 안에 살아 있던 기독교</h3><ul>
+    <li>과학혁명의 주역 케플러, 보일, 뉴턴은 자연을 ‘하나님의 책’으로 읽은 신앙인이었습니다.</li>
+    <li>로크의 자연권 사상은 ‘모든 사람은 하나님의 피조물’이라는 전제 위에 서 있었습니다.</li>
+    <li>인간 존엄과 평등이라는 근대 인권의 언어는 ‘하나님의 형상’ 사상에서 자라났다는 연구가 많습니다.</li>
+    <li>계몽주의 시대에 웨슬리의 부흥 운동이 일어났고, 영국 노예무역 폐지(1807)는 윌버포스 같은 복음주의자들이 이끌었습니다.</li>
+   </ul></div>
+   <div style="background:var(--plumS)"><h3>반발을 키운 교회의 잘못</h3><ul>
+    <li>종교전쟁, 특히 30년 전쟁(1618–1648)은 ‘교리가 피를 부른다’는 인상을 남겨 관용과 세속 국가를 요구하게 만들었습니다.</li>
+    <li>갈릴레오 재판(1633)은 교회가 과학의 적이라는 상징이 되었습니다.</li>
+    <li>권력과 결탁한 교회, 성직자의 부패와 추문은 ‘교회=억압’이라는 비판에 근거를 주었습니다.</li>
+    <li>그래서 근대의 저항 상당 부분은 하나님보다 ‘제도로서의 교회’를 향한 것이기도 했습니다.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="today">
+ <div class="wrap">
+  <h2>오늘 우리는 어디에 서 있나</h2>
+  <p class="lead">500년의 흐름은 지금 <b>‘자율적 자아’</b>라는 마지막 단계에 이르렀습니다. 무엇이 옳은지, 나는 누구인지, 가족은 무엇인지를 각자가 스스로 정한다는 생각입니다. 성 정체성 논쟁과 차별금지법 논쟁은 이 흐름의 가장 앞자리에서 벌어지는 일입니다.</p>
+  <div class="stat">
+   <div><b>71.7%</b><span>2001년 잉글랜드·웨일스 기독교인 비율</span></div>
+   <div><b>46.2%</b><span>2021년, 인구 조사 사상 처음 절반 아래</span></div>
+   <div><b>37.2%</b><span>2021년 ‘종교 없음’ 응답(2011년 25.2%)</span></div>
+  </div>
+  <div class="hb2" id="hb2"></div>
+  <p class="mut" style="font-size:13.5px;margin-top:6px">영국 통계청 인구 조사. 종교를 ‘어디에 속한다고 여기는가’로 물은 결과로, 실제 신앙 생활과는 다를 수 있습니다.</p>
+  <div class="qs2">
+   <div><b>교회가 붙들 질문 ①</b>근대가 던진 질문(권위, 이성, 자유, 고통) 가운데 교회가 아직 성실하게 답하지 못한 것은 무엇인가?</div>
+   <div><b>교회가 붙들 질문 ②</b>‘하나님의 형상’에서 나온 존엄과 평등의 언어를, 교회는 오늘 누구를 위해 먼저 쓰고 있는가?</div>
+   <div><b>교회가 붙들 질문 ③</b>‘내가 나를 정한다’는 시대에, ‘받은 존재로 사는 기쁨’을 말이 아니라 공동체의 삶으로 보여 줄 수 있는가?</div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt src" id="src">
+ <div class="wrap">
+  <h2 style="font-size:26px">출처와 더 읽을 자료</h2>
+  <ul>
+   <li>피코 델라 미란돌라, 「인간 존엄에 관한 연설」(1486)</li>
+   <li>데이비드 흄, 『인간 지성에 관한 탐구』 중 ‘기적에 관하여’(1748)</li>
+   <li>임마누엘 칸트, 「계몽이란 무엇인가에 대한 답변」(1784)</li>
+   <li>다비트 슈트라우스, 『예수의 생애』(1835)</li>
+   <li>루트비히 포이어바흐, 『기독교의 본질』(1841)</li>
+   <li>카를 마르크스, 「헤겔 법철학 비판 서설」(1844)</li>
+   <li>찰스 다윈, 『종의 기원』(1859)</li>
+   <li>프리드리히 니체, 『즐거운 학문』(1882)</li>
+   <li>지그문트 프로이트, 『어떤 환상의 미래』(1927)</li>
+   <li>장폴 사르트르, 『실존주의는 휴머니즘이다』(1946)</li>
+   <li>장프랑수아 리오타르, 『포스트모던의 조건』(1979)</li>
+   <li><a href="https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021">영국 통계청 · 2021 인구 조사 종교 통계</a></li>
+   <li><a href="https://commons.wikimedia.org/">이미지: 위키미디어 공용(Wikimedia Commons)</a> — 프리드리히 「안개 바다 위의 방랑자」, 다빈치 「비트루비우스적 인간」, 반티 「종교재판소 앞의 갈릴레오」, 『백과전서』 속표지, 모두 퍼블릭 도메인</li>
+  </ul>
+  <p class="mut" style="margin-top:14px">이 페이지는 사상사의 흐름을 정리한 해설 자료이며, 인물과 사상을 소개할 때 그들이 스스로 밝힌 주장을 중심으로 적었습니다.</p>
+ </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const IMGS={"르네상스 인문주의": ["https://commons.wikimedia.org/wiki/Special:FilePath/Da%20Vinci%20Vitruve%20Luc%20Viatour.jpg?width=700", "레오나르도 다빈치 「비트루비우스적 인간」(1490년경) · 퍼블릭 도메인"], "과학혁명": ["https://commons.wikimedia.org/wiki/Special:FilePath/Galileo%20facing%20the%20Roman%20Inquisition.jpg?width=900", "크리스티아노 반티 「종교재판소 앞의 갈릴레오」(1857) · 퍼블릭 도메인"], "계몽주의": ["https://commons.wikimedia.org/wiki/Special:FilePath/Encyclopedie%20frontispice%20full.jpg?width=700", "『백과전서』 속표지(1772): 이성과 철학이 진리의 베일을 벗기는 장면 · 퍼블릭 도메인"]};
+const ages=[
+ ["르네상스 인문주의","14–16세기","인간은 무엇을 할 수 있는가?",[["1486 피코","인간은 스스로 원하는 존재가 될 수 있는 자유를 받았다고 선언. 인간의 가능성에 대한 찬가"],["에라스뮈스","원래는 ‘기독교 인문주의’. 성경 원문으로 돌아가자는 운동이 종교개혁의 토대가 됨"],["마키아벨리 1513","『군주론』: 정치를 신학과 윤리에서 떼어 내 ‘현실의 기술’로 다룸"]]],
+ ["과학혁명","16–17세기","자연의 질서는 누가 설명하는가?",[["1543 코페르니쿠스","지구 중심 우주관의 붕괴. 인간이 우주의 중심이라는 감각이 흔들림"],["1633 갈릴레오 재판","교회 권위와 과학적 관찰이 정면 충돌한 상징적 사건"],["1687 뉴턴","자연을 수학 법칙으로 설명. 하나님은 ‘시계를 만든 이’로 물러나는 이신론의 길이 열림"]]],
+ ["계몽주의","17–18세기","무엇이 진리인지 누가 판단하는가?",[["1637 데카르트","‘나는 생각한다, 그러므로 존재한다’. 확실성의 출발점이 하나님이 아닌 생각하는 자아로 옮겨 감"],["1748 흄","기적을 믿을 합리적 근거가 없다고 주장. 계시의 증거를 이성의 법정에 세움"],["1784 칸트","‘스스로 생각할 용기를 가져라’. 계몽은 남의 지도 없이 자기 이성을 쓰는 것"]]],
+ ["혁명과 자유주의","18–19세기","국가와 도덕의 근거는 어디서 오는가?",[["1789 프랑스 혁명","‘인간과 시민의 권리 선언’. 권리의 근거를 하나님이 아닌 인민 주권에 둠"],["1793 탈기독교화","교회 재산 몰수, 노트르담이 ‘이성의 신전’이 되고 공화력이 주일을 없앰"],["1859 밀 『자유론』","남에게 해를 끼치지 않는 한 개인의 선택은 국가도 사회도 막을 수 없다는 원칙"]]],
+ ["의심의 대가들","19세기","하나님은 인간이 만든 것인가?",[["1841 포이어바흐","신은 인간이 자기 본질을 하늘에 투사한 것. 신학은 인간학이라 주장"],["1844 마르크스","종교는 억압받는 자의 탄식이자 ‘인민의 아편’"],["1859 다윈 / 1882 니체","자연선택이 설계자 없이 생명을 설명한다는 해석이 퍼지고, 니체는 ‘신은 죽었다’며 가치의 재창조를 요구"]]],
+ ["20세기와 오늘","20–21세기","인간은 스스로를 정의할 수 있는가?",[["1927 프로이트","종교는 아버지를 향한 유아적 소망이 만든 ‘환상’"],["1946 사르트르","‘실존은 본질에 앞선다’. 정해진 인간 본성은 없고 스스로 만들어 간다"],["1979 리오타르","거대 서사에 대한 불신. 기독교 같은 큰 이야기 자체를 의심하는 포스트모던 시대"]]]
+];
+$('#agesBox').innerHTML=ages.map(([n,p,q,ev])=>`<div class="age"><div>${IMGS[n]?`<figure class="aimg"><div class="c"><div style="background-image:url(&quot;${IMGS[n][0]}&quot;)"></div></div><figcaption>${IMGS[n][1]}</figcaption></figure>`:`<div class="ablank"><span>${n}</span></div>`}<h3>${n}<small>${p}</small></h3><p class="k">${q}</p></div><div class="ev2">${ev.map(([t,d])=>`<div><b>${t}</b>${d}</div>`).join('')}</div></div>`).join('');
+const res=[
+ ["권위의 이동","계시에서 이성으로","성경과 교회가 아니라 인간 이성이 무엇이 참인지 판단하는 최종 법정이 됨. 칸트의 ‘스스로 생각하라’가 대표 구호.","파스칼: ‘마음은 이성이 모르는 이유를 가지고 있다’. 이성의 한계를 인정하는 신앙의 변증"],
+ ["초자연의 부정","이신론과 기적 비판","하나님은 세상을 만든 뒤 관여하지 않는 존재로 축소되거나, 기적은 믿을 수 없는 이야기로 취급됨.","버틀러 주교·페일리 등 자연 신학자들이 창조의 설계와 계시의 합리성을 변증"],
+ ["성경의 해체","역사비평과 신화론","슈트라우스는 복음서를 신화로 읽었고, 성경은 ‘하나님의 말씀’이 아니라 고대 문헌의 하나로 다뤄지기 시작함.","성경 무오를 지킨 복음주의와, 원문·고고학 연구로 성경의 역사성을 변호한 학자들"],
+ ["종교의 정체 폭로","투사·아편·환상","포이어바흐·마르크스·프로이트는 신앙을 인간 심리나 사회 구조의 산물로 설명하며 ‘가면 벗기기’를 시도.","키르케고르: 신앙은 설명이 아니라 단독자로서 하나님 앞에 서는 결단이라고 응답"],
+ ["가치의 재창조","신의 죽음 이후","니체는 기독교 도덕을 ‘약자의 도덕’이라 비판하고, 인간이 스스로 새로운 가치를 세워야 한다고 주장.","도스토옙스키: ‘신이 없다면 모든 것이 허용된다’는 질문을 소설로 던져 그 귀결을 경고"],
+ ["국가의 탈기독교화","제도에서 교회 지우기","프랑스 혁명의 탈기독교화, 소련의 국가 무신론처럼 국가 권력이 교회를 공적 영역에서 몰아내려 함.","박해 속에서도 지하 교회와 순교자 공동체가 살아남았고, 동유럽 공산권 붕괴에 교회가 역할을 함"]
+];
+$('#resBox').innerHTML=res.map(([t,s,d,a])=>`<article class="rc"><div class="hd"><h3>${t}</h3><small>${s}</small></div><div class="bd"><p>${d}</p><div class="an"><b>기독교의 응답</b>${a}</div></div></article>`).join('');
+const st=[["2001",71.7,"var(--plum)"],["2011",59.3,"var(--plum)"],["2021",46.2,"var(--plum)"]];
+$('#hb2').innerHTML='<p class="mut" style="font-size:14px;margin:0 0 4px">잉글랜드·웨일스에서 스스로 기독교인이라고 답한 비율(%)</p>'+st.map(([y,v,c])=>`<div class="r"><span>${y}</span><div class="t"><i data-w="${v}" style="background:${c}"></i></div><span class="v">${v}%</span></div>`).join('');
+requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%'),200));
+}
+</script>
+</body>
+</html>
