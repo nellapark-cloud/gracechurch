@@ -53,7 +53,6 @@ td:first-child{font-weight:700;white-space:nowrap}
 <header class="band top">
  <div class="hero">
   <div>
-   <a class="backbtn" id="backbtn" href="https://sejonggrace.com/archive.html#room-0">← 자료실로 돌아가기</a>
    <div class="kicker">은혜교회 신앙 자료</div>
    <h1>동성애,<br>성경은 무엇이라 말하고<br>교회는 어떻게 품어야 할까요</h1>
    <p class="lead">역사와 원인 연구, 교회의 여러 입장, 그리고 성경이 일관되게 보여 주는 하나님의 뜻을 차분히 정리했습니다. 미움도 타협도 아닌 <b>은혜와 진리</b>의 자리에서 함께 생각해 봅니다.</p>
@@ -87,6 +86,7 @@ td:first-child{font-weight:700;white-space:nowrap}
 @media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
 </style>
 <nav class="nav"><div class="scroll">
+ <a href="https://sejonggrace.com/archive.html#room-0" class="navback" data-gc-keep>← 자료실로 돌아가기</a>
  <a href="#summary">한눈에 보기</a><a href="#terms">용어</a><a href="#history">역사</a><a href="#origin">근원</a><a href="#innate">선천성과 죄</a><a href="#bible">성경</a><a href="#church">교회의 입장</a><a href="#today">오늘의 쟁점</a><a href="#god">하나님의 뜻</a><a href="#pastoral">목회적 적용</a><a href="#faq">묻고 답하기</a><a href="#sources">참고자료</a>
 </div></nav>
 
@@ -1060,7 +1060,7 @@ a.fnr{color:var(--sky)!important}
 }
 </style>
 <script>
-{const L=[...document.querySelectorAll('.nav a')];const S=L.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+{const L=[...document.querySelectorAll('.nav a[href^="#"]')];const S=L.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});S.forEach(x=>io.observe(x));}
 </script>
 <style>
@@ -1079,10 +1079,18 @@ a.fnr{color:var(--sky)!important}
 .backend{display:flex;justify-content:center;margin-top:28px}
 dialog.dt::backdrop{background:rgba(20,30,45,.28)!important}
 </style>
+
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--soft:#f6f8fb;--card:#ffffff;--ink:#1d232c;--mute:#5f6976;--sky:#2c4a74;--sky2:#eef2f7;--gold:#a98545;--line:#e5e8ec}
+.lv.s{background:#e3f6ec!important;color:#1b7a46!important}.lv.m{background:#fff4dc!important;color:#9a6300!important}.lv.w{background:#fde8e8!important;color:#b23a3a!important}
+.nav a.navback{color:var(--sky)!important;font-weight:700!important;border:1px solid var(--line);background:var(--card)}
+.nav a.navback:hover{border-color:var(--sky)}
+@media(min-width:1180px){.nav a.navback{margin-bottom:14px}}
+</style>
 <script>
-{const b=document.getElementById('backbtn');const ref=document.referrer;
- if(location.hostname.indexOf('sejonggrace')>-1){b.href='/archive.html#room-0'}
- b.addEventListener('click',e=>{try{if(ref&&new URL(ref).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(x){}});}
+{const n=document.querySelector('.nav a.navback');const ref=document.referrer;
+ if(location.hostname.indexOf('sejonggrace')>-1)n.href='/archive.html#room-0';
+ n.addEventListener('click',e=>{try{if(ref&&new URL(ref).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(x){}});}
 </script>
 </body>
 </html>

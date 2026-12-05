@@ -45,6 +45,7 @@
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
       if (el.id === 'gc-toc-btn' || el.closest('#gc-toc-btn, #gc-toc-sheet')) continue;
+      if (el.closest('[data-gc-keep]')) continue; // 페이지가 직접 남겨 두기로 한 메뉴(예: 자료실로 돌아가기)는 숨기지 않음
       if (getComputedStyle(el).position === 'fixed') fixed.push(el);
     }
     fixed.forEach(function (box) {
@@ -59,7 +60,7 @@
         : Array.prototype.slice.call(box.querySelectorAll('a, button, [onclick], [role="button"]'));
       if (!controls.length) return; // 버튼이 아닌 것(배경, 진행 막대 등)은 그대로
       if (CLOSE_WORDS.test(label(box))) return; // 창(모달)은 그대로
-      var navs = controls.filter(isNavControl);
+      var navs = controls.filter(function (c) { return !c.closest('[data-gc-keep]') && isNavControl(c); });
       if (!navs.length) return;
       // 상자 안 글자가 모두 버튼 글자라면 상자째 숨기고, 아니면 버튼만 숨김
       var boxText = (box.textContent || '').replace(/\s+/g, '');
