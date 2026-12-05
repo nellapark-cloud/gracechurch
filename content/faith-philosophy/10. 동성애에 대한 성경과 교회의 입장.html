@@ -1113,14 +1113,6 @@ a.fnr{color:var(--sky)!important}
 .nav{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}
 .nav a{color:var(--mute)!important;font-weight:500!important}
 .nav a.on{color:var(--sky)!important;background:var(--sky2)!important}
-@media(min-width:1180px){
- .nav{position:fixed!important;top:0;left:0;bottom:0;width:230px;border-right:1px solid var(--line);border-bottom:0!important;overflow-y:auto;z-index:20}
- .nav .scroll{flex-direction:column;gap:2px!important;padding:28px 16px!important}
- .nav .scroll::before{content:"목차";font-size:12.5px;font-weight:700;color:var(--mute);padding:0 14px 10px;letter-spacing:.02em}
- .nav a{border-radius:8px!important;min-height:38px!important;padding:8px 14px!important;font-size:14.5px!important}
- body>header,body>section,body>footer{margin-left:230px}
- html{scroll-padding-top:24px}
-}
 </style>
 <script>
 {const L=[...document.querySelectorAll('.nav a[href^="#"]')];const S=L.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -1148,7 +1140,10 @@ dialog.dt::backdrop{background:rgba(20,30,45,.28)!important}
 .lv.s{background:#e3f6ec!important;color:#1b7a46!important}.lv.m{background:#fff4dc!important;color:#9a6300!important}.lv.w{background:#fde8e8!important;color:#b23a3a!important}
 .nav a.navback{color:var(--sky)!important;font-weight:700!important;border:1px solid var(--line);background:var(--card)}
 .nav a.navback:hover{border-color:var(--sky)}
-@media(min-width:1180px){.nav a.navback{margin-bottom:14px}}
+.nav{position:sticky!important;top:0;z-index:20}
+.nav .scroll{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:72px}
+
 </style>
 <script>
 {const n=document.querySelector('.nav a.navback');const ref=document.referrer;
