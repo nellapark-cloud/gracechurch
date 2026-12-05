@@ -33,7 +33,8 @@ p{margin:0 0 12px}.mut{color:var(--mut)}.wrap{max-width:1180px;margin:0 auto}
 .nav{justify-content:safe center}
 .hfig{margin:22px 0 0;position:relative}
 .himg{background-color:#efe4d6;height:clamp(220px,32vw,400px);border-radius:18px;background:linear-gradient(120deg,#f3e9dc,#e6d3bd 50%,#d9c3a5) center/cover no-repeat;background-size:cover;background-position:center 40%;animation:kb 22s ease-in-out infinite alternate;box-shadow:0 18px 40px -24px rgba(60,40,20,.45)}
-.hfig{overflow:hidden;border-radius:18px}
+.hclip{overflow:hidden;border-radius:18px;box-shadow:0 18px 40px -24px rgba(60,40,20,.45)}
+.hfig figcaption{position:relative;z-index:1;background:var(--bg);padding-top:8px}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translateX(-2%)}}
 .hfig figcaption,.eimg figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.45}
 .eimg{margin:0 0 12px}
@@ -64,11 +65,13 @@ th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(-
 .sent blockquote{margin:10px 0 0;font:700 clamp(18px,2.2vw,22px)/1.45 "IBM Plex Sans KR",sans-serif;letter-spacing:-.02em}
 .src{font-size:14px}.src ul{columns:2;column-gap:32px;padding-left:18px}.src li{break-inside:avoid;margin-bottom:6px}.src a{color:var(--teal);overflow-wrap:anywhere}
 @media(max-width:760px){.two2{grid-template-columns:1fr}.src ul{columns:1}}
+.nav a.navback{color:var(--teal);border:1px solid var(--line);background:var(--bg)}
+.nav a.navback:hover{border-color:var(--teal)}
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="목차">
- <a href="#cross">다섯 교차로</a><a href="#divide">근원의 갈림길</a><a href="#history">역사적 뿌리</a><a href="#why">왜 이토록 오래</a><a href="#src">출처</a>
+ <a href="https://sejonggrace.com/archive.html#room-0" class="navback" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html#room-0'}}catch(x){}">← 자료실로 돌아가기</a><a href="#cross">다섯 교차로</a><a href="#divide">근원의 갈림길</a><a href="#history">역사적 뿌리</a><a href="#politics">이념이 되기까지</a><a href="#left">왜 좌파인가</a><a href="#godhuman">신본·인본</a><a href="#why">왜 이토록 오래</a><a href="#src">출처</a>
 </nav>
 <style>
 .hero{margin-top:58px;padding:clamp(28px,4vw,56px) max(5vw,16px) 0;background:linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%)}
@@ -121,7 +124,7 @@ th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(-
     <p class="mut" style="font-size:14px">「차별금지법, 무엇을 두고 다투는가」의 짝이 되는 해설 자료 · 2026년 12월</p>
    </div>
   </div>
-  <figure class="hfig"><div class="himg" style="background-image:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/%27Adam%27s%20Creation%20Sistine%20Chapel%20ceiling%27%20by%20Michelangelo%20JBU33cut.jpg?width=1800&quot;)" role="img" aria-label="미켈란젤로 「아담의 창조」, 시스티나 성당 천장화"></div><figcaption>미켈란젤로 「아담의 창조」(1512년경), 시스티나 성당 천장화 · 퍼블릭 도메인. 서구 문명이 오랫동안 성을 바라본 출발점, ‘창조된 몸’을 상징합니다.</figcaption></figure>
+  <figure class="hfig"><div class="hclip"><div class="himg" style="background-image:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/%27Adam%27s%20Creation%20Sistine%20Chapel%20ceiling%27%20by%20Michelangelo%20JBU33cut.jpg?width=1800&quot;)" role="img" aria-label="미켈란젤로 「아담의 창조」, 시스티나 성당 천장화"></div></div><figcaption>미켈란젤로 「아담의 창조」(1512년경), 시스티나 성당 천장화 · 퍼블릭 도메인. 서구 문명이 오랫동안 성을 바라본 출발점, ‘창조된 몸’을 상징합니다.</figcaption></figure>
   <div class="kpis">
    <div class="kpi"><b>5곳</b><span>성이 걸려 있는 삶의 영역</span></div>
    <div class="kpi"><b>1563</b><span>혼인이 교회 법정의 일이 된 해(트리엔트)</span></div>
@@ -162,7 +165,129 @@ th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(-
  </div>
 </section>
 
-<section class="band alt" id="why">
+<style>
+.tp{list-style:none;margin:22px 0 0;padding:0;position:relative}
+.tp::before{content:"";position:absolute;left:58px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--teal),var(--plum));border-radius:3px}
+.tp li{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;padding:0 0 18px;position:relative}
+.tp li::after{content:"";position:absolute;left:52px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--plum)}
+.tp .y{font:700 19px/1.2 "IBM Plex Sans KR",sans-serif;padding-top:2px;padding-left:80px;white-space:nowrap}
+.tp .c{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg);font-size:15px;transition:border-color .2s,transform .2s}
+.tp li:hover .c{border-color:var(--plum);transform:translateX(4px)}
+.tp .c b{display:block;font-size:16px;margin-bottom:3px}
+.tp .c em{font-style:normal;color:var(--teal);font-weight:700;font-size:13.5px;display:block;margin-top:4px}
+.camp{margin-top:30px;border-radius:16px;padding:20px;background:var(--soft)}
+.camp .bar{height:12px;border-radius:99px;background:linear-gradient(90deg,#3a3f47,#a7adb5 50%,#3a3f47);margin:14px 0 10px}
+.camp .lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--mut)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.chips div{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14.5px;border:1px solid var(--line)}
+.chips b{display:block;font-size:15px;margin-bottom:4px}
+.opp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.opp>div{border-radius:14px;padding:16px 18px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.opp h3{font-size:16.5px;margin-bottom:6px}
+.opp .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px;font-size:14px}
+.opp .vs span{border-radius:8px;padding:8px 10px}.opp .vs span:first-child{background:var(--plumS)}.opp .vs span:last-child{background:var(--tealS)}
+.say2{margin-top:22px}
+.say2 td:nth-child(2){color:var(--ink)}
+.read2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.read2 div{border-radius:14px;padding:18px 20px;font-size:15px}
+.read2 h3{font-size:17px;margin-bottom:8px}.read2 ul{margin:0;padding-left:18px}.read2 li{margin-bottom:8px}
+.verdict{margin-top:18px;border-left:5px solid var(--ink);padding:12px 18px;background:var(--soft);border-radius:0 12px 12px 0;font-size:16px}
+.quad{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:10px;margin-top:22px}
+.quad .ax{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--mut);text-align:center}
+.quad .q{border-radius:14px;padding:16px 18px;font-size:14.5px;min-height:150px;transition:transform .2s}
+.quad .q:hover{transform:scale(1.02)}
+.quad .q b{display:block;font-size:16.5px;margin-bottom:6px}
+.quad .q small{display:block;margin-top:8px;color:var(--mut);font-size:13px}
+.quad .big{outline:3px solid var(--ink);outline-offset:-3px}
+.root2{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.root2 div{border-radius:16px;padding:20px;color:#fff}
+.root2 blockquote{margin:0 0 10px;font:700 clamp(18px,2vw,21px)/1.45 "IBM Plex Sans KR",sans-serif}
+.root2 p{margin:0;font-size:14.5px;opacity:.95}
+@media(max-width:820px){.chips,.opp,.read2,.root2{grid-template-columns:1fr}.opp .vs{grid-template-columns:1fr}.quad{grid-template-columns:1fr 1fr}.quad .ax.side{display:none}.quad .ax.top{grid-column:span 1}.quad .corner{display:none}.tp::before{left:10px}.tp li{grid-template-columns:1fr}.tp li::after{left:4px}.tp .y{padding-left:30px;margin-bottom:6px}.tp .c{margin-left:30px}}
+</style>
+
+<section class="band alt" id="politics">
+ <div class="wrap">
+  <h2>성은 어떻게 이념과 정치가 되었나</h2>
+  <p class="lead">성과 가족을 ‘바꿔야 할 사회 구조’로 처음 이론화한 것은 19세기 사회주의였습니다. 이후 정신분석과 결합한 신좌파, 급진 페미니즘, 퀴어 이론을 거치며 성은 <b>해방 운동의 핵심 전선</b>이 되었고, 1990년대 이후에는 <b>인권과 평등의 언어</b>로 바뀌어 중도·자유주의 정당까지 넓게 퍼졌습니다.</p>
+  <ol class="tp" id="tp"></ol>
+
+  <div class="camp">
+   <h3>누가 이 이야기를 해 왔나</h3>
+   <div class="bar" aria-hidden="true"></div>
+   <div class="lab"><span>급진 좌파</span><span>자유주의·중도</span><span>보수</span></div>
+   <div class="chips">
+    <div><b>출발점: 사회주의·신좌파</b>가족과 성 규범을 계급·권력 구조로 보고 ‘해방’을 말함. 엥겔스, 라이히, 마르쿠제, 급진 페미니즘</div>
+    <div><b>확산: 자유주의 인권 담론</b>혁명이 아니라 ‘개인의 자율과 평등한 권리’로 번역됨. 오늘날 서구 중도 정당 다수와 국제기구의 언어</div>
+    <div><b>반대: 종교 보수와 의외의 동맹</b>교회·전통주의자뿐 아니라, 생물학적 성을 지키려는 일부 좌파 페미니스트(젠더 비판 페미니즘)도 성별정체성 이론에 반대</div>
+   </div>
+   <p class="mut" style="font-size:13.5px;margin:12px 0 0">좌파 안에서도 일관되지 않았습니다. 소련은 혁명 직후 이혼·낙태를 자유화하고 동성애를 처벌 조항에서 뺐지만, 1930년대 스탈린 시기에 낙태 금지와 동성애 처벌을 되살렸습니다.</p>
+  </div>
+
+  <h3 style="margin-top:34px">왜 교회와 정면으로 부딪혔나</h3>
+  <p style="max-width:72ch;margin-top:6px">같은 대상을 정반대로 평가하기 때문입니다. 교회가 ‘하나님이 세우신 질서’라고 부르는 바로 그것을, 이 사상들은 ‘억압의 뿌리’로 지목했습니다.</p>
+  <div class="opp">
+   <div><h3>① 가족</h3>사회를 이루는 가장 작은 단위<div class="vs"><span>교회: 창조 질서의 기초, 언약 공동체</span><span>급진 사상: 재산·가부장 권력이 대물림되는 첫 번째 억압 단위</span></div></div>
+   <div><h3>② 권위의 원천</h3>무엇이 옳은지 누가 정하나<div class="vs"><span>교회: 하나님의 계시와 말씀</span><span>급진 사상: 억압에서 벗어난 인간 자신의 해방과 욕구</span></div></div>
+   <div><h3>③ 몸의 의미</h3>내 몸은 누구의 것인가<div class="vs"><span>교회: 성령의 전, 값으로 산 것(고전 6:19–20)</span><span>급진 사상: 스스로 결정하고 표현하는 자기 소유</span></div></div>
+   <div><h3>④ 교회 자체</h3>교회는 어떤 존재인가<div class="vs"><span>교회: 진리를 맡은 공동체</span><span>급진 사상: 성 억압을 정당화해 온 대표 제도. 1969년 교황 바오로 6세는 마르쿠제를 이름까지 들어 비판</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="left">
+ <div class="wrap">
+  <h2>왜 주로 좌파인가: ‘숨은 의도’를 역사로 짚어 보기</h2>
+  <p class="lead">결론부터 말하면, 성과 가족을 바꾸려는 목표는 <b>숨겨진 것이 아니라 상당 부분 공개적으로 쓰여 있었습니다.</b> 좌파 사상은 불평등의 ‘뿌리’를 찾아 구조를 바꾸려 하는데, 서구에서 경제 혁명이 일어나지 않자 일부 사상가들은 그 뿌리를 <b>문화·가족·성</b>에서 찾기 시작했습니다.</p>
+  <div class="scroll say2">
+   <table class="stack">
+    <thead><tr><th>사상가</th><th>스스로 밝힌 목표</th><th>교회가 보는 문제</th></tr></thead>
+    <tbody id="sayBody"></tbody>
+   </table>
+  </div>
+
+  <h3 style="margin-top:32px">같은 역사, 두 가지 읽기</h3>
+  <div class="read2">
+   <div style="background:var(--plumS)"><h3>비판자의 읽기: “장기 전략이다”</h3><ul>
+    <li>경제 혁명이 실패하자 가족·교회·성 윤리를 무너뜨려 사회를 다시 짜려는 ‘문화 전쟁’으로 방향을 틀었다.</li>
+    <li>교육·언론·법을 통해 서서히 규범을 바꾸는 ‘제도 속 장정’이 진행되어 왔다.</li>
+    <li>오늘의 성 정체성 정치와 차별금지법도 그 연장선에 있다.</li>
+   </ul></div>
+   <div style="background:var(--tealS)"><h3>반론과 주의할 점</h3><ul>
+    <li>‘문화 마르크스주의’라는 말은 1990년대 이후 프랑크푸르트학파가 오늘의 진보 운동을 배후 조종했다는 음모론으로 쓰이는 경우가 많고, 학계는 이 주장을 받아들이지 않습니다.</li>
+    <li>오늘 성소수자 권리 운동의 주류는 혁명보다 자유주의적 ‘개인 권리’ 언어를 쓰며, 자본주의 기업들도 적극 지지합니다.</li>
+    <li>좌파 내부도 갈립니다. 젠더 비판 페미니스트는 성별정체성 이론에 강하게 반대합니다.</li>
+   </ul></div>
+  </div>
+  <p class="verdict"><b>정리하면</b> 성과 가족을 바꾸려는 사상적 흐름은 실재했고, 그 목표는 책 속에 분명히 적혀 있습니다. 다만 오늘 개별 법안을 지지하는 사람 모두가 그 목표를 공유한다고 보거나, 하나의 지휘부가 모든 변화를 설계했다고 보는 것은 자료로 뒷받침되기 어렵습니다. <b>사상의 계보는 정확히 알되, 사람에 대한 판단은 신중하게</b> 하는 것이 공정합니다.</p>
+ </div>
+</section>
+
+<section class="band alt" id="godhuman">
+ <div class="wrap">
+  <h2>외부적 정의인가, 내면적 정의인가: 신본주의와 인본주의</h2>
+  <p class="lead">성을 <b>밖에서 주어진 것</b>(몸·창조·자연)으로 보느냐, <b>안에서 정하는 것</b>(자아·인식·선택)으로 보느냐가 논쟁의 큰 줄기입니다. 이것은 <b>신본주의와 인본주의의 구도와 상당 부분 겹칩니다.</b> 다만 완전히 같은 선은 아닙니다. 아래 네 칸에서 굵은 테두리 두 칸이 대부분의 논쟁을 차지하지만, 나머지 두 칸도 비어 있지 않습니다.</p>
+  <div class="quad">
+   <div class="ax corner"></div>
+   <div class="ax top">성은 밖에서 주어진다</div>
+   <div class="ax top">성은 안에서 정해진다</div>
+   <div class="ax side">권위의 원천:<br>하나님</div>
+   <div class="q big" style="background:var(--plumS)"><b>전통 기독교</b>하나님이 남자와 여자로 창조하셨고(창 1:27), 몸은 받은 선물이다.<small>신본주의 + 외부적 정의</small></div>
+   <div class="q" style="background:#f3eee6"><b>일부 진보 신학</b>하나님은 각 사람의 내면 정체성까지 지으셨으니 그대로 받아들여야 한다고 해석.<small>신본주의 + 내면적 정의 · 소수 교단</small></div>
+   <div class="ax side">권위의 원천:<br>인간</div>
+   <div class="q" style="background:#f3eee6"><b>세속 생물학·젠더 비판 페미니즘</b>신앙과 무관하게 성은 생물학적 사실이라고 봄. 2025년 영국 대법원 판결을 이끈 단체도 이 쪽.<small>인본주의 + 외부적 정의</small></div>
+   <div class="q big" style="background:var(--tealS)"><b>실존주의·젠더 정체성 이론</b>인간에게 미리 정해진 본성은 없으며, 성도 스스로 이해하고 표현하며 만들어 간다.<small>인본주의 + 내면적 정의</small></div>
+  </div>
+
+  <div class="root2">
+   <div style="background:#6d2f62"><blockquote>“나는 받은 존재다.”</blockquote><p>신본주의: 본질은 창조주가 먼저 주시고, 인간은 그 뜻을 발견하며 산다. “내가 주께 감사하옴은 나를 지으심이 심히 기묘하심이라”(시 139:14).</p></div>
+   <div style="background:#0b7f78"><blockquote>“나는 나를 만들어 가는 존재다.”</blockquote><p>인본주의: 사르트르는 1946년 강연에서 ‘실존이 본질에 앞선다’고 말했습니다. 미리 정해진 본성이 없다면 성 역시 스스로 정하는 것이 됩니다.</p></div>
+  </div>
+  <p class="verdict"><b>그래서 핵심 질문은 하나입니다. “누가 나를 정의하는가.”</b> 성 논쟁은 결국 인간 이해의 출발점을 하나님께 둘 것인가, 인간 자신에게 둘 것인가의 문제로 이어집니다. 다만 같은 결론에 서로 다른 이유로 도달하는 사람들이 있으므로, 논쟁 상대를 한 진영으로 뭉뚱그리지 않는 것이 대화의 출발점입니다.</p>
+ </div>
+</section>
+
+<section class="band" id="why">
  <div class="wrap">
   <h2>그래서 이토록 오래, 이토록 뜨겁다</h2>
   <div class="sent">
@@ -194,6 +319,13 @@ th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(-
    <li>앨프리드 킨제이, 『남성의 성행동』(1948)</li>
    <li>시몬 드 보부아르, 『제2의 성』(1949)</li>
    <li>주디스 버틀러, 『젠더 트러블』(1990)</li>
+   <li>빌헬름 라이히, 『성혁명』(독일어 초판 1936)</li>
+   <li>허버트 마르쿠제, 『에로스와 문명』(1955)</li>
+   <li>슐라미스 파이어스톤, 『성의 변증법』(1970)</li>
+   <li>장폴 사르트르, 『실존주의는 휴머니즘이다』(1946)</li>
+   <li><a href="https://plato.stanford.edu/archives/sum2023/entries/marcuse/">스탠퍼드 철학 백과 · 마르쿠제</a></li>
+   <li><a href="https://dissentmagazine.org/article/refusing-marcuse-fifty-years-after-one-dimensional-man/">Dissent · 마르쿠제와 신좌파, 교황의 비판</a></li>
+   <li><a href="https://www.newstatesman.com/culture/books/2026/05/how-the-culture-wars-began">New Statesman · ‘문화 마르크스주의’라는 말의 역사</a></li>
    <li><a href="https://yogyakartaprinciples.org/">족자카르타 원칙(2006)</a></li>
    <li><a href="https://www.ohchr.org/en/sexual-orientation-and-gender-identity">유엔 인권최고대표사무소 · 성적지향·성별정체성</a></li>
    <li><a href="https://www.klri.re.kr:9443/bitstream/2017.oak/6748/1/%e5%90%8c%e6%80%a7%e6%84%9b%e8%80%85%ec%9d%98%20%e6%ac%8a%e5%88%a9%e4%bf%9d%e8%ad%b7.pdf">한국법제연구원 · 국가인권위원회법(2001)과 성적지향</a></li>
@@ -224,6 +356,18 @@ const eras=[
 ];
 const EI={"고대": ["https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle%20Altemps%20Inv8575.jpg?width=700", "아리스토텔레스 흉상, 로마 알템프스 궁전 · 퍼블릭 도메인"], "기독교 세계": ["https://commons.wikimedia.org/wiki/Special:FilePath/Council%20of%20Trent.JPG?width=900", "트리엔트 공의회, 산타 마리아 마조레 성당 소장화 · 퍼블릭 도메인"], "근대 국가": ["https://commons.wikimedia.org/wiki/Special:FilePath/Code%20Civil%201804.png?width=700", "『프랑스인의 민법전』 1804년 초판 · 퍼블릭 도메인"], "의학·과학의 시대": ["https://commons.wikimedia.org/wiki/Special:FilePath/Krafft-Ebing%20Psychopathia%20sexualis%201886.jpg?width=700", "크라프트에빙 『성적 정신병질』 1886년 초판 · H.-P. Haack, CC BY 3.0"], "해방과 이론의 시대": ["https://commons.wikimedia.org/wiki/Special:FilePath/Stonewall%20Inn%205%20pride%20weekend%202016.jpg?width=900", "뉴욕 스톤월 인[2016] · Wikimedia Commons, CC BY-SA 4.0"]};
 $('#eras').innerHTML=eras.map(([n,s,q,ev])=>`<div class="era"><div>${EI[n]?`<figure class="eimg"><div style="background-image:url(&quot;${EI[n][0]}&quot;)"></div><figcaption>${EI[n][1]}</figcaption></figure>`:`<div class="eimg blank"><span>${n}</span></div>`}<h3>${n}<small>${s}</small></h3><p class="q">${q}</p></div><div class="evs">${ev.map(([t,d])=>`<div class="evc"><b>${t}</b>${d}</div>`).join('')}</div></div>`).join('');
+
+const tp=[["1884","엥겔스 『가족, 사유재산, 국가의 기원』","일부일처제를 재산 상속을 위한 제도로 해석. 가족이 처음으로 ‘계급 문제’가 됨","가족 = 바꿀 수 있는 역사적 제도"],
+["1917–1936","러시아 혁명과 소련의 실험","혁명 직후 이혼 간소화·낙태 합법화(1920), 동성애 처벌 조항 삭제. 1930년대 스탈린이 대부분 되돌림","혁명 국가가 성 규범을 직접 바꾼 첫 실험"],
+["1930년대","빌헬름 라이히의 성정치","성 억압이 권위에 복종하는 성격을 만든다고 주장. 성 해방을 정치 해방과 연결","성 = 정치 투쟁의 무대"],
+["1955–1968","마르쿠제와 신좌파","『에로스와 문명』에서 마르크스와 프로이트를 결합. 1960년대 학생운동의 ‘대부’로 불림","성 해방 = 문화 혁명의 언어"],
+["1970","파이어스톤 『성의 변증법』","생물학적 가족을 최초의 계급 구조로 보고, 남성 특권뿐 아니라 성 구분 자체를 없애자고 주장","성별 그 자체가 정치의 대상"],
+["1990","버틀러 『젠더 트러블』과 퀴어 이론","성별은 반복된 행위로 만들어진다는 ‘수행성’ 이론. 남녀 이분법 자체를 흔듦","정체성 정치의 이론적 토대"],
+["2000년대–","인권·평등 언어로의 전환","족자카르타 원칙(2006), 유엔 결의(2011), 각국 동성혼·차별금지법. 혁명이 아닌 ‘권리’의 언어로 주류화","좌파의 의제가 자유주의 국가의 법이 됨"]];
+$('#tp').innerHTML=tp.map(([y,t,d,e])=>`<li><div class="y">${y}</div><div class="c"><b>${t}</b>${d}<em>→ ${e}</em></div></li>`).join('');
+const say=[["엥겔스(1884)","일부일처제는 재산을 아들에게 물려주기 위해 생긴 제도이며, 사적 소유가 사라지면 가족 형태도 바뀔 것","혼인을 하나님의 창조 질서가 아닌 경제 제도로 격하"],["라이히(1930년대)","성 억압을 없애 권위주의적 성격 구조를 해체하고 혁명 의식을 만든다","순결과 정절을 ‘억압’으로 규정"],["마르쿠제(1955)","억압 없는 문명, 기존 질서에 대한 ‘위대한 거부’","성 윤리 전체를 지배 체제의 도구로 봄"],["파이어스톤(1970)","남성 특권뿐 아니라 성 구분 자체를 없애고, 생물학적 가족을 기술로 대체한다","남녀 창조와 가정의 존재 이유 자체를 부정"],["버틀러(1990)","남녀 이분법이 자연스럽다는 믿음을 흔들어 다른 정체성이 설 자리를 만든다","몸으로 주어진 성의 의미를 해체"]];
+$('#sayBody').innerHTML=say.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['','밝힌 목표','교회의 우려'][i]}">${c}</td>`).join('')}</tr>`).join('');
+
 const law=["몸의 성별과 다른 성별 인식을 ‘성별정체성’으로 보호할지가 핵심 쟁점입니다.","동성 커플을 가족·혼인에 준해 대우할지(건강보험·입양·동반자법)로 이어집니다.","교회의 설교·교육·직분·채용 기준이 법의 평가를 받는지가 걸려 있습니다.","화장실·탈의실·스포츠·병역·통계처럼 성별로 나눈 칸을 어떻게 다시 정할지가 문제됩니다.","‘행위에 대한 판단’과 ‘사람에 대한 차별’을 구분할 수 있는지가 철학적 쟁점입니다."];
 $('#cards5').innerHTML=five.map(([t,c,d],i)=>`<article class="c5"><div class="hd" style="background:${c}"><h3>${t}</h3></div><div class="bd"><p>${d}</p><div class="law"><b>차별금지법에서는</b>${law[i]}</div></div></article>`).join('');
 }
