@@ -16,7 +16,7 @@
 :root{color-scheme:light;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#16181c,#eceef1);--mut:light-dark(#5d6470,#a3aab5);--line:light-dark(#e3e6ea,#2a2f36);--soft:light-dark(#f5f7f8,#171a1f);--teal:light-dark(#0b7f78,#3cc4ba);--tealS:light-dark(#e3f4f2,#12302e);--plum:light-dark(#8a2f73,#d77cbf);--plumS:light-dark(#f7e9f3,#33182c);--gold:light-dark(#b8862b,#d9ac58)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 h1,h2,h3{font-family:"IBM Plex Sans KR","Pretendard Variable",sans-serif;line-height:1.2;letter-spacing:-.03em;text-wrap:balance;font-weight:700;margin:0}
 h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}h3{font-size:20px}
@@ -32,7 +32,7 @@ p{margin:0 0 12px}.mut{color:var(--mut)}.wrap{max-width:1180px;margin:0 auto}
 <body>
 
 <style>
-.hero{padding:clamp(28px,4vw,56px) max(5vw,16px) 0;background:linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%)}
+.hero{margin-top:58px;padding:clamp(28px,4vw,56px) max(5vw,16px) 0;background:linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%)}
 .hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:700}
 .htop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
 .scene{width:100%;height:clamp(260px,34vw,400px);display:block;margin-top:12px}
@@ -45,11 +45,14 @@ p{margin:0 0 12px}.mut{color:var(--mut)}.wrap{max-width:1180px;margin:0 auto}
 .kpi{padding:16px 14px 20px 0;border-right:1px solid var(--line)}.kpi:last-child{border-right:0}
 .kpi b{display:block;font:700 clamp(30px,3.6vw,42px)/1.1 "IBM Plex Sans KR","Pretendard Variable",sans-serif;letter-spacing:-.02em}
 .kpi span{font-size:14px;color:var(--mut)}
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
 .nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:8px}
 .nav a:hover,.nav a:focus-visible{background:var(--soft);outline:2px solid var(--teal)}
 @media(max-width:760px){.htop{grid-template-columns:1fr}.kpi{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
+<nav class="nav" aria-label="목차">
+ <a href="#what">법의 구조</a><a href="#why">반대 이유</a><a href="#split">교회 안의 갈림</a><a href="#poll">여론</a><a href="#path">국회 밖의 길</a><a href="#world">해외의 길</a><a href="#change">서구의 변화</a><a href="#compare">한국과 차이</a><a href="#after">제정 이후</a><a href="#src">출처</a>
+</nav>
 <header class="hero">
  <div class="wrap">
   <div class="htop">
@@ -94,9 +97,6 @@ p{margin:0 0 12px}.mut{color:var(--mut)}.wrap{max-width:1180px;margin:0 auto}
   <div class="kpis" id="kpis"></div>
  </div>
 </header>
-<nav class="nav" aria-label="목차">
- <a href="#what">법의 구조</a><a href="#why">반대 이유</a><a href="#split">교회 안의 갈림</a><a href="#poll">여론</a><a href="#path">국회 밖의 길</a><a href="#world">해외의 길</a><a href="#change">서구의 변화</a><a href="#compare">한국과 차이</a><a href="#after">제정 이후</a><a href="#src">출처</a>
-</nav>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
@@ -276,6 +276,9 @@ th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(-
 .case{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
 .case .top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px;color:var(--mut)}
 .case h3{font-size:17.5px}.case p{font-size:15px;margin:0}
+a.case{color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+a.case:hover,a.case:focus-visible{border-color:var(--teal);transform:translateY(-2px);outline:none}
+.case .go{float:right;color:var(--teal);font-weight:700;white-space:nowrap}
 .case .law{font-size:13.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
 @media(max-width:760px){.road{grid-template-columns:1fr;gap:0}.road::before{left:21px;right:auto;top:0;bottom:0;width:4px;height:auto}.stop{text-align:left;padding:6px 0 14px 54px}.stop::before{top:6px;left:21px}}
 </style>
@@ -607,15 +610,15 @@ const polls=[["국가인권위원회 (2020)","‘차별금지법 등 평등권 �
 $('#polls').innerHTML=polls.map(p=>`<div class="poll"><div class="who"><b>${p[0]}</b><small>${p[1]}</small></div><div><div class="stk"><span class="y" data-w="${p[2]}">찬성 ${p[2]}</span>${p[3]?`<span class="n" data-w="${p[3]}">반대 ${p[3]}</span>`:''}<span class="u" data-w="${p[4]}">${p[3]?'모름 '+p[4]:''}</span></div></div></div>`).join('');
 
 const cases=[
- ["uk","영국","애셔스 베이커리 (2014~2018)","‘동성결혼 지지’ 문구 케이크 주문 거절. 1·2심은 차별로 판단했으나 대법원은 손님이 아닌 메시지를 거절한 것이라 보았습니다.",1,"최고법원 [2018] UKSC 49"],
- ["uk","영국","가톨릭 입양기관 (2007~2012)","동성 커플 입양 신청 심사를 거부할 수 없게 되자 가톨릭 입양기관 11곳이 문을 닫거나 교회와 분리되었습니다.",0,"2007 성적지향 규정, 자선 심판소"],
- ["uk","영국","펠릭스 응골레 ① (2019)","성경적 성윤리를 SNS에 쓴 사회복지 전공생을 대학이 퇴출. 항소법원은 신념 표명만으로 차별을 뜻하지 않는다며 학생 손을 들었습니다.",1,"항소법원 2019"],
- ["uk","영국","펠릭스 응골레 ② (2022~2026)","같은 인물의 채용 내정을 정신건강 단체가 철회. 항소법원은 2026년 종교적 신념을 이유로 한 직접 차별이라고 판결했습니다.",1,"[2026] EWCA Civ 1562"],
- ["us","미국","마스터피스 케이크숍 (2018)","동성 결혼식 케이크 제작 거절. 연방대법원은 7대 2로 제빵사 편에 섰으나, 주 위원회의 종교 적대성을 근거로 한 좁은 판결이었습니다.",1,"연방대법원 7–2"],
- ["us","미국","303 크리에이티브 (2023)","동성 결혼 웹사이트 제작을 원치 않은 디자이너. 표현적 창작물을 강제할 수 없다며 표현의 자유로 보호했습니다.",1,"연방대법원 2023"],
- ["us","미국","풀턴 대 필라델피아 (2021)","가톨릭 위탁가정 기관의 시 계약 배제. 연방대법원은 기관 측 손을 들었습니다.",1,"연방대법원 2021"],
- ["ca","캐나다","트리니티 웨스턴대 (2018)","혼인 밖 성관계를 금하는 학생 서약 때문에 법학전문대학원 인가 거부. 대법원은 7대 2로 인가 거부가 합리적이라 판단했습니다.",0,"연방대법원 7–2"],
- ["fi","핀란드","패이비 레세넨 (2019~2026)","전 내무장관. 로마서 인용 트윗은 만장일치 무죄, 2004년 교회 소책자는 3대 2로 유죄. 유럽인권재판소에 제소했습니다.",2,"형법상 혐오표현죄 (차별금지법 아님)"]
+ ["uk","영국","애셔스 베이커리 (2014~2018)","‘동성결혼 지지’ 문구 케이크 주문 거절. 1·2심은 차별로 판단했으나 대법원은 손님이 아닌 메시지를 거절한 것이라 보았습니다.",1,"최고법원 [2018] UKSC 49","https://hrlc.org.au/?p=2560"],
+ ["uk","영국","가톨릭 입양기관 (2007~2012)","동성 커플 입양 신청 심사를 거부할 수 없게 되자 가톨릭 입양기관 11곳이 문을 닫거나 교회와 분리되었습니다.",0,"2007 성적지향 규정, 자선 심판소","https://www.catholicnewsagency.com/amp/news/22409/uk-catholic-adoption-agency-loses-appeal-facing-closure"],
+ ["uk","영국","펠릭스 응골레 ① (2019)","성경적 성윤리를 SNS에 쓴 사회복지 전공생을 대학이 퇴출. 항소법원은 신념 표명만으로 차별을 뜻하지 않는다며 학생 손을 들었습니다.",1,"항소법원 2019","https://premierchristian.news/en/news/article/christian-social-worker-felix-ngole-vindicated-in-court-after-job-offer-withdrawal3"],
+ ["uk","영국","펠릭스 응골레 ② (2022~2026)","같은 인물의 채용 내정을 정신건강 단체가 철회. 항소법원은 2026년 종교적 신념을 이유로 한 직접 차별이라고 판결했습니다.",1,"[2026] EWCA Civ 1562","https://www.yorkshirepost.co.uk/news/uk-news/leeds-company-discriminated-against-christian-man-over-lgbt-beliefs-9379502"],
+ ["us","미국","마스터피스 케이크숍 (2018)","동성 결혼식 케이크 제작 거절. 연방대법원은 7대 2로 제빵사 편에 섰으나, 주 위원회의 종교 적대성을 근거로 한 좁은 판결이었습니다.",1,"연방대법원 7–2","https://constitutioncenter.org/the-constitution/supreme-court-case-library/masterpiece-cakeshop-ltd-v-colorado-civil-rights-commission"],
+ ["us","미국","303 크리에이티브 (2023)","동성 결혼 웹사이트 제작을 원치 않은 디자이너. 표현적 창작물을 강제할 수 없다며 표현의 자유로 보호했습니다.",1,"연방대법원 2023","https://www.oursundayvisitor.com/in-303-creative-court-rules-that-companies-cannot-be-forced-to-violate-their-religious-beliefs/"],
+ ["us","미국","풀턴 대 필라델피아 (2021)","동성 커플을 위탁부모로 심사하지 않은 가톨릭 기관과 계약을 끊은 필라델피아 시. 연방대법원은 9대 0 만장일치로 기관 측 손을 들었습니다.",1,"연방대법원 9–0 (2021)","https://www.cbsnews.com/news/supreme-court-foster-care-philadelphia-catholic-social-services"],
+ ["ca","캐나다","트리니티 웨스턴대 (2018)","혼인 밖 성관계를 금하는 학생 서약 때문에 법학전문대학원 인가 거부. 대법원은 7대 2로 인가 거부가 합리적이라 판단했습니다.",0,"연방대법원 7–2","https://www.cbc.ca/1.4707240"],
+ ["fi","핀란드","패이비 레세넨 (2019~2026)","전 내무장관. 로마서 인용 트윗은 만장일치 무죄, 2004년 교회 소책자는 3대 2로 유죄. 유럽인권재판소에 제소했습니다.",2,"형법상 혐오표현죄 (차별금지법 아님)","https://www.christianitytoday.com/?p=398988"]
 ];
 const fl=[["all","전체"],["uk","영국"],["us","미국"],["ca","캐나다"],["fi","핀란드"]];
 $('#filters').innerHTML=fl.map(([k,l],i)=>`<button type="button" data-f="${k}" aria-pressed="${i===0}">${l}</button>`).join('');
@@ -623,7 +626,7 @@ const badge=r=>r===1?'<span class="pill pt">신앙인 측 승</span>':r===0?'<sp
 const showCases=f=>{const list=cases.filter(c=>f==='all'||c[0]===f);
  const w=list.filter(c=>c[4]===1).length,l=list.filter(c=>c[4]===0).length,m=list.filter(c=>c[4]===2).length;
  $('#score').innerHTML=`<span><b style="color:var(--teal)">${w}</b>신앙인 측 승</span><span><b style="color:var(--plum)">${l}</b>패</span>${m?`<span><b style="color:var(--mut)">${m}</b>일부 유죄</span>`:''}`;
- $('#cases').innerHTML=list.map(c=>`<article class="case"><div class="top"><span>${c[1]}</span>${badge(c[4])}</div><h3>${c[2]}</h3><p>${c[3]}</p><div class="law">${c[5]}</div></article>`).join('');};
+ $('#cases').innerHTML=list.map(c=>`<a class="case" href="${c[6]}" target="_blank" rel="noopener"><div class="top"><span>${c[1]}</span>${badge(c[4])}</div><h3>${c[2]}</h3><p>${c[3]}</p><div class="law">${c[5]}<span class="go">기사 보기 ↗</span></div></a>`).join('');};
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));showCases(b.dataset.f);});
 showCases('all');
 
