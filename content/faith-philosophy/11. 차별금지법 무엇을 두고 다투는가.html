@@ -45,13 +45,13 @@ p{margin:0 0 12px}.mut{color:var(--mut)}.wrap{max-width:1180px;margin:0 auto}
 .kpi{padding:16px 14px 20px 0;border-right:1px solid var(--line)}.kpi:last-child{border-right:0}
 .kpi b{display:block;font:700 clamp(30px,3.6vw,42px)/1.1 "IBM Plex Sans KR","Pretendard Variable",sans-serif;letter-spacing:-.02em}
 .kpi span{font-size:14px;color:var(--mut)}
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;justify-content:safe center;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
 .nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:8px}
 .nav a:hover,.nav a:focus-visible{background:var(--soft);outline:2px solid var(--teal)}
 @media(max-width:760px){.htop{grid-template-columns:1fr}.kpi{border-right:0;border-bottom:1px solid var(--line)}}
 </style>
 <nav class="nav" aria-label="목차">
- <a href="#what">법의 구조</a><a href="#why">반대 이유</a><a href="#split">교회 안의 갈림</a><a href="#poll">여론</a><a href="#path">국회 밖의 길</a><a href="#world">해외의 길</a><a href="#change">서구의 변화</a><a href="#compare">한국과 차이</a><a href="#after">제정 이후</a><a href="#src">출처</a>
+ <a href="#what">법의 구조</a><a href="#why">반대 이유</a><a href="#split">교회 안의 갈림</a><a href="#poll">여론</a><a href="#path">국회 밖의 길</a><a href="#world">해외의 길</a><a href="#change">서구의 변화</a><a href="#otherlaws">다른 법들</a><a href="#compare">한국과 차이</a><a href="#after">제정 이후</a><a href="#src">출처</a>
 </nav>
 <header class="hero">
  <div class="wrap">
@@ -455,7 +455,52 @@ a.case:hover,a.case:focus-visible{border-color:var(--teal);transform:translateY(
  </div>
 </section>
 
-<section class="band alt" id="compare">
+<style>
+.olg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;margin-top:22px}
+.ol{border:1px solid var(--line);border-radius:16px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.ol:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(0,0,0,.45)}
+.ol .top{padding:14px 18px 10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ol .top h3{font-size:18px}.ol .top small{display:block;font:600 13px/1.4 "Pretendard Variable",sans-serif;color:var(--mut);margin-top:3px}
+.ol .row{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:8px 18px;font-size:14.5px;line-height:1.55;border-top:1px dashed var(--line)}
+.ol .row b{font-size:13px;color:var(--mut);font-weight:700}
+.ol .num{padding:10px 18px 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;background:var(--soft)}
+.ol .num strong{font:700 clamp(26px,3vw,32px)/1 "IBM Plex Sans KR",sans-serif;letter-spacing:-.02em}
+.ol .num span{font-size:13.5px;color:var(--mut);flex:1;min-width:12em}
+.ol .num a{font-size:13px;font-weight:700;color:var(--teal);text-decoration:none;white-space:nowrap}
+.vd{white-space:nowrap;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.vd.miss{background:var(--tealS);color:var(--teal)}.vd.mix{background:#f6ecd8;color:#8a6414}.vd.real{background:var(--plumS);color:var(--plum)}
+.meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.meter div{border-radius:14px;padding:16px 18px}
+.meter h3{font-size:17px;margin-bottom:8px}.meter p{margin:0;font-size:14.5px;line-height:1.6}
+.lessons{margin-top:24px;border:2px solid var(--ink);border-radius:16px;padding:20px 22px}
+.lessons ol{margin:10px 0 0;padding-left:20px;font-size:15.5px}.lessons li{margin-bottom:10px}
+@media(max-width:760px){.meter{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="otherlaws">
+ <div class="wrap">
+  <h2>차별금지법만이 아니다: 교회가 반대했던 법이 통과된 뒤</h2>
+  <p class="lead">교회는 지난 수십 년간 이혼·낙태·간통·종교인 과세·조력사·동성혼 같은 법 변화에 반대해 왔습니다. 실제로 통과된 뒤 무슨 일이 일어났는지 <b>당시의 우려</b>와 <b>통계로 확인되는 결과</b>를 나란히 놓았습니다. 우려가 빗나간 경우도, 그대로 현실이 된 경우도 있습니다.</p>
+  <div class="olg" id="olg"></div>
+
+  <div class="meter">
+   <div style="background:var(--tealS)"><h3>우려가 빗나간 경우</h3><p>간통죄 폐지 뒤 이혼소송은 오히려 줄었고, 종교인 과세는 큰 혼란 없이 정착했습니다. ‘법이 바뀌면 곧바로 무너진다’는 예측은 맞지 않았습니다.</p></div>
+   <div style="background:#f6ecd8"><h3>결과가 엇갈린 경우</h3><p>미국 이혼율은 무과실 이혼 도입 뒤 10년간 급증했다가 40년간 내려왔습니다. 한국 낙태 추정 건수는 줄었지만 대체입법이 없어 생명 보호 장치가 비어 있습니다.</p></div>
+   <div style="background:var(--plumS)"><h3>우려가 현실이 된 경우</h3><p>영국 낙태는 법 시행 반세기 만에 임신 열에 셋, 캐나다 조력사는 사망 스무 건 중 한 건이 되었고 대상도 넓어졌습니다. ‘미끄러운 비탈’ 경고가 수치로 확인된 사례입니다.</p></div>
+  </div>
+
+  <div class="lessons">
+   <h3>자료가 보여 주는 공통점</h3>
+   <ol>
+    <li><b>법보다 문화가 먼저 움직였습니다.</b> 아일랜드는 국민투표로 이혼(1995)·동성혼(2015, 찬성 62%)·낙태(2018, 찬성 66%)를 차례로 바꿨는데, 그 전에 주일 미사 참석률이 1970년대 90%대에서 3분의 1 수준으로 내려와 있었습니다.</li>
+    <li><b>교회의 도덕적 신뢰가 결정적이었습니다.</b> 아일랜드에서 법 변화의 배경으로 가장 자주 꼽히는 것은 성직자 성추문 이후 무너진 교회 신뢰였습니다. 반대의 목소리는 신뢰만큼만 들렸습니다.</li>
+    <li><b>변화는 교회 밖보다 안에서 더 크게 터지기도 했습니다.</b> 미국 연합감리교회는 동성혼·동성애 목회자 문제로 2019~2023년 미국 교회의 약 4분의 1이 교단을 떠났습니다.</li>
+    <li><b>반대만으로 법을 막지 못한 곳이 많았습니다.</b> 그래서 여러 나라의 교회는 입양·위탁, 미혼모 돌봄, 호스피스처럼 우려하던 바로 그 영역에서 직접 사람을 돌보는 일로 응답해 왔습니다.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="compare">
  <div class="wrap">
   <h2>한국은 외국과 무엇이 같고 무엇이 다른가</h2>
   <p class="lead">한국 법안은 영국식 <b>민사·행정 구제 모델</b>에 가깝습니다. 반면 핀란드 사건처럼 <b>형법상 혐오표현죄</b>로 처벌된 사례는 차별금지법과 법의 종류가 다릅니다. 이 구분이 우려의 크기를 가늠하는 출발점입니다.</p>
@@ -483,7 +528,7 @@ a.case:hover,a.case:focus-visible{border-color:var(--teal);transform:translateY(
 .check ol{margin:10px 0 0;padding-left:20px}.check li{margin-bottom:8px}
 @media(max-width:860px){.cols3{grid-template-columns:1fr}}
 </style>
-<section class="band" id="after">
+<section class="band alt" id="after">
  <div class="wrap">
   <h2>제정된다면 무엇이 달라질까</h2>
   <p class="lead">확실한 변화, 반대 측이 우려하는 시나리오, 찬성 측이 기대하는 변화를 나누어 보면 논쟁이 훨씬 선명해집니다.</p>
@@ -576,6 +621,12 @@ a.case:hover,a.case:focus-visible{border-color:var(--teal);transform:translateY(
    <li><a href="https://www.globalcitizen.org/en/content/uk-acceptance-gay-relationships-falls-first-time/">BSA 2018 수치 보도</a></li>
    <li><a href="https://arxiv.org/abs/2404.03794">Delhommer·Vamossy, 미국 차별금지법 노동시장 효과</a></li>
    <li><a href="https://ilga-europe.org/?p=60492">Eurobarometer 2023 정리</a></li>
+   <li><a href="https://www.kihasa.re.kr/news/press/view?page=6&amp;seq=47320">보건사회연구원 · 인공임신중절 실태조사(2021)</a></li>
+   <li><a href="https://www.munhwa.com/article/10975053">문화일보 · 간통죄 폐지 후 이혼소송 감소</a></li>
+   <li><a href="https://www.pewresearch.org/short-reads/2025/10/08/8-facts-about-divorce-in-the-united-states/">Pew · 미국 이혼율 추이</a></li>
+   <li><a href="https://www.gov.uk/government/statistics/abortion-statistics-for-england-and-wales-2023/abortion-statistics-commentary-england-and-wales-2023">영국 보건부 · 낙태 통계 2023</a></li>
+   <li><a href="https://www.canada.ca/en/health-canada/services/publications/health-system-services/annual-report-medical-assistance-dying-2024.html">캐나다 보건부 · MAID 연례보고서 2024</a></li>
+   <li><a href="https://www.umnews.org/news/tracking-the-official-disaffiliation-data">UM News · 연합감리교회 탈퇴 통계</a></li>
    <li><a href="https://www.cbc.ca/1.4707240">CBC · Trinity Western University 판결(2018)</a></li>
    <li><a href="https://www.christianitytoday.com/?p=398988">Christianity Today · 레세넨 판결(2026.3)</a></li>
   </ul>
@@ -663,6 +714,19 @@ const live=/sejonggrace|github\.io/.test(location.hostname);
 const play='<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#e4002b"/><path d="M24 18 L44 30 L24 42Z" fill="#fff"/></svg>';
 $('#vids').innerHTML=vids.map(([id,t,m])=>`<div class="vid"><div class="sc">${live?`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${t}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:play}</div><div class="tx"><b>${t}</b><small>${m}</small><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></div></div>`).join('');
 if(live)$('#vidNote').textContent='영상을 바로 재생할 수 있습니다. 영어 보도이므로 유튜브 자막 기능을 함께 쓰시면 좋습니다.';
+
+
+const ols=[
+ ["간통죄 폐지","한국 · 2015 헌법재판소 위헌","miss","빗나감","가정이 무너지고 이혼이 급증한다","이혼소송은 오히려 줄었고, 외도 피해자가 받는 위자료는 줄었다는 보도가 나왔습니다. 형사처벌이라는 협상 카드가 사라진 부담은 피해 배우자에게 남았습니다.","−4%","폐지 이듬해 새 이혼소송 39,372건(2014년 41,050건 대비)","https://www.munhwa.com/article/10975053"],
+ ["낙태죄 헌법불합치","한국 · 2019 결정, 2021 효력 상실","mix","엇갈림","낙태가 급증하고 생명 경시가 퍼진다","추정 건수는 2017년 약 5만 건에서 2020년 약 3만 2천 건으로 줄었습니다. 다만 국회가 대체입법을 하지 않아 상담·숙려 같은 보호 장치 없이 ‘입법 공백’이 이어지고 있습니다.","3.2만","2020년 인공임신중절 추정 건수(보건사회연구원)","https://www.kihasa.re.kr/news/press/view?page=6&seq=47320"],
+ ["종교인 과세","한국 · 2018 시행","miss","빗나감","국가가 교회 재정에 개입하고 세무조사로 압박한다","목회자 대부분이 신고에 참여했고 큰 마찰은 없었습니다. 오히려 실효세율이 낮고 세무조사 제약이 있어 ‘종교인 특혜’라는 반대 방향의 비판이 나왔습니다.","1.2%","첫해 종교인소득 급여 대비 실효세율","https://sgsg.hankyung.com/article/2019110835311"],
+ ["무과실 이혼","미국 · 1969년부터 각 주","mix","엇갈림","결혼이 가벼워지고 이혼이 폭증한다","도입 직후 10년은 이혼이 크게 늘어 1980년 정점에 이르렀습니다. 이후 40여 년간 꾸준히 줄었는데, 결혼 자체가 줄고 늦어진 영향도 큽니다.","22.6 → 14.4","기혼 여성 1천 명당 이혼(1980 → 2023)","https://www.pewresearch.org/short-reads/2025/10/08/8-facts-about-divorce-in-the-united-states/"],
+ ["낙태 합법화","영국 · 1967 낙태법","real","현실화","제한적 허용이 사실상 자유 낙태가 된다","예외적 허용으로 시작했지만 건수는 계속 늘어 2023년 역대 최다를 기록했습니다. 2022년에는 임신의 29.7%가 낙태로 끝났습니다.","277,970","2023년 잉글랜드·웨일스 낙태 건수(역대 최다)","https://www.gov.uk/government/statistics/abortion-statistics-for-england-and-wales-2023/abortion-statistics-commentary-england-and-wales-2023"],
+ ["의료 조력사(MAID)","캐나다 · 2016 합법화","real","현실화","말기 환자 예외가 점점 넓어진다","시행 9년 만에 누적 7만 6천여 명. 2021년에는 죽음이 임박하지 않은 사람까지 대상이 넓어졌습니다. 다만 증가율은 해마다 둔화하고 있습니다.","5.1%","2024년 캐나다 전체 사망 중 조력사 비율(16,499명)","https://www.canada.ca/en/health-canada/services/publications/health-system-services/annual-report-medical-assistance-dying-2024.html"],
+ ["동성혼 이후의 교단","미국 · 2015 전국 합법화 이후","real","현실화","교회가 사회 압력 앞에서 갈라진다","연합감리교회는 교단 내 동성혼·목회자 안수 갈등 끝에 2019~2023년 7,600여 교회가 떠났습니다. 법 변화의 충격이 교회 내부 분열로 나타난 사례입니다.","약 25%","미국 연합감리교회 탈퇴 교회 비율(2019~2023)","https://www.umnews.org/news/tracking-the-official-disaffiliation-data"],
+ ["가톨릭 국가의 전환","아일랜드 · 1995·2015·2018 국민투표","real","현실화","교회의 가르침이 사회에서 밀려난다","헌법에 가톨릭 윤리를 담았던 나라가 국민투표로 이혼·동성혼·낙태를 모두 허용했습니다. 그 전에 성추문으로 교회 신뢰가 크게 무너져 있었습니다.","62% · 66%","동성혼(2015)·낙태(2018) 국민투표 찬성률","https://www.pewresearch.org/short-reads/2018/05/29/ireland-abortion-vote-reflects-western-europe-support/"]
+];
+$('#olg').innerHTML=ols.map(o=>`<article class="ol"><div class="top"><div><h3>${o[0]}</h3><small>${o[1]}</small></div><span class="vd ${o[2]}">${o[3]}</span></div><div class="row"><b>당시 우려</b><span>${o[4]}</span></div><div class="row"><b>실제 결과</b><span>${o[5]}</span></div><div class="num"><strong>${o[6]}</strong><span>${o[7]}</span><a href="${o[8]}" target="_blank" rel="noopener">자료 ↗</a></div></article>`).join('');
 
 const cmp=[
  ["법의 성격","민사·행정 구제(평등법 2010)","민권법·주법 + 수정헌법 1조","인권법 + 권리헌장","형법 혐오표현죄가 쟁점","민사·행정 구제, 형사처벌 없음"],
