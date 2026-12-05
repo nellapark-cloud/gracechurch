@@ -262,7 +262,7 @@ td:first-child{font-weight:700;white-space:nowrap}
 
  <div class="note"><b>신앙의 눈으로 보면</b><br>APS 보고서의 저자들도 지적했듯이 “원인이 무엇이냐”와 “무엇이 옳으냐”는 서로 다른 질문입니다.<a class="fnr" href="#r5b">[5-1]</a> 성경은 타락 이후 모든 사람이 본성적으로 여러 그릇된 욕구를 갖고 태어난다고 말합니다(시 51:5, 롬 3:23). 분노나 탐욕, 이성 간의 음욕도 ‘자연스럽게’ 생기지만, 그렇다고 옳은 것이 되지는 않습니다. 따라서 동성 끌림이 선천적이든 아니든 성경의 기준은 달라지지 않습니다. 동시에 그 끌림은 그 사람이 ‘선택한 반역’이 아니므로, 정죄보다 이해와 동행이 먼저여야 합니다. 그리고 교회는 사람을 억지로 ‘고치려’ 하기보다, 그리스도를 따르는 제자의 길을 함께 걸어야 합니다.</div>
 
- <details style="margin-top:20px"><summary id="refs-sum">근거 자료 원문 목록</summary>
+ <details hidden style="display:none"><summary id="refs-sum">근거 자료 원문 목록</summary>
  <ul class="refs" style="list-style:none;padding-left:0">
   <li id="r1"><b>[1]</b> 미국심리학회(APA), 「성적 지향과 동성애 이해하기」. <a href="https://www.apa.org/topics/lgbtq/orientation">apa.org/topics/lgbtq/orientation</a></li>
   <li id="r2"><b>[2]</b> 영국 왕립정신의학회, 「성적 지향에 관한 입장문」 PS02/2014 (2014년 4월). <a href="https://www.rcpsych.ac.uk/improving-care/campaigning-for-better-mental-health-policy/position-statements/position-statements-2014">rcpsych.ac.uk</a></li>
@@ -421,7 +421,7 @@ dialog.dt::backdrop{background:rgba(8,20,40,.55);backdrop-filter:blur(6px);-webk
 @media(max-width:520px){.db .facts li{grid-template-columns:1fr;gap:2px}.db{padding:4px 18px 20px}}
 .db .faith{background:var(--sky2);border-radius:16px;padding:16px 18px;margin-top:22px}
 .db sup a{color:var(--sky);text-decoration:none;font-weight:700;font-size:12px;padding:0 2px}
-.fn{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.fn{display:none;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 .fn ol{margin:6px 0 0;padding-left:1.4em}.fn li{margin-bottom:4px}
 .df{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:var(--soft)}
 .df button{font:inherit;font-size:14.5px;font-weight:700;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
@@ -641,13 +641,39 @@ dialog.dt::backdrop{background:rgba(8,20,40,.55);backdrop-filter:blur(6px);-webk
   pv.disabled=i===0;nx.disabled=i===dl.length-1;
   pv.addEventListener('click',()=>open(i-1));nx.addEventListener('click',()=>open(i+1));
   d.addEventListener('click',e=>{if(e.target===d)d.close()});
-  d.querySelectorAll('sup a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=d.querySelector(a.getAttribute('href'));if(t){t.scrollIntoView({block:'center'});t.style.background='var(--sky2)';setTimeout(()=>t.style.background='',1500)}}));
  });
 }
 </script>
 
+
+<style>
+#fnpop{position:fixed;z-index:9999;max-width:min(420px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(2,12,30,.22);padding:14px 40px 14px 16px;font-size:14px;line-height:1.6;display:none}
+#fnpop a{color:var(--sky);overflow-wrap:anywhere}#fnpop b{color:var(--sky)}
+#fnpop .c{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:18px;cursor:pointer}
+@media(max-width:600px){#fnpop{left:12px!important;right:12px;bottom:12px;top:auto!important;max-width:none}}
+a.fnr,.db sup a{cursor:pointer;border-radius:4px}a.fnr:hover,.db sup a:hover{background:var(--sky2)}
+</style>
 <script>
-{document.querySelectorAll('a.fnr').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();const d=t.closest('details');if(d)d.open=true;t.scrollIntoView({block:'center',behavior:'smooth'});t.style.background='var(--sky2)';t.style.borderRadius='8px';setTimeout(()=>t.style.background='',1800)}))}
+{
+ const pop=document.createElement('div');pop.id='fnpop';pop.setAttribute('role','note');
+ let cur=null;
+ function hide(){pop.style.display='none';cur=null}
+ function show(a){
+  const t=document.querySelector(a.getAttribute('href'));if(!t)return;
+  if(cur===a){hide();return}cur=a;
+  const host=a.closest('dialog')||document.body;if(pop.parentNode!==host)host.appendChild(pop);
+  pop.innerHTML='';const c=document.createElement('button');c.className='c';c.type='button';c.setAttribute('aria-label','닫기');c.textContent='×';c.addEventListener('click',hide);
+  const body=document.createElement('div');body.innerHTML=t.innerHTML;pop.append(body,c);pop.style.display='block';
+  const r=a.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+  let x=Math.min(Math.max(12,r.left-20),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-12)y=Math.max(12,r.top-h-8);
+  pop.style.left=x+'px';pop.style.top=y+'px';
+ }
+ document.addEventListener('click',e=>{const a=e.target.closest('a.fnr,.db sup a');if(a){e.preventDefault();show(a);return}if(!e.target.closest('#fnpop'))hide()});
+ addEventListener('scroll',hide,{passive:true});
+ document.querySelectorAll('.db').forEach(d=>d.addEventListener('scroll',hide,{passive:true}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ document.querySelectorAll('dialog.dt').forEach(d=>d.addEventListener('close',hide));
+}
 </script>
 </body>
 </html>
