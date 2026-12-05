@@ -85,7 +85,7 @@ td:first-child{font-weight:700;white-space:nowrap}
 .nav a:hover{background:var(--sky2);color:var(--sky)}.nav a:focus-visible{outline:2px solid var(--sky);color:var(--sky)}
 @media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
 </style>
-<nav class="nav"><div class="scroll">
+<nav class="nav" data-gc-keep><div class="scroll">
  <a href="https://sejonggrace.com/archive.html#room-0" class="navback" data-gc-keep>← 자료실로 돌아가기</a>
  <a href="#summary">한눈에 보기</a><a href="#terms">용어</a><a href="#history">역사</a><a href="#origin">근원</a><a href="#innate">선천성과 죄</a><a href="#bible">성경</a><a href="#church">교회의 입장</a><a href="#today">오늘의 쟁점</a><a href="#god">하나님의 뜻</a><a href="#pastoral">목회적 적용</a><a href="#faq">묻고 답하기</a><a href="#more">자료와 영상</a><a href="#sources">참고자료</a>
 </div></nav>
@@ -1140,7 +1140,8 @@ dialog.dt::backdrop{background:rgba(20,30,45,.28)!important}
 .lv.s{background:#e3f6ec!important;color:#1b7a46!important}.lv.m{background:#fff4dc!important;color:#9a6300!important}.lv.w{background:#fde8e8!important;color:#b23a3a!important}
 .nav a.navback{color:var(--sky)!important;font-weight:700!important;border:1px solid var(--line);background:var(--card)}
 .nav a.navback:hover{border-color:var(--sky)}
-.nav{position:sticky!important;top:0;z-index:20}
+.nav{position:fixed!important;top:0;left:0;right:0;z-index:50;box-shadow:0 1px 0 var(--line)}
+body{padding-top:var(--navh,60px)}
 .nav .scroll{max-width:1180px;margin:0 auto}
 html{scroll-padding-top:72px}
 
@@ -1149,6 +1150,9 @@ html{scroll-padding-top:72px}
 {const n=document.querySelector('.nav a.navback');const ref=document.referrer;
  if(location.hostname.indexOf('sejonggrace')>-1)n.href='/archive.html#room-0';
  n.addEventListener('click',e=>{try{if(ref&&new URL(ref).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(x){}});}
+</script>
+<script>
+{const n=document.querySelector('.nav');const f=()=>{const h=n.offsetHeight;document.body.style.setProperty('--navh',h+'px');document.documentElement.style.scrollPaddingTop=(h+12)+'px'};f();addEventListener('resize',f);new ResizeObserver(f).observe(n);}
 </script>
 </body>
 </html>
