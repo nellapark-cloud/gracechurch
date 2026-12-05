@@ -95,7 +95,7 @@ p{margin:0 0 12px}.mut{color:var(--mut)}.wrap{max-width:1180px;margin:0 auto}
  </div>
 </header>
 <nav class="nav" aria-label="목차">
- <a href="#what">법의 구조</a><a href="#why">반대 이유</a><a href="#split">교회 안의 갈림</a><a href="#poll">여론</a><a href="#world">해외의 길</a><a href="#compare">한국과 차이</a><a href="#after">제정 이후</a><a href="#src">출처</a>
+ <a href="#what">법의 구조</a><a href="#why">반대 이유</a><a href="#split">교회 안의 갈림</a><a href="#poll">여론</a><a href="#path">국회 밖의 길</a><a href="#world">해외의 길</a><a href="#change">서구의 변화</a><a href="#compare">한국과 차이</a><a href="#after">제정 이후</a><a href="#src">출처</a>
 </nav>
 
 <style>
@@ -279,7 +279,95 @@ th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(-
 .case .law{font-size:13.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
 @media(max-width:760px){.road{grid-template-columns:1fr;gap:0}.road::before{left:21px;right:auto;top:0;bottom:0;width:4px;height:auto}.stop{text-align:left;padding:6px 0 14px 54px}.stop::before{top:6px;left:21px}}
 </style>
-<section class="band" id="world">
+<style>
+.lanes{margin-top:22px;border-top:2px solid var(--ink)}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.lane>h3{font-size:15px;padding:14px 12px 14px 0;line-height:1.4}
+.lane>h3 small{display:block;font:500 13px/1.4 "Pretendard Variable",sans-serif;color:var(--mut);margin-top:2px}
+.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:12px 0}
+.ev{border-left:3px solid var(--teal);padding:2px 0 2px 10px;font-size:13.5px;line-height:1.4}
+.ev.x{border-left-color:var(--plum)}
+.ev i{display:none}
+.ev b{display:block;font-size:15px;color:var(--teal)}.ev.x b{color:var(--plum)}
+.axis{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ordin{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:0;margin-top:22px;align-items:stretch}
+.ordin .box{border-radius:14px;padding:18px}
+.ordin .box.a{background:var(--tealS)}.ordin .box.b{background:var(--soft);border:1px solid var(--line)}
+.ordin .box h3{font-size:17.5px;margin-bottom:8px}.ordin ul{margin:0;padding-left:18px;font-size:15px}.ordin li{margin-bottom:6px}
+.ordin .mid{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:13.5px;padding:8px;gap:6px}
+.ordin .mid b{font-size:15px;color:var(--teal)}
+.ordin .mid svg{width:100%;height:36px}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;margin-top:22px}
+.rung{border-radius:12px 12px 4px 4px;padding:12px;color:#fff;font-size:14px;line-height:1.45;display:flex;flex-direction:column;justify-content:flex-end}
+.rung b{font-size:15.5px;display:block;margin-bottom:4px}
+.reads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.read{border-radius:14px;padding:18px 20px}.read.p{background:var(--plumS)}.read.t{background:var(--tealS)}
+.read h3{font-size:18px;margin-bottom:8px}.read ul{margin:0;padding-left:18px;font-size:15px}.read li{margin-bottom:8px}
+.facts{margin-top:16px;border:2px solid var(--ink);border-radius:14px;padding:18px 20px}
+.facts ol{margin:8px 0 0;padding-left:20px;font-size:15px}.facts li{margin-bottom:8px}
+@media(max-width:820px){.lane,.axis{grid-template-columns:1fr}.axis{display:none}.lane>h3{padding:12px 0 4px}.track{grid-template-columns:repeat(2,minmax(0,1fr))}.ordin{grid-template-columns:1fr}.ordin .mid svg{display:none}.ladder{grid-template-columns:1fr}.rung{height:auto!important;border-radius:10px}.reads{grid-template-columns:1fr}}
+</style>
+<section class="band" id="path">
+ <div class="wrap">
+  <h2>국회 밖에서 걸어온 길: 조례·헌장·판례·가족법</h2>
+  <p class="lead">포괄적 차별금지법은 국회에서 20년간 멈춰 있었지만, 같은 원칙은 <b>지방 조례와 헌장, 법원 판결, 행정 지침, 가족 관련 법안</b>을 통해 조금씩 제도 안으로 들어왔습니다. 이를 추진해 온 쪽(시민사회·진보 정당·일부 지자체)과 막아 온 쪽(보수 교계·보수 정당)의 25년을 네 갈래로 정리했습니다.</p>
+
+  <div class="lanes" id="lanes"></div>
+  <div class="axis" aria-hidden="true"><div></div><div class="yrs" id="yrs"></div></div>
+  <div class="legend"><span><i style="background:var(--teal);border-radius:2px"></i>제정·인정·진전</span><span><i style="background:var(--plum);border-radius:2px"></i>무산·삭제·폐지 시도</span></div>
+
+  <h3 style="margin-top:38px">학생인권조례와 차별금지법은 어떤 관계인가</h3>
+  <p style="margin-top:8px;max-width:72ch">두 제도는 <b>같은 뿌리에서 나온 같은 문장</b>을 공유합니다. 2001년 인권위법이 정한 차별 사유 목록(성적지향 포함)이 학생인권조례의 ‘차별받지 않을 권리’ 조항으로 옮겨졌고, 그 목록이 다시 차별금지법안의 사유 목록이 됩니다. 다른 점은 <b>적용 범위와 강제력</b>입니다.</p>
+  <div class="ordin">
+   <div class="box a"><h3>학생인권조례 (2010~)</h3><ul>
+    <li>범위: 해당 시·도의 <b>학교 안</b></li>
+    <li>성별·종교·성적지향·성별정체성 등을 이유로 한 차별 금지 조항</li>
+    <li>집행: 교육감, 학생인권옹호관의 조사·권고 (처벌·이행강제금 없음)</li>
+    <li>제정: 경기 2010 → 광주 2011 → 서울 2012(주민발의) → 전북 2013 → 충남 2020 → 제주 2021</li>
+   </ul></div>
+   <div class="mid"><svg viewBox="0 0 120 36" preserveAspectRatio="none"><path d="M4 18 H108 M98 8 L112 18 L98 28" fill="none" stroke="var(--teal)" stroke-width="3"/></svg><b>같은 사유 목록</b>범위와 강제력만 커짐<svg viewBox="0 0 120 36" preserveAspectRatio="none"><path d="M116 18 H12 M22 8 L8 18 L22 28" fill="none" stroke="var(--plum)" stroke-width="3"/></svg><span style="color:var(--plum);font-weight:700">같은 반대 논리</span></div>
+   <div class="box b"><h3>포괄적 차별금지법 (법안)</h3><ul>
+    <li>범위: <b>전국</b>, 고용·서비스·교육·행정 전체</li>
+    <li>20여 개 사유, 성적지향·성별정체성 포함</li>
+    <li>집행: 인권위 시정명령, 이행강제금, 소송 지원, 입증책임 배분</li>
+    <li>2007년 첫 정부안 이후 매 국회 발의, 모두 폐기 또는 계류</li>
+   </ul></div>
+  </div>
+  <p class="mut" style="font-size:14px;margin-top:10px">그래서 두 쪽 모두 학생인권조례를 차별금지법의 <b>‘지역판 예고편’</b>으로 봅니다. 추진 측은 조례가 폐지되는 것을 국가법이 없는 탓으로, 반대 측은 조례의 부작용을 국가법을 막아야 할 근거로 듭니다.</p>
+
+  <h3 style="margin-top:38px">반대 측이 그리는 ‘단계 모델’</h3>
+  <p class="mut" style="font-size:14.5px;margin-top:6px">보수 교계 강연·자료에서 흔히 제시되는 구도를 정리한 것입니다. 각 단계는 실제 사례가 있지만, 이것이 하나의 설계도에 따른 것인지는 해석이 갈립니다.</p>
+  <div class="ladder" id="ladder"></div>
+
+  <div class="reads">
+   <div class="read p"><h3>“우회적 단계 전략이다”</h3><ul>
+    <li>국회에서 막히자 <b>지방의회·교육청·법원·행정</b>처럼 여론 부담이 적은 곳으로 경로를 옮겼다.</li>
+    <li>조례·헌장·판례가 쌓이면 “이미 사회가 받아들였다”는 근거가 되어 국가법과 가족제도 변경의 디딤돌이 된다.</li>
+    <li>인권헌장처럼 <b>법적 구속력은 없으나 행정을 구속</b>하는 형식은 의회 표결을 피하는 수단이 된다.</li>
+    <li>‘평등법’으로의 이름 변경, 징벌 조항 삭제는 내용은 그대로 두고 저항만 낮추는 포장이다.</li>
+   </ul></div>
+   <div class="read t"><h3>“공개적인 다층 입법이다”</h3><ul>
+    <li>지방자치단체가 조례로 주민 인권을 정하는 것은 <b>헌법상 자치권</b>이며, 국제 인권기구도 지역 차원의 이행을 권고한다.</li>
+    <li>국회가 20년을 미루는 동안 피해 구제가 필요한 사람에게 <b>할 수 있는 곳에서 먼저</b> 보호를 만든 것이다.</li>
+    <li>대법원 판결은 운동의 결과가 아니라 개별 소송에 대한 <b>헌법상 평등원칙</b>의 판단이다.</li>
+    <li>숨긴 적이 없다: 조례·헌장 제정 때마다 “국회도 차별금지법을 제정하라”고 공개적으로 연결해 왔다.</li>
+   </ul></div>
+  </div>
+  <div class="facts">
+   <h3>자료로 확인되는 것</h3>
+   <ol>
+    <li><b>연결은 공개되어 있다.</b> 차별금지법제정연대는 제주평화인권헌장 선포 때 이를 환영하며 정부·국회의 차별금지법 제정을 촉구했고, 경기도에서는 국회 논의가 표류한다는 이유로 도 단위 평등조례를 요구했습니다. ‘몰래 하는 우회’라기보다 <b>여러 층위를 동시에 공략하는 공개 전략</b>에 가깝습니다.</li>
+    <li><b>반대 측도 같은 층위에서 움직였다.</b> 서울·충남 학생인권조례 폐지는 주민조례청구와 지방의회 다수당을 통해 추진되었고, 서울시민인권헌장(2014)과 전남 인권헌장(2023)은 교계 반발로 무산·중단되었습니다.</li>
+    <li><b>결과는 엎치락뒤치락이다.</b> 충남은 2023년 전국 처음으로 학생인권조례 폐지안이 통과됐고, 서울은 2024년 폐지 의결 → 대법원 집행정지 → 2026년 8월 시의회 재의 부결로 현재 효력이 유지되고 있습니다.</li>
+    <li><b>판례가 법보다 앞서 간 영역이 있다.</b> 2024년 대법원 전원합의체는 동성 동반자를 건강보험 피부양자에서 뺀 것을 성적지향에 따른 차별로 보았습니다. 다만 일부 대법관은 현행법상 ‘배우자’로 해석할 수는 없다는 별개의견을 냈습니다.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="world">
  <div class="wrap">
   <h2>해외는 어떤 길을 걸었나: 영국의 예</h2>
   <p class="lead">반대 측이 가장 자주 드는 경로는 영국입니다. 개별 규정으로 시작해 통합 평등법, 동성결혼 법제화로 이어졌고, 그 과정에서 교회 기관이 실제로 사업을 접은 일이 있었습니다.</p>
@@ -307,6 +395,63 @@ th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(-
 .co{border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--bg)}
 .co h3{font-size:17.5px;margin-bottom:6px}.co p{font-size:15px;margin:0}
 </style>
+<style>
+.att{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:220px;margin-top:14px;border-bottom:2px solid var(--ink)}
+.col2{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:13px}
+.col2 i{display:block;width:72%;max-width:56px;background:var(--teal);border-radius:6px 6px 0 0;height:0;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+.col2 b{font-size:15px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.yrrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;font-size:13px;text-align:center;margin-top:6px}
+.yrrow span small{display:block;color:var(--plum);font-size:12px;line-height:1.3}
+.dom{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:22px}
+.dc{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.dc .hd{padding:14px 18px;color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.dc .hd h3{font-size:17.5px;color:#fff}.dc .hd span{font-size:13px;opacity:.9;white-space:nowrap}
+.dc .bd{padding:14px 18px;display:flex;flex-direction:column;gap:8px;font-size:15px;flex:1}
+.dc .bd p{margin:0}.dc .ch{font-weight:700}
+.dc .lk{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+.lk a,.vid a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+.lk a:hover,.vid a:hover,.lk a:focus-visible,.vid a:focus-visible{border-color:var(--teal);color:var(--teal)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.vid{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--soft);display:flex;flex-direction:column}
+.vid .sc{aspect-ratio:16/9;background:linear-gradient(135deg,#16181c,#3a3f47);display:flex;align-items:center;justify-content:center;position:relative}
+.vid .sc svg{width:58px;height:58px}
+.vid .sc iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .tx{padding:12px 14px;font-size:14.5px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vid .tx small{color:var(--mut)}
+.vid a{align-self:flex-start;margin-top:auto}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.sum div{border-top:3px solid var(--ink);padding-top:10px;font-size:15px}
+.sum b{display:block;font-size:16.5px;margin-bottom:4px}
+@media(max-width:760px){.sum{grid-template-columns:1fr}.cols{height:180px;gap:6px}.yrrow{gap:6px;font-size:12px}}
+</style>
+<section class="band" id="change">
+ <div class="wrap">
+  <h2>법이 시행된 뒤 서구 사회는 실제로 어떻게 달라졌나</h2>
+  <p class="lead">영국·유럽·북미에서 성적지향 차별금지가 자리 잡은 뒤 나타난 변화를 <b>여론, 교회 기관, 직장, 교육, 공적 발언, 성별 정의, 노동시장</b>으로 나눠 실제 사건과 자료로 정리했습니다. 변화에는 신앙인에게 불리했던 것, 유리하게 정리된 것, 소수자에게 나타난 효과가 섞여 있습니다.</p>
+
+  <div class="att">
+   <h3>영국 여론: 동성 관계가 “전혀 잘못이 아니다”는 응답(%)</h3>
+   <p class="mut" style="font-size:14px;margin:4px 0 0">영국사회태도조사(BSA). 막대 아래 자두색 글씨는 그 무렵 시행된 법입니다.</p>
+   <div class="cols" id="bsa"></div>
+   <div class="yrrow" id="bsaY"></div>
+   <p class="mut" style="font-size:13.5px;margin:10px 0 0">1987년 11%에서 2017년 68%로 올랐다가 2018년 66%로 처음 꺾였습니다. 법이 여론을 바꾼 것인지, 바뀐 여론이 법을 만든 것인지는 학계에서도 둘 다 작용했다고 봅니다. 같은 기간 영국 성공회 신자의 수용 응답도 크게 늘었습니다.</p>
+  </div>
+
+  <div class="dom" id="dom"></div>
+
+  <h3 style="margin-top:34px">영상으로 보는 실제 장면</h3>
+  <p class="mut" style="font-size:14.5px;margin-top:4px" id="vidNote">버튼을 누르면 유튜브에서 원본 보도를 볼 수 있습니다.</p>
+  <div class="vids" id="vids"></div>
+
+  <div class="sum">
+   <div><b>신앙인에게 불리했던 변화</b>교회 입양기관 철수, 공공·서비스 직무에서의 양심적 거부 불인정(레이델·맥팔레인), 교회 산하 기관 채용 기준에 대한 법원 심사 강화</div>
+   <div><b>신앙인 쪽으로 정리된 변화</b>메시지 강요 금지(애셔스·303 크리에이티브), 신념 표명만으로는 차별이 아님(응골레), 십자가 착용 인정(에웨이다), 성별의 생물학적 정의(2025)</div>
+   <div><b>소수자에게 나타난 변화</b>법 시행 지역에서 게이 남성의 고용·임금 격차 축소, 동성 관계 수용도 상승. 다만 차별을 겪었다는 응답은 오히려 늘어 ‘법만으로 끝나지 않는다’는 평가</div>
+  </div>
+ </div>
+</section>
+
 <section class="band alt" id="compare">
  <div class="wrap">
   <h2>한국은 외국과 무엇이 같고 무엇이 다른가</h2>
@@ -415,6 +560,19 @@ th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(-
    <li><a href="https://www.catholicnewsagency.com/amp/news/22409/uk-catholic-adoption-agency-loses-appeal-facing-closure">Catholic Care 사건 보도</a></li>
    <li><a href="https://www.Wikipedia.org/wiki/303_Creative_LLC_v._Elenis">303 Creative v. Elenis (2023)</a></li>
    <li><a href="https://adflegal.org/node/29464">Masterpiece Cakeshop (2018) 판결 개요</a></li>
+   <li><a href="https://v.daum.net/v/20251214150616514">한겨레 · 제주평화인권헌장과 서울·전남 헌장 무산</a></li>
+   <li><a href="https://khan.co.kr/article/202608251455021">경향신문 · 서울 학생인권조례 폐지안 부결(2026.8)</a></li>
+   <li><a href="https://www.kukinews.com/article/view/kuk202312150129">쿠키뉴스 · 충남 학생인권조례 폐지안 통과(2023)</a></li>
+   <li><a href="https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=199989">법률신문 · 대법원 동성 동반자 판결(2024)</a></li>
+   <li><a href="https://weekly.khan.co.kr/article/202511030600031">주간경향 · 인구주택총조사와 생활동반자법</a></li>
+   <li><a href="https://www.kyeongin.com/article/1766906">경인일보 · 경기 평등조례 요구(2026.7)</a></li>
+   <li><a href="https://ukhumanrightsblog.com/2013/01/15/strasbourg-rules-against-ba-on-crucifix-issue">Eweida and Others v UK (2013) 해설</a></li>
+   <li><a href="https://fra.europa.eu/en/caselaw-reference/cjeu-case-c-41416-judgment">Egenberger, CJEU C-414/16 (2018)</a></li>
+   <li><a href="https://supremecourt.uk/cases/press-summary/uksc-2024-0042">For Women Scotland [2025] UKSC 16</a></li>
+   <li><a href="https://www.gov.uk/government/publications/attitudes-to-equalities-the-british-social-attitudes-survey-2017/attitudes-to-equalities-the-british-social-attitudes-survey-2017">영국 정부 · BSA 2017 평등 인식</a></li>
+   <li><a href="https://www.globalcitizen.org/en/content/uk-acceptance-gay-relationships-falls-first-time/">BSA 2018 수치 보도</a></li>
+   <li><a href="https://arxiv.org/abs/2404.03794">Delhommer·Vamossy, 미국 차별금지법 노동시장 효과</a></li>
+   <li><a href="https://ilga-europe.org/?p=60492">Eurobarometer 2023 정리</a></li>
    <li><a href="https://www.cbc.ca/1.4707240">CBC · Trinity Western University 판결(2018)</a></li>
    <li><a href="https://www.christianitytoday.com/?p=398988">Christianity Today · 레세넨 판결(2026.3)</a></li>
   </ul>
@@ -469,6 +627,40 @@ const showCases=f=>{const list=cases.filter(c=>f==='all'||c[0]===f);
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));showCases(b.dataset.f);});
 showCases('all');
 
+
+const Y0=2000,Y1=2027,px=y=>((y-Y0)/(Y1-Y0)*100).toFixed(2);
+const lanes=[
+ ["국가 법률","국회·정부",[[2001,"인권위법","성적지향 포함 19개 사유",0],[2007.8,"첫 정부안","성적지향 등 7개 사유 삭제 후 폐기",1],[2013.2,"민주당 2건","발의 뒤 자진 철회",1],[2020.5,"인권위 시안","장혜영안 발의",0],[2021.5,"국민동의청원","10만 명 성립",0],[2026.1,"3건 발의","손솔·정춘생·박주민",0]]],
+ ["지방 조례·헌장","시·도의회, 교육청",[[2010.8,"경기 학생인권조례","첫 제정",0],[2012.2,"서울 조례","주민발의로 제정",0],[2014.8,"서울시민인권헌장","성소수자 조항 갈등으로 무산",1],[2018.5,"충남 인권조례","폐지 후 재제정",1],[2023.9,"충남 학생인권조례","전국 첫 폐지안 통과",1],[2025.9,"제주평화인권헌장","성적지향 포함 선포",0]]],
+ ["법원·행정","판례, 행정 지침",[[2017,"인권위","퀴어축제 부스 첫 참여",0],[2024.55,"대법원 전합","동성 동반자 건보 피부양자 인정",0],[2025.8,"인구주택총조사","동성 ‘배우자’ 입력 허용",0],[2026.65,"서울시의회","학생인권조례 폐지안 재의 부결",0]]],
+ ["가족 제도","혼인·동반자",[[2014,"생활동반자법","준비했으나 발의 무산",1],[2023.3,"생활동반자법","국회 첫 발의, 임기 만료 폐기",0],[2025.7,"생활동반자법","22대 재발의",0]]]
+];
+$('#lanes').innerHTML=lanes.map(([n,s,ev])=>`<div class="lane"><h3>${n}<small>${s}</small></h3><div class="track">${ev.map(e=>`<div class="ev${e[3]?' x':''}" ><i></i><b>${Math.floor(e[0])}</b>${e[1]}<br><span class="mut">${e[2]}</span></div>`).join('')}</div></div>`).join('');
+$('#yrs').innerHTML=[2000,2005,2010,2015,2020,2025].map(y=>`<span style="left:${px(y)}%">${y}</span>`).join('');
+const lad=[["조사·권고","인권위 실태조사와 권고, 유엔 권고",'#7fbdb7',90],["지방 규범","학생인권조례·인권조례·인권헌장",'#3e9d95',130],["판례·행정","대법원 판결, 통계·지침 변경",'#0b7f78',170],["국가 기본법","포괄적 차별금지법(평등법)",'#6d2f62',210],["가족 제도","생활동반자법, 혼인 제도 논의",'#8a2f73',250]];
+$('#ladder').innerHTML=lad.map(([t,d,c,h])=>`<div class="rung" style="background:${c};height:${h}px"><b>${t}</b>${d}</div>`).join('');
+
+
+const bsa=[[1983,17,""],[1987,11,""],[2012,47,"2007 규정·2010 평등법"],[2015,59,"2014 동성혼 시행"],[2017,68,""],[2018,66,""]];
+$('#bsa').innerHTML=bsa.map(([y,v])=>`<div class="col2"><b>${v}</b><i data-h="${v/70*88}"></i></div>`).join('');
+$('#bsaY').innerHTML=bsa.map(([y,v,n])=>`<span>${y}${n?`<small>${n}</small>`:''}</span>`).join('');
+const dom=[
+ ["교회 사회복지","영국 2007~","#8a2f73","가톨릭 입양기관의 철수","동성 커플도 입양 부모로 심사하도록 의무화되자, 연 250명가량의 아동을 연결하던 가톨릭 입양기관 11곳이 문을 닫거나 교회와 관계를 끊었습니다.",[["관련 보도","https://www.catholicnewsagency.com/amp/news/22409/uk-catholic-adoption-agency-loses-appeal-facing-closure"]]],
+ ["직장 내 신앙","유럽인권재판소 2013","#8a2f73","네 명의 그리스도인, 1승 3패","십자가 목걸이를 금지당한 항공사 직원은 이겼지만, 같은 문제의 간호사와 동성 시민동반자 등록을 거부한 등록관, 동성 커플 상담을 거부한 상담사는 졌습니다. 법원은 차별 없는 서비스 제공이라는 고용주의 목적을 정당하다고 보았습니다.",[["판결 해설","https://ukhumanrightsblog.com/2013/01/15/strasbourg-rules-against-ba-on-crucifix-issue"]]],
+ ["교회 기관 채용","유럽사법재판소 2018","#6d2f62","‘교회 마음대로’에서 ‘법원 심사’로","독일 개신교 구호기관이 교인만 뽑는 채용 공고를 냈다가 소송을 당했습니다. 법원은 신앙 요건이 직무에 꼭 필요하고 객관적인지 법원이 따질 수 있다고 판단해, 교회 기관의 채용 자율에 선을 그었습니다.",[["판결 요지","https://fra.europa.eu/en/caselaw-reference/cjeu-case-c-41416-judgment"]]],
+ ["학교 교육","영국 버밍엄 2019","#b8862b","‘아웃사이더 없음’ 수업 반대 시위","성소수자 가정을 다루는 초등 평등 수업에 무슬림 학부모 등이 수개월 시위를 벌였고 학교는 수업을 잠시 멈췄다가 협의 후 재개했습니다. 종교 공동체와 학교 평등교육이 충돌한 대표 장면입니다.",[["ITV 영상 보도","https://itv.com/news/central/2019-07-03/school-to-restart-no-outsiders-equality-lessons-after-consultation-with-parents"],["TES 보도","https://www.tes.com/news/lgbt-school-protests-back-over-no-outsiders-resumption"]]],
+ ["공적 발언","핀란드 2026 · 영국 2019~26","#8a2f73","소책자는 유죄, 성경 트윗은 무죄","핀란드 대법원은 22년 전 교회 소책자로 전 장관을 3대 2 유죄 판결했습니다(형법). 영국에서는 동성애에 관한 성경적 견해를 SNS에 쓴 사회복지사가 대학·채용 소송에서 모두 이겼습니다.",[["레세넨 판결","https://www.christianitytoday.com/?p=398988"],["응골레 판결","https://www.judiciary.uk/wp-content/uploads/2026/11/Judgment-Ngole-v-Touchstone-Leeds-CA-2026-000598.pdf"]]],
+ ["성별 정의","영국 대법원 2025","#0b7f78","‘여성’은 생물학적 성","평등법의 ‘여성·남성·성별’이 법적 성별증명서가 아닌 생물학적 성을 뜻한다고 만장일치 판결했습니다. 여성 전용 공간을 둘러싼 15년 논쟁에서 평등법 해석 자체가 되돌려진 사례로, 사회적 찬반이 크게 엇갈렸습니다.",[["판결 요약","https://supremecourt.uk/cases/press-summary/uksc-2024-0042"]]],
+ ["노동시장","미국 주·지방법 연구","#0b7f78","게이 남성 임금 격차 축소","주·지방 차별금지법을 비교한 연구는 법 시행 뒤 게이 남성의 고용·임금 격차가 줄고 동성결혼 지지가 늘었다고 보고했습니다. 다른 연구는 레즈비언 여성의 고용은 오히려 소폭 줄었다고 보고해 효과가 집단마다 달랐습니다.",[["연구 원문","https://arxiv.org/abs/2404.03794"],["다른 연구","https://rd.springer.com/article/10.1007/s12122-018-9272-0"]]],
+ ["차별 체감","유럽연합 2023","#0b7f78","법은 있어도 체감 차별은 여전","EU 시민 절반 이상이 성적지향(54%)·성별정체성(57%)에 따른 차별이 널리 퍼져 있다고 답했습니다. 동시에 동성 관계에 문제가 없다는 응답은 7할을 넘었습니다. OECD는 최근 5년 차별 경험 응답이 대부분 나라에서 늘었다고 분석했습니다.",[["유로바로미터 해설","https://ilga-europe.org/?p=60492"],["OECD 보고서","https://www.oecd.org/en/publications/2025/06/combatting-discrimination-in-the-european-union_e408d1a9/full-report/the-extent-and-nature-of-discrimination_34661c27.html"]]]
+];
+$('#dom').innerHTML=dom.map(([t,w,c,hd,tx,ls])=>`<article class="dc"><div class="hd" style="background:${c}"><h3>${t}</h3><span>${w}</span></div><div class="bd"><p class="ch">${hd}</p><p>${tx}</p><div class="lk">${ls.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div></div></article>`).join('');
+const vids=[["DVGGkvQgTLA","영국 대법원, 애셔스 제빵사 손 들어줘","2018 · 북아일랜드"],["bUukGxePYQ0","‘케이크 사건’ 판결 해설","2018 · 영국 대법원"],["SGJjyCNy7DQ","미국 대법원, 콜로라도 제빵사 판결","2018 · 미국"],["anVsoHD0OiE","핀란드 의원 레세넨 유죄 판결","2026 · 핀란드"],["UFYjClHHIDg","‘여성’의 법적 정의 판결 직후 반응","2025 · 영국 대법원"],["TNaUXHiJ83A","영국 평등부 장관 의회 성명","2025 · 영국 하원"]];
+const live=/sejonggrace|github\.io/.test(location.hostname);
+const play='<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#e4002b"/><path d="M24 18 L44 30 L24 42Z" fill="#fff"/></svg>';
+$('#vids').innerHTML=vids.map(([id,t,m])=>`<div class="vid"><div class="sc">${live?`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${t}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:play}</div><div class="tx"><b>${t}</b><small>${m}</small><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></div></div>`).join('');
+if(live)$('#vidNote').textContent='영상을 바로 재생할 수 있습니다. 영어 보도이므로 유튜브 자막 기능을 함께 쓰시면 좋습니다.';
+
 const cmp=[
  ["법의 성격","민사·행정 구제(평등법 2010)","민권법·주법 + 수정헌법 1조","인권법 + 권리헌장","형법 혐오표현죄가 쟁점","민사·행정 구제, 형사처벌 없음"],
  ["성적지향 보호","있음","주마다 다름(연방 고용은 판례로)","있음","있음","있음(20여 개 사유)"],
@@ -478,7 +670,7 @@ const cmp=[
 ];
 $('#cmpBody').innerHTML=cmp.map(r=>`<tr>${r.map((c,i)=>`<td${i===5?' class="k"':''}>${c}</td>`).join('')}</tr>`).join('');
 
-requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('[data-w]').forEach(el=>el.style.width=el.dataset.w+'%');},150));
+requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('[data-w]').forEach(el=>el.style.width=el.dataset.w+'%');document.querySelectorAll('[data-h]').forEach(el=>el.style.height=el.dataset.h+'%');},150));
 }
 </script>
 </body>
