@@ -89,11 +89,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .btn-gold:hover{background:var(--gold-soft)}
 .btn-line{border:1px solid rgba(255,255,255,.55);color:#FFFFFF}
 .btn-line:hover{background:rgba(255,255,255,.08)}
+.hs-promo{display:block;background:#EAF3FD}
+.hs-promo-bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(18px) brightness(1.02);opacity:.9}
+.hs-promo img{position:absolute;left:0;right:0;top:96px;bottom:150px;width:100%;height:calc(100% - 246px);object-fit:contain;display:block;filter:drop-shadow(0 16px 36px rgba(11,42,85,.22))}
+.hs-cap{display:none}
+.hs-dots{position:absolute;left:0;right:0;bottom:104px;display:flex;justify-content:center;gap:8px;z-index:3}
+.hs-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(11,42,85,.22);cursor:pointer;transition:width .3s ease,background .3s ease}
+.hs-dots button.on{width:26px;background:var(--gold)}
 @media (max-width:700px){
  .hs-main{min-height:0;align-items:flex-end}
  .hero-img img{object-position:24% 22%}.hero-img{width:100%;height:460px;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
  .hero-glow{background:linear-gradient(180deg,rgba(0,36,75,.3) 0,rgba(0,36,75,0) 110px)}
  .hero-in{padding:440px 20px 150px}
+ .hs-promo{display:flex;flex-direction:column;align-items:stretch;padding:100px 20px 150px;gap:18px}
+ .hs-promo img{position:relative;inset:auto;height:auto;width:100%;border-radius:6px;object-fit:cover}
+ .hs-cap{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:6px;background:#FFFFFF;color:var(--ink)}
+ .hs-cap b{font-family:var(--serif);font-size:20px}
+ .hs-cap span{font-size:14px;color:var(--gold-text)}
+ .hs-cap .hs-cap-d{color:var(--muted);line-height:1.6}
+ .hs-cap .hs-cap-btn{align-self:flex-start;margin-top:6px;padding:9px 16px;border-radius:4px;background:var(--ink);color:#FFFFFF;font-weight:500}
+ .hs-dots{bottom:100px}
         }
 
 /* 예배 시간 */
@@ -373,7 +388,13 @@ a.ev-item:hover .ev-t{color:#0360C2}
 </div>
 </div>
 </div>
+<a class="hs-slide hs-promo" href="about.html#people" aria-label="2026년 12월 13일 주일 오전 11시 임도형 형제 전도사 임직식 — 섬기는 사람들 보기">
+<span class="hs-promo-bg" aria-hidden="true" style="background-image:url(assets/home/ordination-2026-blur.jpg)"></span>
+<img src="assets/home/ordination-2026.jpg" alt="임도형 형제 전도사 임직식 · 2026년 12월 13일 주일 오전 11시 · 너는 말씀을 전파하라 때를 얻든지 못 얻든지 항상 힘쓰라 (디모데후서 4:2)" loading="lazy">
+<span class="hs-cap"><b>임도형 형제 전도사 임직식</b><span>2026년 12월 13일 주일 오전 11시</span><span class="hs-cap-d">청년·청소년부를 섬길 임도형 형제를 전도사로 세우는 주일 예배에 함께해 주세요.</span><span class="hs-cap-btn">섬기는 사람들 보기 ›</span></span>
+</a>
 </div>
+<div class="hs-dots" role="tablist" aria-label="첫 화면 넘기기"><button type="button" class="on" aria-label="첫 번째 화면"></button><button type="button" aria-label="전도사 임직식 안내"></button></div>
 </section>
 
 <!-- 예배 시간 -->
@@ -618,5 +639,48 @@ fetch('education.html',{cache:'no-cache'}).then(function(r){return r.text()}).th
 if(h.indexOf('data-date="'+t+'" data-off')<0)return;var s=document.createElement('small');s.className='svc-off';s.textContent='오늘은 휴강';el.appendChild(s);}).catch(function(){});})();
 </script>
 <script src="assets/events-data.js"></script>
+<script>
+/* 첫 화면: 몇 초마다 옆으로 밀어내며 바뀌기 */
+(function(){
+  var track = document.getElementById('hs-track'); if (!track) return;
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.hs-dots button'));
+  var slides = Array.prototype.slice.call(track.children); // 원래 순서
+  var cur = 0, busy = false, timer, DELAY = 2000;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(){ dots.forEach(function(d, i){ d.classList.toggle('on', i === cur); }); }
+  function go(next){
+    if (busy || next === cur) return;
+    busy = true;
+    // 다음 화면을 현재 화면 바로 오른쪽에 둔 뒤, 왼쪽으로 밀어낸다
+    track.appendChild(slides[next]);
+    track.insertBefore(slides[cur], slides[next]);
+    track.classList.remove('anim'); track.style.transform = 'translateX(0)';
+    void track.offsetWidth;
+    var done = function(){
+      track.removeEventListener('transitionend', done);
+      track.classList.remove('anim');
+      track.insertBefore(slides[next], track.firstChild);
+      track.style.transform = 'translateX(0)';
+      cur = next; mark(); busy = false;
+    };
+    if (reduce) { done(); return; }
+    track.classList.add('anim');
+    track.addEventListener('transitionend', done);
+    track.style.transform = 'translateX(-100%)';
+  }
+  function start(){ stop(); timer = setInterval(function(){ go((cur + 1) % slides.length); }, DELAY); }
+  function stop(){ clearInterval(timer); }
+  dots.forEach(function(d, i){ d.addEventListener('click', function(){ go(i); start(); }); });
+  var top = document.getElementById('top');
+  top.addEventListener('mouseenter', stop); top.addEventListener('mouseleave', start);
+  top.addEventListener('focusin', stop); top.addEventListener('focusout', start);
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+  // 휴대폰: 손가락으로 밀기
+  var x0 = null;
+  top.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  top.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) go((cur + 1) % slides.length); start(); });
+  start();
+})();
+</script>
 </body>
 </html>
