@@ -1,7 +1,7 @@
 // 홈 화면 '예배 시간' 상자의 작은 교회력 표시입니다.
 // 오늘(한국 시간)이 교회력으로 어떤 절기인지 계산해서 보여 주고,
 // 누르면 자료실의 교회력 페이지에서 해당 절기 부분으로 바로 이동합니다.
-// 계산 규칙은 content/history-philosophy/교회력.html 안의 스크립트와 같아요.
+// 계산 규칙은 content/history-philosophy/교회의 절기.html 안의 스크립트와 같아요.
 (function(){
 var D=864e5;
   var ORD=['첫째','둘째','셋째','넷째','다섯째','여섯째','일곱째','여덟째','아홉째','열째'];
@@ -40,7 +40,7 @@ var D=864e5;
     return {key:'after-pentecost',name:'성령강림 후 절기',label:sp3||'성령강림 후 '+ord(n5),sub:sp3?'성령강림 후 '+ord(n5):'성령과 함께 자라 가는 일상',color:'#5F8A6E'};
   }
   
-  var PAGE='content/history-philosophy/%EA%B5%90%ED%9A%8C%EB%A0%A5.html';
+  var PAGE='content/history-philosophy/%EA%B5%90%ED%9A%8C%EC%9D%98%20%EC%A0%88%EA%B8%B0.html';
   function fill(){
     var el=document.getElementById('cyChip');if(!el)return;
     var s=season(today());
