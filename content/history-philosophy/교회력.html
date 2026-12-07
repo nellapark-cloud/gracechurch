@@ -109,6 +109,41 @@ p{margin:0 0 1.05em}
 .fe .fc i{color:var(--azure)}
 .fe .vs{display:block;margin-top:8px;padding-left:10px;border-left:2px solid var(--sky);font-size:14px;color:var(--navy2)}
 @media (max-width:700px){.fe{grid-template-columns:1fr;gap:8px}.fe .fo{padding-left:12px;border-left:2px solid #E2E8F1}}
+h3.sub{font-family:var(--sans);font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:40px 0 10px;padding-top:4px}
+h3.sub::before{content:"";display:inline-block;width:14px;height:3px;background:var(--sky);border-radius:3px;margin-right:9px;vertical-align:6px}
+.months{margin:20px 0 26px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.months .mh{font-family:var(--sans);font-weight:800;color:var(--navy);font-size:15px;margin-bottom:10px}.months .mh small{font-weight:400;color:var(--muted);font-size:12.5px}
+.months ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;counter-reset:m}
+.months li{counter-increment:m;position:relative;font-family:var(--sans);background:#F6F8FB;border-radius:10px;padding:10px 8px 9px;text-align:center;line-height:1.4}
+.months li::before{content:counter(m);display:block;font-size:10.5px;font-weight:800;color:#9AA4B6}
+.months li b{display:block;font-size:15px;color:var(--navy)}.months li span{display:block;font-size:11.5px;color:var(--muted)}
+.months li em{display:block;margin-top:5px;font-style:normal;font-size:11px;font-weight:700;color:var(--azure);line-height:1.35}
+.months li em.late{color:#9AA4B6;font-weight:600}
+.months li.spring{background:#EAF3FC}.months li.fall{background:#F2EDF8}.months li.fall em{color:#6A4C9C}
+.months .mnote{margin:12px 0 0;font-size:13.5px;color:var(--muted);line-height:1.75}
+@media (max-width:640px){.months ol{grid-template-columns:repeat(3,1fr)}}
+.farm{margin:20px 0 22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-family:var(--sans);overflow-x:auto}
+.farm .fr{display:flex;align-items:stretch;gap:8px;min-width:640px;margin:4px 0}
+.farm .fl{flex:0 0 38px;font-size:11.5px;font-weight:800;color:var(--muted);display:flex;align-items:center}
+.farm .cells{flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.farm .cells i{font-style:normal;font-size:11.5px;line-height:1.3;text-align:center;border-radius:6px;padding:6px 2px;display:flex;align-items:center;justify-content:center}
+.farm .mo i{color:var(--muted);padding:2px;font-size:11px}
+.c-aut{background:#F6EBDD;color:#8A5A1E}.c-win{background:#E5EEF8;color:#2A4A78}.c-spr{background:#E6F1FB;color:#0360C2}.c-sum{background:#FBF2DA;color:#8A6A12}
+.t-rain{background:#D5E7FA;color:#0B4F9C}.t-rain2{background:#E8F1FB;color:#3F6796}.t-dry{background:#FAF3E3;color:#9C7A2A}
+.t-sow{background:#EFE6D8;color:#6E4E22}.t-grow{background:#EEF3EA;color:#4F6B4E}.t-har{background:#F3E2B3;color:#7A5A0C;font-weight:700}.t-fruit{background:#F1E6F3;color:#7A4F86}.t-har2{background:#E9D8F0;color:#5A3D85;font-weight:700}
+.t-fst{background:var(--navy);color:#fff;font-weight:700}.t-fst.f2{background:#6A4C9C}.t-gap{border:1px dashed #C9D3E2;color:var(--muted)}
+.arc{display:flex;align-items:center;gap:8px;margin:18px 0 22px;font-family:var(--sans)}
+.arc .ac{flex:1;border-radius:14px;padding:14px 12px;text-align:center;line-height:1.45}
+.arc .ac small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;opacity:.75}
+.arc .ac b{display:block;font-size:17px;margin:2px 0;color:inherit}.arc .ac p{margin:0;font-size:13.5px}
+.arc .a1{background:#EAF3FC;color:var(--azure)}.arc .a2{background:#F4F1E6;color:#7A6420}.arc .a3{background:#F2EDF8;color:#5A3D85}
+.arc .ar{color:#B5C0D0;font-size:22px;font-weight:300}
+@media (max-width:560px){.arc{flex-direction:column}.arc .ac{width:100%}.arc .ar{transform:rotate(90deg)}}
+table.cmp{width:100%;border-collapse:collapse;margin:16px 0 20px;font-family:var(--sans);font-size:14.5px}
+table.cmp th,table.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400;line-height:1.6}
+table.cmp thead th{font-size:12.5px;letter-spacing:.06em;color:var(--muted);border-bottom:1.5px solid #C9D6E8;font-weight:700}
+table.cmp tbody th{color:var(--navy);font-weight:700;width:30%}
+table.cmp td a{color:var(--azure);text-decoration:none;font-weight:600}
 .note{margin:24px 0;padding:20px 22px;border-radius:14px;background:linear-gradient(135deg,#EEF5FD,#F7F3FB);border:1px solid #DCE7F5;font-size:16px}
 .note h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
 .note p:last-child{margin-bottom:0}
@@ -175,9 +210,10 @@ footer b{color:var(--navy)}
     <h2>목차</h2>
     <ol>
       <li><a href="#what"><em>01</em>교회력이란 무엇일까요</a></li>
-      <li><a href="#history"><em>02</em>교회력은 어떻게 생겨났을까요</a></li>
-      <li><a href="#baptist"><em>03</em>침례교회와 교회력</a></li>
-      <li><a href="#calendar"><em>04</em>올해의 교회력 달력</a></li>
+      <li><a href="#jewish"><em>02</em>유대력 — 이스라엘의 절기와 예수님</a></li>
+      <li><a href="#history"><em>03</em>교회력은 어떻게 생겨났을까요</a></li>
+      <li><a href="#baptist"><em>04</em>침례교회와 교회력</a></li>
+      <li><a href="#calendar"><em>05</em>올해의 교회력 달력</a></li>
       <li><a href="#advent"><span class="sw" style="background:var(--c-advent)"></span>대림절</a></li>
       <li><a href="#christmas"><span class="sw" style="background:var(--c-christmas)"></span>성탄절</a></li>
       <li><a href="#epiphany"><span class="sw" style="background:var(--c-epiphany)"></span>주현절</a></li>
@@ -203,21 +239,58 @@ footer b{color:var(--navy)}
 
     <p>그래서 교회력은 단순한 달력이 아니라 <span class="hl">해마다 복음을 다시 한번 살아 보는 길</span>입니다. 성탄절이 오면 "우리를 위해 오신 주님"을, 부활절이 오면 "사망을 이기신 주님"을 마음에 새기게 되지요. 1년을 지나고 나면 복음 전체를 한 바퀴 걸어온 셈이 됩니다.</p>
     <div class="verse"><p>기한에 미쳐 너희가 성회로 공포할 여호와의 절기들은 이러하니라</p><cite>레위기 23장 4절</cite></div>
-    <p>하나님은 이스라엘에게도 절기를 주셨어요. 해마다 유월절을 지키며 출애굽의 구원을 기억하게 하셨지요. 사람은 잊어버리는 존재이기 때문입니다. 교회력도 같은 마음에서 나왔습니다. <b>잊지 않기 위해, 그리고 다시 감사하기 위해서</b>요.</p>
+    <p>하나님은 이스라엘에게도 절기를 주셨어요(아래 <a href="#jewish">유대력</a>에서 자세히 살펴봐요). 해마다 유월절을 지키며 출애굽의 구원을 기억하게 하셨지요. 사람은 잊어버리는 존재이기 때문입니다. 교회력도 같은 마음에서 나왔습니다. <b>잊지 않기 위해, 그리고 다시 감사하기 위해서</b>요.</p>
   </section>
 
-  <!-- 02 -->
-  <section class="part" id="history">
-    <div class="ph"><span class="n">02</span><h2>교회력은 어떻게 생겨났을까요</h2></div>
-    <p class="lead">교회력은 누가 한 번에 만든 것이 아니라, 2천 년 동안 조금씩 자라 온 달력입니다.</p>
-    <div class="tl">
-      <div class="it"><div class="when">구약 시대</div><h3>이스라엘의 절기, 그리고 그 절기의 실체이신 예수님</h3>
-        <p>하나님은 레위기 23장에서 이스라엘에게 <b>일곱 절기</b>를 주셨어요. 봄에 네 절기, 가을에 세 절기입니다. 이스라엘은 1,500년 가까이 해마다 이 절기를 지켰지만, 그 절기가 정말 무엇을 가리키는지는 다 알지 못했어요.</p>
-        <p>그런데 예수님이 오시자 그림이 맞춰지기 시작합니다. <span class="hl">절기는 오실 메시아를 미리 그려 둔 밑그림이었고, 예수님은 그 밑그림에 채워진 실제 모습</span>이었던 거예요. 바울은 이것을 이렇게 말했습니다.</p>
-        <div class="verse"><p>이것들은 장래 일의 그림자이나 몸은 그리스도의 것이니라</p><cite>골로새서 2장 17절</cite></div>
-        <p>그림자를 보면 몸이 어떤 모양인지 짐작할 수 있지요. 하지만 그림자가 몸을 대신할 수는 없습니다. 절기가 그림자라면, <b>예수님은 그 그림자를 드리운 몸, 곧 절기의 실체</b>이십니다. 일곱 절기를 하나씩 보면 그 맞물림이 놀라울 만큼 정확해요.</p>
+  <!-- 02 유대력 -->
+  <section class="part" id="jewish">
+    <div class="ph"><span class="n">02</span><h2>유대력 — 이스라엘의 절기와 예수님</h2></div>
+    <p class="lead">교회력을 이해하려면, 먼저 그보다 1,500년 앞선 하나님의 달력을 알아야 해요.</p>
 
-        <div class="feasts">
+    <h3 class="sub">유대력은 어떤 달력일까요</h3>
+    <p><b>유대력</b>은 하나님이 이스라엘에게 주신 절기를 따라 한 해를 사는 달력이에요. 달이 차고 기우는 것으로 한 달을 세고, 해의 흐름에 맞추려고 19년에 7번 윤달(제2 아달월)을 넣습니다. 그래서 유대력의 날짜는 우리 달력으로 해마다 조금씩 움직여요.</p>
+    <p>유대력의 새해는 두 번입니다. 하나님은 출애굽 한 달, 곧 봄의 <b>니산월(아빕월)</b>을 "해의 첫 달이 되게 하라"(출 12:2)고 하셨어요. 그래서 절기는 봄부터 셉니다(종교력). 한편 가을의 <b>티쉬리월</b> 1일(나팔절)은 오늘날 유대인의 설날 '로쉬 하샤나'로 지켜져요(민간력). <span class="hl">구원의 기억에서 한 해를 시작하라</span>는 것이 하나님이 정하신 달력의 첫 메시지였습니다.</p>
+
+    <div class="months">
+      <div class="mh">유대력의 열두 달 <small>(종교력 순서 · 대략의 양력)</small></div>
+      <ol>
+        <li class="spring"><b>니산</b><span>3~4월</span><em>유월절·무교절·초실절</em></li>
+        <li class="spring"><b>이야르</b><span>4~5월</span></li>
+        <li class="spring"><b>시완</b><span>5~6월</span><em>칠칠절</em></li>
+        <li><b>담무스</b><span>6~7월</span></li>
+        <li><b>아브</b><span>7~8월</span></li>
+        <li><b>엘룰</b><span>8~9월</span></li>
+        <li class="fall"><b>티쉬리</b><span>9~10월</span><em>나팔절·속죄일·초막절</em></li>
+        <li><b>헤쉬반</b><span>10~11월</span></li>
+        <li><b>기슬레우</b><span>11~12월</span><em class="late">수전절</em></li>
+        <li><b>데벳</b><span>12~1월</span></li>
+        <li><b>스밧</b><span>1~2월</span></li>
+        <li><b>아달</b><span>2~3월</span><em class="late">부림절</em></li>
+      </ol>
+      <p class="mnote">수전절(하누카)과 부림절은 레위기의 일곱 절기가 아니라 나중에 생긴 절기예요. 예수님은 수전절에 성전에 계시며 "나와 아버지는 하나이니라"(요 10:30)고 말씀하셨습니다(요 10:22–30).</p>
+    </div>
+
+    <h3 class="sub">절기는 곧 농사 달력이었어요</h3>
+    <p>우리나라는 봄에 씨를 뿌리고 가을에 거두지요. 그런데 이스라엘은 순서가 달라요. 여름에는 비가 한 방울도 오지 않는 건기이고, 가을에 <b>이른 비</b>가 내려야 비로소 땅을 갈고 씨를 뿌립니다. 겨울비를 맞으며 자란 곡식은 봄의 <b>늦은 비</b>를 맞고 익어 거두게 돼요.</p>
+
+    <div class="farm" role="img" aria-label="이스라엘의 한 해 농사와 절기: 가을 이른 비에 씨를 뿌리고, 봄에 보리와 밀을 거두고, 여름에 과일이 익고, 가을에 모든 열매를 거둡니다">
+      <div class="fr"><span class="fl">계절</span><div class="cells"><i class="c-aut" style="grid-column:1/4">가을</i><i class="c-win" style="grid-column:4/7">겨울 · 우기</i><i class="c-spr" style="grid-column:7/10">봄</i><i class="c-sum" style="grid-column:10/13">여름 · 건기</i></div></div>
+      <div class="fr"><span class="fl">양력</span><div class="cells mo"><i>10</i><i>11</i><i>12</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></div></div>
+      <div class="fr"><span class="fl">하늘</span><div class="cells"><i class="t-rain" style="grid-column:1/3">이른 비</i><i class="t-rain2" style="grid-column:3/6">겨울비</i><i class="t-rain" style="grid-column:6/8">늦은 비</i><i class="t-dry" style="grid-column:8/13">비 없음</i></div></div>
+      <div class="fr"><span class="fl">밭</span><div class="cells"><i class="t-sow" style="grid-column:1/4">땅 갈고 씨 뿌림</i><i class="t-grow" style="grid-column:4/7">곡식이 자람</i><i class="t-har" style="grid-column:7/8">보리</i><i class="t-har" style="grid-column:8/10">밀</i><i class="t-fruit" style="grid-column:10/12">포도·무화과 익음</i><i class="t-har2" style="grid-column:12/13">과일</i></div></div>
+      <div class="fr"><span class="fl">절기</span><div class="cells"><i class="t-fst" style="grid-column:7/8">유월절<br>초실절</i><i class="t-fst" style="grid-column:9/10">칠칠절</i><i class="t-gap" style="grid-column:10/12">절기 없는 여름</i><i class="t-fst f2" style="grid-column:12/13">나팔·속죄<br>초막절</i></div></div>
+    </div>
+
+    <p>그러니까 봄의 절기는 <b>처음 거두는 감사</b>(유월절 때 보리, 칠칠절 때 밀)이고, 가을의 초막절은 한 해의 열매를 모두 곳간에 들이는 <b>마지막 거둠의 감사</b>예요. 초막절의 다른 이름이 '수장절(收藏節)'인 이유지요.</p>
+    <div class="verse"><p>맥추절을 지키라 이는 네가 수고하여 밭에 뿌린 것의 첫 열매를 거둠이니라 수장절을 지키라 이는 네가 수고하여 이룬 것을 연말에 밭에서부터 거두어 저장함이니라</p><cite>출애굽기 23장 16절</cite></div>
+    <p>이스라엘 사람들에게 절기는 따로 떨어진 종교 행사가 아니라 <b>생활 그 자체</b>였어요. 1년에 세 번, 무교절·칠칠절·초막절에는 자기 밭에서 거둔 소산을 들고 예루살렘에 올라갔습니다. "빈손으로 여호와께 보이지 말고"(신 16:16) 가야 했지요. 땀 흘려 거둔 것을 들고 하나님 앞에 서는 일, <span class="hl">노동과 예배가 하나</span>였던 거예요.</p>
+
+    <h3 class="sub">일곱 절기, 그림자와 실체</h3>
+    <p>하나님은 레위기 23장에서 <b>일곱 절기</b>를 주셨어요. 봄에 네 절기, 가을에 세 절기입니다. 이스라엘은 오랜 세월 해마다 이 절기를 지켰지만, 그 절기가 정말 무엇을 가리키는지는 다 알지 못했어요.</p>
+    <p>그런데 예수님이 오시자 그림이 맞춰지기 시작합니다. <span class="hl">절기는 오실 메시아를 미리 그려 둔 밑그림이었고, 예수님은 그 밑그림에 채워진 실제 모습</span>이었던 거예요.</p>
+    <div class="verse"><p>이것들은 장래 일의 그림자이나 몸은 그리스도의 것이니라</p><cite>골로새서 2장 17절</cite></div>
+    <p>그림자를 보면 몸이 어떤 모양인지 짐작할 수 있지요. 하지만 그림자가 몸을 대신할 수는 없습니다. 절기가 그림자라면, <b>예수님은 그 그림자를 드리운 몸, 곧 절기의 실체</b>이십니다. 일곱 절기를 하나씩 보면 그 맞물림이 놀라울 만큼 정확해요.</p>
+    <div class="feasts">
           <div class="fh"><span>봄의 절기</span>예수님의 첫 번째 오심에서 이루어진 절기</div>
           <div class="fe"><div class="fn"><em>1</em><b>유월절</b><small>1월 14일 · 레 23:5</small></div>
             <div class="fo"><i>그림자</i>애굽의 마지막 밤, 문설주에 어린 양의 피를 바른 집은 죽음이 넘어갔어요(출 12장). 양의 뼈는 하나도 꺾지 말라고 하셨지요.</div>
@@ -243,9 +316,47 @@ footer b{color:var(--navy)}
             <div class="fc"><i>실체</i>요한은 성육신을 이렇게 씁니다. "말씀이 육신이 되어 우리 가운데 <b>거하시매</b>." 이 '거하다'는 원어로 <b>'장막을 치다'</b>라는 뜻이에요(요 1:14). 바로 그 초막절 마지막 날, 물 붓는 예식 한가운데서 예수님은 "누구든지 목마르거든 내게로 와서 마시라"고 외치셨고(요 7:37), 큰 등불 아래에서 "나는 세상의 빛이니"라고 말씀하셨어요(요 8:12). 그리고 마지막 날, 하나님은 영원히 우리와 함께 장막을 치실 거예요.<span class="vs">"보라 하나님의 장막이 사람들과 함께 있으매 하나님이 그들과 함께 계시리니" (계 21:3)</span></div></div>
         </div>
 
-        <p>이렇게 보면 <span class="hl">봄의 네 절기는 예수님의 첫 번째 오심에서 날짜까지 맞물려 이루어졌고, 가을의 세 절기는 다시 오실 주님을 향해 열려 있다</span>고 볼 수 있어요. 많은 신앙의 선배들이 이 흐름을 그렇게 읽어 왔습니다. 예수님은 "내가 율법이나 선지자를 폐하러 온 줄로 생각하지 말라 폐하러 온 것이 아니요 완전하게 하려 함이라"(마 5:17)고 하셨지요. 절기를 없애러 오신 것이 아니라, <b>절기가 기다려 온 바로 그분으로 오신 것</b>입니다.</p>
-        <p>그래서 교회력은 구약 절기와 끊어진 새 달력이 아니에요. 유월절은 <b>고난주간과 부활절</b>로, 칠칠절은 <b>성령강림절</b>로 이어졌습니다. 그림자에서 실체로, 기다림에서 성취로 옮겨 온 것이지요.</p>
-      </div>
+    <h3 class="sub">첫 열매, 긴 여름, 그리고 마지막 거둠</h3>
+    <p>일곱 절기를 농사와 함께 놓고 보면 한 편의 추수 이야기가 됩니다.</p>
+    <div class="arc">
+      <div class="ac a1"><small>봄</small><b>첫 열매</b><p>오신 주님</p></div>
+      <div class="ar" aria-hidden="true">›</div>
+      <div class="ac a2"><small>여름</small><b>익어 가는 시간</b><p>우리의 일상</p></div>
+      <div class="ar" aria-hidden="true">›</div>
+      <div class="ac a3"><small>가을</small><b>마지막 거둠</b><p>다시 오실 주님</p></div>
+    </div>
+    <p><b>봄, 첫 열매이신 그리스도.</b> 예수님은 유월절을 앞두고 "한 알의 밀이 땅에 떨어져 죽지 아니하면 한 알 그대로 있고 죽으면 많은 열매를 맺느니라"(요 12:24)고 하셨어요. 그 밀알이 무덤에 심기셨고, 초실절 아침에 첫 열매로 일어나셨습니다. 50일 뒤 칠칠절에는 3천 명이 들어오는 교회의 첫 추수가 있었고요.</p>
+    <p><b>가을, 마지막 거둠.</b> 첫 열매가 드려졌다면 온 밭의 추수는 반드시 옵니다. 바울은 그 순서를 이렇게 말해요. "각각 자기 차례대로 되리니 먼저는 첫 열매인 그리스도요 다음에는 그가 강림하실 때에 그리스도에게 붙은 자요"(고전 15:23). 예수님도 "추수 때는 세상 끝이요"(마 13:39)라고 하셨지요. 나팔 소리로 모으고, 죄를 완전히 씻고, 영원히 함께 장막에 거하는 가을 절기의 순서가 그대로 다시 오실 주님의 그림입니다.</p>
+    <p><b>그 사이의 긴 여름, 우리의 일상.</b> 봄 절기와 가을 절기 사이에는 몇 달 동안 아무 절기도 없어요. 뙤약볕 아래서 열매가 조용히 익어 가는 시간입니다. 첫 열매와 마지막 거둠 사이, 바로 <span class="hl">지금 우리가 살고 있는 시간</span>이지요.</p>
+    <p>흥미롭게도 레위기 23장은 봄 절기(칠칠절)와 가을 절기(나팔절) 사이에 딱 한 구절을 끼워 넣었어요.</p>
+    <div class="verse"><p>너희 땅의 곡물을 벨 때에 밭 모퉁이까지 다 베지 말며 떨어진 것을 줍지 말고 그것을 가난한 자와 거류민을 위하여 남겨두라 나는 너희의 하나님 여호와이니라</p><cite>레위기 23장 22절</cite></div>
+    <p>절기와 절기 사이, 그 평범한 날들에 하나님이 부탁하신 것은 <b>이웃을 위해 밭 모퉁이를 남겨 두는 삶</b>이었어요. 모압 여인 룻이 바로 그 밭 모퉁이에서 보아스를 만나 다윗과 예수님의 족보에 들어갔지요(룻 2장). 재림을 기다리는 교회의 일상도 이와 같습니다. 야고보는 그 모습을 농부로 그렸어요.</p>
+    <div class="verse"><p>보라 농부가 땅에서 나는 귀한 열매를 바라고 길이 참아 이른 비와 늦은 비를 기다리나니 너희도 길이 참고 마음을 굳건하게 하라 주의 강림이 가까우니라</p><cite>야고보서 5장 7–8절</cite></div>
+
+    <h3 class="sub">유대력과 교회력, 이렇게 이어져요</h3>
+    <table class="cmp">
+      <thead><tr><th></th><th>유대력</th><th>교회력</th></tr></thead>
+      <tbody>
+        <tr><th>중심 사건</th><td>출애굽, 하나님이 건지신 구원</td><td>예수 그리스도의 오심·죽음·부활</td></tr>
+        <tr><th>한 해의 시작</th><td>니산월(봄, 출 12:2)</td><td>대림절(성탄 전 넷째 주일)</td></tr>
+        <tr><th>날짜 세는 법</th><td>달의 움직임(음력+윤달)</td><td>양력 + 부활절만 달에 맞춤</td></tr>
+        <tr><th>쉼과 예배의 날</th><td>안식일(일곱째 날)</td><td>주일(부활의 날, 첫째 날)</td></tr>
+        <tr><th>유월절 · 무교절 · 초실절</th><td>구원과 첫 열매</td><td><a href="#holyweek">고난주간</a> · <a href="#easter">부활절</a></td></tr>
+        <tr><th>칠칠절(맥추절)</th><td>밀 추수 · 율법</td><td><a href="#pentecost">성령강림절</a> · 한국 교회 맥추감사절</td></tr>
+        <tr><th>절기 없는 여름</th><td>열매가 익는 시간</td><td><a href="#after-pentecost">성령강림 후 절기</a></td></tr>
+        <tr><th>나팔절 · 속죄일 · 초막절</th><td>모음 · 속죄 · 마지막 거둠</td><td>재림의 소망 · 한국 교회 추수감사절</td></tr>
+      </tbody>
+    </table>
+    <p>예수님은 "내가 율법이나 선지자를 폐하러 온 줄로 생각하지 말라 폐하러 온 것이 아니요 완전하게 하려 함이라"(마 5:17)고 하셨어요. 절기를 없애러 오신 것이 아니라, <b>절기가 기다려 온 바로 그분으로 오신 것</b>입니다. 그래서 교회력은 유대력과 끊어진 새 달력이 아니라, <span class="hl">그림자에서 실체로 옮겨 온 달력</span>이에요.</p>
+  </section>
+
+
+  <!-- 03 -->
+  <section class="part" id="history">
+    <div class="ph"><span class="n">03</span><h2>교회력은 어떻게 생겨났을까요</h2></div>
+    <p class="lead">교회력은 누가 한 번에 만든 것이 아니라, 2천 년 동안 조금씩 자라 온 달력입니다.</p>
+    <div class="tl">
+      <div class="it"><div class="when">뿌리</div><h3>유대력의 절기에서 시작</h3><p>교회력은 하늘에서 뚝 떨어진 달력이 아니에요. 앞에서 본 <b>유대력</b>의 유월절과 칠칠절이 그대로 <b>부활절</b>과 <b>성령강림절</b>의 뿌리가 되었습니다. 첫 성도들은 대부분 유대인이었고, 그들은 익숙한 절기 속에서 예수님을 새롭게 발견했어요.</p></div>
       <div class="it"><div class="when">1세기</div><h3>'주의 날', 매주가 작은 부활절</h3><p>교회력의 가장 오래된 뿌리는 <b>주일</b>입니다. 제자들은 예수님이 부활하신 안식 후 첫날에 모여 떡을 떼었어요(행 20:7, 고전 16:2). 요한은 이날을 '주의 날'이라고 불렀습니다(계 1:10). 그러니까 <span class="hl">모든 주일은 작은 부활절</span>인 셈이에요.</p></div>
       <div class="it"><div class="when">2세기</div><h3>부활절을 언제 지킬까?</h3><p>해마다 한 번 부활을 크게 기념하는 전통이 자리 잡았어요. 그런데 날짜를 두고 의견이 갈렸습니다. 소아시아 교회는 유대력 니산월 14일에, 로마 교회는 그 뒤에 오는 주일에 지켰거든요. 이 논쟁은 꽤 오래 이어졌습니다.</p></div>
       <div class="it"><div class="when">325년</div><h3>니케아 공의회</h3><p>교회들이 부활절을 한날에 함께 지키기로 뜻을 모았어요. 이후 <b>춘분 뒤 첫 보름달이 지나고 맞는 첫 주일</b>을 부활절로 지키는 방식이 자리 잡았습니다. 그래서 부활절은 해마다 3월 22일에서 4월 25일 사이를 오가요. 같은 무렵, 부활절을 준비하는 40일의 기간(사순절)에 대한 기록도 나타납니다.</p></div>
@@ -258,9 +369,9 @@ footer b{color:var(--navy)}
     </div>
   </section>
 
-  <!-- 03 -->
+  <!-- 04 -->
   <section class="part" id="baptist">
-    <div class="ph"><span class="n">03</span><h2>침례교회와 교회력</h2></div>
+    <div class="ph"><span class="n">04</span><h2>침례교회와 교회력</h2></div>
     <p class="lead">교회력은 지켜야 하는 법이 아니라, 그리스도를 기억하게 돕는 길잡이입니다.</p>
     <p>침례교회는 전통적으로 <b>성경만이 신앙과 생활의 유일한 기준</b>이라고 고백해 왔어요. 그래서 어떤 날을 지키지 않는다고 해서 신앙이 부족하다고 여기지 않습니다. 바울도 이렇게 말했지요. "어떤 사람은 이 날을 저 날보다 낫게 여기고 어떤 사람은 모든 날을 같게 여기나니 각각 자기 마음으로 확정할지니라"(롬 14:5).</p>
     <p>그렇다면 왜 교회력을 소개할까요? <span class="hl">교회력이 결국 예수님 이야기이기 때문</span>입니다. 대림절에는 다시 오실 주님을 기다리고, 사순절에는 십자가 앞에서 자신을 돌아보고, 부활절에는 소망을 새롭게 하고, 성령강림절에는 보내심 받은 교회로 일어서게 돼요. 바쁜 일상 속에서 <b>복음의 리듬을 놓치지 않게</b> 해 주는 것이지요.</p>
@@ -270,9 +381,9 @@ footer b{color:var(--navy)}
     </div>
   </section>
 
-  <!-- 04 -->
+  <!-- 05 -->
   <section class="part" id="calendar">
-    <div class="ph"><span class="n">04</span><h2>올해의 교회력 달력</h2></div>
+    <div class="ph"><span class="n">05</span><h2>올해의 교회력 달력</h2></div>
     <p class="lead">부활절은 해마다 날짜가 바뀌어서, 많은 절기가 함께 움직여요.</p>
     <p>아래 날짜는 이 페이지를 여는 날을 기준으로 <b>자동으로 계산</b>됩니다. 이미 지난 날은 흐리게, 지금 지나고 있는 절기는 하늘색으로 표시돼요.</p>
     <table class="cal" id="cal">
@@ -283,7 +394,7 @@ footer b{color:var(--navy)}
 
   <!-- seasons -->
   <section class="part" id="seasons">
-    <div class="ph"><span class="n">05</span><h2>절기 하나하나 살펴보기</h2></div>
+    <div class="ph"><span class="n">06</span><h2>절기 하나하나 살펴보기</h2></div>
     <p class="lead">각 절기의 뜻과 색, 말씀, 그리고 그 시기를 보내는 작은 방법들을 모았어요.</p>
 
     <!-- 대림절 -->
