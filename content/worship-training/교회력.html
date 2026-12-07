@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>교회력 — 시간 속에 새긴 복음 이야기 | 은혜교회</title>
+<meta name="description" content="교회력의 역사와 의미, 대림절·성탄절·주현절·사순절·고난주간·부활절·성령강림절까지 절기별 안내와 올해의 교회력 날짜">
+<meta property="og:title" content="교회력 — 시간 속에 새긴 복음 이야기">
+<meta property="og:description" content="한 해를 예수 그리스도의 생애를 따라 걷는 달력, 교회력의 역사와 의미">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --navy:#0B2A55; --navy2:#2A4A78; --ink:#26303F; --muted:#66718A;
+  --paper:#F7F9FC; --card:#FFFFFF; --line:#E2E8F1; --azure:#0360C2; --sky:#519CEC;
+  --sans:'Pretendard','Pretendard Variable',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --serif:'Noto Serif KR','Nanum Myeongjo',serif;
+  --c-advent:#6A4C9C; --c-christmas:#C49A3A; --c-epiphany:#B8902F; --c-lent:#5A3D85;
+  --c-holyweek:#8E2436; --c-easter:#C9A13B; --c-pentecost:#C2362F; --c-after:#5F8A6E;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.95;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.sans{font-family:var(--sans)}
+b,strong{font-weight:700;color:var(--navy)}
+.hl{background:linear-gradient(transparent 58%,rgba(81,156,236,.22) 58%);font-weight:600}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:84px 22px 70px;text-align:center;
+  background:radial-gradient(55% 70% at 15% 20%,#E9E2F6 0%,transparent 70%),
+             radial-gradient(50% 60% at 88% 18%,#FBEBD8 0%,transparent 70%),
+             radial-gradient(60% 70% at 50% 100%,#DCEBFA 0%,transparent 70%),
+             linear-gradient(180deg,#FFFFFF,#F1F5FB)}
+.hero .eb{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--azure)}
+.hero h1{font-weight:800;color:var(--navy);font-size:clamp(44px,10vw,88px);line-height:1.05;letter-spacing:-.045em;margin:14px 0 0}
+.hero .sub{font-family:var(--sans);font-weight:600;font-size:clamp(17px,3.4vw,23px);color:var(--navy2);margin:18px 0 0;letter-spacing:-.02em}
+.hero .desc{max-width:560px;margin:20px auto 0;color:#4A566C;font-size:16px}
+.colors{display:flex;justify-content:center;gap:7px;margin-top:28px}
+.colors i{width:26px;height:6px;border-radius:9px}
+.by{margin-top:22px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+
+/* now banner */
+.now{display:flex;align-items:center;gap:14px;margin:-30px auto 0;position:relative;z-index:2;max-width:620px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-shadow:0 14px 40px rgba(11,42,85,.10);text-decoration:none;font-family:var(--sans)}
+.now .dot{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em}
+.now small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--muted)}
+.now b{display:block;font-size:19px;letter-spacing:-.02em}
+.now span.s{display:block;font-size:13.5px;color:var(--muted);line-height:1.5}
+.now .go{margin-left:auto;font-size:13px;font-weight:700;color:var(--azure);white-space:nowrap}
+
+/* toc */
+.toc{margin:44px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.toc h2{margin:0 0 10px;font-size:14px;letter-spacing:.18em;color:var(--muted);font-weight:700}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;font-family:var(--sans);font-size:15px}
+.toc a{display:flex;gap:10px;padding:6px 0;text-decoration:none;color:var(--ink);border-bottom:1px solid #F0F3F8}
+.toc a:hover{color:var(--azure)}
+.toc a em{font-style:normal;color:var(--sky);font-weight:700;min-width:22px}
+.toc .sw{width:9px;height:9px;border-radius:50%;margin-top:9px;flex:0 0 auto}
+@media (max-width:640px){.toc ol{grid-template-columns:1fr}}
+
+/* sections */
+section.part{padding:66px 0 10px}
+.ph{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.ph .n{font-family:var(--sans);font-weight:800;color:var(--sky);font-size:15px;letter-spacing:.1em}
+.part h2{margin:0;font-size:clamp(25px,5vw,32px);font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+.lead{color:var(--navy2);font-size:18px;margin-top:6px}
+p{margin:0 0 1.05em}
+.verse{margin:22px 0;padding:18px 22px;border-left:3px solid var(--sky);background:#fff;border-radius:0 12px 12px 0;box-shadow:0 6px 20px rgba(11,42,85,.05)}
+.verse p{margin:0;font-size:17px;color:var(--navy)}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-family:var(--sans);font-size:13px;color:var(--muted)}
+
+/* wheel */
+.wheelbox{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center;margin:26px 0 8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.wheelbox svg{width:100%;height:auto;display:block}
+.wheelbox svg a path{transition:opacity .2s, transform .2s;transform-origin:150px 150px}
+.wheelbox svg a:hover path{opacity:.82}
+.legend{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:14.5px}
+.legend li{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #F0F3F8}
+.legend li i{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
+.legend li span{color:var(--muted);margin-left:auto;font-size:13px}
+.legend li.cur b::after{content:"지금";margin-left:8px;font-size:11px;font-weight:700;color:#fff;background:var(--azure);padding:1px 7px;border-radius:9px;vertical-align:2px}
+@media (max-width:700px){.wheelbox{grid-template-columns:1fr}.wheelbox svg{max-width:300px;margin:0 auto}}
+
+/* timeline (history) */
+.tl{position:relative;margin:24px 0 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--sky),#C9D8EC)}
+.tl .it{position:relative;margin-bottom:22px}
+.tl .it::before{content:"";position:absolute;left:-25px;top:10px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--sky)}
+.tl .when{font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--azure)}
+.tl h3{margin:2px 0 4px;font-size:18px;color:var(--navy);letter-spacing:-.02em}
+.tl p{margin:0;font-size:16px}
+
+.note{margin:24px 0;padding:20px 22px;border-radius:14px;background:linear-gradient(135deg,#EEF5FD,#F7F3FB);border:1px solid #DCE7F5;font-size:16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
+.note p:last-child{margin-bottom:0}
+
+/* season cards */
+.season{scroll-margin-top:20px;margin:30px 0 0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(11,42,85,.05);transition:box-shadow .4s,border-color .4s}
+.season .band{position:relative;display:flex;align-items:center;gap:18px;padding:22px 24px;color:#fff;min-height:132px}
+.season .band svg{flex:0 0 auto;width:104px;height:104px}
+.season .band .t small{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.22em;font-weight:700;opacity:.85}
+.season .band h3{margin:2px 0 2px;font-size:clamp(24px,5vw,30px);font-weight:800;letter-spacing:-.03em;color:#fff}
+.season .band .per{font-family:var(--sans);font-size:14px;opacity:.92}
+.season .badge{position:absolute;top:14px;right:16px;font-family:var(--sans);font-size:12px;font-weight:800;background:#fff;color:var(--navy);padding:4px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none}
+.season.is-now .badge{display:inline-block}
+.season.is-now{border-color:var(--sky);box-shadow:0 0 0 3px rgba(81,156,236,.22),0 16px 40px rgba(11,42,85,.10)}
+.season.flash{animation:flash 2.4s ease}
+@keyframes flash{0%,100%{box-shadow:0 10px 30px rgba(11,42,85,.05)}25%,60%{box-shadow:0 0 0 6px rgba(81,156,236,.35),0 18px 44px rgba(11,42,85,.14)}}
+.season .body{padding:22px 26px 8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;font-family:var(--sans);font-size:13px}
+.meta span{padding:4px 11px;border-radius:999px;background:#F1F5FA;color:var(--navy2)}
+.meta span i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.season h4{font-family:var(--sans);margin:20px 0 6px;font-size:15.5px;color:var(--navy);letter-spacing:-.01em}
+.season ul.do{margin:0 0 14px;padding-left:1.1em;font-size:16px}
+.season ul.do li{margin-bottom:4px}
+.days{margin:6px 0 18px;border-top:1px solid var(--line)}
+.days div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.days div b{font-family:var(--sans);font-size:14.5px}
+@media (max-width:560px){.season .band{flex-direction:column;align-items:flex-start;gap:8px}.season .band svg{width:76px;height:76px}.days div{grid-template-columns:1fr;gap:0}.season .body{padding:20px 20px 6px}}
+
+/* calendar table */
+.cal{width:100%;border-collapse:collapse;margin:18px 0 6px;font-family:var(--sans);font-size:15px}
+.cal th,.cal td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.cal thead th{font-size:12.5px;letter-spacing:.08em;color:var(--muted);border-bottom:1.5px solid #C9D6E8}
+.cal td.d{white-space:nowrap;color:var(--navy2)}
+.cal td.w{color:var(--muted);font-size:13.5px}
+.cal tr.past td{color:#A5AEBD}
+.cal tr.cur td{background:#EAF3FC;color:var(--navy);font-weight:600}
+.cal i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.cal a{text-decoration:none}
+.cal a:hover{color:var(--azure)}
+
+footer{margin:70px 0 0;padding:34px 22px 60px;text-align:center;font-family:var(--sans);font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+footer b{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eb">THE CHRISTIAN YEAR</div>
+  <h1>교회력</h1>
+  <p class="sub">시간 속에 새긴 복음 이야기</p>
+  <p class="desc">한 해를 예수 그리스도의 생애를 따라 걸어가는 달력이에요.<br>기다림에서 시작해 탄생과 고난, 부활과 성령의 오심을 지나<br>다시 우리의 일상으로 이어집니다.</p>
+  <div class="colors" aria-hidden="true"><i style="background:var(--c-advent)"></i><i style="background:#E9DDBF"></i><i style="background:var(--c-lent)"></i><i style="background:var(--c-holyweek)"></i><i style="background:var(--c-easter)"></i><i style="background:var(--c-pentecost)"></i><i style="background:var(--c-after)"></i></div>
+  <div class="by">기독교한국침례회 은혜교회 · 담임목사 박동준</div>
+</header>
+
+<div class="wrap">
+  <a class="now" id="nowBox" href="#seasons">
+    <span class="dot" id="nowDot" style="background:var(--sky)">NOW</span>
+    <span><small>지금 교회력은</small><b id="nowName">교회력 보기</b><span class="s" id="nowSub">오늘이 어떤 절기인지 알려 드려요</span></span>
+    <span class="go">바로 가기 ›</span>
+  </a>
+
+  <nav class="toc" aria-label="목차" id="toc">
+    <h2>목차</h2>
+    <ol>
+      <li><a href="#what"><em>01</em>교회력이란 무엇일까요</a></li>
+      <li><a href="#history"><em>02</em>교회력은 어떻게 생겨났을까요</a></li>
+      <li><a href="#baptist"><em>03</em>침례교회와 교회력</a></li>
+      <li><a href="#calendar"><em>04</em>올해의 교회력 달력</a></li>
+      <li><a href="#advent"><span class="sw" style="background:var(--c-advent)"></span>대림절</a></li>
+      <li><a href="#christmas"><span class="sw" style="background:var(--c-christmas)"></span>성탄절</a></li>
+      <li><a href="#epiphany"><span class="sw" style="background:var(--c-epiphany)"></span>주현절</a></li>
+      <li><a href="#lent"><span class="sw" style="background:var(--c-lent)"></span>사순절</a></li>
+      <li><a href="#holyweek"><span class="sw" style="background:var(--c-holyweek)"></span>고난주간</a></li>
+      <li><a href="#easter"><span class="sw" style="background:var(--c-easter)"></span>부활절</a></li>
+      <li><a href="#pentecost"><span class="sw" style="background:var(--c-pentecost)"></span>성령강림절</a></li>
+      <li><a href="#after-pentecost"><span class="sw" style="background:var(--c-after)"></span>성령강림 후 절기</a></li>
+    </ol>
+  </nav>
+
+  <!-- 01 -->
+  <section class="part" id="what">
+    <div class="ph"><span class="n">01</span><h2>교회력이란 무엇일까요</h2></div>
+    <p class="lead">세상의 달력은 1월 1일에 시작하지만, 교회의 달력은 <b>기다림</b>에서 시작합니다.</p>
+    <p>우리는 보통 날짜를 숫자로 셉니다. 월급날, 생일, 휴가처럼요. 그런데 교회는 오래전부터 한 해를 조금 다르게 세어 왔어요. <span class="hl">예수 그리스도께서 오시고, 사시고, 죽으시고, 다시 사시고, 성령을 보내신 이야기</span>를 따라 한 해를 걸어가는 것이지요. 이것을 <b>교회력</b>(敎會曆, Christian Year)이라고 부릅니다.</p>
+    <p>교회력은 크게 두 개의 큰 축으로 움직입니다. 하나는 <b>성탄을 중심으로 한 흐름</b>(대림절 → 성탄절 → 주현절)이고, 다른 하나는 <b>부활을 중심으로 한 흐름</b>(사순절 → 고난주간 → 부활절 → 성령강림절)입니다. 그리고 그 뒤에 이어지는 긴 시간, 곧 성령과 함께 교회가 세상 속에서 살아가는 <b>성령강림 후 절기</b>가 한 해의 절반쯤을 차지해요.</p>
+
+    <div class="wheelbox">
+      <svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="교회력 한 해의 흐름을 보여 주는 원형 그림"></svg>
+      <ul class="legend" id="legend"></ul>
+    </div>
+
+    <p>그래서 교회력은 단순한 달력이 아니라 <span class="hl">해마다 복음을 다시 한번 살아 보는 길</span>입니다. 성탄절이 오면 "우리를 위해 오신 주님"을, 부활절이 오면 "사망을 이기신 주님"을 마음에 새기게 되지요. 1년을 지나고 나면 복음 전체를 한 바퀴 걸어온 셈이 됩니다.</p>
+    <div class="verse"><p>기한에 미쳐 너희가 성회로 공포할 여호와의 절기들은 이러하니라</p><cite>레위기 23장 4절</cite></div>
+    <p>하나님은 이스라엘에게도 절기를 주셨어요. 해마다 유월절을 지키며 출애굽의 구원을 기억하게 하셨지요. 사람은 잊어버리는 존재이기 때문입니다. 교회력도 같은 마음에서 나왔습니다. <b>잊지 않기 위해, 그리고 다시 감사하기 위해서</b>요.</p>
+  </section>
+
+  <!-- 02 -->
+  <section class="part" id="history">
+    <div class="ph"><span class="n">02</span><h2>교회력은 어떻게 생겨났을까요</h2></div>
+    <p class="lead">교회력은 누가 한 번에 만든 것이 아니라, 2천 년 동안 조금씩 자라 온 달력입니다.</p>
+    <div class="tl">
+      <div class="it"><div class="when">구약 시대</div><h3>이스라엘의 절기</h3><p>유월절(구원의 기억), 칠칠절(추수와 율법), 초막절(광야의 기억) 같은 절기가 있었어요. 초대교회 성도들은 이 절기 속에서 예수님을 발견했습니다. 예수님은 유월절에 십자가에 달리셨고, 성령은 칠칠절, 곧 <b>오순절</b>에 임하셨지요.</p></div>
+      <div class="it"><div class="when">1세기</div><h3>'주의 날', 매주가 작은 부활절</h3><p>교회력의 가장 오래된 뿌리는 <b>주일</b>입니다. 제자들은 예수님이 부활하신 안식 후 첫날에 모여 떡을 떼었어요(행 20:7, 고전 16:2). 요한은 이날을 '주의 날'이라고 불렀습니다(계 1:10). 그러니까 <span class="hl">모든 주일은 작은 부활절</span>인 셈이에요.</p></div>
+      <div class="it"><div class="when">2세기</div><h3>부활절을 언제 지킬까?</h3><p>해마다 한 번 부활을 크게 기념하는 전통이 자리 잡았어요. 그런데 날짜를 두고 의견이 갈렸습니다. 소아시아 교회는 유대력 니산월 14일에, 로마 교회는 그 뒤에 오는 주일에 지켰거든요. 이 논쟁은 꽤 오래 이어졌습니다.</p></div>
+      <div class="it"><div class="when">325년</div><h3>니케아 공의회</h3><p>교회들이 부활절을 한날에 함께 지키기로 뜻을 모았어요. 이후 <b>춘분 뒤 첫 보름달이 지나고 맞는 첫 주일</b>을 부활절로 지키는 방식이 자리 잡았습니다. 그래서 부활절은 해마다 3월 22일에서 4월 25일 사이를 오가요. 같은 무렵, 부활절을 준비하는 40일의 기간(사순절)에 대한 기록도 나타납니다.</p></div>
+      <div class="it"><div class="when">4세기</div><h3>성탄절과 주현절</h3><p>로마에서는 12월 25일에 성탄을 기념했다는 기록이 336년 무렵부터 남아 있어요. 동방 교회는 1월 6일에 주님의 나타나심(주현)을 기념했고요. 왜 12월 25일이었는지는 두 가지 설명이 있습니다. 로마의 태양신 축제를 복음으로 바꾸어 냈다는 설명과, 예수님의 잉태일을 3월 25일로 보고 아홉 달을 더해 계산했다는 설명이에요. 어느 쪽이든 핵심은 <span class="hl">"참 빛이 세상에 오셨다"</span>는 고백입니다.</p></div>
+      <div class="it"><div class="when">4세기 말</div><h3>예루살렘의 고난주간</h3><p>예루살렘을 찾은 순례자 에게리아는 성도들이 종려주일부터 부활절까지 예수님의 마지막 한 주를 날마다 따라 걸으며 예배한 모습을 기록으로 남겼어요. 오늘날 고난주간 예배의 뿌리가 여기에 있습니다.</p></div>
+      <div class="it"><div class="when">5~6세기</div><h3>대림절의 형성</h3><p>성탄을 준비하는 기간이 갈리아(지금의 프랑스)와 로마에서 생겨났어요. 처음엔 기간이 지역마다 달랐지만, 점차 <b>성탄 전 네 번의 주일</b>로 자리 잡았습니다. 이때부터 교회의 한 해는 대림절로 시작하게 되었어요.</p></div>
+      <div class="it"><div class="when">중세</div><h3>너무 많아진 축일</h3><p>시간이 흐르며 성인(聖人)들을 기념하는 날이 끝없이 늘어났어요. 달력은 화려해졌지만, 그리스도보다 성인과 예식이 더 크게 보이는 문제가 생겼습니다.</p></div>
+      <div class="it"><div class="when">16~17세기</div><h3>종교개혁, 다시 그리스도께로</h3><p>종교개혁자들은 성경에 근거가 없는 축일들을 정리했어요. 루터교회와 성공회는 그리스도 중심의 큰 절기를 남겼고, 개혁교회는 더 단순하게 주일 중심으로 돌아갔습니다. 영국의 청교도들은 한때 성탄절 축제마저 금지했을 정도예요. 재침례파와 침례교 전통도 <b>오직 성경</b>과 <b>주일 예배</b>를 무엇보다 중요하게 여겼습니다.</p></div>
+      <div class="it"><div class="when">20세기 이후</div><h3>예배 갱신과 공동 성서정과</h3><p>여러 교단이 초대교회 예배를 다시 연구하면서, 교회력이 <span class="hl">복음의 흐름을 따라 성경 전체를 읽게 돕는 도구</span>로 새롭게 주목받았어요. 1990년대에 나온 개정공동성서정과(RCL)는 지금도 세계 여러 개신교회가 함께 사용합니다. 한국 교회에서도 대림절 촛불, 사순절 묵상, 고난주간 특별새벽기도 같은 모습으로 자연스럽게 자리 잡았지요.</p></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="part" id="baptist">
+    <div class="ph"><span class="n">03</span><h2>침례교회와 교회력</h2></div>
+    <p class="lead">교회력은 지켜야 하는 법이 아니라, 그리스도를 기억하게 돕는 길잡이입니다.</p>
+    <p>침례교회는 전통적으로 <b>성경만이 신앙과 생활의 유일한 기준</b>이라고 고백해 왔어요. 그래서 어떤 날을 지키지 않는다고 해서 신앙이 부족하다고 여기지 않습니다. 바울도 이렇게 말했지요. "어떤 사람은 이 날을 저 날보다 낫게 여기고 어떤 사람은 모든 날을 같게 여기나니 각각 자기 마음으로 확정할지니라"(롬 14:5).</p>
+    <p>그렇다면 왜 교회력을 소개할까요? <span class="hl">교회력이 결국 예수님 이야기이기 때문</span>입니다. 대림절에는 다시 오실 주님을 기다리고, 사순절에는 십자가 앞에서 자신을 돌아보고, 부활절에는 소망을 새롭게 하고, 성령강림절에는 보내심 받은 교회로 일어서게 돼요. 바쁜 일상 속에서 <b>복음의 리듬을 놓치지 않게</b> 해 주는 것이지요.</p>
+    <div class="note">
+      <h3>은혜교회는 이렇게 생각해요</h3>
+      <p>달력이 우리를 붙드는 것이 아니라, 달력을 통해 <b>그리스도를 붙드는 것</b>이 목적입니다. 그래서 은혜교회는 주일 예배를 중심에 두고, 교회력은 말씀과 기도의 흐름을 함께 맞추는 좋은 도구로 기쁘게 활용합니다.</p>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="part" id="calendar">
+    <div class="ph"><span class="n">04</span><h2>올해의 교회력 달력</h2></div>
+    <p class="lead">부활절은 해마다 날짜가 바뀌어서, 많은 절기가 함께 움직여요.</p>
+    <p>아래 날짜는 이 페이지를 여는 날을 기준으로 <b>자동으로 계산</b>됩니다. 이미 지난 날은 흐리게, 지금 지나고 있는 절기는 하늘색으로 표시돼요.</p>
+    <table class="cal" id="cal">
+      <thead><tr><th>절기 · 기념일</th><th>날짜</th><th>요일</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- seasons -->
+  <section class="part" id="seasons">
+    <div class="ph"><span class="n">05</span><h2>절기 하나하나 살펴보기</h2></div>
+    <p class="lead">각 절기의 뜻과 색, 말씀, 그리고 그 시기를 보내는 작은 방법들을 모았어요.</p>
+
+    <!-- 대림절 -->
+    <article class="season" id="advent">
+      <div class="band" style="background:linear-gradient(120deg,#4E3580,#7A5BB0 70%,#9A7FC6)">
+        <svg viewBox="0 0 104 104" aria-hidden="true"><ellipse cx="52" cy="80" rx="40" ry="11" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="5"/><g fill="#fff"><rect x="20" y="46" width="10" height="34" rx="2" opacity=".95"/><rect x="36" y="40" width="10" height="40" rx="2" opacity=".95"/><rect x="58" y="40" width="10" height="40" rx="2" opacity=".95"/><rect x="74" y="46" width="10" height="34" rx="2" opacity=".95"/></g><g fill="#FFD77A"><path d="M25 44c-4-5 0-10 0-12 3 4 5 8 0 12z"/><path d="M41 38c-4-5 0-10 0-12 3 4 5 8 0 12z"/><path d="M63 38c-4-5 0-10 0-12 3 4 5 8 0 12z"/><path d="M79 44c-4-5 0-10 0-12 3 4 5 8 0 12z"/></g></svg>
+        <div class="t"><small>ADVENT · 대림절(待臨節)</small><h3>대림절</h3><div class="per">성탄 전 네 번의 주일 · 교회력의 새해</div></div>
+        <span class="badge">지금 이 절기</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span><i style="background:var(--c-advent)"></i>보라색 (기다림·회개)</span><span>약 4주</span><span>11월 27일 ~ 12월 3일 사이 주일에 시작</span></div>
+        <p>'대림(待臨)'은 <b>오심을 기다린다</b>는 뜻이에요. 영어 Advent도 라틴어 <i>adventus</i>, 곧 '오심'에서 왔습니다. 대림절의 기다림은 두 방향을 바라봐요. 2천 년 전 베들레헴에 <b>오신 주님</b>을 기억하고, 동시에 <span class="hl">다시 오실 주님</span>을 기다리는 것이지요.</p>
+        <p>그래서 대림절은 들뜬 연말 분위기와 조금 달라요. 등불을 켜고 신랑을 기다리는 신부처럼, 조용히 마음을 정돈하는 시간입니다.</p>
+        <div class="verse"><p>흑암에 행하던 백성이 큰 빛을 보고 사망의 그늘진 땅에 거주하던 자에게 빛이 비치도다</p><cite>이사야 9장 2절</cite></div>
+        <h4>대림절 촛불 이야기</h4>
+        <p>대림절에는 화환 위에 네 개의 초를 두고, 주일마다 하나씩 더 밝혀요. 한 주 한 주 빛이 커지는 모습이 마치 어둠 속에 다가오는 새벽 같지요. 흔히 네 초를 <b>소망 · 평화 · 기쁨 · 사랑</b>으로 부르고, 성탄절에는 가운데 흰 초(그리스도의 초)를 밝힙니다.</p>
+        <h4>이렇게 보내 보세요</h4>
+        <ul class="do"><li>집에 작은 초 네 개를 두고, 주일 저녁마다 가족과 하나씩 켜며 기도해 보세요.</li><li>이사야서의 메시아 예언(사 7, 9, 11, 40장)을 천천히 읽어 보세요.</li><li>연말 모임 가운데 외롭게 보내는 이웃을 한 사람 떠올리고 안부를 전해 보세요.</li></ul>
+      </div>
+    </article>
+
+    <!-- 성탄절 -->
+    <article class="season" id="christmas">
+      <div class="band" style="background:linear-gradient(120deg,#A77D22,#CFA544 60%,#E5C97E)">
+        <svg viewBox="0 0 104 104" aria-hidden="true"><path d="M52 8l5 15 15 1-12 9 4 15-12-9-12 9 4-15-12-9 15-1z" fill="#fff"/><path d="M52 50v8" stroke="rgba(255,255,255,.7)" stroke-width="2"/><path d="M22 92l14-26h32l14 26z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M30 76h44" stroke="#fff" stroke-width="4"/><ellipse cx="52" cy="70" rx="10" ry="6" fill="#fff"/></svg>
+        <div class="t"><small>CHRISTMAS · 성탄절(聖誕節)</small><h3>성탄절</h3><div class="per">12월 25일 ~ 1월 5일 · 성탄의 열이틀</div></div>
+        <span class="badge">지금 이 절기</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span><i style="background:#fff;border:1px solid #C9A13B"></i>흰색·금색 (영광·기쁨)</span><span>12일</span><span>고정 날짜</span></div>
+        <p>성탄절은 하나님이 <b>사람이 되어 우리 곁에 오신 날</b>을 기뻐하는 절기입니다. 교회력에서 성탄절은 하루로 끝나지 않아요. 12월 25일부터 주현절 전날인 1월 5일까지 <b>열이틀</b>이 성탄의 기간이에요. 캐럴 「크리스마스의 열두 날」도 여기서 나왔습니다.</p>
+        <p>하나님이 높은 곳에서 명령만 하신 것이 아니라, 가장 낮은 구유로 내려오셨다는 것. <span class="hl">그래서 아무리 낮은 자리에 있는 사람도 주님을 만날 수 있다</span>는 것이 성탄의 기쁜 소식입니다.</p>
+        <div class="verse"><p>말씀이 육신이 되어 우리 가운데 거하시매 우리가 그의 영광을 보니 아버지의 독생자의 영광이요 은혜와 진리가 충만하더라</p><cite>요한복음 1장 14절</cite></div>
+        <div class="days"><div><b>12월 24일</b><span>성탄 전야 — 촛불을 들고 오실 주님을 맞이하는 밤</span></div><div><b>12월 25일</b><span>성탄절 — 임마누엘, 하나님이 우리와 함께하심</span></div><div><b>성탄 후 주일</b><span>송구영신과 새해를 주님 안에서 맞는 때</span></div></div>
+        <h4>이렇게 보내 보세요</h4>
+        <ul class="do"><li>누가복음 2장을 가족과 소리 내어 함께 읽어 보세요.</li><li>선물을 주고받을 때 "하나님이 먼저 주신 가장 큰 선물"을 함께 이야기해 보세요.</li><li>성탄 헌금이나 작은 나눔으로 낮은 곳에 오신 주님의 마음을 따라가 보세요.</li></ul>
+      </div>
+    </article>
+
+    <!-- 주현절 -->
+    <article class="season" id="epiphany">
+      <div class="band" style="background:linear-gradient(120deg,#1F3F78,#3A63A8 55%,#C9A447)">
+        <svg viewBox="0 0 104 104" aria-hidden="true"><g stroke="#FFE4A0" stroke-width="2.5" stroke-linecap="round"><path d="M52 6v18M52 52v-8M30 28h12M62 28h12M36 12l8 8M68 12l-8 8"/></g><circle cx="52" cy="28" r="7" fill="#fff"/><path d="M8 92c14-18 26-20 40-12s28 4 48-10" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/><g fill="#fff"><circle cx="26" cy="80" r="4"/><circle cx="40" cy="76" r="4"/><circle cx="54" cy="80" r="4"/></g></svg>
+        <div class="t"><small>EPIPHANY · 주현절(主顯節)</small><h3>주현절</h3><div class="per">1월 6일 ~ 재의 수요일 전날</div></div>
+        <span class="badge">지금 이 절기</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span><i style="background:#fff;border:1px solid #C9A13B"></i>주현일 흰색</span><span><i style="background:var(--c-after)"></i>이후 녹색 (성장)</span><span>4~9주 (부활절에 따라)</span></div>
+        <p>'주현(主顯)'은 <b>주님이 드러나셨다</b>는 뜻이에요. 1월 6일은 동방의 박사들이 별을 따라 와서 아기 예수께 경배한 일을 기념합니다. 유대인이 아닌 이방인들이 처음으로 주님을 만난 사건이지요. <span class="hl">예수님은 한 민족만이 아니라 온 세상의 빛</span>이시라는 뜻이 담겨 있어요.</p>
+        <div class="verse"><p>그들이 별을 보고 매우 크게 기뻐하고 기뻐하더라</p><cite>마태복음 2장 10절</cite></div>
+        <p>주현절 이후 몇 주 동안은 예수님이 누구신지 하나씩 드러나는 이야기들을 따라가요. 요단강에서 <b>침례를 받으신 일</b>, 가나 혼인 잔치의 첫 표적, 그리고 산 위에서 변화되신 일까지요.</p>
+        <div class="days"><div><b>1월 6일</b><span>주현일 — 동방 박사의 경배</span></div><div><b>주님의 침례 주일</b><span>주현일 다음 첫 주일 — 하늘이 열리고 "내 사랑하는 아들"이라 하신 음성</span></div><div><b>산상변모 주일</b><span>재의 수요일 직전 주일 — 영광 중에 변화되신 주님, 이제 십자가를 향해 내려가심</span></div></div>
+        <h4>이렇게 보내 보세요</h4>
+        <ul class="do"><li>새해 첫 달, 나를 주님께로 이끌어 준 '별' 같은 사람이 누구였는지 떠올리고 감사해 보세요.</li><li>아직 주님을 모르는 한 사람을 위해 매일 이름을 불러 기도해 보세요.</li></ul>
+      </div>
+    </article>
+
+    <!-- 사순절 -->
+    <article class="season" id="lent">
+      <div class="band" style="background:linear-gradient(120deg,#3B2760,#5A3D85 60%,#7E62A8)">
+        <svg viewBox="0 0 104 104" aria-hidden="true"><path d="M4 90c18-20 30-28 48-28s30 8 48 28z" fill="rgba(255,255,255,.22)"/><path d="M52 18v44M40 30h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 96c10-6 20-8 34-8" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="3 5" fill="none"/></svg>
+        <div class="t"><small>LENT · 사순절(四旬節)</small><h3>사순절</h3><div class="per">재의 수요일부터 부활절 전까지 40일</div></div>
+        <span class="badge">지금 이 절기</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span><i style="background:var(--c-lent)"></i>보라색 (회개·절제)</span><span>40일 (주일 제외)</span><span>2월 초 ~ 3월 초에 시작</span></div>
+        <p>'사순(四旬)'은 <b>40일</b>이라는 뜻이에요. 노아의 홍수 40일, 모세의 시내산 40일, 엘리야의 호렙산 40일, 그리고 예수님의 광야 40일 금식처럼, 성경에서 40은 <span class="hl">하나님 앞에서 다듬어지는 시간</span>이었습니다.</p>
+        <p>사순절은 부활절을 준비하는 기간이에요. 주일은 '작은 부활절'이기 때문에 40일을 셀 때 빼고 셉니다. 그래서 부활절 46일 전 수요일에 시작해요.</p>
+        <div class="verse"><p>너희는 옷을 찢지 말고 마음을 찢고 너희의 하나님 여호와께로 돌아올지어다</p><cite>요엘 2장 13절</cite></div>
+        <div class="days"><div><b>재의 수요일</b><span>사순절 첫날 — "너는 흙이니 흙으로 돌아갈 것이니라"(창 3:19), 우리의 연약함을 인정하는 날</span></div><div><b>사순절 주일들</b><span>다섯 번의 주일 — 광야의 시험, 회개, 그리고 십자가를 향한 길</span></div></div>
+        <p>사순절의 절제는 무언가를 참는 훈련 자체가 목적이 아니에요. <b>비워 낸 자리에 주님을 채우기 위해서</b>입니다. 줄인 시간과 돈은 기도와 말씀, 이웃 사랑으로 옮겨 가면 좋겠지요.</p>
+        <h4>이렇게 보내 보세요</h4>
+        <ul class="do"><li>스마트폰, 커피, 야식 등 하나를 정해 40일 동안 줄이고, 그 시간에 기도해 보세요.</li><li>복음서 한 권을 40일에 나누어 읽어 보세요. 마가복음은 하루 반 장씩이면 넉넉해요.</li><li>아낀 비용을 모아 부활절에 도움이 필요한 이웃과 나눠 보세요.</li></ul>
+      </div>
+    </article>
+
+    <!-- 고난주간 -->
+    <article class="season" id="holyweek">
+      <div class="band" style="background:linear-gradient(120deg,#5E1424,#8E2436 60%,#B04A58)">
+        <svg viewBox="0 0 104 104" aria-hidden="true"><path d="M52 10v84M32 32h40" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M14 88c8-24 22-36 36-40" stroke="#E8D6A6" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#E8D6A6"><path d="M20 76c-8-2-12 2-14 6 6 0 10-2 14-6z"/><path d="M26 66c-8-3-12 0-15 4 6 1 10-1 15-4z"/><path d="M33 57c-7-4-12-1-15 3 6 1 11 0 15-3z"/><path d="M24 74c2-8 7-10 11-10-1 5-5 9-11 10z"/><path d="M31 63c3-7 8-9 12-8-2 5-6 8-12 8z"/></g></svg>
+        <div class="t"><small>HOLY WEEK · 고난주간(苦難週間)</small><h3>고난주간</h3><div class="per">종려주일부터 부활절 전날까지</div></div>
+        <span class="badge">지금 이 절기</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span><i style="background:var(--c-holyweek)"></i>진홍색 (보혈·희생)</span><span>8일</span><span>사순절의 마지막 주간</span></div>
+        <p>고난주간은 예수님이 예루살렘에 들어가셔서 십자가에 달리시기까지 <b>마지막 한 주</b>를 따라 걷는 시간이에요. 사복음서는 예수님의 생애 가운데 이 한 주에 놀라울 만큼 많은 분량을 쏟고 있습니다. 그만큼 <span class="hl">복음의 한가운데</span>라는 뜻이지요.</p>
+        <div class="verse"><p>그가 찔림은 우리의 허물 때문이요 그가 상함은 우리의 죄악 때문이라 그가 징계를 받으므로 우리는 평화를 누리고 그가 채찍에 맞으므로 우리는 나음을 받았도다</p><cite>이사야 53장 5절</cite></div>
+        <div class="days"><div><b>종려주일</b><span>나귀를 타고 예루살렘에 들어가신 날 — "호산나!" 외치던 무리는 며칠 뒤 "십자가에 못 박으라"고 외쳤어요.</span></div><div><b>성목요일</b><span>제자들의 발을 씻기시고 마지막 만찬을 나누신 밤, 그리고 겟세마네의 기도</span></div><div><b>성금요일</b><span>십자가에 달려 "다 이루었다" 하신 날 — 침묵과 묵상으로 지키는 날</span></div><div><b>성토요일</b><span>주님이 무덤에 계신 날 — 가장 깊은 어둠 속에서 아침을 기다려요</span></div></div>
+        <h4>이렇게 보내 보세요</h4>
+        <ul class="do"><li>날마다 그날에 해당하는 복음서 본문을 읽어 보세요(마 21~27장).</li><li>성금요일에는 한 끼를 금식하며 십자가 앞에 조용히 머물러 보세요.</li><li>고난주간 특별새벽기도에 함께해 보세요.</li></ul>
+      </div>
+    </article>
+
+    <!-- 부활절 -->
+    <article class="season" id="easter">
+      <div class="band" style="background:linear-gradient(120deg,#C98A2A,#E0B04A 50%,#F2D27E)">
+        <svg viewBox="0 0 104 104" aria-hidden="true"><g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9"><path d="M52 12v12M30 20l7 9M74 20l-7 9M16 38l11 4M88 38l-11 4"/></g><path d="M18 92V60a34 34 0 0 1 68 0v32z" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="4"/><path d="M38 92V70a14 14 0 0 1 28 0v22" fill="#FFF6DD"/><circle cx="84" cy="80" r="14" fill="#fff" opacity=".95"/></svg>
+        <div class="t"><small>EASTER · 부활절(復活節)</small><h3>부활절</h3><div class="per">부활주일부터 50일 · 3월 22일 ~ 4월 25일 사이</div></div>
+        <span class="badge">지금 이 절기</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span><i style="background:#fff;border:1px solid #C9A13B"></i>흰색·금색 (승리·생명)</span><span>50일</span><span>교회력의 가장 큰 절기</span></div>
+        <p>부활절은 <b>교회력의 심장</b>이에요. 초대교회는 성탄절보다 훨씬 먼저 부활절을 지켰습니다. 바울은 "그리스도께서 다시 살아나지 아니하셨으면 우리가 전파하는 것도 헛것이요 또 너희 믿음도 헛것"(고전 15:14)이라고까지 말했지요.</p>
+        <p>그래서 부활절은 하루가 아니라 <span class="hl">50일 동안 이어지는 잔치</span>입니다. 사순절 40일보다 길어요. 슬픔보다 기쁨이 더 길다는 것, 그것이 복음이니까요.</p>
+        <div class="verse"><p>그가 여기 계시지 않고 그가 말씀하시던 대로 살아나셨느니라</p><cite>마태복음 28장 6절</cite></div>
+        <div class="days"><div><b>부활주일</b><span>무덤이 비었습니다! — 새벽 예배로 지키는 교회가 많아요</span></div><div><b>승천일</b><span>부활 후 40일째 목요일 — 하늘에 오르셔서 지금도 우리를 위해 간구하시는 주님</span></div></div>
+        <h4>이렇게 보내 보세요</h4>
+        <ul class="do"><li>부활절 아침, "주님이 부활하셨습니다!" 하고 서로 인사해 보세요.</li><li>50일 동안 부활하신 주님을 만난 사람들의 이야기(요 20~21장, 눅 24장)를 묵상해 보세요.</li><li>사순절에 줄였던 것 대신, 이번엔 감사를 날마다 한 가지씩 적어 보세요.</li></ul>
+      </div>
+    </article>
+
+    <!-- 성령강림절 -->
+    <article class="season" id="pentecost">
+      <div class="band" style="background:linear-gradient(120deg,#8F1F1B,#C2362F 55%,#E2734B)">
+        <svg viewBox="0 0 104 104" aria-hidden="true"><path d="M52 92c-20 0-30-14-30-28 0-16 14-24 16-40 8 8 10 16 9 24 6-6 8-14 7-24 14 10 28 26 28 40 0 16-12 28-30 28z" fill="#FFE1B0"/><path d="M52 92c-10 0-15-8-15-15 0-9 7-13 9-22 4 5 6 10 5 15 3-3 5-8 5-13 7 6 11 13 11 20 0 9-6 15-15 15z" fill="#fff"/></svg>
+        <div class="t"><small>PENTECOST · 성령강림절(聖靈降臨節)</small><h3>성령강림절</h3><div class="per">부활절 후 50일째 주일</div></div>
+        <span class="badge">지금 이 절기</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span><i style="background:var(--c-pentecost)"></i>빨간색 (성령의 불)</span><span>부활 후 50일째</span><span>교회의 생일</span></div>
+        <p>'오순절(五旬節)'은 유월절 뒤 <b>50일째</b> 되는 이스라엘의 추수 절기였어요. 바로 그날, 기도하던 120명의 제자들에게 약속하신 <b>성령</b>이 불의 혀처럼 임하셨습니다. 겁에 질려 문을 잠갔던 제자들이 거리로 나가 복음을 전했고, 그날 3천 명이 침례를 받았지요.</p>
+        <p>그래서 성령강림절을 <span class="hl">교회의 생일</span>이라고 부릅니다. 바벨탑에서 흩어졌던 언어가, 성령 안에서 하나의 복음으로 다시 모인 날이기도 해요.</p>
+        <div class="verse"><p>그들이 다 성령의 충만함을 받고 성령이 말하게 하심을 따라 다른 언어들로 말하기를 시작하니라</p><cite>사도행전 2장 4절</cite></div>
+        <h4>이렇게 보내 보세요</h4>
+        <ul class="do"><li>사도행전 1~2장을 읽으며, 성령께서 나를 어디로 보내시는지 기도해 보세요.</li><li>빨간색 옷이나 소품으로 교회의 생일을 함께 기뻐해 보세요.</li><li>교회 안에서 내가 맡을 수 있는 섬김 한 가지를 찾아보세요.</li></ul>
+      </div>
+    </article>
+
+    <!-- 성령강림 후 절기 -->
+    <article class="season" id="after-pentecost">
+      <div class="band" style="background:linear-gradient(120deg,#3F6B55,#5F8A6E 55%,#8DB19A)">
+        <svg viewBox="0 0 104 104" aria-hidden="true"><path d="M52 94V40" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g fill="#F2E3B0"><ellipse cx="52" cy="22" rx="6" ry="11"/><ellipse cx="42" cy="38" rx="5" ry="10" transform="rotate(-30 42 38)"/><ellipse cx="62" cy="38" rx="5" ry="10" transform="rotate(30 62 38)"/><ellipse cx="42" cy="56" rx="5" ry="10" transform="rotate(-30 42 56)"/><ellipse cx="62" cy="56" rx="5" ry="10" transform="rotate(30 62 56)"/></g><path d="M52 80c-14 0-22-8-26-14 10 0 20 4 26 14zM52 80c14 0 22-8 26-14-10 0-20 4-26 14z" fill="rgba(255,255,255,.8)"/></svg>
+        <div class="t"><small>SEASON AFTER PENTECOST · 성령강림 후 절기</small><h3>성령강림 후 절기</h3><div class="per">성령강림절 다음 날부터 대림절 전까지</div></div>
+        <span class="badge">지금 이 절기</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span><i style="background:var(--c-after)"></i>녹색 (성장·열매)</span><span>약 6개월</span><span>교회력에서 가장 긴 시기</span></div>
+        <p>큰 절기들이 지나고 나면 반년 가까운 긴 시간이 이어져요. 특별한 사건을 기념하기보다, <b>성령과 함께 일상을 살아 내는 시간</b>입니다. 녹색은 자라나는 잎사귀처럼 <span class="hl">조용히, 그러나 꾸준히 자라 가는 믿음</span>을 뜻해요.</p>
+        <p>예수님의 가르침과 비유, 초대교회의 이야기를 따라가며 제자로서 뿌리를 내리는 시기이지요. 화려하지 않지만, 사실 신앙의 대부분은 이런 평범한 날들 속에서 자랍니다.</p>
+        <div class="verse"><p>오직 성령의 열매는 사랑과 희락과 화평과 오래 참음과 자비와 양선과 충성과 온유와 절제니 이같은 것을 금지할 법이 없느니라</p><cite>갈라디아서 5장 22~23절</cite></div>
+        <div class="days"><div><b>삼위일체 주일</b><span>성령강림절 다음 주일 — 성부·성자·성령 한 분 하나님을 찬양</span></div><div><b>맥추감사주일</b><span>7월 첫 주일(한국 교회) — 한 해의 절반을 지켜 주신 은혜에 감사</span></div><div><b>종교개혁주일</b><span>10월 마지막 주일 — 1517년 10월 31일, 다시 말씀으로 돌아간 개혁을 기억</span></div><div><b>추수감사주일</b><span>11월 셋째 주일(한국 교회) — 한 해의 열매를 하나님께 올려 드림</span></div><div><b>왕국주일</b><span>대림절 직전 주일 — 만왕의 왕 그리스도를 고백하며 한 해를 마무리</span></div></div>
+        <h4>이렇게 보내 보세요</h4>
+        <ul class="do"><li>매일 정해진 시간에 성경을 읽는 습관을 세워 보세요. 은혜교회 365일 통독과 함께하면 좋아요.</li><li>목장 모임과 말씀코이노니아에 꾸준히 참여하며 서로의 성장을 응원해 보세요.</li><li>성령의 열매 아홉 가지 중 올해 자라고 싶은 열매 하나를 정해 기도해 보세요.</li></ul>
+      </div>
+    </article>
+
+    <div class="note" style="margin-top:40px">
+      <h3>그리고 다시, 대림절</h3>
+      <p>성령강림 후 절기가 끝나면 교회력은 다시 대림절로 돌아와요. 한 바퀴를 돌았다고 똑같은 자리에 돌아오는 것이 아닙니다. <b>나선형 계단처럼, 같은 이야기를 따라 한 층 더 깊이 올라가는 것</b>이지요. 올해의 교회력도 우리를 주님께 조금 더 가까이 데려가기를 바랍니다.</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <b>기독교한국침례회 은혜교회</b> · 담임목사 박동준<br>
+  절기 날짜는 서양 교회(그레고리력) 기준으로 계산되며, 한국 교회의 감사 절기를 함께 표기했습니다.
+</footer>
+
+<script>
+/* ── 교회력 계산 (홈페이지와 같은 규칙) ── */
+(function(){
+  var D=864e5;
+  var ORD=['첫째','둘째','셋째','넷째','다섯째','여섯째','일곱째','여덟째','아홉째','열째'];
+  function ord(n){return n<=10?ORD[n-1]+' 주':'제'+n+'주';}
+  function U(y,m,d){return Date.UTC(y,m,d);}
+  function wd(t){return new Date(t).getUTCDay();}
+  function easter(Y){var a=Y%19,b=Math.floor(Y/100),c=Y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return U(Y,mo-1,da);}
+  function advent1(Y){var x=U(Y,11,24);return x-wd(x)*D-21*D;}
+  function nthSunday(Y,M,n){var x=U(Y,M,1);x+=((7-wd(x))%7)*D;return x+(n-1)*7*D;}
+  function lastSunday(Y,M){var x=U(Y,M+1,0);return x-wd(x)*D;}
+  function today(){var k=new Date(Date.now()+9*36e5);return U(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate());}
+
+  function season(t){
+    var y=new Date(t).getUTCFullYear(),E=easter(y),ash=E-46*D,palm=E-7*D,pent=E+49*D,a1=advent1(y),sun=wd(t)===0;
+    if(t>=a1&&t<=U(y,11,24)){var n=Math.floor((t-a1)/(7*D))+1;return {key:'advent',name:'대림절',label:'대림절 '+ord(n),sub:t===U(y,11,24)?'성탄 전야':'오실 주님을 기다리는 시간',color:'#6A4C9C'};}
+    if(t>=U(y,11,25)||t<=U(y,0,5)){return {key:'christmas',name:'성탄절',label:(t===U(y,11,25)?'성탄절':'성탄절기'),sub:'말씀이 육신이 되어 오신 기쁨',color:'#C49A3A'};}
+    if(t<ash){
+      if(t===U(y,0,6))return {key:'epiphany',name:'주현절',label:'주현일',sub:'온 세상의 빛으로 나타나신 주님',color:'#B8902F'};
+      var s1=U(y,0,7);s1+=((7-wd(s1))%7)*D;
+      if(t<s1)return {key:'epiphany',name:'주현절',label:'주현절',sub:'온 세상의 빛으로 나타나신 주님',color:'#B8902F'};
+      var n2=Math.floor((t-s1)/(7*D))+1,sp='';
+      if(t===s1)sp='주님의 침례 주일';else if(t===ash-3*D)sp='산상변모 주일';
+      return {key:'epiphany',name:'주현절',label:sp||'주현절 후 '+ord(n2),sub:sp?'주현절 후 '+ord(n2):'예수님이 누구신지 드러나는 시간',color:'#B8902F'};
+    }
+    if(t<palm){
+      if(t<ash+4*D)return {key:'lent',name:'사순절',label:t===ash?'재의 수요일':'사순절 첫 주간',sub:'십자가를 향해 걷는 40일',color:'#5A3D85'};
+      var n3=Math.floor((t-(ash+4*D))/(7*D))+1;return {key:'lent',name:'사순절',label:'사순절 '+ord(n3),sub:'십자가를 향해 걷는 40일',color:'#5A3D85'};
+    }
+    if(t<E){var hw={0:'종려주일',4:'성목요일',5:'성금요일',6:'성토요일'}[Math.round((t-palm)/D)===0?0:wd(t)];
+      return {key:'holyweek',name:'고난주간',label:hw||'고난주간',sub:hw?'고난주간':'주님의 마지막 한 주를 따라',color:'#8E2436'};}
+    if(t<pent){var n4=Math.floor((t-E)/(7*D))+1,sp2=t===E?'부활주일':(t===E+39*D?'승천일':'');
+      return {key:'easter',name:'부활절',label:sp2||'부활절기 '+ord(n4),sub:sp2?'부활절기 '+ord(n4):'사망을 이기신 주님의 50일 잔치',color:'#C9A13B'};}
+    if(t<pent+7*D)return {key:'pentecost',name:'성령강림절',label:t===pent?'성령강림주일':'성령강림절',sub:'성령이 임하신 교회의 생일',color:'#C2362F'};
+    var n5=Math.floor((t-pent)/(7*D)),sp3='';
+    if(sun){if(t===pent+7*D)sp3='삼위일체 주일';else if(t===nthSunday(y,6,1))sp3='맥추감사주일';else if(t===lastSunday(y,9))sp3='종교개혁주일';else if(t===nthSunday(y,10,3))sp3='추수감사주일';else if(t===a1-7*D)sp3='왕국주일';}
+    return {key:'after-pentecost',name:'성령강림 후 절기',label:sp3||'성령강림 후 '+ord(n5),sub:sp3?'성령강림 후 '+ord(n5):'성령과 함께 자라 가는 일상',color:'#5F8A6E'};
+  }
+  window.gcSeason=season;
+
+  var T=today(),cur=season(T);
+
+  /* 지금 배너 */
+  var box=document.getElementById('nowBox');
+  box.href='#'+cur.key;
+  document.getElementById('nowName').textContent=cur.label;
+  document.getElementById('nowSub').textContent=cur.sub;
+  var dot=document.getElementById('nowDot');dot.style.background=cur.color;
+  var sec=document.getElementById(cur.key);if(sec)sec.classList.add('is-now');
+
+  /* 원형 그림 */
+  var segs=[['advent','대림절',4,'#6A4C9C','약 4주'],['christmas','성탄절',2,'#D9BE73','12일'],['epiphany','주현절',6,'#B8902F','4~9주'],['lent','사순절',6,'#5A3D85','40일'],['holyweek','고난주간',1,'#8E2436','8일'],['easter','부활절',7,'#E0B04A','50일'],['pentecost','성령강림절',1,'#C2362F','1주'],['after-pentecost','성령강림 후',25,'#5F8A6E','약 6개월']];
+  var tot=0;segs.forEach(function(s){tot+=s[2];});
+  var svg=document.getElementById('wheel'),ns='http://www.w3.org/2000/svg',a=-Math.PI/2,cx=150,cy=150,R=138,r=78,html='';
+  function pt(rad,ang){return (cx+rad*Math.cos(ang)).toFixed(2)+' '+(cy+rad*Math.sin(ang)).toFixed(2);}
+  segs.forEach(function(s){
+    var b=a+2*Math.PI*s[2]/tot,large=(b-a)>Math.PI?1:0,isCur=s[0]===cur.key,RR=isCur?R+6:R;
+    var d='M'+pt(RR,a)+' A'+RR+' '+RR+' 0 '+large+' 1 '+pt(RR,b)+' L'+pt(r,b)+' A'+r+' '+r+' 0 '+large+' 0 '+pt(r,a)+'Z';
+    html+='<a href="#'+s[0]+'" aria-label="'+s[1]+'"><path d="'+d+'" fill="'+s[3]+'" stroke="#fff" stroke-width="2.5" opacity="'+(isCur?1:.88)+'"/></a>';
+    if(s[2]>=4){var m=(a+b)/2,lx=cx+(R+r)/2*Math.cos(m),ly=cy+(R+r)/2*Math.sin(m);var lines=s[0]==='after-pentecost'?['성령강림','후 절기']:[s[1]];html+='<text x="'+lx.toFixed(1)+'" y="'+(ly+4-(lines.length-1)*7).toFixed(1)+'" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="12.5" font-weight="700" fill="#fff" pointer-events="none">'+lines.map(function(t,i){return '<tspan x="'+lx.toFixed(1)+'" dy="'+(i?14:0)+'">'+t+'</tspan>';}).join('')+'</text>';}
+    a=b;
+  });
+  html+='<text x="150" y="140" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="11" letter-spacing="2" fill="#66718A">지금은</text>';
+  html+='<text x="150" y="164" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="17" font-weight="800" fill="#0B2A55">'+cur.name.replace('성령강림 후 절기','성령강림 후')+'</text>';
+  svg.innerHTML=html;
+  var lg=document.getElementById('legend');
+  lg.innerHTML=segs.map(function(s){return '<li'+(s[0]===cur.key?' class="cur"':'')+'><i style="background:'+s[3]+'"></i><b>'+(s[0]==='after-pentecost'?'성령강림 후 절기':s[1])+'</b><span>'+s[4]+'</span></li>';}).join('');
+
+  /* 올해의 달력 (지금 진행 중인 교회력 한 해: 대림절 ~ 다음 대림절) */
+  var y=new Date(T).getUTCFullYear(),startY=(T>=advent1(y))?y:y-1,Y2=startY+1,E2=easter(Y2),P2=E2+49*D,A0=advent1(startY),A1=advent1(Y2);
+  var s1=U(Y2,0,7);s1+=((7-wd(s1))%7)*D;
+  var rows=[
+    ['advent','대림절 시작 (교회력의 새해)',A0,A0,U(startY,11,24)],
+    ['christmas','성탄절',U(startY,11,25),U(startY,11,25),U(Y2,0,5)],
+    ['epiphany','주현일',U(Y2,0,6),U(Y2,0,6),E2-47*D],
+    ['epiphany','주님의 침례 주일',s1],
+    ['epiphany','산상변모 주일',E2-49*D],
+    ['lent','재의 수요일 (사순절 시작)',E2-46*D,E2-46*D,E2-8*D],
+    ['holyweek','종려주일 (고난주간 시작)',E2-7*D,E2-7*D,E2-D],
+    ['holyweek','성금요일',E2-2*D],
+    ['easter','부활주일',E2,E2,P2-D],
+    ['easter','승천일',E2+39*D],
+    ['pentecost','성령강림주일',P2,P2,P2+6*D],
+    ['after-pentecost','삼위일체 주일',P2+7*D,P2+7*D,A1-D],
+    ['after-pentecost','맥추감사주일',nthSunday(Y2,6,1)],
+    ['after-pentecost','종교개혁주일',lastSunday(Y2,9)],
+    ['after-pentecost','추수감사주일',nthSunday(Y2,10,3)],
+    ['after-pentecost','왕국주일',A1-7*D],
+    ['advent','다음 대림절 시작',A1]
+  ];
+  var W='일월화수목금토',C={advent:'#6A4C9C',christmas:'#C49A3A',epiphany:'#B8902F',lent:'#5A3D85',holyweek:'#8E2436',easter:'#C9A13B',pentecost:'#C2362F','after-pentecost':'#5F8A6E'};
+  document.querySelector('#cal tbody').innerHTML=rows.map(function(r){
+    var dt=new Date(r[2]),cls='';
+    if(r[3]!==undefined&&T>=r[3]&&T<=r[4])cls='cur';else if((r[4]||r[2])<T)cls='past';
+    return '<tr class="'+cls+'"><td><a href="#'+r[0]+'"><i style="background:'+C[r[0]]+'"></i>'+r[1]+'</a></td><td class="d">'+dt.getUTCFullYear()+'. '+(dt.getUTCMonth()+1)+'. '+dt.getUTCDate()+'.</td><td class="w">'+W[dt.getUTCDay()]+'요일</td></tr>';
+  }).join('');
+
+  /* 주소에 절기(#advent 등)가 붙어 오면 그 절기로 이동해서 반짝 표시 */
+  function goHash(){
+    var id=decodeURIComponent((location.hash||'').slice(1));if(!id)return;
+    var el=document.getElementById(id);if(!el)return;
+    setTimeout(function(){el.scrollIntoView({behavior:'auto',block:'start'});if(el.classList.contains('season')){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}},60);
+  }
+  window.addEventListener('hashchange',goHash);
+  if(document.readyState==='complete')goHash();else window.addEventListener('load',goHash);
+})();
+</script>
+</body>
+</html>
