@@ -21,7 +21,7 @@
   --c-holyweek:#8E2436; --c-easter:#C9A13B; --c-pentecost:#C2362F; --c-after:#5F8A6E;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.95;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
@@ -186,11 +186,77 @@ table.cmp td a{color:var(--azure);text-decoration:none;font-weight:600}
 
 footer{margin:70px 0 0;padding:34px 22px 60px;text-align:center;font-family:var(--sans);font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 footer b{color:var(--navy)}
+/* sticky top menu */
+html{scroll-padding-top:76px}
+.topnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(11,42,85,.08);font-family:var(--sans)}
+.topnav.scrolled{box-shadow:0 6px 24px rgba(11,42,85,.07)}
+.tn-in{max-width:980px;margin:0 auto;padding:0 18px;height:54px;display:flex;align-items:center;gap:6px}
+.tn-brand{flex:0 0 auto;font-weight:800;font-size:15px;color:var(--navy);text-decoration:none;letter-spacing:-.02em;margin-right:14px;padding-right:16px;border-right:1px solid var(--line)}
+.tn-links{flex:1 1 auto;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tn-links::-webkit-scrollbar{display:none}
+.tn-links a,.tn-dd summary{flex:0 0 auto;white-space:nowrap;font-size:14px;font-weight:500;color:#4A566C;text-decoration:none;padding:7px 11px;border-radius:999px;transition:background .2s,color .2s;cursor:pointer}
+.tn-links a:hover,.tn-dd summary:hover{background:#F1F5FA;color:var(--navy)}
+.tn-links a.on,.tn-dd summary.on{color:var(--azure);background:#EAF3FC;font-weight:700}
+.tn-dd{position:relative;flex:0 0 auto}
+.tn-dd summary{list-style:none;display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff}
+.tn-dd summary::-webkit-details-marker{display:none}
+.tn-dd summary svg{width:12px;height:12px;transition:transform .2s}
+.tn-dd[open] summary svg{transform:rotate(180deg)}
+.tn-dd summary i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tn-panel{position:absolute;right:0;top:calc(100% + 8px);width:210px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(11,42,85,.14);padding:6px}
+.tn-panel a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;font-size:14px;color:var(--ink);text-decoration:none}
+.tn-panel a:hover{background:#F3F7FC}
+.tn-panel a.on{background:#EAF3FC;color:var(--azure);font-weight:700}
+.tn-panel a i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.tn-panel a.is-cur::after{content:"지금";margin-left:auto;font-size:10.5px;font-weight:700;color:#fff;background:var(--azure);padding:1px 7px;border-radius:9px}
+@media (max-width:640px){.tn-in{padding:0 12px;gap:4px}.tn-brand{display:none}.tn-links a,.tn-dd summary{font-size:13.5px;padding:7px 9px}}
+.season{scroll-margin-top:76px}
+section.part{scroll-margin-top:60px}
+/* glance matrix */
+.glance{width:min(1180px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%);margin:22px 0 34px;font-family:var(--sans)}
+.gm{display:grid;grid-template-columns:96px repeat(8,minmax(0,1fr));gap:4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 12px 34px rgba(11,42,85,.06)}
+.gm .g-grp{border-radius:10px;padding:8px 10px;text-align:center;line-height:1.3}
+.gm .g-grp b{display:block;font-size:14px}.gm .g-grp small{font-size:12px;opacity:.85}
+.g-spr{background:#E6F1FB;color:#0360C2}.g-sum{background:#F6F0DC;color:#7A6420}.g-aut{background:#EFE8F7;color:#5A3D85}
+.gm .g-name{border-radius:10px;padding:9px 4px;text-align:center;font-weight:800;font-size:15px;color:#fff;line-height:1.25}
+.gm .g-name small{display:block;font-weight:500;font-size:11px;opacity:.85;margin-top:2px}
+.gm .g-lab{display:flex;flex-direction:column;justify-content:center;padding:6px 8px;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--navy);background:#F4F6FA;position:relative}
+.gm .g-lab small{font-weight:500;font-size:10.5px;color:var(--muted);margin-top:2px}
+.gm .g-lab.arrow::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:5px solid transparent;border-top:6px solid #B9C6D8;z-index:1}
+.gm .g-c{border-radius:10px;padding:9px 9px;font-size:12.5px;line-height:1.55;color:var(--ink);background:#FAFBFD;border:1px solid #EEF1F6}
+.gm .g-c em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:3px}
+.gm .r-when{background:transparent;border:0;color:var(--muted);font-size:12px;text-align:center;padding:4px}
+.gm .r-field{background:#FBF7EC;border-color:#F1E7CC}
+.gm .r-ot{background:#F6F4F1;border-color:#ECE7DF}
+.gm .r-jesus{background:#EAF3FC;border-color:#CFE3F8;color:var(--navy);font-weight:600}
+.gm .r-jesus em{font-weight:400}
+.gm .r-church{background:#fff;border:1.5px dashed #C9D6E8;text-align:center;font-weight:600;color:var(--navy2)}
+.gm .r-church a{color:var(--azure);text-decoration:none}
+.gm .g-gap{background:repeating-linear-gradient(135deg,#FBF7EC,#FBF7EC 6px,#F7F0DD 6px,#F7F0DD 12px)}
+.gm .r-jesus.g-gap{background:repeating-linear-gradient(135deg,#F0F6FC,#F0F6FC 6px,#E6F0FA 6px,#E6F0FA 12px)}
+.glance .g-foot{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.glance .g-foot b{color:var(--navy)}
+.gcards{display:none}
+@media (max-width:900px){
+  .glance{width:auto;left:auto;transform:none}
+  .gm{display:none}.gcards{display:block}
+  .gcards .gg{margin:18px 0 8px;padding:10px 14px;border-radius:12px}
+  .gcards .gg b{font-size:15px}.gcards .gg small{margin-left:6px;font-size:12.5px}
+  .gcards .gk{background:#fff;border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+  .gcards .gk h4{margin:0;padding:10px 14px;color:#fff;font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
+  .gcards .gk h4 small{font-size:11.5px;font-weight:500;opacity:.9}
+  .gcards .gk dl{margin:0;padding:6px 14px 10px;display:grid;grid-template-columns:74px 1fr;gap:6px 10px;font-size:13.5px;line-height:1.6}
+  .gcards .gk dt{font-weight:800;color:var(--muted);font-size:12px;padding-top:2px}
+  .gcards .gk dd{margin:0}
+  .gcards .gk dd.j{color:var(--navy);font-weight:600;background:#EAF3FC;border-radius:8px;padding:4px 8px;margin-left:-8px}
+  .gcards .gk dd a{color:var(--azure);text-decoration:none;font-weight:600}
+  .gcards .gk dd em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);font-weight:400}
+}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="top-of-page">
   <div class="eb">THE CHRISTIAN YEAR</div>
   <h1>교회의 절기</h1>
   <p class="sub">시간 속에 새긴 복음 이야기</p>
@@ -198,27 +264,24 @@ footer b{color:var(--navy)}
   <div class="colors" aria-hidden="true"><i style="background:var(--c-advent)"></i><i style="background:#E9DDBF"></i><i style="background:var(--c-lent)"></i><i style="background:var(--c-holyweek)"></i><i style="background:var(--c-easter)"></i><i style="background:var(--c-pentecost)"></i><i style="background:var(--c-after)"></i></div>
   <div class="by">기독교한국침례회 은혜교회 · 담임목사 박동준</div>
 </header>
+<nav class="topnav" id="topnav" aria-label="페이지 메뉴" data-gc-keep>
+  <div class="tn-in">
+    <a class="tn-brand" href="#top-of-page">교회의 절기</a>
+    <div class="tn-links">
+      <a href="#jewish" data-sec="jewish">유대력</a>
+      <a href="#what" data-sec="what">교회력</a>
+      <a href="#history" data-sec="history">역사</a>
+      <a href="#baptist" data-sec="baptist">침례교회와 교회력</a>
+      <a href="#calendar" data-sec="calendar">올해 달력</a>
+    </div>
+    <details class="tn-dd" id="tnDd">
+      <summary data-sec="seasons"><span id="tnDdLabel">절기별 보기</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary>
+      <div class="tn-panel"><a href="#advent" data-s="advent"><i style="background:var(--c-advent)"></i>대림절</a><a href="#christmas" data-s="christmas"><i style="background:var(--c-christmas)"></i>성탄절</a><a href="#epiphany" data-s="epiphany"><i style="background:var(--c-epiphany)"></i>주현절</a><a href="#lent" data-s="lent"><i style="background:var(--c-lent)"></i>사순절</a><a href="#holyweek" data-s="holyweek"><i style="background:var(--c-holyweek)"></i>고난주간</a><a href="#easter" data-s="easter"><i style="background:var(--c-easter)"></i>부활절</a><a href="#pentecost" data-s="pentecost"><i style="background:var(--c-pentecost)"></i>성령강림절</a><a href="#after-pentecost" data-s="after-pentecost"><i style="background:var(--c-after)"></i>성령강림 후 절기</a></div>
+    </details>
+  </div>
+</nav>
 
 <div class="wrap">
-  <nav class="toc" aria-label="목차" id="toc">
-    <h2>목차</h2>
-    <ol>
-      <li><a href="#jewish"><em>01</em>유대력 — 이스라엘의 절기와 예수님</a></li>
-      <li><a href="#what"><em>02</em>교회력이란 무엇일까요</a></li>
-      <li><a href="#history"><em>03</em>교회력은 어떻게 생겨났을까요</a></li>
-      <li><a href="#baptist"><em>04</em>침례교회와 교회력</a></li>
-      <li><a href="#calendar"><em>05</em>올해의 교회력 달력</a></li>
-      <li><a href="#advent"><span class="sw" style="background:var(--c-advent)"></span>대림절</a></li>
-      <li><a href="#christmas"><span class="sw" style="background:var(--c-christmas)"></span>성탄절</a></li>
-      <li><a href="#epiphany"><span class="sw" style="background:var(--c-epiphany)"></span>주현절</a></li>
-      <li><a href="#lent"><span class="sw" style="background:var(--c-lent)"></span>사순절</a></li>
-      <li><a href="#holyweek"><span class="sw" style="background:var(--c-holyweek)"></span>고난주간</a></li>
-      <li><a href="#easter"><span class="sw" style="background:var(--c-easter)"></span>부활절</a></li>
-      <li><a href="#pentecost"><span class="sw" style="background:var(--c-pentecost)"></span>성령강림절</a></li>
-      <li><a href="#after-pentecost"><span class="sw" style="background:var(--c-after)"></span>성령강림 후 절기</a></li>
-    </ol>
-  </nav>
-
   <!-- 01 유대력 -->
   <section class="part" id="jewish">
     <div class="ph"><span class="n">01</span><h2>유대력 — 이스라엘의 절기와 예수님</h2></div>
@@ -261,6 +324,10 @@ footer b{color:var(--navy)}
     <p>그러니까 봄의 절기는 <b>처음 거두는 감사</b>(유월절 때 보리, 칠칠절 때 밀)이고, 가을의 초막절은 한 해의 열매를 모두 곳간에 들이는 <b>마지막 거둠의 감사</b>예요. 초막절의 다른 이름이 '수장절(收藏節)'인 이유지요.</p>
     <div class="verse"><p>맥추절을 지키라 이는 네가 수고하여 밭에 뿌린 것의 첫 열매를 거둠이니라 수장절을 지키라 이는 네가 수고하여 이룬 것을 연말에 밭에서부터 거두어 저장함이니라</p><cite>출애굽기 23장 16절</cite></div>
     <p>이스라엘 사람들에게 절기는 따로 떨어진 종교 행사가 아니라 <b>생활 그 자체</b>였어요. 1년에 세 번, 무교절·칠칠절·초막절에는 자기 밭에서 거둔 소산을 들고 예루살렘에 올라갔습니다. "빈손으로 여호와께 보이지 말고"(신 16:16) 가야 했지요. 땀 흘려 거둔 것을 들고 하나님 앞에 서는 일, <span class="hl">노동과 예배가 하나</span>였던 거예요.</p>
+
+    <h3 class="sub" id="glance">한눈에 보기 — 밭에서 십자가까지</h3>
+    <p>절기는 <b>밭에서 일어나는 일</b>에 맞춰 지켰고, 그 안에 <b>구원의 기억</b>을 담았고, 그 모든 것이 <b>예수님</b>에게서 이루어졌어요. 아래 표는 <span class="hl">위에서 아래로 읽으면</span> 됩니다. 밭 → 구약의 기억 → 예수님 → 교회력으로 이어지는 흐름이에요.</p>
+    <div class="glance" id="glanceBox"></div>
 
     <h3 class="sub">일곱 절기, 그림자와 실체</h3>
     <p>하나님은 레위기 23장에서 <b>일곱 절기</b>를 주셨어요. 봄에 네 절기, 가을에 세 절기입니다. 이스라엘은 오랜 세월 해마다 이 절기를 지켰지만, 그 절기가 정말 무엇을 가리키는지는 다 알지 못했어요.</p>
@@ -650,6 +717,74 @@ footer b{color:var(--navy)}
     return '<tr class="'+cls+'"><td><a href="#'+r[0]+'"><i style="background:'+C[r[0]]+'"></i>'+r[1]+'</a></td><td class="d">'+dt.getUTCFullYear()+'. '+(dt.getUTCMonth()+1)+'. '+dt.getUTCDate()+'.</td><td class="w">'+W[dt.getUTCDay()]+'요일</td></tr>';
   }).join('');
 
+
+
+  /* 한눈에 보기 표 */
+  (function(){
+    var F=[
+      {n:'유월절',c:'#6A4C9C',g:'s',when:'니산월 14일<br>3~4월',field:'보리가 누렇게 익기 시작',ot:'출애굽의 밤<br>문설주의 어린양 피',j:'십자가<br>유월절 어린양 예수님',jr:'고전 5:7',ch:'<a href="#holyweek">성금요일</a>'},
+      {n:'무교절',c:'#7A5BB0',g:'s',when:'니산월 15~21일',field:'보리 추수가 시작되는 한 주',ot:'급히 떠나며 먹은<br>누룩 없는 떡',j:'죄 없는 몸이<br>무덤에 누이심',jr:'요 6:35 · 행 2:27',ch:'<a href="#holyweek">성토요일</a>'},
+      {n:'초실절',c:'#C9A13B',g:'s',when:'안식일 다음 날',field:'보리 첫 단을 하나님께 흔들어 드림',ot:'첫 열매는<br>하나님의 것',j:'부활<br>잠자는 자들의 첫 열매',jr:'고전 15:20',ch:'<a href="#easter">부활주일</a>'},
+      {n:'칠칠절',c:'#C2362F',g:'s',when:'초실절 후 50일<br>5~6월',field:'밀 추수 · 누룩 넣은 떡 두 개를 드림',ot:'시내산 율법<br>(3천 명이 죽음)',j:'성령강림<br>3천 명의 첫 추수',jr:'행 2:1, 41',ch:'<a href="#pentecost">성령강림주일</a>'},
+      {n:'절기 없음',c:'#9C8A4E',g:'m',gap:1,when:'6~8월 · 건기',field:'포도·무화과·올리브가 뙤약볕에 익어 감',ot:'밭 모퉁이를 남겨<br>가난한 이웃에게',j:'교회의 일상<br>열매가 익는 시간',jr:'레 23:22 · 약 5:7',ch:'<a href="#after-pentecost">성령강림 후 절기</a>'},
+      {n:'나팔절',c:'#5A3D85',g:'a',when:'티쉬리월 1일<br>9~10월',field:'마지막 거둠의 시작을 알림',ot:'나팔을 불어<br>백성을 모음',j:'나팔 소리와 함께<br>다시 오실 주님',jr:'살전 4:16',ch:null},
+      {n:'속죄일',c:'#4E3580',g:'a',when:'티쉬리월 10일',field:'한 해의 수고를 마무리하며 정결하게',ot:'대제사장이 지성소에서<br>온 백성의 죄를 씻음',j:'단번에 이루신 속죄<br>그 구원의 완성',jr:'히 9:12, 28',ch:null},
+      {n:'초막절',c:'#8E5BB0',g:'a',when:'티쉬리월 15~21일',field:'모든 열매를 곳간에 들임 (수장절)',ot:'광야의 장막<br>함께 거하신 하나님',j:'영원히 우리와 함께<br>장막을 치실 하나님',jr:'요 1:14 · 계 21:3',ch:null}
+    ];
+    var autCh='<a href="#after-pentecost">왕국주일</a> · <a href="#advent">대림절</a> · 추수감사주일<em>다시 오실 왕과 마지막 거둠을 기다림</em>';
+    var rows=[['when','언제','유대력'],['field','밭에서는','농사'],['ot','구약의 기억','그림자'],['j','예수님 안에서','실체'],['ch','교회력에서','오늘 우리']];
+    var g='<div class="gm"><div></div>'+
+      '<div class="g-grp g-spr" style="grid-column:span 4"><b>봄 · 첫 열매</b><small>오신 주님</small></div>'+
+      '<div class="g-grp g-sum"><b>여름</b><small>우리의 일상</small></div>'+
+      '<div class="g-grp g-aut" style="grid-column:span 3"><b>가을 · 마지막 거둠</b><small>다시 오실 주님</small></div>'+
+      '<div></div>'+F.map(function(f){return '<div class="g-name" style="background:'+f.c+'">'+f.n+'</div>';}).join('');
+    rows.forEach(function(r,ri){
+      g+='<div class="g-lab'+(ri<rows.length-1&&ri>0?' arrow':'')+'">'+r[1]+'<small>'+r[2]+'</small></div>';
+      F.forEach(function(f,fi){
+        var cls={when:'r-when',field:'r-field',ot:'r-ot',j:'r-jesus',ch:'r-church'}[r[0]]+(f.gap&&r[0]!=='when'&&r[0]!=='ch'?' g-gap':'');
+        if(r[0]==='ch'){ if(fi===5){g+='<div class="g-c r-church" style="grid-column:span 3">'+autCh+'</div>';} if(fi>=5)return; g+='<div class="g-c '+cls+'">'+f.ch+'</div>';return;}
+        var v=f[r[0]]; if(r[0]==='j')v+='<em>'+f.jr+'</em>';
+        g+='<div class="g-c '+cls+'">'+v+'</div>';
+      });
+    });
+    var foot='<div class="g-foot"><span><b>밭</b>에서 거두고</span>›<span><b>구원</b>을 기억하고</span>›<span><b>예수님</b>에게서 이루어지고</span>›<span><b>교회력</b>으로 이어져요</span></div>';g+='</div>';
+    var grpName={s:['g-spr','봄 · 첫 열매','오신 주님'],m:['g-sum','여름','우리의 일상'],a:['g-aut','가을 · 마지막 거둠','다시 오실 주님']},last='',c='<div class="gcards">';
+    F.forEach(function(f,fi){
+      if(f.g!==last){last=f.g;var q=grpName[f.g];c+='<div class="gg '+q[0]+'"><b>'+q[1]+'</b><small>'+q[2]+'</small></div>';}
+      var strip=function(s){return s.replace(/<br>/g,' ');};
+      c+='<div class="gk"><h4 style="background:'+f.c+'">'+f.n+'<small>'+strip(f.when)+'</small></h4><dl>'+
+        '<dt>밭에서는</dt><dd>'+f.field+'</dd><dt>구약의 기억</dt><dd>'+strip(f.ot)+'</dd>'+
+        '<dt>예수님</dt><dd class="j">'+strip(f.j)+'<em>'+f.jr+'</em></dd>'+
+        '<dt>교회력</dt><dd>'+(f.ch||autCh.replace('<em>',' — ').replace('</em>',''))+'</dd></dl></div>';
+    });
+    c+='</div>';
+    document.getElementById('glanceBox').innerHTML=g+c+foot;
+  })();
+  /* 상단 메뉴: 지금 보는 단락 표시 */
+  (function(){
+    var nav=document.getElementById('topnav'),dd=document.getElementById('tnDd'),lab=document.getElementById('tnDdLabel'),sum=dd.querySelector('summary');
+    var secLinks=nav.querySelectorAll('.tn-links a'),sLinks=nav.querySelectorAll('.tn-panel a');
+    var cs=nav.querySelector('.tn-panel a[data-s="'+cur.key+'"]');if(cs)cs.classList.add('is-cur');
+    var names={};Array.prototype.forEach.call(sLinks,function(a){names[a.dataset.s]=a;});
+    var secs=['jewish','what','history','baptist','calendar','seasons'].map(function(id){return document.getElementById(id);});
+    var cards=Array.prototype.slice.call(document.querySelectorAll('.season'));
+    function spy(){
+      var y=window.scrollY+110,act=null,card=null;
+      secs.forEach(function(s){if(s&&s.offsetTop<=y)act=s.id;});
+      cards.forEach(function(c){if(c.offsetTop<=y)card=c.id;});
+      if(act!=='seasons')card=null;
+      Array.prototype.forEach.call(secLinks,function(a){var on=a.dataset.sec===act;a.classList.toggle('on',on);if(on&&a.scrollIntoView&&nav.dataset.last!==act){nav.dataset.last=act;var L=a.parentNode;L.scrollTo({left:a.offsetLeft-L.offsetLeft-20,behavior:'smooth'});}});
+      sum.classList.toggle('on',act==='seasons');
+      Array.prototype.forEach.call(sLinks,function(a){a.classList.toggle('on',a.dataset.s===card);});
+      if(card&&names[card]){lab.innerHTML='<i style="background:'+names[card].querySelector('i').style.background+'"></i> '+names[card].textContent;}else lab.textContent='절기별 보기';
+      nav.classList.toggle('scrolled',nav.getBoundingClientRect().top<=0&&window.scrollY>10);
+    }
+    var tk=false;window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;spy();});}},{passive:true});
+    window.addEventListener('resize',spy);spy();
+    Array.prototype.forEach.call(sLinks,function(a){a.addEventListener('click',function(){dd.open=false;});});
+    document.addEventListener('click',function(e){if(dd.open&&!dd.contains(e.target))dd.open=false;});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')dd.open=false;});
+  })();
   /* 주소에 절기(#advent 등)가 붙어 오면 그 절기로 이동해서 반짝 표시 */
   function goHash(){
     var id=decodeURIComponent((location.hash||'').slice(1));if(!id)return;
