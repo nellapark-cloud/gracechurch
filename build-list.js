@@ -38,6 +38,7 @@ const categories = [
   { key: 'john2_chapters', dir: 'content/bible-by-book/new-testament/2john-chapters' },
   { key: 'john3_chapters', dir: 'content/bible-by-book/new-testament/3john-chapters' },
   { key: 'jude_chapters', dir: 'content/bible-by-book/new-testament/jude-chapters' },
+  { key: 'revelation_chapters', dir: 'content/bible-by-book/new-testament/revelation-chapters' },
   { key: 'ephesians_detailed', dir: 'content/bible-by-book/new-testament/ephesians-detailed' },
   { key: 'philippians_detailed', dir: 'content/bible-by-book/new-testament/philippians-detailed' },
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
