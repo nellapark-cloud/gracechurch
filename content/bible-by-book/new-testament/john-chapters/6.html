@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>요한복음 강해 | 6장 — 나는 생명의 떡이다</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="은혜교회 — 말씀 코이노니아">
+<meta property="og:title" content="말씀 코이노니아 — 요한복음 6장">
+<meta property="og:description" content="나는 생명의 떡이다 · 기독교한국침례회 은혜교회">
+<meta property="og:url" content="https://sejonggrace.com/content/bible-by-book/new-testament/john-chapters/6.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="말씀 코이노니아 — 요한복음 6장">
+<meta name="twitter:description" content="나는 생명의 떡이다 · 기독교한국침례회 은혜교회">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --navy:#1a2744; --navy-2:#243758; --navy-3:#0f1830;
+  --cream:#f6f1e6; --cream-2:#efe7d4; --gold:#c9a961; --gold-2:#e0c589;
+  --ink:#2b2a26; --sub:#6b6558;
+  --hl-theo:#f0d78c; --hl-greek:#a9d7c4; --hl-person:#a9c6e8; --hl-dark:#e9aeae;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0; background:var(--cream); color:var(--ink); font-family:'Noto Sans KR',sans-serif; line-height:1.8;}
+h1,h2,h3,h4,.serif{font-family:'Noto Serif KR',serif;}
+.cover{background:
+    radial-gradient(120% 90% at 12% -18%, rgba(255,255,255,.92), transparent 55%),
+    radial-gradient(100% 85% at 96% 118%, rgba(255,255,255,.55), transparent 50%),
+    linear-gradient(120deg, #fbeadc 0%, #f7e2ea 24%, #ece0f4 48%, #dfe7f4 72%, #eef3e6 100%);
+  color:var(--navy); padding:80px 24px 64px; text-align:center; position:relative; overflow:hidden;
+  border-bottom:1px solid rgba(201,169,97,.35);}
+.cover::after{content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(115deg, rgba(255,255,255,.4) 0 2px, transparent 2px 46px);
+  mix-blend-mode:overlay; pointer-events:none;}
+.cover .eyebrow{letter-spacing:.35em; font-size:12px; color:#a5842f; text-transform:uppercase; margin-bottom:18px; font-weight:600;}
+.cover h1{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif; font-size:clamp(32px,6vw,54px); font-weight:900; margin:0 0 10px; letter-spacing:-.02em; color:var(--navy);}
+.cover .verse-ref{font-size:15px; color:#a5842f; margin-bottom:28px; font-weight:500;}
+.cover .theme-verse{max-width:640px; margin:0 auto 32px; font-size:clamp(16px,2.6vw,20px); font-weight:500; color:var(--navy-3);
+  background:rgba(255,255,255,.55); border-radius:14px; backdrop-filter:blur(2px);
+  border-top:1px solid rgba(201,169,97,.4); border-bottom:1px solid rgba(201,169,97,.4); padding:22px 24px;}
+.cover .theme-verse span{color:#a5842f; font-weight:700;}
+.cover .attribution{font-size:13px; color:var(--sub); letter-spacing:.05em;}
+.stickynav{position:sticky; top:0; z-index:50; background:rgba(246,241,230,.94); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--cream-2); padding:10px 16px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; justify-content:center; flex-wrap:wrap;}
+.stickynav::-webkit-scrollbar{display:none;}
+.stickynav a{flex:0 0 auto; font-size:13px; color:var(--navy); text-decoration:none; padding:7px 14px;
+  border-radius:999px; border:1px solid var(--cream-2); white-space:nowrap; font-weight:500;}
+.stickynav a:hover{background:var(--navy); color:var(--cream); border-color:var(--navy);}
+.wrap{max-width:880px; margin:0 auto; padding:56px 22px;}
+.section-label{display:inline-block; font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-2);
+  background:var(--navy); padding:5px 12px; border-radius:3px; margin-bottom:16px;}
+h2.title{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif; font-size:clamp(24px,4vw,32px); font-weight:700; color:var(--navy); margin:0 0 6px; letter-spacing:-.01em;}
+.sub{color:var(--sub); font-size:14.5px; margin-bottom:30px;}
+.prose{font-size:15.5px; color:#3a382f;}
+.prose p{margin:0 0 16px;}
+.legend-box{background:#fff; border:1px solid var(--cream-2); border-radius:12px; padding:18px 20px; margin:0 0 8px;}
+.legend-box .lt{font-size:12.5px; color:var(--sub); margin-bottom:12px;}
+.legend-row{display:flex; flex-wrap:wrap; gap:8px;}
+.legend-btn{display:flex; align-items:center; gap:8px; border:1px solid var(--cream-2); background:#fdfbf6;
+  padding:8px 13px; border-radius:999px; font-size:13px; cursor:pointer; color:var(--ink);
+  transition:transform .12s ease, box-shadow .12s ease; font-family:inherit;}
+.legend-btn:hover{transform:translateY(-1px); box-shadow:0 3px 10px rgba(26,39,68,.1);}
+.legend-btn.active{background:var(--navy); color:#fff; border-color:var(--navy);}
+.legend-dot{width:11px; height:11px; border-radius:3px; display:inline-block;}
+.legend-reset{margin-left:auto; font-size:12.5px; color:var(--sub); background:none; border:none; text-decoration:underline; cursor:pointer;}
+.pericope{margin-top:52px;}
+.pericope-head{display:flex; align-items:baseline; gap:12px; border-bottom:2px solid var(--navy); padding-bottom:10px; margin-bottom:8px;}
+.pericope-head .range{font-family:'Noto Serif KR',serif; font-weight:900; color:var(--navy); font-size:22px;}
+.pericope-head .name{font-weight:600; color:var(--ink); font-size:16px;}
+.pericope-intro{font-size:14.5px; color:var(--sub); margin:10px 0 22px; max-width:70ch;}
+.verse-card{background:#fff; border:1px solid var(--cream-2); border-left:4px solid var(--navy); border-radius:10px;
+  padding:20px 22px 18px; margin-bottom:16px; transition:box-shadow .15s ease;}
+.verse-card:hover{box-shadow:0 4px 16px rgba(26,39,68,.07);}
+.verse-card.key{border-left-color:#a5842f;}
+.verse-head{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+.verse-num{font-family:'Noto Serif KR',serif; font-weight:900; color:#a5842f; background:var(--cream);
+  width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; flex:0 0 auto;}
+.verse-text{font-family:'Noto Serif KR',serif; font-size:17px; line-height:2; color:var(--navy-3); margin-bottom:14px;}
+mark{border-radius:3px; padding:1px 3px; color:var(--ink); cursor:help; position:relative;
+  text-decoration-line:underline; text-decoration-style:dotted; text-decoration-color:rgba(0,0,0,.35);}
+mark.hl-theo{background:var(--hl-theo);}
+mark.hl-greek{background:var(--hl-greek);}
+mark.hl-person{background:var(--hl-person);}
+mark.hl-dark{background:var(--hl-dark);}
+.tip-bubble{position:fixed; z-index:300; background:var(--navy-3); color:#fff; font-family:'Noto Sans KR',sans-serif;
+  font-size:12.5px; line-height:1.5; font-weight:400; padding:9px 12px; border-radius:8px; max-width:min(260px, 82vw);
+  box-shadow:0 8px 20px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .12s ease; white-space:normal;}
+.tip-bubble.show{opacity:1;}
+body.filter-active mark{opacity:.28; filter:grayscale(60%);}
+body.filter-active mark.filter-on{opacity:1; filter:none;}
+.verse-gloss{font-size:14.5px; color:#3f3d34; margin-bottom:8px;}
+.verse-gloss p{margin:0 0 10px;}
+.verse-gloss p:last-child{margin-bottom:0;}
+.insight-btn{display:inline-flex; align-items:center; gap:6px; background:var(--cream); border:1px solid var(--gold-2);
+  color:#8a6d2c; font-size:12.5px; font-weight:600; padding:6px 12px; border-radius:999px; cursor:pointer;
+  font-family:inherit; margin-top:4px; margin-right:6px;}
+.insight-btn:hover{background:var(--gold-2); color:var(--navy-3);}
+.message-box{margin:22px 0 8px; background:linear-gradient(155deg, var(--navy-3), var(--navy)); color:var(--cream);
+  border-radius:12px; padding:22px 24px; position:relative; overflow:hidden;}
+.message-box::before{content:"오늘의 메시지"; position:absolute; top:14px; right:18px; font-size:11px;
+  letter-spacing:.2em; color:var(--gold-2); text-transform:uppercase;}
+.message-box h4{margin:0 0 10px; color:var(--gold-2); font-size:15px; font-weight:700; padding-right:110px;}
+.message-box p{margin:0; font-size:14.5px; line-height:1.85; color:#efe9d8;}
+.modal-overlay{position:fixed; inset:0; background:rgba(15,24,48,.55); display:none; align-items:center;
+  justify-content:center; z-index:200; padding:20px; backdrop-filter:blur(2px);}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#fffdf8; max-width:520px; width:100%; border-radius:14px; padding:28px 26px 24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.35); max-height:80vh; overflow-y:auto; border-top:5px solid var(--gold);}
+.modal-box .mtag{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#a5842f; font-weight:700; margin-bottom:8px;}
+.modal-box h3{margin:0 0 14px; color:var(--navy); font-size:19px; font-family:'Noto Serif KR',serif;}
+.modal-box .mbody{font-size:14.5px; color:#3a382f; line-height:1.85;}
+.modal-box .mbody p{margin:0 0 12px;}
+.modal-close{margin-top:18px; background:var(--navy); color:#fff; border:none; padding:9px 18px; border-radius:8px;
+  font-size:13.5px; cursor:pointer; font-family:inherit;}
+.modal-close:hover{background:var(--navy-2);}
+.compare-table{width:100%; border-collapse:collapse; margin:14px 0 4px; font-size:13.5px; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 1px 3px rgba(26,39,68,.08);}
+.compare-table th{background:var(--navy); color:var(--cream); padding:10px 12px; text-align:left; font-weight:600; font-size:12px; font-family:'Pretendard',sans-serif;}
+.compare-table td{padding:10px 12px; border-bottom:1px solid var(--cream-2); vertical-align:top;}
+.compare-table tr:last-child td{border-bottom:none;}
+footer{text-align:center; padding:40px 20px 60px; color:var(--sub); font-size:12.5px;}
+footer .fline{margin-bottom:4px;}
+@media(max-width:600px){
+  .cover{padding:56px 18px 44px;} .wrap{padding:40px 16px;} .verse-card{padding:16px 16px 14px;}
+  .legend-reset{margin-left:0; width:100%; text-align:right;}
+}
+</style>
+<!-- cover-refined:start -->
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style id="cover-refined">
+body .cover{
+  background:
+    radial-gradient(80% 120% at 50% -20%, rgba(255,255,255,.55), transparent 60%),
+    linear-gradient(180deg, #f1ebdf 0%, #ebe4d5 100%);
+  color:#2f3a2a; border-bottom:1px solid rgba(74,90,63,.22);
+}
+body .cover::after{
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  opacity:.09; mix-blend-mode:multiply;
+}
+body .cover > *{position:relative; z-index:1;}
+body .cover .eyebrow{font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-synthesis:none;
+  font-size:17px; letter-spacing:.14em; text-transform:none; color:#a4553a; margin-bottom:10px;}
+body .cover .eyebrow::after{content:""; display:block; width:30px; height:1px; background:#a4553a; margin:12px auto 0; opacity:.8;}
+body .cover h1{font-family:'Nanum Myeongjo','Noto Serif KR',serif; font-weight:800;
+  letter-spacing:-.01em; line-height:1.3; color:#2f3a2a;}
+body .cover .verse-ref{font-family:'Pretendard','Noto Sans KR',sans-serif; color:#a4553a; letter-spacing:.06em; font-size:14px;}
+body .cover .theme-verse{font-family:'Gowun Batang','Noto Serif KR',serif; font-weight:400; color:#3a4534;
+  background:rgba(255,255,255,.45); backdrop-filter:none; border-radius:2px;
+  border-top:1px solid rgba(164,85,58,.35); border-bottom:1px solid rgba(164,85,58,.35);}
+body .cover .theme-verse span{color:#a4553a;}
+body .cover p, body .cover p.desc{font-family:'Pretendard','Noto Sans KR',sans-serif; color:#5c6455;}
+body .cover .attribution{font-family:'Pretendard','Noto Sans KR',sans-serif; color:#8a8b7c; letter-spacing:.12em; font-size:12px;}
+body .chapter-card{border-color:#e4ddcd; border-left-color:#4a5a3f;}
+body .chapter-card:hover{border-left-color:#a4553a; box-shadow:0 8px 22px rgba(47,58,42,.12);}
+body .chapter-num{font-family:'Nanum Myeongjo','Noto Serif KR',serif; color:#a4553a; background:#efe9dc;}
+body .chapter-info .title{color:#2f3a2a;}
+</style>
+<!-- cover-refined:end -->
+<style>.verse-num{white-space:nowrap;width:auto!important;min-width:30px;padding:0 9px;border-radius:14px}</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">John · 요한복음 강해</div>
+  <h1>나는<br>생명의 떡이다</h1>
+  <div class="verse-ref">요한복음 6장 절별 상세 강해</div>
+  <div class="theme-verse">
+    "<span>내가 곧 생명의 떡이니</span> 내게 오는 자는 결코 주리지 아니할 터이요 나를 믿는 자는 영원히 목마르지 아니하리라" — 요한복음 6:35
+  </div>
+  <div class="attribution">기독교한국침례회 은혜교회 · 담임목사 박동준</div>
+</div>
+
+<div class="stickynav">
+  <a href="#intro">6장 들어가며</a>
+  <a href="#legend">하이라이트 안내</a>
+  <a href="#p1">6:1-15 오천 명을 먹이시다, 네 번째 표적</a>
+  <a href="#p2">6:16-21 바다 위를 걸어오신 예수, 다섯 번째 표적</a>
+  <a href="#p3">6:22-40 나는 생명의 떡이다</a>
+  <a href="#p4">6:41-59 내 살을 먹고 내 피를 마시는 자</a>
+  <a href="#p5">6:60-71 너희도 가려느냐</a>
+</div>
+
+<div class="wrap" id="intro">
+  <span class="section-label">Introduction</span>
+  <h2 class="title">6장 들어가며</h2>
+  <div class="sub">오천 명을 먹이신 다음 날</div>
+  <div class="prose">
+    <p>6장은 요한복음에서 가장 긴 장 중 하나입니다. 갈릴리에서 일어난 두 표적, 오천 명을 먹이신 것과 바다 위를 걸으신 것으로 시작합니다. 이 두 사건은 다른 복음서에도 나오지만, 요한은 그 다음 날 가버나움 회당에서 하신 긴 설교를 함께 기록합니다. 이 설교가 요한복음 6장의 핵심입니다.</p>
+    <p>여기서 예수님은 요한복음의 일곱 가지 "나는 ~이다"(에고 에이미) 말씀 가운데 첫 번째를 하십니다. "나는 생명의 떡이다." 유월절이 가까운 때였습니다(6:4). 출애굽 때 광야에서 하늘의 만나를 먹었던 이스라엘을 기억하는 때에, 예수님은 자신이 하늘에서 내려온 참 떡이라고 선언하십니다.</p>
+    <p style="margin-bottom:0;">그러나 이 장은 놀라운 반전으로 끝납니다. 오천 명이 배불리 먹고 예수님을 왕으로 삼으려 했지만, 예수님이 "내 살을 먹고 내 피를 마시라"고 하시자 많은 제자가 떠나갑니다. 무리가 원한 것은 배를 채워 줄 왕이었지 십자가에서 살을 내어 주실 구주가 아니었습니다. 그때 베드로가 고백합니다. "주여, 영생의 말씀이 계시매 우리가 뉘게로 가오리이까."</p>
+  </div>
+</div>
+
+<div class="wrap" id="legend" style="padding-top:0;">
+  <div class="legend-box">
+    <div class="lt">본문 안의 색상 하이라이트 — 버튼을 누르면 해당 범주만 강조되고, 나머지는 흐려집니다. 단어를 탭하면(데스크톱은 마우스를 올리면) 간단한 뜻이 화면 안에 뜹니다.</div>
+    <div class="legend-row">
+      <button class="legend-btn" data-cat="theo"><span class="legend-dot" style="background:var(--hl-theo)"></span>신학 핵심 개념</button>
+      <button class="legend-btn" data-cat="greek"><span class="legend-dot" style="background:var(--hl-greek)"></span>헬라어 원어</button>
+      <button class="legend-btn" data-cat="person"><span class="legend-dot" style="background:var(--hl-person)"></span>삼위일체 · 인물</button>
+      <button class="legend-btn" data-cat="dark"><span class="legend-dot" style="background:var(--hl-dark)"></span>대조 · 옛 삶</button>
+      <button class="legend-reset" id="resetFilter">전체 보기로 초기화</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PERICOPE 1 ============ -->
+<div class="wrap pericope" id="p1">
+  <div class="pericope-head"><span class="range">6:1–15</span><span class="name">오천 명을 먹이시다, 네 번째 표적</span></div>
+  <p class="pericope-intro">유월절이 가까운 때, 갈릴리 바다 건너편 산에서 예수님은 몰려온 큰 무리를 먹이십니다.</p>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">1–4</span></div>
+    <div class="verse-text">그 후에 예수께서 갈릴리 바다 곧 <mark class="hl-person" data-tip="갈릴리 호수의 로마식 이름, 헤롯이 황제 디베료를 기념해 세운 도시 이름">디베랴 바다</mark> 건너편으로 가시매 큰 무리가 따르니 이는 병인들에게 행하시는 표적을 봄이러라 예수께서 산에 오르사 제자들과 함께 거기 앉으시니 마침 유대인의 명절인 <mark class="hl-theo" data-tip="두 번째 유월절">유월절이 가까운지라</mark></div>
+    <div class="verse-gloss">
+      <p>"디베랴 바다"는 갈릴리 호수의 다른 이름입니다. 헤롯 안디바가 로마 황제 디베료를 기념해 호숫가에 디베랴라는 도시를 세웠기 때문입니다. 요한복음이 쓰일 무렵에는 이 이름이 더 널리 쓰였습니다.</p>
+      <p>요한은 유월절이 가까웠다고 알려 줍니다. 이 정보가 6장 전체를 읽는 열쇠입니다. 유월절은 출애굽을 기념하는 절기이고, 광야에서 하나님이 만나를 주신 이야기와 연결됩니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">5–7</span></div>
+    <div class="verse-text">예수께서 눈을 들어 큰 무리가 자기에게로 오는 것을 보시고 빌립에게 이르시되 <mark class="hl-theo">우리가 어디서 떡을 사서</mark> 이 사람들로 먹게 하겠느냐 하시니 이렇게 말씀하심은 친히 어떻게 하실 것을 아시고 <mark class="hl-person" data-tip="빌립은 근처 벳새다 출신(1:44)">빌립을 시험코자 하심이라</mark> 빌립이 대답하되 각 사람으로 조금씩 받게 할찌라도 <mark class="hl-person" data-tip="한 데나리온 = 하루 품삯(약 10만 원), 이백 데나리온은 약 2,000만 원">이백 데나리온의 떡이 부족하리이다</mark></div>
+    <div class="verse-gloss">
+      <p>예수님은 빌립에게 물으십니다. "어디서 떡을 사서 이 사람들을 먹이겠느냐?" 빌립은 근처 벳새다 출신이니 이 지역을 잘 알았을 것입니다. 요한은 이것이 빌립을 시험하시려는 질문이었다고 말합니다. 예수님은 이미 무엇을 하실지 알고 계셨습니다.</p>
+      <p>빌립은 재빨리 계산합니다. "이백 데나리온어치 떡으로도 한 사람에게 조금씩도 모자랍니다." 이백 데나리온은 노동자의 일곱 달 품삯, 오늘 돈으로 약 2,000만 원입니다. 빌립은 계산은 정확했지만 예수님을 계산에 넣지 않았습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key" style="border-left-color:var(--gold-b,#a5842f);">
+    <div class="verse-head"><span class="verse-num">8–9</span></div>
+    <div class="verse-text">제자 중 하나 곧 시몬 베드로의 형제 안드레가 예수께 여짜오되 여기 <mark class="hl-person" data-tip="보리떡은 가난한 사람들의 음식">한 아이가 있어 보리떡 다섯 개와 물고기 두 마리를 가졌나이다</mark> 그러나 그것이 <mark class="hl-dark">이 많은 사람에게 얼마나 되겠삽나이까</mark></div>
+    <div class="verse-gloss">
+      <p>안드레가 한 아이를 데려옵니다. 1장에서 형 베드로를 데려왔던 안드레가 이번에는 한 아이를 예수님께 데려옵니다.</p>
+      <p>"보리떡"은 요한복음에만 나오는 세부 묘사입니다. 보리떡은 밀떡보다 싸서 가난한 사람들이 먹던 음식이었습니다. 엘리사가 보리떡 스무 개로 백 명을 먹인 이야기(왕하 4:42-44)를 떠올리게 합니다.</p>
+      <p>안드레도 "이것이 이 많은 사람에게 무슨 소용이 있겠습니까?"라고 덧붙입니다. 그러나 그는 적어도 그 작은 것을 예수님께 가져왔습니다.</p>
+    </div>
+    <button class="insight-btn" data-insight="jn-boy">💡 더 깊이 — 한 아이의 도시락</button>
+  </div>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">10–11</span></div>
+    <div class="verse-text">예수께서 가라사대 이 사람들로 앉게 하라 하신대 <mark class="hl-person" data-tip="봄, 유월절 무렵">그 곳에 잔디가 많은지라</mark> 사람들이 앉으니 <mark class="hl-person" data-tip="남자만 센 숫자">수효가 오천쯤 되더라</mark> 예수께서 <mark class="hl-theo" data-tip="εὐχαριστήσας — 유카리스테오, 감사하다(성찬의 어원)">떡을 가져 축사하신 후에</mark> 앉은 자들에게 나눠 주시고 고기도 그렇게 <mark class="hl-theo">저희의 원대로 주시다</mark></div>
+    <div class="verse-gloss">
+      <p>예수님은 사람들을 앉게 하십니다. 봄이라 잔디가 푸르렀습니다. 남자만 오천 명이었으니 여자와 아이들까지 하면 훨씬 많았습니다.</p>
+      <p>예수님은 떡을 들고 "감사"하셨습니다. 이 단어 "유카리스테오"에서 성찬을 뜻하는 "유카리스트"가 나왔습니다. 그리고 사람들이 "원하는 만큼" 나누어 주셨습니다. 부족함 없이, 넉넉하게.</p>
+    </div>
+  </div>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">12–13</span></div>
+    <div class="verse-text">저희가 배부른 후에 예수께서 제자들에게 이르시되 <mark class="hl-theo">남은 조각을 거두고 버리는 것이 없게 하라</mark> 하시므로 이에 거두니 보리떡 다섯 개로 먹고 남은 조각이 <mark class="hl-person">열 두 바구니에 찼더라</mark></div>
+    <div class="verse-gloss">
+      <p>모두 배불리 먹은 뒤 예수님은 남은 조각을 거두게 하십니다. 하나님의 은혜는 넘치도록 풍성하지만, 낭비되지 않습니다. 열두 바구니가 찼습니다. 처음에 가진 것보다 남은 것이 더 많았습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">14–15</span></div>
+    <div class="verse-text">그 사람들이 예수의 행하신 이 표적을 보고 말하되 이는 <mark class="hl-person" data-tip="신 18:15 모세 같은 선지자">참으로 세상에 오실 그 선지자라</mark> 하더라 그러므로 예수께서 저희가 와서 자기를 <mark class="hl-dark">억지로 잡아 임금 삼으려는 줄을 아시고</mark> 다시 <mark class="hl-theo">혼자 산으로 떠나 가시니라</mark></div>
+    <div class="verse-gloss">
+      <p>사람들은 흥분합니다. 모세처럼 광야에서 먹을 것을 주신 분, 이분이 바로 모세가 예언한 "그 선지자"다! 그리고 그들은 예수님을 억지로 왕으로 세우려 합니다. 유월절은 이집트에서 해방된 것을 기념하는 절기였으니, 로마로부터의 해방을 꿈꾸는 열기가 뜨거웠을 것입니다.</p>
+      <p>그러나 예수님은 홀로 산으로 떠나십니다. 그분은 배를 채워 주는 왕, 로마를 몰아내는 왕으로 오신 것이 아니었습니다. 그분의 왕좌는 십자가가 될 것입니다.</p>
+    </div>
+  </div>
+
+  <div class="message-box">
+    <h4>작은 것을 드릴 때 일어나는 기적의 메시지</h4>
+    <p>빌립은 계산했고, 안드레는 망설였고, 한 아이는 자기 도시락을 드렸습니다. 예수님은 그 작은 보리떡으로 수천 명을 먹이셨습니다. 그러나 사람들은 배를 채워 줄 왕을 원했습니다. 우리는 예수님께 무엇을 원합니까? 떡입니까, 아니면 떡을 주시는 그분 자신입니까?</p>
+  </div>
+</div>
+
+<!-- ============ PERICOPE 2 ============ -->
+<div class="wrap pericope" id="p2">
+  <div class="pericope-head"><span class="range">6:16–21</span><span class="name">바다 위를 걸어오신 예수, 다섯 번째 표적</span></div>
+  <p class="pericope-intro">그날 밤, 풍랑 속에서 노를 젓는 제자들에게 예수님이 바다 위로 걸어오십니다.</p>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">16–18</span></div>
+    <div class="verse-text">저물매 제자들이 바다에 내려가서 배를 타고 바다를 건너 가버나움으로 가는데 <mark class="hl-dark">이미 어두웠고 예수는 아직 저희에게 오시지 아니하셨더니</mark> <mark class="hl-dark">큰 바람이 불어 파도가 일어나더라</mark></div>
+    <div class="verse-gloss">
+      <p>어둠이 내리고, 예수님은 아직 오지 않으셨고, 큰 바람이 불어 파도가 일었습니다. 요한복음에서 어둠은 예수님이 계시지 않은 상태를 상징합니다. 제자들의 상황은 예수님 없는 인생의 모습 그대로였습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">19</span></div>
+    <div class="verse-text">제자들이 노를 저어 <mark class="hl-person" data-tip="원문은 25~30스타디온, 약 5~6km">십여리쯤 가다가</mark> 예수께서 <mark class="hl-theo">바다 위로 걸어 배에 가까이 오심을 보고 두려워하거늘</mark></div>
+    <div class="verse-gloss">
+      <p>제자들은 5~6km쯤 노를 저었습니다. 호수 한가운데입니다. 그때 예수님이 바다 위로 걸어오십니다. 구약에서 바다 위를 걸으시는 분은 하나님이십니다. "그는 홀로 하늘을 펴시며 바다 물결을 밟으시며"(욥 9:8).</p>
+    </div>
+  </div>
+
+  <div class="verse-card key" style="border-left-color:var(--gold-b,#a5842f);">
+    <div class="verse-head"><span class="verse-num">20–21</span></div>
+    <div class="verse-text">가라사대 <mark class="hl-theo" data-tip="ἐγώ εἰμι — &quot;나다&quot;">내니 두려워 말라</mark> 하신대 이에 기뻐서 배로 영접하니 <mark class="hl-theo">배는 곧 저희의 가려던 땅에 이르렀더라</mark></div>
+    <div class="verse-gloss">
+      <p>"내니 두려워 말라." 원어로는 "에고 에이미, 두려워하지 말라"입니다. 하나님이 모세에게 "나는 스스로 있는 자"라고 자신을 계시하신 이름을 떠올리게 합니다. 폭풍 속에서 예수님은 자신이 누구신지 드러내십니다.</p>
+      <p>제자들이 기뻐하며 예수님을 배에 모시자, 배는 "곧" 그들이 가려던 곳에 닿았습니다. 시편 107:29-30을 떠올리게 합니다. "광풍을 평정히 하사 물결로 잔잔하게 하시는도다... 여호와께서 저희를 소원의 항구로 인도하시는도다."</p>
+    </div>
+  </div>
+
+  <div class="message-box">
+    <h4>폭풍 속에서 "나다" 하시는 주님의 메시지</h4>
+    <p>예수님이 계시지 않은 것 같은 어둠과 폭풍 속에서도, 주님은 바다를 밟고 우리에게 오십니다. "나다, 두려워하지 말라." 그분을 배에 모실 때 우리는 우리가 가려던 곳에 이릅니다.</p>
+  </div>
+</div>
+
+<!-- ============ PERICOPE 3 ============ -->
+<div class="wrap pericope" id="p3">
+  <div class="pericope-head"><span class="range">6:22–40</span><span class="name">나는 생명의 떡이다</span></div>
+  <p class="pericope-intro">다음 날, 예수님을 찾아 가버나움까지 온 무리에게 예수님은 그들이 정말 찾아야 할 것이 무엇인지 말씀하십니다.</p>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">22–25</span></div>
+    <div class="verse-text">이튿날 바다 건너편에 섰는 무리가 배 한척 밖에 다른 배가 거기 없는 것과 또 어제 예수께서 제자들과 함께 그 배에 오르지 아니하시고 제자들만 가는 것을 보았더니 (그러나 디베랴에서 배들이 주의 축사하신 후 여럿이 떡 먹던 그 곳에 가까이 왔더라) 무리가 거기 예수도 없으시고 제자들도 없음을 보고 곧 <mark class="hl-person">배들을 타고 예수를 찾으러 가버나움으로 가서</mark> 바다 건너편에서 만나 <mark class="hl-person">랍비여 어느 때에 여기 오셨나이까</mark> 하니</div>
+    <div class="verse-gloss">
+      <p>무리는 예수님을 찾아 배를 타고 가버나움까지 옵니다. 대단한 열심처럼 보입니다. 그러나 그들의 질문은 "언제 여기 오셨느냐"였습니다. 예수님이 바다 위를 걸어오신 것을 그들은 알지 못했습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">26–27</span></div>
+    <div class="verse-text">예수께서 대답하여 가라사대 내가 진실로 진실로 너희에게 이르노니 너희가 나를 찾는 것은 표적을 본 까닭이 아니요 <mark class="hl-dark">떡을 먹고 배부른 까닭이로다</mark> <mark class="hl-theo">썩는 양식을 위하여 일하지 말고 영생하도록 있는 양식을 위하여 하라</mark> 이 양식은 인자가 너희에게 주리니 인자는 <mark class="hl-theo" data-tip="인 = 도장, 소유와 인증의 표">아버지 하나님의 인치신 자니라</mark></div>
+    <div class="verse-gloss">
+      <p>예수님은 그들의 동기를 꿰뚫어 보십니다. "너희가 나를 찾는 것은 표적의 의미를 깨달아서가 아니라 떡을 먹고 배불렀기 때문이다." 그들은 표적이 가리키는 분이 아니라 표적이 준 떡을 원했습니다.</p>
+      <p>"썩는 양식을 위해 일하지 말고 영생하도록 있는 양식을 위해 일하라." 먹고사는 일이 중요하지 않다는 것이 아니라, 그것이 인생의 전부가 되어서는 안 된다는 말씀입니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key" style="border-left-color:var(--gold-b,#a5842f);">
+    <div class="verse-head"><span class="verse-num">28–29</span></div>
+    <div class="verse-text">저희가 묻되 <mark class="hl-person">우리가 어떻게 하여야 하나님의 일을 하오리이까</mark> 예수께서 대답하여 가라사대 <mark class="hl-theo">하나님의 보내신 자를 믿는 것이 하나님의 일이니라</mark> 하시니</div>
+    <div class="verse-gloss">
+      <p>무리는 묻습니다. "우리가 무슨 일을 해야 하나님의 일을 하는 것입니까?" 그들은 여러 가지 일(복수)을 생각했습니다. 율법을 지키고, 선행을 하고, 종교 의식을 행하는 것들.</p>
+      <p>예수님의 대답은 단수입니다. 하나님의 "일"은 단 하나, 하나님이 보내신 분을 믿는 것입니다. 구원은 우리가 하는 여러 일로 얻는 것이 아니라, 예수님을 믿는 그 하나로 받습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">30–31</span></div>
+    <div class="verse-text">저희가 묻되 그러면 우리로 보고 당신을 믿게 행하시는 표적이 무엇이니이까, 하시는 일이 무엇이니이까 기록된바 하늘에서 저희에게 떡을 주어 먹게 하였다 함과 같이 <mark class="hl-person" data-tip="출 16장">우리 조상들은 광야에서 만나를 먹었나이다</mark></div>
+    <div class="verse-gloss">
+      <p>그들은 다시 표적을 요구합니다. 어제 오천 명을 먹이신 것으로는 부족했나 봅니다. 모세는 40년 동안 매일 만나를 주었는데, 당신은 한 끼 주셨을 뿐이라는 뜻이었을지도 모릅니다. 당시 유대인들은 메시아가 오시면 다시 만나가 내릴 것이라고 기대했습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">32–34</span></div>
+    <div class="verse-text">예수께서 이르시되 내가 진실로 진실로 너희에게 이르노니 <mark class="hl-theo">하늘에서 내린 떡은 모세가 준것이 아니라</mark> 오직 내 아버지가 하늘에서 내린 참 떡을 너희에게 주시나니 하나님의 떡은 <mark class="hl-theo">하늘에서 내려 세상에게 생명을 주는 것이니라</mark> 저희가 가로되 주여 <mark class="hl-person">이 떡을 항상 우리에게 주소서</mark></div>
+    <div class="verse-gloss">
+      <p>예수님은 바로잡으십니다. 만나를 주신 분은 모세가 아니라 하나님이셨습니다. 그리고 지금 아버지께서 "참 떡"을 주고 계십니다. 그 떡은 이스라엘만이 아니라 "세상"에 생명을 줍니다.</p>
+      <p>사람들은 사마리아 여인처럼 말합니다. "그 떡을 항상 주십시오." 아직 그것이 무엇인지 모르면서요.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key" style="border-left-color:var(--gold-b,#a5842f);">
+    <div class="verse-head"><span class="verse-num">35</span></div>
+    <div class="verse-text">예수께서 가라사대 <mark class="hl-theo" data-tip="첫 번째 &quot;나는 ~이다&quot;">내가 곧 생명의 떡이니</mark> <mark class="hl-theo">내게 오는 자는 결코 주리지 아니할 터이요</mark> <mark class="hl-theo">나를 믿는 자는 영원히 목마르지 아니하리라</mark></div>
+    <div class="verse-gloss">
+      <p>드디어 예수님이 선언하십니다. "내가 생명의 떡이다." 요한복음의 일곱 가지 "나는 ~이다" 가운데 첫 번째입니다.</p>
+      <p>예수님은 생명의 떡을 주시는 분이기 이전에, 그분 자신이 생명의 떡이십니다. 떡이 몸에 생명을 주듯, 예수님은 영혼에 생명을 주십니다. 그분께 오는 사람은 결코 배고프지 않고, 믿는 사람은 결코 목마르지 않습니다. "온다"와 "믿는다"는 같은 것입니다.</p>
+    </div>
+    <button class="insight-btn" data-insight="jn-bread">💡 더 깊이 — 생명의 떡</button>
+  </div>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">36–38</span></div>
+    <div class="verse-text">그러나 내가 너희더러 이르기를 너희는 나를 보고도 믿지 아니하는도다 하였느니라 <mark class="hl-theo">아버지께서 내게 주시는 자는 다 내게로 올 것이요</mark> <mark class="hl-theo">내게 오는 자는 내가 결코 내어 쫓지 아니하리라</mark> 내가 하늘로서 내려온 것은 내 뜻을 행하려 함이 아니요</div>
+    <div class="verse-gloss">
+      <p>"내게 오는 자는 내가 결코 내쫓지 않겠다." 원문은 이중 부정으로 아주 강하게 말합니다. "절대로, 결코 내쫓지 않겠다."</p>
+      <p>어떤 과거가 있든, 얼마나 큰 죄를 지었든, 몇 번을 넘어졌든, 예수님께 나아오는 사람을 그분은 절대로 돌려보내지 않으십니다. 하나님의 주권(아버지가 주시는 자)과 사람의 응답(내게 오는 자)이 함께 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">39–40</span></div>
+    <div class="verse-text">나를 보내신 이의 뜻을 행하려 함이니라 나를 보내신 이의 뜻은 내게 주신 자 중에 내가 <mark class="hl-theo">하나도 잃어버리지 아니하고 마지막 날에 다시 살리는</mark> 이것이니라 내 아버지의 뜻은 <mark class="hl-theo">아들을 보고 믿는 자마다 영생을 얻는</mark> 이것이니 마지막 날에 내가 이를 다시 살리리라 하시니라</div>
+    <div class="verse-gloss">
+      <p>아버지의 뜻은 분명합니다. 아들에게 주신 사람을 하나도 잃어버리지 않는 것, 그리고 마지막 날에 다시 살리는 것입니다. 우리의 구원은 우리가 붙드는 힘이 아니라 예수님이 붙드시는 힘에 달려 있습니다(10:28-29).</p>
+      <p>"마지막 날에 다시 살리리라"는 말씀이 6장에서 네 번이나 반복됩니다(39, 40, 44, 54절). 영생은 지금 시작되고, 부활로 완성됩니다.</p>
+    </div>
+  </div>
+
+  <div class="message-box">
+    <h4>생명의 떡이신 예수님의 메시지</h4>
+    <p>사람들은 배를 채울 떡을 찾았지만, 예수님은 자신이 영원한 생명의 떡이라고 하셨습니다. 하나님의 일은 그분을 믿는 것입니다. 그리고 그분께 오는 사람은 결코 내쫓기지 않고, 하나도 잃어버리지 않으며, 마지막 날에 다시 살아납니다.</p>
+  </div>
+</div>
+
+<!-- ============ PERICOPE 4 ============ -->
+<div class="wrap pericope" id="p4">
+  <div class="pericope-head"><span class="range">6:41–59</span><span class="name">내 살을 먹고 내 피를 마시는 자</span></div>
+  <p class="pericope-intro">예수님이 하늘에서 내려온 떡이라고 하시자 사람들은 수군거립니다. 예수님은 더 충격적인 말씀으로 대답하십니다.</p>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">41–42</span></div>
+    <div class="verse-text">자기가 하늘로서 내려온 떡이라 하시므로 <mark class="hl-dark" data-tip="광야의 이스라엘처럼(출 16:2)">유대인들이 예수께 대하여 수군거려</mark> 가로되 <mark class="hl-person">이는 요셉의 아들 예수가 아니냐</mark> 그 부모를 우리가 아는데 제가 지금 어찌하여 하늘로서 내려왔다 하느냐</div>
+    <div class="verse-gloss">
+      <p>사람들은 "수군거립니다". 광야에서 만나를 받기 전에 이스라엘이 모세에게 원망하던(수군거리던) 모습과 같습니다(출 16:2). 그들은 예수님의 가족을 안다며 하늘에서 왔다는 말을 믿지 않습니다. 나사렛 사람들처럼 너무 잘 안다는 생각이 믿음을 막았습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">43–46</span></div>
+    <div class="verse-text">예수께서 대답하여 가라사대 너희는 서로 수군거리지 말라 나를 보내신 <mark class="hl-theo" data-tip="ἑλκύσῃ — 헬퀴오, 끌어당기다">아버지께서 이끌지 아니하면 아무라도 내게 올 수 없으니</mark> 오는 그를 내가 마지막 날에 다시 살리리라 선지자의 글에 <mark class="hl-theo" data-tip="이사야 54:13">저희가 다 하나님의 가르치심을 받으리라</mark> 기록되었은즉 아버지께 듣고 배운 사람마다 내게로 오느니라 이는 아버지를 본 자가 있다는 것이 아니라 오직 하나님에게서 온 자만 아버지를 보았느니라</div>
+    <div class="verse-gloss">
+      <p>예수님은 아버지께서 "이끌지" 않으시면 아무도 올 수 없다고 하십니다. "이끌다"는 그물을 끌어당기듯 강하게 끌어당기는 말입니다. 우리가 예수님께 나아온 것은 우리가 잘나서가 아니라 하나님이 먼저 우리를 끌어당기셨기 때문입니다.</p>
+      <p>이것은 사람이 아무 책임이 없다는 뜻이 아닙니다. 하나님은 "다 가르치시고"(45절), 아버지께 듣고 배운 사람마다 예수님께 옵니다. 하나님의 이끄심과 사람의 들음이 함께 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key" style="border-left-color:var(--gold-b,#a5842f);">
+    <div class="verse-head"><span class="verse-num">47–51</span></div>
+    <div class="verse-text">진실로 진실로 너희에게 이르노니 <mark class="hl-theo">믿는 자는 영생을 가졌나니</mark> 내가 곧 생명의 떡이로라 너희 조상들은 <mark class="hl-dark">광야에서 만나를 먹었어도 죽었거니와</mark> 이는 하늘로서 내려오는 떡이니 사람으로 하여금 먹고 죽지 아니하게 하는 것이니라 <mark class="hl-theo">나는 하늘로서 내려온 산 떡이니</mark> 사람이 이 떡을 먹으면 영생하리라 <mark class="hl-theo" data-tip="십자가를 가리킴">나의 줄 떡은 곧 세상의 생명을 위한 내 살이로라</mark> 하시니라</div>
+    <div class="verse-gloss">
+      <p>만나는 하늘에서 내려왔지만, 그것을 먹은 조상들은 결국 죽었습니다. 만나는 육체의 생명을 하루 연장할 뿐이었습니다. 그러나 예수님은 "살아 있는 떡"이십니다. 이 떡을 먹는 사람은 영원히 삽니다.</p>
+      <p>그리고 예수님은 그 떡이 무엇인지 처음으로 분명히 하십니다. "내가 줄 떡은 세상의 생명을 위한 내 살이다." 십자가에서 내어 주실 그분의 몸입니다. 생명의 떡이 되시기 위해 예수님은 찢기셔야 했습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">52–55</span></div>
+    <div class="verse-text">이러므로 유대인들이 서로 다투어 가로되 <mark class="hl-dark">이 사람이 어찌 능히 제 살을 우리에게 주어 먹게 하겠느냐</mark> 예수께서 이르시되 내가 진실로 진실로 너희에게 이르노니 <mark class="hl-theo">인자의 살을 먹지 아니하고 인자의 피를 마시지 아니하면 너희 속에 생명이 없느니라</mark> 내 살을 먹고 내 피를 마시는 자는 영생을 가졌고 마지막 날에 내가 그를 다시 살리리니 <mark class="hl-theo">내 살은 참된 양식이요 내 피는 참된 음료로다</mark></div>
+    <div class="verse-gloss">
+      <p>유대인들은 서로 다툽니다. 사람 고기를 먹으라는 것인가? 율법은 피를 마시는 것을 엄격히 금했습니다(레 17:10-14). 그들에게 이 말씀은 끔찍하게 들렸을 것입니다.</p>
+      <p>그러나 예수님은 물러서지 않으시고 더 강하게 말씀하십니다. 인자의 살을 먹고 피를 마시지 않으면 생명이 없다고. 이것은 문자 그대로 사람 고기를 먹으라는 뜻이 아닙니다. 십자가에서 찢기신 몸과 흘리신 피를 믿음으로 받아들이라는 것입니다. 음식이 몸 안에 들어와 내 몸의 일부가 되듯, 예수님의 죽음과 생명을 내 안에 온전히 받아들이는 것입니다.</p>
+      <p>35절에서 "내게 오는 자, 나를 믿는 자"라고 하신 것을 여기서는 "먹고 마시는 자"로 표현하신 것입니다. 이 말씀은 주의 만찬을 떠올리게도 합니다. 그러나 예식 자체가 생명을 주는 것이 아니라, 그 예식이 가리키는 십자가의 예수님을 믿음으로 받을 때 생명이 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">56–58</span></div>
+    <div class="verse-text">내 살을 먹고 내 피를 마시는 자는 <mark class="hl-theo" data-tip="μένει — 메노, 머물다(15장 포도나무 비유의 핵심어)">내 안에 거하고 나도 그 안에 거하나니</mark> 살아계신 아버지께서 나를 보내시매 내가 아버지로 인하여 사는것 같이 <mark class="hl-theo">나를 먹는 그 사람도 나로 인하여 살리라</mark> 이것은 하늘로서 내려온 떡이니 조상들이 먹고도 죽은 그것과 같지 아니하여 이 떡을 먹는 자는 영원히 살리라</div>
+    <div class="verse-gloss">
+      <p>예수님을 먹고 마시는 사람은 예수님 안에 머물고, 예수님도 그 사람 안에 머무십니다. 음식이 나와 하나가 되듯, 믿음으로 예수님과 하나가 되는 것입니다. 이 "거하다"(메노)는 15장 포도나무 비유에서 다시 나오는 핵심 단어입니다.</p>
+      <p>예수님이 아버지로 인하여 사시듯, 예수님을 먹는 사람은 예수님으로 인하여 삽니다. 그분이 우리 생명의 근원이 되십니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">59</span></div>
+    <div class="verse-text">이 말씀은 예수께서 <mark class="hl-person" data-tip="지금도 남아 있는 회당 유적 아래 1세기 기초가 있음">가버나움 회당에서</mark> 가르치실 때에 하셨느니라</div>
+    <div class="verse-gloss">
+      <p>요한은 이 말씀을 하신 장소를 기록합니다. 가버나움 회당입니다. 오늘날 가버나움에는 4세기에 세워진 하얀 석회암 회당 유적이 남아 있는데, 그 아래에서 예수님 시대의 검은 현무암 회당 기초가 발견되었습니다.</p>
+    </div>
+  </div>
+
+  <div class="message-box">
+    <h4>예수님을 내 안에 모시는 메시지</h4>
+    <p>만나는 하루의 생명을 주었지만, 예수님은 영원한 생명을 주십니다. 그분은 자신의 살과 피를 십자가에서 내어 주셨고, 우리는 믿음으로 그것을 받아들입니다. 음식이 내 몸이 되듯, 예수님이 내 안에, 내가 예수님 안에 거할 때 그분으로 인하여 삽니다.</p>
+  </div>
+</div>
+
+<!-- ============ PERICOPE 5 ============ -->
+<div class="wrap pericope" id="p5">
+  <div class="pericope-head"><span class="range">6:60–71</span><span class="name">너희도 가려느냐</span></div>
+  <p class="pericope-intro">예수님의 말씀이 너무 어렵다며 많은 제자가 떠나갑니다. 예수님은 남은 열두 제자에게 물으십니다.</p>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">60–62</span></div>
+    <div class="verse-text">제자 중 여럿이 듣고 말하되 <mark class="hl-dark" data-tip="&quot;어렵다&quot; — 이해하기 어렵다기보다 받아들이기 어렵다">이 말씀은 어렵도다 누가 들을 수 있느냐</mark> 한대 예수께서 스스로 제자들이 이 말씀에 대하여 수군거리는 줄 아시고 가라사대 이 말이 너희에게 걸림이 되느냐 그러면 너희가 <mark class="hl-theo">인자의 이전 있던 곳으로 올라가는 것을 볼것 같으면</mark> 어찌 하려느냐</div>
+    <div class="verse-gloss">
+      <p>이제는 열두 제자 외에 예수님을 따르던 많은 "제자"들이 불평합니다. "이 말씀은 어렵다. 누가 이것을 들을 수 있겠는가?" "어렵다"(스클레로스)는 이해하기 어렵다기보다 "받아들이기 거북하다"는 뜻입니다.</p>
+      <p>예수님은 묻습니다. 이 말이 걸림이 되느냐? 그렇다면 내가 원래 있던 하늘로 올라가는 것을 보면 어떻게 하겠느냐? 십자가와 부활과 승천은 더 큰 걸림돌이 될 것입니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key" style="border-left-color:var(--gold-b,#a5842f);">
+    <div class="verse-head"><span class="verse-num">63</span></div>
+    <div class="verse-text"><mark class="hl-theo">살리는 것은 영이니 육은 무익하니라</mark> <mark class="hl-theo">내가 너희에게 이른 말이 영이요 생명이라</mark></div>
+    <div class="verse-gloss">
+      <p>예수님은 열쇠를 주십니다. "살리는 것은 영이다." 살을 먹고 피를 마신다는 말씀을 육적으로, 문자 그대로 이해하면 아무 유익이 없습니다. 생명을 주시는 분은 성령이십니다. 그리고 예수님의 말씀 자체가 영이요 생명입니다. 우리는 그분의 말씀을 믿음으로 받을 때 그분을 먹는 것입니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">64–65</span></div>
+    <div class="verse-text">그러나 너희 중에 믿지 아니하는 자들이 있느니라 하시니 이는 예수께서 <mark class="hl-dark">믿지 아니하는 자들이 누구며 자기를 팔 자가 누군지 처음부터 아심이러라</mark> 또 가라사대 이러하므로 전에 너희에게 말하기를 내 아버지께서 오게 하여 주지 아니하시면 누구든지 내게 올 수 없다 하였노라 하시니라</div>
+    <div class="verse-gloss">
+      <p>예수님은 따르는 사람들 가운데 믿지 않는 사람이 누구인지, 자기를 팔 사람이 누구인지 처음부터 아셨습니다. 겉으로 함께 다닌다고 다 믿는 것은 아닙니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key">
+    <div class="verse-head"><span class="verse-num">66</span></div>
+    <div class="verse-text">이러므로 <mark class="hl-dark">제자 중에 많이 물러가고 다시 그와 함께 다니지 아니하더라</mark></div>
+    <div class="verse-gloss">
+      <p>어제는 오천 명이 예수님을 왕으로 삼으려 했습니다. 오늘은 많은 제자가 떠나갑니다. 그들이 원한 것은 배를 채워 주고 로마를 몰아낼 왕이었지, 자기 살을 내어 주는 메시아가 아니었습니다.</p>
+      <p>예수님은 그들을 붙잡지 않으십니다. 진리를 흐리면서까지 사람을 모으지 않으십니다. 숫자보다 진리를 택하셨습니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">67</span></div>
+    <div class="verse-text">예수께서 열 두 제자에게 이르시되 <mark class="hl-theo">너희도 가려느냐</mark></div>
+    <div class="verse-gloss">
+      <p>예수님은 열두 제자를 돌아보십니다. "너희도 가려느냐?" 원어는 "너희는 가지 않겠지?"라는 뉘앙스입니다. 떠나가는 사람들을 보시는 예수님의 마음에 쓸쓸함이 묻어납니다.</p>
+    </div>
+  </div>
+
+  <div class="verse-card key" style="border-left-color:var(--gold-b,#a5842f);">
+    <div class="verse-head"><span class="verse-num">68–69</span></div>
+    <div class="verse-text">시몬 베드로가 대답하되 <mark class="hl-theo">주여 영생의 말씀이 계시매 우리가 뉘게로 가오리이까</mark> 우리가 <mark class="hl-theo">주는 하나님의 거룩하신 자신줄 믿고 알았삽나이다</mark></div>
+    <div class="verse-gloss">
+      <p>베드로가 대답합니다. "주님, 영생의 말씀이 주께 있는데 우리가 누구에게로 가겠습니까?"</p>
+      <p>베드로도 예수님의 말씀을 다 이해하지는 못했을 것입니다. 그러나 그는 한 가지는 알았습니다. 예수님을 떠나면 갈 곳이 없다는 것. 다른 길도, 다른 말씀도, 다른 구원자도 없다는 것. 그리고 그는 예수님을 "하나님의 거룩하신 자"라고 고백합니다.</p>
+    </div>
+    <button class="insight-btn" data-insight="jn-to-whom">💡 더 깊이 — 우리가 누구에게로 가오리이까</button>
+  </div>
+
+  <div class="verse-card">
+    <div class="verse-head"><span class="verse-num">70–71</span></div>
+    <div class="verse-text">예수께서 대답하시되 내가 <mark class="hl-theo">너희 열 둘을 택하지 아니하였느냐</mark> 그러나 <mark class="hl-dark">너희 중에 한 사람은 마귀니라</mark> 하시니 이 말씀은 <mark class="hl-person">가룟 시몬의 아들 유다</mark>를 가리키심이라 저는 열 둘 중의 하나로 예수를 팔 자러라</div>
+    <div class="verse-gloss">
+      <p>베드로의 아름다운 고백 직후, 예수님은 슬픈 말씀을 하십니다. 내가 택한 열둘 중에 한 사람은 마귀라고. 가룟 유다였습니다. 그는 끝까지 함께 다녔지만 마음은 예수님께 있지 않았습니다. 가장 가까이 있다고 해서 반드시 믿는 것은 아닙니다.</p>
+    </div>
+  </div>
+
+  <div class="message-box">
+    <h4>떠나지 않는 믿음의 메시지</h4>
+    <p>배를 채우려던 무리는 떠났지만, 베드로는 "영생의 말씀이 주께 있는데 우리가 누구에게로 가겠습니까"라고 고백했습니다. 다 이해되지 않아도 예수님 곁에 남는 것, 그것이 믿음입니다. 오늘 주님은 나에게도 물으십니다. "너도 가려느냐?"</p>
+  </div>
+</div>
+
+<footer>
+  <div class="fline"><a href="5.html">← 5장으로</a> <a href="7.html">7장으로 →</a></div>
+  <div class="fline">요한복음 6장 강해 · 색상 하이라이트 / 원어 팝업 / 단락별 메시지 포함</div>
+  <div class="fline">기독교한국침례회 은혜교회 · 담임목사 박동준</div>
+</footer>
+
+<div class="tip-bubble" id="tipBubble"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="mtag" id="modalTag">더 깊이</div>
+    <h3 id="modalTitle"></h3>
+    <div class="mbody" id="modalBody"></div>
+    <button class="modal-close" id="modalClose">닫기</button>
+  </div>
+</div>
+
+<script>
+const INSIGHTS = {
+ "jn-boy": {
+  "title": "한 아이의 도시락",
+  "body": "<p>그 아이는 아마 어머니가 싸 준 점심을 들고 있었을 것입니다. 그 작은 도시락을 내놓는 것이 아이에게는 전부를 내놓는 것이었습니다.</p><p>하나님은 우리에게 많은 것을 요구하지 않으십니다. 우리에게 있는 것을 요구하십니다. 계산하는 빌립보다, \"그것이 무슨 소용이 있겠습니까\" 하면서도 가져온 안드레와 자기 도시락을 내놓은 아이를 통해 오천 명이 먹었습니다.</p>"
+ },
+ "jn-bread": {
+  "title": "생명의 떡",
+  "body": "<p>한국 사람에게는 \"밥\"이라고 하면 더 와닿을 것입니다. 밥은 매일 먹어야 합니다. 어제 먹은 밥으로 오늘을 살 수 없습니다.</p><p>예수님이 생명의 떡이시라는 것은, 우리가 매일 그분을 먹어야 한다는 뜻입니다. 말씀을 읽고, 기도하고, 그분과 교제하는 것은 영혼의 밥을 먹는 일입니다. 영혼이 허기질 때 세상의 군것질로 채우지 말고 생명의 떡이신 예수님께 나아갑시다.</p>"
+ },
+ "jn-to-whom": {
+  "title": "우리가 누구에게로 가오리이까",
+  "body": "<p>신앙의 길에도 \"이 말씀은 어렵다\"고 느끼는 때가 있습니다. 이해되지 않는 고난, 응답 없는 기도, 받아들이기 힘든 말씀. 그때 떠나고 싶은 마음이 들 수 있습니다.</p><p>그때 베드로의 고백을 기억합시다. 다 이해하지 못해도, 예수님 말고는 갈 곳이 없습니다. 영생의 말씀은 그분께만 있습니다. 믿음은 모든 것을 이해하는 것이 아니라, 이해되지 않을 때에도 그분 곁에 남는 것입니다.</p>"
+ }
+};
+
+
+document.querySelectorAll('.insight-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const data = INSIGHTS[btn.dataset.insight];
+    if(!data) return;
+    document.getElementById('modalTitle').textContent = data.title;
+    document.getElementById('modalBody').innerHTML = data.body;
+    document.getElementById('modalOverlay').classList.add('open');
+  });
+});
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', e=>{
+  if(e.target.id === 'modalOverlay') closeModal();
+});
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
+
+const legendBtns = document.querySelectorAll('.legend-btn');
+legendBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const cat = btn.dataset.cat;
+    const alreadyActive = btn.classList.contains('active');
+    legendBtns.forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('mark').forEach(m=>m.classList.remove('filter-on'));
+    if(alreadyActive){
+      document.body.classList.remove('filter-active');
+      return;
+    }
+    btn.classList.add('active');
+    document.body.classList.add('filter-active');
+    document.querySelectorAll('mark.hl-'+cat).forEach(m=>m.classList.add('filter-on'));
+  });
+});
+document.getElementById('resetFilter').addEventListener('click', ()=>{
+  legendBtns.forEach(b=>b.classList.remove('active'));
+  document.body.classList.remove('filter-active');
+  document.querySelectorAll('mark').forEach(m=>m.classList.remove('filter-on'));
+});
+
+// ---- 원어/용어 툴팁 ----
+const tipBubble = document.getElementById('tipBubble');
+let tipOwner = null;
+
+function positionTip(el){
+  const rect = el.getBoundingClientRect();
+  tipBubble.style.left = '0px';
+  tipBubble.style.top = '0px';
+  tipBubble.classList.add('show');
+  const bw = tipBubble.offsetWidth;
+  const bh = tipBubble.offsetHeight;
+  const margin = 10;
+  let left = rect.left + rect.width/2 - bw/2;
+  left = Math.max(margin, Math.min(left, window.innerWidth - bw - margin));
+  let top = rect.top - bh - 10;
+  if(top < margin){ top = rect.bottom + 10; }
+  tipBubble.style.left = left + 'px';
+  tipBubble.style.top = top + 'px';
+}
+
+function showTip(el){
+  const text = el.getAttribute('data-tip');
+  if(!text) return;
+  tipBubble.textContent = text;
+  tipOwner = el;
+  requestAnimationFrame(()=>positionTip(el));
+}
+function hideTip(){
+  tipBubble.classList.remove('show');
+  tipOwner = null;
+}
+
+document.querySelectorAll('mark[data-tip]').forEach(el=>{
+  el.addEventListener('mouseenter', ()=>showTip(el));
+  el.addEventListener('mouseleave', hideTip);
+  el.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    if(tipOwner === el){ hideTip(); } else { showTip(el); }
+  });
+});
+document.addEventListener('click', ()=>{ if(tipOwner) hideTip(); });
+document.addEventListener('scroll', ()=>{ if(tipOwner) hideTip(); }, true);
+window.addEventListener('resize', ()=>{ if(tipOwner) hideTip(); });
+</script>
+
+</body>
+</html>

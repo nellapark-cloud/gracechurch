@@ -177,6 +177,7 @@ fs.writeFileSync(
 
 console.log('manifest.json 생성 완료:', manifest);
   { key: 'mark_chapters', dir: 'content/bible-by-book/new-testament/mark-chapters' },
+  { key: 'john_chapters', dir: 'content/bible-by-book/new-testament/john-chapters' },
 // 콘텐츠 폴더(content/*)에 있는 실제 파일들을 그대로 읽어서
 // data/manifest.json 으로 만들어주는 스크립트입니다.
 // 폴더에 파일을 넣기만 하면 자동으로 자료실 목록에 나타나요.
