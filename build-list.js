@@ -26,6 +26,7 @@ const categories = [
   { key: 'timothy2_chapters', dir: 'content/bible-by-book/new-testament/2timothy-chapters' },
   { key: 'titus_chapters', dir: 'content/bible-by-book/new-testament/titus-chapters' },
   { key: 'philemon_chapters', dir: 'content/bible-by-book/new-testament/philemon-chapters' },
+  { key: 'peter1_chapters', dir: 'content/bible-by-book/new-testament/1peter-chapters' },
   { key: 'peter2_chapters', dir: 'content/bible-by-book/new-testament/2peter-chapters' },
   { key: 'john2_chapters', dir: 'content/bible-by-book/new-testament/2john-chapters' },
   { key: 'john3_chapters', dir: 'content/bible-by-book/new-testament/3john-chapters' },
