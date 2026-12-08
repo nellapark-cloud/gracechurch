@@ -22,6 +22,7 @@ const categories = [
   { key: 'thessalonians2_chapters', dir: 'content/bible-by-book/new-testament/2thessalonians-chapters' },
   { key: 'titus_chapters', dir: 'content/bible-by-book/new-testament/titus-chapters' },
   { key: 'philemon_chapters', dir: 'content/bible-by-book/new-testament/philemon-chapters' },
+  { key: 'peter2_chapters', dir: 'content/bible-by-book/new-testament/2peter-chapters' },
   { key: 'john2_chapters', dir: 'content/bible-by-book/new-testament/2john-chapters' },
   { key: 'john3_chapters', dir: 'content/bible-by-book/new-testament/3john-chapters' },
   { key: 'jude_chapters', dir: 'content/bible-by-book/new-testament/jude-chapters' },
