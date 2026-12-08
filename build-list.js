@@ -16,6 +16,7 @@ const categories = [
   { key: 'haggai_detailed', dir: 'content/bible-by-book/old-testament/haggai-detailed' },
   { key: 'bible_by_book-new', dir: 'content/bible-by-book/new-testament' },
   { key: 'romans_chapters', dir: 'content/bible-by-book/new-testament/romans-chapters' },
+  { key: 'galatians_chapters', dir: 'content/bible-by-book/new-testament/galatians-chapters' },
   { key: 'romans_detailed', dir: 'content/bible-by-book/new-testament/romans-detailed' },
   { key: 'revelation_detailed', dir: 'content/bible-by-book/new-testament/revelation-detailed' },
   { key: 'ephesians_chapters', dir: 'content/bible-by-book/new-testament/ephesians-chapters' },
