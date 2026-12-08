@@ -19,6 +19,7 @@ const categories = [
   { key: 'romans_detailed', dir: 'content/bible-by-book/new-testament/romans-detailed' },
   { key: 'revelation_detailed', dir: 'content/bible-by-book/new-testament/revelation-detailed' },
   { key: 'ephesians_chapters', dir: 'content/bible-by-book/new-testament/ephesians-chapters' },
+  { key: 'thessalonians2_chapters', dir: 'content/bible-by-book/new-testament/2thessalonians-chapters' },
   { key: 'titus_chapters', dir: 'content/bible-by-book/new-testament/titus-chapters' },
   { key: 'philemon_chapters', dir: 'content/bible-by-book/new-testament/philemon-chapters' },
   { key: 'john2_chapters', dir: 'content/bible-by-book/new-testament/2john-chapters' },
