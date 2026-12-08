@@ -28,6 +28,7 @@ const categories = [
   { key: 'philemon_chapters', dir: 'content/bible-by-book/new-testament/philemon-chapters' },
   { key: 'peter1_chapters', dir: 'content/bible-by-book/new-testament/1peter-chapters' },
   { key: 'peter2_chapters', dir: 'content/bible-by-book/new-testament/2peter-chapters' },
+  { key: 'john1_chapters', dir: 'content/bible-by-book/new-testament/1john-chapters' },
   { key: 'john2_chapters', dir: 'content/bible-by-book/new-testament/2john-chapters' },
   { key: 'john3_chapters', dir: 'content/bible-by-book/new-testament/3john-chapters' },
   { key: 'jude_chapters', dir: 'content/bible-by-book/new-testament/jude-chapters' },
