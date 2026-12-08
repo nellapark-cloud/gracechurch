@@ -21,6 +21,7 @@ const categories = [
   { key: 'ephesians_chapters', dir: 'content/bible-by-book/new-testament/ephesians-chapters' },
   { key: 'philippians_chapters', dir: 'content/bible-by-book/new-testament/philippians-chapters' },
   { key: 'colossians_chapters', dir: 'content/bible-by-book/new-testament/colossians-chapters' },
+  { key: 'thessalonians1_chapters', dir: 'content/bible-by-book/new-testament/1thessalonians-chapters' },
   { key: 'thessalonians2_chapters', dir: 'content/bible-by-book/new-testament/2thessalonians-chapters' },
   { key: 'timothy2_chapters', dir: 'content/bible-by-book/new-testament/2timothy-chapters' },
   { key: 'titus_chapters', dir: 'content/bible-by-book/new-testament/titus-chapters' },
