@@ -220,6 +220,19 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 .hidden-body b.hl-insight{ background:#d7ebf7; color:#1c5f85; padding:1px 4px; border-radius:3px; text-decoration:underline; text-underline-offset:2px; }
 .hidden-note{ font-size:12px; color:#8a6c3c; padding-left:22px; margin-top:6px; }
 .epi-list{ display:flex; flex-direction:column; gap:10px; }
+
+/* 개관 영상 */
+.video-intro{margin:0 0 12mm;padding-bottom:9mm;border-bottom:1px solid var(--line,#e2d9c6)}
+.video-intro .video-lead{color:var(--ink-soft,#6b6459);margin:0 0 5mm;line-height:1.7}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.video-card{background:#fff;border:1px solid var(--line,#e2d9c6);border-radius:12px;overflow:hidden}
+.video-frame{position:relative;padding-top:56.25%;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:700;color:var(--navy,#20304d)}
+.video-cap .vc-num{font-size:.85em;color:var(--gold,#b8863b);letter-spacing:.1em}
+.video-cap .vc-sub{font-weight:400;color:var(--ink-soft,#6b6459);font-size:.9em}
+.video-next{margin-top:5mm;color:var(--ink-soft,#6b6459);text-align:center;font-size:.95em}
+@media print{.video-intro{display:none}}
 </style>
 </head><body>
 <div id="top"></div>
@@ -242,6 +255,23 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 </div>
 
 <div class="intro-page">
+  <div class="video-intro" id="videos">
+    <div class="page-label">Watch First</div>
+    <h1>먼저 영상으로 요나 한눈에 보기</h1>
+    <p class="video-lead">요나의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/P6bSRsI4rY0" title="바이블프로젝트 요나" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">요나</span></div>
+    </div>
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/Fr7cg6hfkh0" title="성경에센스 요나" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">02</span>성경에센스 <span class="vc-sub">요나</span></div>
+    </div>
+    </div>
+    <div class="video-next">영상을 다 보셨다면, 아래 서론부터 차근차근 읽어 보세요 ↓</div>
+  </div>
+
   <div class="page-label">Introduction</div>
   <h1>요나서 전체 서론</h1>
   <p class="intro-lead">도망친 선지자, 회개한 원수, 그리고 대답을 기다리는 하나님의 질문.</p>

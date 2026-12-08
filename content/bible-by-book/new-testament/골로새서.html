@@ -116,7 +116,7 @@ b, strong { font-weight: 700; }
   text-transform: uppercase;
   margin-bottom: 8px;
 }
-.intro-page h1,.video-page h1{
+.intro-page h1{
   font-family:"Noto Serif CJK KR","Noto Serif KR","Batang",serif;
   font-size: 22pt;
   color: var(--navy);
@@ -545,11 +545,9 @@ html{ background:#ddd; scroll-behavior: smooth; }
   }
   .cover{ height: auto; min-height: 60vh; padding: 60px 24px; }
   .cover h1{ font-size: 34pt; }
-  .intro-page, .toc-page, .chapter, .video-page{ padding: 0 4vw; }
-  .video-page{ padding-top: 40px; padding-bottom: 24px; }
+  .intro-page, .toc-page, .chapter{ padding: 0 4vw; }
 
-  .intro-page h1, .toc-page h1, .video-page h1{ font-size: 24px; }
-  .video-lead{ font-size: 15px; }
+  .intro-page h1, .toc-page h1{ font-size: 24px; }
   .intro-lead{ font-size: 15px; }
   .intro-block h3{ font-size: 16px; }
   .intro-block p{ font-size: 15.5px; line-height: 1.85; }
@@ -663,17 +661,17 @@ html{ background:#ddd; scroll-behavior: smooth; }
 }
 
 /* 개관 영상 */
-.video-page{padding-top:4mm;margin-bottom:8mm}
-.video-lead{font-size:11pt;color:var(--ink-soft);margin:0 0 5mm;line-height:1.7}
-.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.video-card{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.video-intro{margin:0 0 12mm;padding-bottom:9mm;border-bottom:1px solid var(--line,#e2d9c6)}
+.video-intro .video-lead{color:var(--ink-soft,#6b6459);margin:0 0 5mm;line-height:1.7}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.video-card{background:#fff;border:1px solid var(--line,#e2d9c6);border-radius:12px;overflow:hidden}
 .video-frame{position:relative;padding-top:56.25%;background:#000}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-cap{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:10.5pt;font-weight:700;color:var(--navy)}
-.video-cap .vc-num{font-size:9pt;color:var(--gold);letter-spacing:.1em}
-.video-next{margin-top:5mm;font-size:10pt;color:var(--ink-soft);text-align:center}
-@media (max-width:640px){.video-grid{grid-template-columns:1fr}}
-@media print{.video-page{display:none}}
+.video-cap{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:700;color:var(--navy,#20304d)}
+.video-cap .vc-num{font-size:.85em;color:var(--gold,#b8863b);letter-spacing:.1em}
+.video-cap .vc-sub{font-weight:400;color:var(--ink-soft,#6b6459);font-size:.9em}
+.video-next{margin-top:5mm;color:var(--ink-soft,#6b6459);text-align:center;font-size:.95em}
+@media print{.video-intro{display:none}}
 </style>
 </head><body>
 <div id="top"></div>
@@ -697,25 +695,24 @@ html{ background:#ddd; scroll-behavior: smooth; }
 </div>
 
 
-
-<div class="video-page" id="videos">
-  <div class="page-label">Watch First</div>
-  <h1>먼저 영상으로 골로새서 한눈에 보기</h1>
-  <p class="video-lead">골로새서 전체 흐름을 잡는 데 도움이 되는 두 영상입니다. 두 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
-  <div class="video-grid">
-    <div class="video-card">
-      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/PToo8H3ESmI" title="바이블 프로젝트 — 골로새서 개관" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      <div class="video-cap"><span class="vc-num">01</span>바이블 프로젝트</div>
-    </div>
-    <div class="video-card">
-      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/3ZYPOY5JvAQ" title="바이블 에센스 — 골로새서 개관" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      <div class="video-cap"><span class="vc-num">02</span>바이블 에센스</div>
-    </div>
-  </div>
-  <div class="video-next">영상을 다 보셨다면, 아래 서론부터 차근차근 읽어 보세요 ↓</div>
-</div>
-
 <div class="intro-page">
+  <div class="video-intro" id="videos">
+    <div class="page-label">Watch First</div>
+    <h1>먼저 영상으로 골로새서 한눈에 보기</h1>
+    <p class="video-lead">골로새서의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/PToo8H3ESmI" title="바이블프로젝트 골로새서" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">골로새서</span></div>
+    </div>
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/3ZYPOY5JvAQ" title="성경에센스 골로새서" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">02</span>성경에센스 <span class="vc-sub">골로새서</span></div>
+    </div>
+    </div>
+    <div class="video-next">영상을 다 보셨다면, 아래 서론부터 차근차근 읽어 보세요 ↓</div>
+  </div>
+
   <div class="page-label">Introduction</div>
   <h1>골로새서 연구 전체 서론</h1>
   <p class="intro-lead">거짓 철학의 위협 앞에서, 그리스도의 완전한 충분성을 선포하다.</p>
