@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>내 설교 자료실 · 은혜교회</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#1d2433;--mute:#6b7384;--line:#e4e7ee;--navy:#1f3a68;--gold:#b8913a;--soft:#eef3fb;--danger:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,system-ui,sans-serif;font-size:15px;line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);text-decoration:none}
+.brand svg{width:26px;height:26px}
+.brand small{font-weight:500;color:var(--mute);margin-left:4px}
+.sp{flex:1}
+.who{font-size:13px;color:var(--mute)}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 14px;cursor:pointer}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+button.ghost{border-color:transparent;background:transparent;color:var(--mute)}
+button.del{color:var(--danger)}
+button:disabled{opacity:.5;cursor:default}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+.gate{max-width:420px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:36px 28px;text-align:center}
+.gate h1{font-size:22px;margin:14px 0 6px;color:var(--navy)}
+.gate p{color:var(--mute);margin:0 0 22px}
+.gate .msg{color:var(--danger);font-size:14px;margin-top:14px;min-height:20px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;font-weight:600}
+.gbtn svg{width:18px;height:18px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools input[type=search]{flex:1;min-width:200px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff}
+.count{color:var(--mute);font-size:13px}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.list{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:calc(100vh - 170px);overflow-y:auto}
+.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 16px;background:#fff}
+.item:hover{background:var(--soft)}
+.item.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--navy)}
+.item .d{font-size:12px;color:var(--gold);font-weight:600}
+.item .t{font-weight:600;color:var(--ink);margin:1px 0}
+.item .r{font-size:13px;color:var(--mute)}
+.empty{padding:28px 16px;color:var(--mute);text-align:center}
+.view{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 32px;min-height:300px}
+.view .meta{font-size:13px;color:var(--gold);font-weight:600}
+.view h2{font-size:26px;margin:4px 0 2px;color:var(--navy);letter-spacing:-.01em}
+.view .ref{color:var(--mute);margin-bottom:6px}
+.view .acts{display:flex;gap:6px;margin:12px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.body{font-family:"Gowun Dodum",Pretendard,sans-serif;font-size:17px;line-height:1.9;white-space:pre-wrap;word-break:keep-all}
+dialog{border:0;border-radius:14px;padding:0;width:min(760px,94vw);box-shadow:0 20px 60px rgba(20,30,60,.25)}
+dialog::backdrop{background:rgba(20,30,50,.35)}
+.dlg{padding:22px 24px}
+.dlg h3{margin:0 0 14px;color:var(--navy)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.dlg input,.dlg textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.dlg textarea{min-height:300px;font-family:"Gowun Dodum",Pretendard,sans-serif;line-height:1.7}
+.dlg .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.hint{font-size:12.5px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.list{max-height:none}.view{padding:20px}}
+@media print{header,.tools,.list,.acts{display:none!important}.layout{display:block}.view{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="/archive.html#room-10">
+    <svg viewBox="0 0 32 32" fill="none" stroke="#1f3a68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h13a5 5 0 0 1 5 5v15H11a5 5 0 0 1-5-5z"/><path d="M24 11h2v15"/><path d="M11 12h8M11 17h6"/></svg>
+    내 설교 자료실 <small>담임목사 전용</small></a>
+  <span class="sp"></span>
+  <span class="who" id="who"></span>
+  <button class="ghost" id="logout" hidden>로그아웃</button>
+</div></header>
+
+<section class="gate" id="gate">
+  <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#b8913a" stroke-width="2.5" stroke-linecap="round"><rect x="14" y="28" width="36" height="26" rx="4"/><path d="M22 28v-7a10 10 0 0 1 20 0v7"/><circle cx="32" cy="41" r="3"/></svg>
+  <h1>담임목사 전용 공간입니다</h1>
+  <p>목사님 구글 계정으로 로그인하면 설교 원고가 열립니다.<br>원고는 홈페이지 저장소가 아니라 비공개 데이터베이스에만 보관됩니다.</p>
+  <button class="pri gbtn" id="login"><svg viewBox="0 0 48 48"><path fill="#fff" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg>구글 계정으로 로그인</button>
+  <div class="msg" id="gmsg"></div>
+</section>
+
+<main id="app" hidden>
+  <div class="tools">
+    <input type="search" id="q" placeholder="제목, 본문, 성경 구절로 찾기">
+    <span class="count" id="count"></span>
+    <button class="pri" id="new">새 설교</button>
+    <button id="importBtn">파일에서 가져오기</button>
+    <input type="file" id="file" accept=".json,.md,.txt,.pdf" multiple hidden>
+  </div>
+  <div class="layout">
+    <div class="list" id="list"><div class="empty">불러오는 중...</div></div>
+    <article class="view" id="view"><div class="empty">왼쪽 목록에서 설교를 고르세요.</div></article>
+  </div>
+</main>
+
+<dialog id="dlg"><form class="dlg" method="dialog" id="form">
+  <h3 id="dlgTitle">새 설교</h3>
+  <div class="row">
+    <div><label>날짜</label><input type="date" name="date" required></div>
+    <div><label>본문</label><input name="scripture" placeholder="예: 누가복음 1:26-38"></div>
+  </div>
+  <label>제목</label><input name="title" required>
+  <label>절기·시리즈</label><input name="series" placeholder="예: 대림절 셋째 주일">
+  <label>원고</label><textarea name="body"></textarea>
+  <div class="hint">.md, .txt, .pdf 파일을 이 창에 끌어다 놓으면 원고 칸에 글이 채워집니다.</div>
+  <div class="foot"><button value="cancel" formnovalidate>취소</button><button class="pri" value="save">저장</button></div>
+</form></dialog>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// 이 설정값은 공개되어도 괜찮은 값입니다. 원고를 지키는 것은 Firestore 보안 규칙입니다.
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyA_GwjrVKwAS2eKRg_E2DvIF_7zH5SiJ0c",
+  authDomain: "grace-sermons-d1371.firebaseapp.com",
+  projectId: "grace-sermons-d1371",
+  appId: "1:338116936797:web:cf285e04b2c3bc971579b4"
+};
+var OWNER = "nellapark@gmail.com";
+var COL = "pastor_sermons";
+
+firebase.initializeApp(FIREBASE_CONFIG);
+var auth = firebase.auth(), db = firebase.firestore();
+var $ = function(id){ return document.getElementById(id); };
+var all = [], cur = null, editingId = null;
+
+function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('show'); setTimeout(function(){e.classList.remove('show')},2200); }
+function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function fmt(d){ if(!d) return ''; var p=d.split('-'); return p[0]+'. '+(+p[1])+'. '+(+p[2]); }
+
+$('login').onclick = function(){
+  var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'});
+  auth.signInWithPopup(p).catch(function(e){ $('gmsg').textContent = '로그인하지 못했습니다: ' + e.message; });
+};
+$('logout').onclick = function(){ auth.signOut(); };
+
+auth.onAuthStateChanged(function(u){
+  if (u && u.email === OWNER && u.emailVerified) {
+    $('gate').hidden = true; $('app').hidden = false; $('logout').hidden = false;
+    $('who').textContent = u.displayName || u.email;
+    load();
+  } else {
+    $('gate').hidden = false; $('app').hidden = true; $('logout').hidden = true; $('who').textContent = '';
+    if (u) { $('gmsg').textContent = '이 계정(' + u.email + ')은 열람 권한이 없습니다.'; auth.signOut(); }
+  }
+});
+
+function load(){
+  db.collection(COL).orderBy('date','desc').get().then(function(s){
+    all = s.docs.map(function(d){ var x=d.data(); x.id=d.id; return x; });
+    render();
+    if (cur) { var c = all.find(function(x){return x.id===cur;}); if (c) show(c); }
+  }).catch(function(e){ $('list').innerHTML='<div class="empty">불러오지 못했습니다.<br>'+esc(e.message)+'</div>'; });
+}
+
+function render(){
+  var q = $('q').value.trim();
+  var rows = all.filter(function(x){ return !q || [x.title,x.scripture,x.series,x.body].join(' ').indexOf(q) > -1; });
+  $('count').textContent = rows.length + '편';
+  $('list').innerHTML = rows.length ? rows.map(function(x){
+    return '<button class="item'+(x.id===cur?' on':'')+'" data-id="'+x.id+'"><div class="d">'+fmt(x.date)+(x.series?' · '+esc(x.series):'')+'</div><div class="t">'+esc(x.title)+'</div><div class="r">'+esc(x.scripture)+'</div></button>';
+  }).join('') : '<div class="empty">설교가 없습니다.</div>';
+}
+$('q').oninput = render;
+$('list').onclick = function(e){ var b=e.target.closest('.item'); if(!b) return; var x=all.find(function(s){return s.id===b.dataset.id;}); cur=x.id; render(); show(x); };
+
+function show(x){
+  $('view').innerHTML = '<div class="meta">'+fmt(x.date)+(x.series?' · '+esc(x.series):'')+'</div><h2>'+esc(x.title)+'</h2><div class="ref">'+esc(x.scripture)+'</div>'+
+    '<div class="acts"><button id="ed">고치기</button><button id="pr">인쇄</button><button id="cp">원고 복사</button><span class="sp" style="flex:1"></span><button class="del" id="rm">삭제</button></div>'+
+    '<div class="body">'+esc(x.body)+'</div>';
+  $('ed').onclick=function(){ openDlg(x); };
+  $('pr').onclick=function(){ window.print(); };
+  $('cp').onclick=function(){ navigator.clipboard.writeText(x.body||'').then(function(){toast('원고를 복사했습니다');}); };
+  $('rm').onclick=function(){ if(!confirm('「'+x.title+'」을(를) 삭제할까요?')) return; db.collection(COL).doc(x.id).delete().then(function(){ cur=null; $('view').innerHTML='<div class="empty">삭제했습니다.</div>'; load(); }); };
+}
+
+function openDlg(x){
+  editingId = x ? x.id : null;
+  $('dlgTitle').textContent = x ? '설교 고치기' : '새 설교';
+  var f = $('form');
+  ['date','title','scripture','series','body'].forEach(function(k){ f[k].value = x ? (x[k]||'') : ''; });
+  if (!x) f.date.value = new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+  $('dlg').showModal();
+}
+$('new').onclick = function(){ openDlg(null); };
+$('dlg').addEventListener('close', function(){
+  if ($('dlg').returnValue !== 'save') return;
+  var f=$('form'), d={date:f.date.value,title:f.title.value.trim(),scripture:f.scripture.value.trim(),series:f.series.value.trim(),body:f.body.value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  var p = editingId ? db.collection(COL).doc(editingId).set(d,{merge:true}) : db.collection(COL).add(d).then(function(r){ cur=r.id; });
+  p.then(function(){ toast('저장했습니다'); load(); }).catch(function(e){ alert('저장하지 못했습니다: '+e.message); });
+});
+
+// 파일 읽기: .json(여러 편 한꺼번에), .md/.txt, .pdf
+function pdfText(file){
+  return new Promise(function(ok,no){
+    function go(){
+      var r=new FileReader(); r.onload=function(){
+        pdfjsLib.getDocument({data:new Uint8Array(r.result)}).promise.then(function(pdf){
+          var jobs=[]; for(var i=1;i<=pdf.numPages;i++) jobs.push(pdf.getPage(i).then(function(pg){return pg.getTextContent();}).then(function(tc){
+            var out='', lastY=null; tc.items.forEach(function(it){ var y=it.transform[5]; if(lastY!==null && Math.abs(y-lastY)>2) out+='\n'; out+=it.str; lastY=y; }); return out; }));
+          Promise.all(jobs).then(function(p){ ok(p.join('\n\n')); });
+        }).catch(no);
+      }; r.readAsArrayBuffer(file);
+    }
+    if (window.pdfjsLib) return go();
+    var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload=function(){ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; go(); };
+    s.onerror=no; document.head.appendChild(s);
+  });
+}
+function readFile(file){
+  if (/\.pdf$/i.test(file.name)) return pdfText(file);
+  return file.text();
+}
+function guess(name){
+  var base=name.replace(/\.[^.]+$/,''), m=base.match(/^(\d{4})(\d{2})(\d{2})\s*(.*)$/), date='', rest=base;
+  if (m){ date=m[1]+'-'+m[2]+'-'+m[3]; rest=m[4]; }
+  var parts=rest.split(' - ');
+  return {date:date,title:(parts[0]||rest).trim(),scripture:(parts[1]||'').trim()};
+}
+$('importBtn').onclick=function(){ $('file').click(); };
+$('file').onchange=function(){
+  var files=[].slice.call(this.files); this.value='';
+  var n=0;
+  files.reduce(function(p,f){ return p.then(function(){
+    return readFile(f).then(function(txt){
+      var items;
+      if (/\.json$/i.test(f.name)) items=JSON.parse(txt);
+      else { var g=guess(f.name); items=[{date:g.date,title:g.title,scripture:g.scripture,series:'',body:txt}]; }
+      return items.reduce(function(q,it){ return q.then(function(){
+        it.updatedAt=firebase.firestore.FieldValue.serverTimestamp();
+        var id = it.id; delete it.id;
+        n++; return id ? db.collection(COL).doc(id).set(it) : db.collection(COL).add(it);
+      }); }, Promise.resolve());
+    });
+  }); }, Promise.resolve()).then(function(){ toast(n+'편을 가져왔습니다'); load(); }).catch(function(e){ alert('가져오지 못했습니다: '+e.message); });
+};
+$('form').addEventListener('dragover',function(e){e.preventDefault();});
+$('form').addEventListener('drop',function(e){
+  e.preventDefault(); var f=e.dataTransfer.files[0]; if(!f) return;
+  readFile(f).then(function(t){ var fm=$('form'), g=guess(f.name); fm.body.value=t; if(!fm.title.value) fm.title.value=g.title; if(g.date && !fm.date.value) fm.date.value=g.date; if(!fm.scripture.value) fm.scripture.value=g.scripture; });
+});
+</script>
+</body>
+</html>
