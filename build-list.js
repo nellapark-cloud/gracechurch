@@ -53,8 +53,6 @@ const categories = [
   { key: 'baptist_history', dir: 'content/baptist-history' },
   { key: 'worship_training', dir: 'content/worship-training' },
   { key: 'events', dir: 'content/events', desc: true },
-  { key: 'admin_sermons', dir: 'content/admin-sermons' },
-  { key: 'admin_personal', dir: 'content/admin-personal' },
   { key: 'admin_forms', dir: 'content/admin-forms' },
   { key: 'admin_minutes', dir: 'content/admin-minutes' },
   { key: 'officer_training', dir: 'content/servant-leaders' },
