@@ -33,6 +33,8 @@ jobs:
       - run: node add-toc-button.js
       # 주보·목장 나눔지는 개인 정보가 많아 공개 사이트에 올리지 않음
       - run: rm -rf content/bulletin content/mokjang-sharing
+      # 자료실 본문 검색용 색인(제목뿐 아니라 본문 낱말로도 찾기)
+      - run: node build-search.js
       # 맥에서 올린 한글 파일 이름(NFD)도 일반 한글 주소(NFC)로 열리게 사본을 만듦
       - run: node add-nfc-copies.js
       - uses: actions/upload-pages-artifact@v3

@@ -961,6 +961,10 @@ body,body.room-mode{background:var(--paper) !important;color:var(--txt) !importa
 .lib-results .t{font-size:15px;font-weight:600}
 .lib-results .t mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}
 .lib-results .w{font-size:12px;color:var(--mut)}
+.lib-results .s{font-size:13px;color:#4A5568;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lib-results .s mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}
+.lib-results .b{display:inline-block;font-size:11px;font-weight:700;color:var(--acc-ink);background:#EEF4FB;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.lib-results__note{padding:8px 16px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--hair)}
 .lib-results__empty{padding:22px 16px;font-size:14px;color:var(--mut)}
 .lib-stats{margin:18px 0 0 !important;min-height:1em;font-size:13px;color:#A9B8CB !important}
 .lib-stats b{color:#FFFFFF}
@@ -1197,7 +1201,7 @@ footer{margin-top:56px}
     <div class="lib-search" role="search">
       <label class="lib-search__box">
         <svg class="lib-search__ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="lib-q" type="search" autocomplete="off" placeholder="자료 제목으로 찾기 — 예: 로마서, 새가족, 요나" aria-label="자료 제목으로 찾기">
+        <input id="lib-q" type="search" autocomplete="off" placeholder="제목·본문 낱말로 찾기 — 예: 교회력, 새가족, 요나" aria-label="자료 제목과 본문 낱말로 찾기">
         <kbd class="lib-search__kbd" aria-hidden="true">/</kbd>
       </label>
       <div class="lib-chips" aria-label="자주 찾는 자료">
@@ -1820,7 +1824,7 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
 <script src="assets/live-check.js" defer></script>
 
 <script>
-/* 자료실: 제목 검색 · 자료방별 개수 · 새로 올라온 자료 */
+/* 자료실: 제목·본문 검색 · 자료방별 개수 · 새로 올라온 자료 */
 (function(){
   var q = document.getElementById('lib-q'), box = document.getElementById('lib-results');
   if (!q || !box) return;
@@ -1846,6 +1850,27 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
       .filter(function(a){ var h = a.getAttribute('href'); return h && h !== '#'; });
   }
   function norm(s){ return (s || '').toLowerCase().replace(/\s+/g, ''); }
+  // 본문 검색 색인(data/search.json): 처음 검색할 때 한 번만 불러옴
+  var IDX = null, idxState = 0; // 0 아직, 1 불러오는 중, 2 완료, 3 실패
+  function keyOf(h){ try { return decodeURIComponent(h).normalize('NFC').replace(/^\.?\//, ''); } catch (e) { return h; } }
+  function loadIdx(){
+    if (idxState) return; idxState = 1;
+    fetch('data/search.json', { cache: 'force-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(list){
+      IDX = {}; list.forEach(function(d){ IDX[d.p] = { t: d.t, n: norm(d.t) }; });
+      idxState = 2; if (q.value.trim()) run();
+    }).catch(function(){ idxState = 3; if (q.value.trim()) run(); });
+  }
+  q.addEventListener('focus', loadIdx);
+  function snippet(text, terms){
+    var lo = text.toLowerCase(), at = -1, len = 0;
+    for (var i = 0; i < terms.length && at < 0; i++) {
+      var re = new RegExp(terms[i].split('').map(function(c){ return c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('\\s*'));
+      var m = re.exec(lo); if (m) { at = m.index; len = m[0].length; }
+    }
+    if (at < 0) return '';
+    var st = Math.max(0, at - 40), en = Math.min(text.length, at + len + 70);
+    return (st > 0 ? '…' : '') + text.slice(st, en) + (en < text.length ? '…' : '');
+  }
   function run(){
     var raw = q.value.trim();
     document.querySelectorAll('.lib-chips button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-q') === raw); });
@@ -1855,24 +1880,34 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
       var tEl = a.querySelector('.title'); var title = label(a, (tEl ? tEl.textContent : a.textContent).trim());
       var w = where(a), hay = norm(title + ' ' + w), href = a.getAttribute('href');
       if (seen[href]) return;
-      if (terms.every(function(x){ return hay.indexOf(x) > -1; })) { seen[href] = 1; hits.push({ a: a, title: title, w: w, inTitle: norm(title).indexOf(terms[0]) > -1 }); }
+      var doc = IDX && IDX[keyOf(href)], body = doc ? doc.n : '';
+      var inMeta = terms.every(function(x){ return hay.indexOf(x) > -1; });
+      var inBody = !inMeta && body && terms.every(function(x){ return hay.indexOf(x) > -1 || body.indexOf(x) > -1; });
+      if (inMeta || inBody) {
+        seen[href] = 1;
+        var cnt = 0; if (body) terms.forEach(function(x){ var i = -1; while ((i = body.indexOf(x, i + 1)) > -1 && cnt < 99) cnt++; });
+        hits.push({ a: a, title: title, w: w, inTitle: norm(title).indexOf(terms[0]) > -1 ? 2 : (inMeta ? 1 : 0), cnt: cnt, body: !inMeta, snip: doc ? snippet(doc.t, terms) : '' });
+      }
     });
-    hits.sort(function(x, y){ return (y.inTitle - x.inTitle); });
+    hits.sort(function(x, y){ return (y.inTitle - x.inTitle) || (y.cnt - x.cnt); });
     var re = new RegExp('(' + raw.split(/\s+/).filter(Boolean).map(function(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
     var html = '<div class="lib-results__head"><span>“' + esc(raw) + '” 검색 결과 <b>' + hits.length + '건</b></span><button type="button" data-clear>지우기</button></div>';
+    if (idxState === 1) html += '<div class="lib-results__note">자료 본문까지 찾는 중이에요…</div>';
+    if (idxState === 3) html += '<div class="lib-results__note">지금은 제목으로만 찾았어요. 본문 검색 목록을 불러오지 못했어요.</div>';
     if (!hits.length) html += '<div class="lib-results__empty">찾는 자료가 없어요. 다른 낱말로 찾아보거나 아래 자료방을 둘러보세요.</div>';
     else html += '<ol>' + hits.slice(0, 60).map(function(h){
       var a = h.a, attrs = '';
       if (a.target) attrs += ' target="' + esc(a.target) + '" rel="noopener"';
       if (a.hasAttribute('download')) attrs += ' download';
-      return '<li><a href="' + esc(a.getAttribute('href')) + '"' + attrs + '><span class="t">' + esc(h.title).replace(re, '<mark>$1</mark>') + '</span><span class="w">' + esc(h.w) + '</span></a></li>';
+      var sn = h.snip ? '<span class="s">' + (h.body ? '<span class="b">본문</span>' : '') + esc(h.snip).replace(re, '<mark>$1</mark>') + '</span>' : '';
+      return '<li><a href="' + esc(a.getAttribute('href')) + '"' + attrs + '><span class="t">' + esc(h.title).replace(re, '<mark>$1</mark>') + '</span>' + sn + '<span class="w">' + esc(h.w) + '</span></a></li>';
     }).join('') + '</ol>';
     box.innerHTML = html; box.hidden = false;
   }
-  var timer; q.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(run, 120); });
+  var timer; q.addEventListener('input', function(){ loadIdx(); clearTimeout(timer); timer = setTimeout(run, 160); });
   q.addEventListener('keydown', function(e){ if (e.key === 'Escape') { q.value = ''; run(); } });
   box.addEventListener('click', function(e){ if (e.target.closest('[data-clear]')) { q.value = ''; run(); q.focus(); } });
-  document.querySelectorAll('.lib-chips button').forEach(function(b){ b.addEventListener('click', function(){ q.value = q.value.trim() === b.getAttribute('data-q') ? '' : b.getAttribute('data-q'); run(); }); });
+  document.querySelectorAll('.lib-chips button').forEach(function(b){ b.addEventListener('click', function(){ q.value = q.value.trim() === b.getAttribute('data-q') ? '' : b.getAttribute('data-q'); loadIdx(); run(); }); });
   function focusSearch(){
     if (document.body.classList.contains('room-mode')) { location.href = 'archive.html#find'; return; }
     setTimeout(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); q.focus(); }, 30);
