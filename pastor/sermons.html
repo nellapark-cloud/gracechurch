@@ -48,7 +48,14 @@ main{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
 .view h2{font-size:26px;margin:4px 0 2px;color:var(--navy);letter-spacing:-.01em}
 .view .ref{color:var(--mute);margin-bottom:6px}
 .view .acts{display:flex;gap:6px;margin:12px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.body{font-family:"Gowun Dodum",Pretendard,sans-serif;font-size:17px;line-height:1.9;white-space:pre-wrap;word-break:keep-all}
+.body{font-family:"Gowun Dodum",Pretendard,sans-serif;font-size:17px;line-height:1.9;word-break:keep-all}
+.body p{margin:0 0 1.1em}
+.body h3{font-family:Pretendard,sans-serif;font-size:20px;color:var(--navy);margin:1.8em 0 .6em;padding-top:.8em;border-top:1px dashed var(--line)}
+.body h4{font-family:Pretendard,sans-serif;font-size:17px;color:var(--navy);margin:1.4em 0 .4em}
+.body b{color:#1b2a4a;background:linear-gradient(transparent 62%,#f6e7b8 62%)}
+.body blockquote{margin:0 0 1.1em;padding:6px 0 6px 16px;border-left:3px solid var(--gold);color:#2e3a55}
+.body .ppt{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#8a6a00;background:#fbf6e6;border-radius:6px;padding:3px 8px;display:inline-block}
+.body ul{margin:0 0 1.1em;padding-left:1.2em}
 dialog{border:0;border-radius:14px;padding:0;width:min(760px,94vw);box-shadow:0 20px 60px rgba(20,30,60,.25)}
 dialog::backdrop{background:rgba(20,30,50,.35)}
 .dlg{padding:22px 24px}
@@ -170,10 +177,22 @@ function render(){
 $('q').oninput = render;
 $('list').onclick = function(e){ var b=e.target.closest('.item'); if(!b) return; var x=all.find(function(s){return s.id===b.dataset.id;}); cur=x.id; render(); show(x); };
 
+function md(t){
+  // 원고 표기: ## 제목, ### 소제목, **굵게**, > 인용(본문 말씀), - 목록, [PPT: …]
+  var inl=function(x){ return esc(x).replace(/\*\*([^*]+?)\*\*/g,'<b>$1</b>').replace(/\[PPT[^\]]*\]/g,function(m){return '<span class="ppt">'+m+'</span>';}).replace(/(https?:\/\/[^\s)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>'); };
+  return String(t||'').replace(/\r/g,'').split(/\n{2,}/).map(function(b){
+    var L=b.split('\n');
+    if(/^###\s/.test(b)) return '<h4>'+inl(b.slice(4))+'</h4>';
+    if(/^##\s/.test(b)) return '<h3>'+inl(b.slice(3))+'</h3>';
+    if(L.every(function(l){return /^>\s?/.test(l);})) return '<blockquote>'+L.map(function(l){return inl(l.replace(/^>\s?/,''));}).join('<br>')+'</blockquote>';
+    if(L.every(function(l){return /^-\s/.test(l);})) return '<ul>'+L.map(function(l){return '<li>'+inl(l.slice(2))+'</li>';}).join('')+'</ul>';
+    return '<p>'+L.map(inl).join('<br>')+'</p>';
+  }).join('');
+}
 function show(x){
   $('view').innerHTML = '<div class="meta">'+fmt(x.date)+(x.series?' · '+esc(x.series):'')+'</div><h2>'+esc(x.title)+'</h2><div class="ref">'+esc(x.scripture)+'</div>'+
     '<div class="acts"><button id="ed">고치기</button><button id="pr">인쇄</button><button id="cp">원고 복사</button><span class="sp" style="flex:1"></span><button class="del" id="rm">삭제</button></div>'+
-    '<div class="body">'+esc(x.body)+'</div>';
+    '<div class="body">'+md(x.body)+'</div>';
   $('ed').onclick=function(){ openDlg(x); };
   $('pr').onclick=function(){ window.print(); };
   $('cp').onclick=function(){ navigator.clipboard.writeText(x.body||'').then(function(){toast('원고를 복사했습니다');}); };
