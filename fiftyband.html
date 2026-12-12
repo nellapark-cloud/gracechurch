@@ -276,6 +276,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 .fb-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
 .fb-steps li{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:14px;background:#F5F9FD}
 .fb-steps li>b{width:28px;height:28px;border-radius:50%;background:#0E8A72;color:#FFFFFF;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.fb-steps li{position:relative}.fb-step-link{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:800;color:#0E8A72;text-decoration:none}.fb-step-link::after{content:"";position:absolute;inset:0;border-radius:14px}.fb-steps li:has(.fb-step-link){transition:box-shadow .2s,transform .2s}.fb-steps li:has(.fb-step-link):hover{box-shadow:0 8px 20px rgba(14,138,114,.16);transform:translateY(-2px)}#declaration:target{animation:fbFlash 1.6s ease}@keyframes fbFlash{0%,60%{box-shadow:0 0 0 3px rgba(14,138,114,.45),0 8px 22px rgba(2,50,101,.05)}100%{box-shadow:0 8px 22px rgba(2,50,101,.05)}}
 .fb-steps small{font-size:12px;font-weight:800;color:#0360C2}
 .fb-steps span{font-size:13px;line-height:1.55;color:#3F4A60}
 .fb-note{margin:12px 0 0;font-size:13px;color:#5B6478;line-height:1.6}
@@ -374,7 +375,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 </div>
 </div>
 <div class="fb-more">
-<div class="fb-block">
+<div class="fb-block" id="declaration">
 <span class="fb-label">DECLARATION · 연대 선언</span>
 <p class="fb-decl">우리는 대전과 세종에서 예배하는 작은 교회들입니다. 출석 성도 50명이 되지 않는 공동체이지만, 주님께서 맡기신 양 떼를 사랑하는 마음은 결코 작지 않습니다. 우리는 서로를 경쟁 상대로 보지 않고 <b>같은 들판에서 같은 목자를 따르는 동역자</b>로 봅니다. 한 교회의 기쁨을 모든 교회의 기쁨으로 여기며, <b>50밴드</b>라는 이름으로 손을 잡고 다섯 가지를 함께 약속합니다.</p>
 <ol class="fb-promise"><li><span class="fb-pi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg></span><strong>함께 예배해요</strong><span>연합예배로 더 큰 하나님 나라의 가족임을 경험해요</span></li><li><span class="fb-pi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2-5-7-5 0 4 2 5 7 5z"/></svg></span><strong>함께 세워요</strong><span>다음세대와 청년을 위한 수련회·캠프·양육을 함께 준비해요</span></li><li><span class="fb-pi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><strong>함께 나눠요</strong><span>찬양, 미디어, 교재, 장비, 재능을 아낌없이 나눠요</span></li><li><span class="fb-pi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><strong>함께 쉬어요</strong><span>목회자와 사모가 지치지 않도록 서로 기도하고 쉼을 지켜요</span></li><li><span class="fb-pi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><strong>함께 전해요</strong><span>지역에 복음을 전하는 일에 서로의 손이 되어 줘요</span></li></ol>
@@ -408,7 +409,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 </div>
 <div class="fb-block">
 <span class="fb-label">ROADMAP · 걸어갈 길</span>
-<ol class="fb-steps"><li><b>1</b><small>첫 연결</small><span>함께할 교회 3~5곳과 뜻을 나눠요</span></li><li><b>2</b><small>첫 모임</small><span>목회자 모임에서 선언문을 함께 다듬어요</span></li><li><b>3</b><small>선언</small><span>선언문에 함께 서명하고 50밴드를 알려요</span></li><li><b>4</b><small>강단 교류</small><span>첫 교류 주일로 서로의 강단에 서요</span></li><li><b>5</b><small>연합예배</small><span>첫 연합예배로 지역 앞에 하나 됨을 보여요</span></li></ol>
+<ol class="fb-steps"><li><b>1</b><small>첫 연결</small><span>함께할 교회 3~5곳과 뜻을 나눠요</span></li><li><b>2</b><small>첫 모임</small><span>목회자 모임에서 선언문을 함께 다듬어요</span><a class="fb-step-link" href="#declaration">선언문 보기 ›</a></li><li><b>3</b><small>선언</small><span>선언문에 함께 서명하고 50밴드를 알려요</span><a class="fb-step-link" href="#declaration">선언문 보기 ›</a></li><li><b>4</b><small>강단 교류</small><span>첫 교류 주일로 서로의 강단에 서요</span></li><li><b>5</b><small>연합예배</small><span>첫 연합예배로 지역 앞에 하나 됨을 보여요</span></li></ol>
 <p class="fb-note">50밴드는 지금 함께할 교회를 찾고 있어요. 함께하고 싶은 목회자님은 은혜교회 박동준 목사에게 연락 주세요.</p>
 </div>
 </div>
