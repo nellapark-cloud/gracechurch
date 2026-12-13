@@ -1,19 +1,19 @@
 /* 은혜교회 일정 — 여기에만 추가하면 홈(다가오는 일정)과 일정 페이지에 함께 반영됩니다.
-   date: 시작일(YYYY-MM-DD), end: 끝나는 날(여러 날 일정일 때), time: 시간·장소 문구, desc: 한 줄 설명, href: 눌렀을 때 갈 곳(선택), tag:"youth"를 넣으면 교육 페이지 청청부 일정에도 보입니다
+   date: 시작일(YYYY-MM-DD), end: 끝나는 날(여러 날 일정일 때), time: 시간·장소 문구, group: 어느 모임의 일정인지(제목만으로 알기 어려울 때, 카드 맨 밑에 표시), desc: 메모(화면에 표시 안 됨), href: 눌렀을 때 갈 곳(선택), tag:"youth"를 넣으면 교육 페이지 청청부 일정에도 보입니다
    지난 일정은 끝나는 날 다음 날부터 자동으로 숨겨집니다. */
 window.GRACE_EVENTS = [
   {date:"2026-11-03", title:"화요말씀코이노니아", time:"오후 7:30", desc:"빌립보서 시작 · 매주 한 장씩 함께 읽고 나눠요", href:"education.html#koinonia"},
   {date:"2026-11-12", title:"목요말씀코이노니아", time:"밤 10시 · 구글 미트(온라인)", desc:"로마서 12장부터 · 16장까지 매주 한 장씩", href:"education.html#koinonia-thu"},
   {date:"2026-11-15", title:"추수감사주일", time:"오전 11시", desc:"한 해 동안 베푸신 은혜에 감사하는 예배"},
   {date:"2026-11-29", title:"김지성 전도사 송별회", time:"", desc:"함께 감사하며 새 걸음을 축복해요"},
-  {date:"2026-12-08", title:"골로새서 오리엔테이션", time:"오후 8시 · 교제실", desc:"화요말씀코이노니아 · 이날만 8시 시작 · 다음 주부터 쉬지 않고 이어가요", href:"education.html#koinonia"},
-  {date:"2026-12-10", title:"로마서 마침", time:"밤 10시 · 구글 미트(온라인)", desc:"목요말씀코이노니아 · 로마서 16장으로 마무리하고 연말 동안 쉬어요", href:"education.html#koinonia-thu"},
-  {date:"2026-12-15", title:"골로새서 시작", time:"오후 7:30 · 교제실", desc:"화요말씀코이노니아 · 매주 한 장씩", href:"education.html#koinonia"},
+  {date:"2026-12-08", title:"골로새서 오리엔테이션", group:"화요말씀코이노니아", time:"오후 8시 · 교제실", desc:"화요말씀코이노니아 · 이날만 8시 시작 · 다음 주부터 쉬지 않고 이어가요", href:"education.html#koinonia"},
+  {date:"2026-12-10", title:"로마서 마침", group:"목요말씀코이노니아", time:"밤 10시 · 구글 미트(온라인)", desc:"목요말씀코이노니아 · 로마서 16장으로 마무리하고 연말 동안 쉬어요", href:"education.html#koinonia-thu"},
+  {date:"2026-12-15", title:"골로새서 시작", group:"화요말씀코이노니아", time:"오후 7:30 · 교제실", desc:"화요말씀코이노니아 · 매주 한 장씩", href:"education.html#koinonia"},
   {date:"2026-12-20", title:"푸른나무교회 연합예배", time:"", desc:"익산 푸른나무교회와 한 몸으로 드리는 예배"},
   {date:"2026-12-24", title:"크리스마스이브 예배", time:"", desc:"아기 예수님 오심을 함께 기뻐하며 드리는 예배"},
   {date:"2026-12-26", title:"청년부 모임 · 머더미스터리 & 보드게임", time:"", desc:"함께 추리하고 웃으며 한 해를 마무리해요", tag:"youth", href:"education.html#youth"},
   {date:"2026-12-31", title:"송구영신예배", time:"", desc:"한 해를 감사로 닫고 새해를 기도로 여는 예배"},
-  {date:"2027-01-07", title:"사도행전 시작", time:"밤 10시 · 구글 미트(온라인)", desc:"목요말씀코이노니아 · 사도행전 매주 한 장씩", href:"education.html#koinonia-thu"},
+  {date:"2027-01-07", title:"사도행전 시작", group:"목요말씀코이노니아", time:"밤 10시 · 구글 미트(온라인)", desc:"목요말씀코이노니아 · 사도행전 매주 한 장씩", href:"education.html#koinonia-thu"},
   {date:"2027-01-12", title:"화요말씀코이노니아 책걸이", time:"오후 7:30", desc:"빌립보서·골로새서를 마치며 함께 감사해요", href:"education.html#koinonia"},
   {date:"2027-01-15", end:"2027-01-16", title:"청청부 엠티 & 바비큐", time:"1박 2일", desc:"함께 떠나 고기 굽고 마음 나눠요", tag:"youth", href:"education.html#youth"},
   {date:"2027-01-29", end:"2027-01-30", title:"세종옹달샘 청년·청소년 연합 캠프", time:"금 저녁 ~ 토 저녁 · 세종생명샘교회", desc:"강사 김관성 목사 · 콘서트 히노디버 · 세종 9개 교회 연합", tag:"youth", href:"education.html#youth"},
@@ -57,6 +57,7 @@ window.GRACE_EVENTS = [
     return '<'+tag+' class="ev-item">'+badge(e)+
       '<span class="ev-b"><span class="ev-t">'+esc(e.title)+soon(e)+'</span>'+
       '<span class="ev-w">'+label(e)+(e.time?' · '+esc(e.time):'')+'</span>'+
+      (e.group?'<span class="ev-d">'+esc(e.group)+'</span>':'')+
       '</span></'+(e.href?'a':'div')+'>';
   }
   window.renderGraceEvents=function(el,limit,tag){
