@@ -101,6 +101,25 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
  .story-step{padding:18px}
 }
 .history{margin:40px 0 0}
+.acc-wrap{padding:40px 24px 8px}
+.acc{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.acc-h{margin:0}
+.acc-item{scroll-margin-top:90px}
+.acc-btn{width:100%;display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid #D3E1F1;border-radius:18px;background:#FFFFFF;color:#023265;font:800 20px/1.3 Pretendard,sans-serif;letter-spacing:-.02em;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.acc-btn img{width:44px;height:44px;flex:none;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(2,50,101,.14))}
+.acc-btn:hover{border-color:#96C3F3;box-shadow:0 10px 24px rgba(2,50,101,.10)}
+.acc-btn:focus-visible{outline:2px solid #0360C2;outline-offset:3px}
+.acc-chev{margin-left:auto;width:40px;height:40px;flex:none;border-radius:50%;background:#E7F0F9;color:#0360C2;display:flex;align-items:center;justify-content:center;transition:transform .35s ease,background .2s,color .2s}
+.acc-item.open .acc-btn{border-color:#96C3F3}
+.acc-item.open .acc-chev{transform:rotate(180deg);background:#0360C2;color:#FFFFFF}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-inner{overflow:hidden;min-height:0}
+.acc-body{margin:14px 0 18px}
+.acc-body.pp-wrap{padding:4px 2px}
+@media (max-width:600px){.acc-wrap{padding:28px 16px 4px}.acc-btn{font-size:18px;padding:14px 16px;gap:12px}.acc-btn img{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){.acc-panel,.acc-chev{transition:none}}
+
 .hy-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px}
 .hy-title{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#023265}
 .hy-arrows{display:flex;gap:8px}
@@ -229,7 +248,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 <style id="people-css">
 .pp-wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .pp-label{font-size:12px;font-weight:800;letter-spacing:.16em;color:#0360C2}
-.pp-title{margin:6px 0 0;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#023265}
 .pastor{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:28px;border-radius:20px;background:#FFFFFF;box-shadow:0 8px 22px rgba(2,50,101,.07)}
 .pastor-photo{width:200px;height:200px;border-radius:20px;object-fit:cover;object-position:center 20%;background:#E7F0F9}
 .pastor-body{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -323,15 +341,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 .wd-r p,.wd-r span{position:relative}
 .wd-t .wt-ic{display:block;width:26px;height:26px;margin:6px auto 0;object-fit:contain;opacity:.55;filter:grayscale(.35);transition:opacity .25s,filter .25s,transform .25s}
 .wd-t.on .wt-ic,.wd-t:hover .wt-ic{opacity:1;filter:none;transform:translateY(-2px)}
-.pp-head{position:relative}
-.pp-head .pp-deco{position:absolute;right:0;top:-6px;width:220px;height:70px;pointer-events:none}
 .tm-sub .ts-ic{width:28px;height:28px;object-fit:contain;align-self:center;filter:drop-shadow(0 4px 5px rgba(2,50,101,.14))}
 .pastor{position:relative;overflow:hidden}
 .pastor::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(149,200,255,.20),transparent 70%);pointer-events:none}
 .pastor-link .pl-ic{width:20px;height:20px;vertical-align:-5px;margin-right:6px}
 @media (max-width:720px){
  .wd-l .wd-ic{width:54px;height:54px;right:18px;top:18px}
- .pp-head .pp-deco{display:none}
  .page-hero .ph-deco{width:80%;opacity:.55}
  .story-step .st-ic{width:44px;height:44px}
 }
@@ -397,13 +412,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 </div>
 </section>
 
-<!-- 섬기는 사람들 -->
-<section id="people" style="padding: 40px 24px 16px">
-<div class="pp-wrap">
-<div class="pp-head">
-<h2 class="pp-title">함께 섬기는 사람들</h2>
-<svg class="pp-deco" aria-hidden="true" viewBox="0 0 220 70"><path d="M0 52 C 50 20, 90 60, 140 30 S 200 18, 220 26" fill="none" stroke="#96C3F3" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/><path transform="translate(196 6) scale(.9)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#519CEC"/><path transform="translate(120 24) scale(.45)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#95C8FF"/></svg>
-</div>
+<!-- 섬기는 사람들 · 교회 역사 (눌러서 펼치기) -->
+<section class="acc-wrap">
+<div class="acc">
+<div class="acc-item" id="people">
+<h2 class="acc-h"><button type="button" class="acc-btn" id="people-btn" aria-expanded="false" aria-controls="acc-people"><img src="assets/ic/people-hugging.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"><span>섬기는 사람들</span><span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2>
+<div class="acc-panel" id="acc-people" role="region" aria-labelledby="people-btn" inert><div class="acc-inner"><div class="pp-wrap acc-body">
 <div class="pastor-pair">
 <div class="pastor">
 <img src="assets/home/pastor-upper.jpg?v=3" alt="담임목사 박동준" class="pastor-photo" loading="lazy">
@@ -432,13 +446,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 <div class="tm-grid"><div class="tm-card"><img src="assets/home/kwaksangmi.jpg?v=2" alt="여자장년 목자 곽상미 사모" class="tm-photo" loading="lazy"><span class="tm-role">여자장년 목자</span><span class="tm-name">곽상미 <small>사모</small></span></div><div class="tm-card"><span class="tm-photos"><img src="assets/home/leejiwook.jpg" alt="청장년 목자 이지욱 집사" class="tm-photo" loading="lazy"><img src="assets/home/leesera.jpg?v=2" alt="청장년 목자 이세라 집사" class="tm-photo" loading="lazy"></span><span class="tm-role">청장년 목자</span><span class="tm-name">이지욱 · 이세라 <small>집사</small></span></div><div class="tm-card"><span class="tm-photos"><img src="assets/home/limdohyung-sq.jpg?v=2" alt="청년 목자 임도형 전도사" class="tm-photo" loading="lazy"><img src="assets/home/kimsara.jpg" alt="청년 목자 김사라 사모" class="tm-photo" loading="lazy"></span><span class="tm-role">청년 목자</span><span class="tm-name">임도형 <small>전도사</small> · 김사라 <small>사모</small></span></div></div>
 <h3 class="tm-sub"><img class="ts-ic" src="assets/ic/bouquet.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy">행정</h3>
 <div class="tm-grid"><div class="tm-card"><img src="assets/home/leejiwook.jpg" alt="재정위원 이지욱 집사" class="tm-photo" loading="lazy"><span class="tm-role">재정위원</span><span class="tm-name">이지욱 <small>집사</small></span></div><div class="tm-card"><img src="assets/home/leesera.jpg?v=2" alt="새가족 담당 이세라 집사" class="tm-photo" loading="lazy"><span class="tm-role">새가족 담당</span><span class="tm-name">이세라 <small>집사</small></span></div></div>
+</div></div></div>
 </div>
-</section>
-
-<!-- 교회 이야기 -->
-<section id="story" style="padding: 24px 24px 48px">
-<div class="intro-panel">
-<svg class="ip-deco" aria-hidden="true" viewBox="0 0 360 260"><circle cx="270" cy="90" r="120" fill="none" stroke="#B9D6F5" stroke-width="1" stroke-dasharray="3 7"/><circle cx="270" cy="90" r="80" fill="none" stroke="#CFE2F7" stroke-width="1"/><circle cx="270" cy="90" r="56" fill="#FFFFFF" opacity=".5"/><path transform="translate(255 74) scale(1.3)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#95C8FF"/><path transform="translate(150 40) scale(.6)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#BFDEFF"/></svg>
+<div class="acc-item" id="history">
+<h2 class="acc-h"><button type="button" class="acc-btn" id="history-btn" aria-expanded="false" aria-controls="acc-history"><img src="assets/ic/spiral-calendar.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"><span>교회 역사</span><span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2>
+<div class="acc-panel" id="acc-history" role="region" aria-labelledby="history-btn" inert><div class="acc-inner"><div class="intro-panel acc-body">
 <ol class="story-line" aria-label="은혜교회 역사">
 <li class="story-step">
 <img class="st-ic" src="assets/ic/sun-with-face.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy">
@@ -474,7 +486,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 <div class="hy-years" aria-label="연도 바로가기"><button type="button" class="hy-chip" data-i="0">2014</button><button type="button" class="hy-chip" data-i="1">2015</button><button type="button" class="hy-chip" data-i="2">2016</button><button type="button" class="hy-chip" data-i="3">2017</button><button type="button" class="hy-chip" data-i="4">2018</button><button type="button" class="hy-chip" data-i="5">2019</button><button type="button" class="hy-chip" data-i="6">2020</button><button type="button" class="hy-chip" data-i="7">2021</button><button type="button" class="hy-chip" data-i="8">2022</button><button type="button" class="hy-chip" data-i="9">2023</button><button type="button" class="hy-chip" data-i="10">2024</button><button type="button" class="hy-chip" data-i="11">2025</button><button type="button" class="hy-chip" data-i="12">2026</button></div>
 <div class="hy-track" tabindex="0" aria-roledescription="넘겨 보기" aria-label="연혁, 좌우로 넘겨 보세요"><div class="hy-item" id="hy-2014" role="group" aria-roledescription="한 해" aria-label="2014년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2014</h3><div class="hy-list"><p><b>4.20</b>부활주일, 은혜교회 첫 예배 — 세종베다니교회의 배려로 개척 (시즌 1)</p><p><b>5월</b>그레이스 패밀리 캠프(GFC)</p><p><b>6.27</b>동곡요양원 공연 자원봉사</p><p><b>7월</b>여름 교회학교 연합캠프</p><p><b>8월</b>제1회 그레이스 성경통독캠프 (문경)</p><p><b>9.14</b>세종베다니–은혜교회 연합 가을부흥회</p><p><b>10.12</b>새벽기도회 시작</p><p><b>10.26</b>세종베다니교회와 연합예배 · 분가 감사예배</p><p><b>11.1</b>시즌 2 첫 예배 — 성도 가정 ‘하은의 집’</p><p><b>11.9</b>바이블 루트 세미나</p><p><b>12.6</b>기독교한국침례회 대전유성지방회 가입예배</p><p><b>12.21</b>세종베다니교회와 성탄 연합예배</p><p><b>12.24</b>성탄전야 작은음악회</p><p><b>12.28</b>연탄 나르기 봉사 (공주 의당면)</p><p><b>12.31</b>송구영신예배와 윷놀이</p></div></div><div class="hy-item" id="hy-2015" role="group" aria-roledescription="한 해" aria-label="2015년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2015</h3><div class="hy-list"><p><b>1월</b>제2회 그레이스 성경통독캠프 (오산 세계성막복음센터)</p><p><b>2.8</b>복음 제자훈련 ‘PETER1315’ 시작 · 멕시코 선교사 초청 말씀</p><p><b>3월</b>시즌 3 — 대전 유성구 안산동 ‘작은 청지기의 집’에서 예배 시작</p><p><b>4.5</b>봄소풍</p><p><b>4.19</b>개척 1주년 감사 찬양예배 · 멕시코 신학교 건축 선교 후원</p><p><b>6월</b>남·여 목장과 주일 아동·학생·청년 목장 시작</p><p><b>7.25</b>은혜–세종베다니 연합 아동캠프</p><p><b>8.2</b>학생캠프</p><p><b>8.9</b>침례식</p><p><b>8.16</b>전교인 성경통독캠프</p><p><b>9.11</b>아동캠프 ‘파자마 데이’</p><p><b>12월</b>성탄 앞 특별새벽기도회 · 12.25 성탄예배</p></div></div><div class="hy-item" id="hy-2016" role="group" aria-roledescription="한 해" aria-label="2016년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2016</h3><div class="hy-list"><p><b>1.18</b>침례교 아동 연합캠프</p><p><b>1.23</b>제4회 그레이스 통독캠프 (고린도전후서 · 옥중서신)</p><p><b>3.21</b>온 가족이 함께하는 고난주간 특별새벽기도회 · 부활주일 이웃 나눔</p><p><b>4.24</b>창립 2주년 감사예배</p><p><b>5월</b>‘믿음의 가정’의 달 — 초청 특강과 GFC 주니어</p><p><b>7.15</b>유성지방 5교회 연합 어린이캠프</p><p><b>8.20</b>전교인 성경통독캠프 (출애굽기 · 신명기)</p><p><b>8.28</b>제1회 달란트 축제</p><p><b>9월</b>매월 첫 주 주의 만찬 시작 · 이웃을 돌아보는 ‘이삭줍기’</p><p><b>12.21</b>세종지역 연합 찬양집회</p></div></div><div class="hy-item" id="hy-2017" role="group" aria-roledescription="한 해" aria-label="2017년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2017</h3><div class="hy-list"><p><b>1.8</b>제2회 달란트 축제</p><p><b>1.25</b>국민안전처 신우회와 연합예배</p><p><b>2.19</b>제6회 전교인 성경통독캠프</p><p><b>4.10</b>고난주간 연합집회 (은혜 · 세종베다니 · 세종새누리)</p><p><b>4.16</b>부활주일 · 개척 3주년 감사주일 — ‘40일의 약속’</p><p><b>5.7</b>‘응답하라 그 때 그 시절’ 추억의 사진 콘테스트</p><p><b>5.21</b>그레이스 패밀리 캠프(GFC)</p><p><b>5.28</b>봄나들이 야외예배</p><p><b>7.16</b>제3회 달란트 축제 · 먹거리 · 아나바다</p><p><b>7.21</b>유치 · 초등 · 청소년 연합캠프</p><p><b>8.26</b>제7회 그레이스 성경통독캠프와 침례식</p><p><b>9월</b>후원해 온 멕시코 신학교 완공</p></div></div><div class="hy-item" id="hy-2018" role="group" aria-roledescription="한 해" aria-label="2018년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2018</h3><div class="hy-list"><p><b>1월</b>학생부 제1회 비전트립</p><p><b>2.4</b>제8회 전교인 성경통독캠프 (로마서 · 에베소서)</p><p><b>3.11</b>‘성경의 파노라마’ 양육 시작</p><p><b>3.26</b>고난주간 특별연합예배</p><p><b>4.15</b>창립 4주년 기념예배 · 달란트 축제와 아나바다 셰어링</p><p><b>5.27</b>야외예배</p><p><b>6.11</b>세종새누리교회와 대전유성지방회 월례회 공동 주최</p><p><b>7.20</b>유초등부 캠프 · 7.27 청소년부 캠프</p><p><b>8.25</b>제9회 전교인 성경통독캠프 (이사야)</p><p><b>9.12</b>은혜 · 세종새누리 · 세종베다니 연합 가을 찬양콘서트</p><p><b>10.29</b>선교지 우수리스크 방문</p><p><b>11.18</b>추수감사주일 · 권사 임직식 (김덕호 · 서영빈)</p></div></div><div class="hy-item" id="hy-2019" role="group" aria-roledescription="한 해" aria-label="2019년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2019</h3><div class="hy-list"><p><b>1.27</b>제10회 전교인 성경통독캠프 (요한복음)</p><p><b>1.28</b>학생부 겨울 비전트립</p><p><b>4.15</b>고난주간 연합예배</p><p><b>4.21</b>부활주일 · 창립 5주년 기념예배 — 감사헌금으로 산불 피해 교회 후원</p><p><b>5.26</b>제5회 그레이스 패밀리 캠프(GFC)</p><p><b>7.19</b>유초등 연합캠프 · 7.26 청소년 연합캠프</p><p><b>7.28</b>제11회 전교인 성경통독캠프</p><p><b>9.1</b>가을 양육 시작 (8주 과정)</p><p><b>9.25</b>형제교회 연합 가을음악회</p><p><b>11.17</b>척사대회 (윷놀이)</p><p><b>12.25</b>성탄감사 찬양예배 · 이웃 교회 성탄 후원</p></div></div><div class="hy-item" id="hy-2020" role="group" aria-roledescription="한 해" aria-label="2020년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2020</h3><div class="hy-list"><p><b>1월</b>특별 수요예배 — 주기도문 강해</p><p><b>1.19</b>제12회 전교인 성경통독캠프 (이사야)</p><p><b>2.10</b>대전유성지방회 월례회 공동 주최 (은혜 · 세종새누리)</p><p><b>2.23</b>코로나19로 온라인 예배 전환</p><p><b>4.6</b>고난주간 특별연합기도회 (온라인)</p><p><b>8.9</b>침례교 연합 청소년 온라인 캠프</p><p><b>12.31</b>송구영신예배</p></div></div><div class="hy-item" id="hy-2021" role="group" aria-roledescription="한 해" aria-label="2021년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2021</h3><div class="hy-list"><p><b>2월</b>‘그리스도의 생애’ · ‘청지기의 삶’ 양육</p><p><b>3.29</b>고난주간 특별새벽기도회 · 4.4 부활주일 찬양예배</p><p><b>4.18</b>창립 7주년 현장예배 — 침례신학대학교 신학생 후원</p><p><b>7.11</b>교육부 주관 세미나 ‘이슬람 신앙과 문화 이해하기’</p><p><b>9.29</b>수요예배 요한계시록 강해</p><p><b>11.21</b>추수감사주일</p><p><b>12.25</b>성탄감사예배</p></div></div><div class="hy-item" id="hy-2022" role="group" aria-roledescription="한 해" aria-label="2022년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2022</h3><div class="hy-list"><p><b>1월</b>매일 아침 PRS 가정예배</p><p><b>3월</b>집사 교육</p><p><b>4.11</b>고난주간 연합특별기도회 (은혜 · 세종베다니 · 세종새누리)</p><p><b>4.24</b>창립 8주년 예배</p><p><b>7.17</b>그레이스 패밀리 캠프(GFC)</p><p><b>8월</b>1부 예배(오전 10시)와 청소년부 예배 시작</p><p><b>11.20</b>추수감사주일 — 성도들이 가져온 과일과 채소로 장식</p><p><b>12.3</b>함께하는 성탄 장식</p></div></div><div class="hy-item" id="hy-2023" role="group" aria-roledescription="한 해" aria-label="2023년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2023</h3><div class="hy-list"><p><b>1.15</b>윷놀이 대회</p><p><b>3.24</b>옹달샘 집회</p><p><b>4.3</b>고난주간 연합기도회</p><p><b>4.16</b>창립 9주년 감사예배</p><p><b>5.7</b>교회학교가 준비한 어린이 · 어버이주일 예배</p><p><b>6.9</b>장년 연합 찬양집회</p><p><b>7.24</b>DFC 청소년 영성캠프</p><p><b>8.5</b>주일학교 여름캠프 ‘Way Maker’</p><p><b>8.27</b>침례식</p><p><b>10.13</b>연합 초청 찬양 전도집회</p><p><b>11.13</b>대전유성지방회 정기총회 (본교회)</p><p><b>11.19</b>추수감사주일 찬양예배</p></div></div><div class="hy-item" id="hy-2024" role="group" aria-roledescription="한 해" aria-label="2024년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2024</h3><div class="hy-list"><p><b>1.14</b>윷놀이 대회 · 1.15 청소년 오사카 비전트립</p><p><b>1.26</b>제2회 세종 옹달샘 청년 · 청소년 연합집회</p><p><b>3.2</b>청년 · 학생 · 아동부 단합대회</p><p><b>3월</b>금요기도회 시작 · 주일학교 원데이 찬양캠프</p><p><b>4.21</b>창립 10주년 · 권사 임직예배 (이혜정)</p><p><b>7.28</b>전교인 성경통독 ‘요한계시록’ · 초청 찬양예배</p><p><b>8.3</b>여름성경학교 · 8.4 침례식</p><p><b>8.5</b>청소년 캠프 · 8.10 예배팀 캠프</p><p><b>9.8</b>국악(가야금) 찬양예배 · 9.29 초청 찬양예배</p><p><b>11.17</b>추수감사주일 · 장로(안수집사) 안수식 (김덕호)</p><p><b>12.31</b>송구영신예배</p></div></div><div class="hy-item" id="hy-2025" role="group" aria-roledescription="한 해" aria-label="2025년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2025</h3><div class="hy-list"><p><b>1.4</b>청년 · 청소년(YNS) MT</p><p><b>1.24</b>옹달샘 청년 · 청소년 집회</p><p><b>2.16</b>전교인 친교의 시간</p><p><b>3.30</b>세종시 예배 공간 탐방</p><p><b>4.13</b>기븐미니스트리 오프닝 예배 (천안)</p><p><b>4.20</b>부활주일 · 창립 11주년 찬양예배 · 예배실 확장 공사</p><p><b>6.29</b>청장년 헌신예배 · 쉘위워십 천안</p><p><b>7.26</b>나성교회와 연합 여름성경학교</p><p><b>7.28</b>청소년 DFC 캠프 · 8.14 청년부 캠프</p><p><b>9.14</b>우크라이나 레나 전도사 간증</p><p><b>9.28</b>청년 연합예배 (은혜 · 반석샘물 · 희망교회)</p><p><b>10.12</b>전교인 교제의 날 · 대전유성지방회 월례회 (본교회)</p><p><b>11.16</b>추수감사예배 · 기븐미니스트리와 쉘위워십 천안</p><p><b>12.21</b>성탄주일 청년부 헌신예배 · 12.25 성탄감사예배</p></div></div><div class="hy-item" id="hy-2026" role="group" aria-roledescription="한 해" aria-label="2026년"><div class="hy-rule" aria-hidden="true"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><h3 class="hy-year">2026</h3><div class="hy-list"><p><b>1.4</b>쉘위워십 MT (본교회)</p><p><b>1.16</b>제4회 세종 옹달샘 — 10개 교회 연합</p><p><b>2.22</b>이웃교회 청년 연합예배 (본교회)</p><p><b>3.30</b>고난주간 특별새벽묵상 · 4.5 부활주일 찬양감사예배</p><p><b>4.12</b>세종 이전을 준비하며 세종시 이웃교회에서 예배</p><p><b>4.19</b>창립 12주년 — 팝페라 가수 김선희 초청 감사예배</p><p><b>5.17</b>청장년 주관 야외예배</p><p><b>5.20</b>캄보디아 장성규 선교사 클라리넷 미니콘서트</p><p><b>7.24</b>청년부 MT (정선)</p><p><b>9.6</b>침례식</p><p><b>10.11</b>이웃교회 연합 윷놀이 대회 (반석 · 희망)</p><p><b>10.25</b>익산 푸른나무교회와 연합예배</p><p><b>11.15</b>추수감사주일 · 새가족 초청주일</p><p data-until="2026-12-20"><b>12.20</b>익산 푸른나무교회와 연합예배 · 성탄 파티 (예정)</p><p data-until="2026-12-24"><b>12.24</b>크리스마스이브 예배 (예정)</p><p data-until="2026-12-31"><b>12.31</b>송구영신예배 (예정)</p></div></div></div>
 </section>
-<hr class="intro-divider">
+</div></div></div>
+</div>
+</div>
+</section>
+
+<!-- 교회 이야기 -->
+<section id="story" style="padding: 24px 24px 48px">
+<div class="intro-panel">
+<svg class="ip-deco" aria-hidden="true" viewBox="0 0 360 260"><circle cx="270" cy="90" r="120" fill="none" stroke="#B9D6F5" stroke-width="1" stroke-dasharray="3 7"/><circle cx="270" cy="90" r="80" fill="none" stroke="#CFE2F7" stroke-width="1"/><circle cx="270" cy="90" r="56" fill="#FFFFFF" opacity=".5"/><path transform="translate(255 74) scale(1.3)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#95C8FF"/><path transform="translate(150 40) scale(.6)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#BFDEFF"/></svg>
 <div id="about" class="intro-grace" style="display: flex; flex-direction: column; gap: 28px">
 <div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3">은혜(GRACE)로<br>세워지는 교회</h2>
@@ -592,6 +612,22 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
   window.addEventListener('resize',function(){var i=cur;cur=-1;go(i,true);});
   var last=slides.length-1;track.style.scrollBehavior='auto';track.scrollLeft=track.scrollWidth;track.style.scrollBehavior='';mark(last);
   window.addEventListener('load',function(){var i=cur;cur=-1;go(i,true);});
+  document.addEventListener('hy-refit',function(){var i=cur;cur=-1;go(i,true);});
+})();
+</script>
+<script>
+(function(){
+  var items=document.querySelectorAll('.acc-item');
+  function set(it,on){
+    var b=it.querySelector('.acc-btn'),p=it.querySelector('.acc-panel');
+    it.classList.toggle('open',on);b.setAttribute('aria-expanded',on?'true':'false');
+    if(on){p.removeAttribute('inert');document.dispatchEvent(new Event('hy-refit'));setTimeout(function(){document.dispatchEvent(new Event('hy-refit'));},480);}
+    else p.setAttribute('inert','');
+  }
+  items.forEach(function(it){it.querySelector('.acc-btn').addEventListener('click',function(){set(it,!it.classList.contains('open'));});});
+  function fromHash(){var h=location.hash.slice(1);if(!h)return;var it=document.getElementById(h);
+    if(it&&it.classList.contains('acc-item')){set(it,true);setTimeout(function(){it.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
+  window.addEventListener('hashchange',fromHash);fromHash();
 })();
 </script>
 <script src="/assets/return-scroll.js"></script>
