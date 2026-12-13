@@ -126,26 +126,7 @@ a.svc-item:hover b{color:var(--gold-text)}
 
 
 
-/* 사명 */
-.mis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.mis a{background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:28px 22px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s ease,transform .2s ease}
-.mis a:hover{border-color:var(--gold);transform:translateY(-3px)}
-.mis i{font-style:normal;font-family:var(--en);font-size:20px;font-weight:600;color:var(--gold)}
-.mis b{font-family:var(--serif);font-size:21px;color:var(--ink)}
-.mis span{font-size:14px;line-height:1.75;color:var(--muted)}
-@media (max-width:1000px){.mis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.mis{grid-template-columns:1fr}}
 
-/* 사진 카드 */
-.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.pc a{background:#FFFFFF;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
-.pc a:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(2,50,101,.1)}
-.pc img{width:100%;height:260px;object-fit:cover;display:block}
-.pc div{padding:24px 26px;display:flex;flex-direction:column;gap:8px}
-.pc small{font-size:13px;color:var(--gold-text)}
-.pc b{font-family:var(--serif);font-size:21px;color:var(--ink)}
-.pc span{font-size:14px;line-height:1.75;color:var(--muted)}
-@media (max-width:760px){.pc{grid-template-columns:1fr}.pc img{height:220px}}
 
 /* 푸터 */
 footer{margin-top:96px;background:var(--ink-deep);color:#AEB5C4}
@@ -177,10 +158,6 @@ footer{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(10,104,204,.2
 .svc-box{position:relative;overflow:hidden;box-shadow:0 22px 60px rgba(0,27,55,.18)}
 .svc-box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--aqua-grad)}
 
-.mis b{background:var(--text-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mis i{background:var(--aqua-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mis a,.pc a{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.mis a:hover{border-color:#72B4FB;box-shadow:0 14px 32px rgba(2,50,101,.12)}
 
 /* 간결한 푸터 */
 .ft.ft-simple{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px;padding:44px 28px 24px}
@@ -191,38 +168,6 @@ footer{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(10,104,204,.2
 .ft-links a{padding:8px 16px;border:1px solid rgba(149,200,255,.35);border-radius:999px;font-size:13px;color:#DAE9FA}
 .ft-links a:hover{background:rgba(149,200,255,.12);color:#FFFFFF}
 @media (max-width:700px){.ft.ft-simple{flex-direction:column;align-items:flex-start;padding:36px 20px 20px}}
-/* 사명 — GRACE 다섯 길 */
-.g5-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px;margin-bottom:26px}
-.g5-head .h2{margin:0}
-.wd{background:#FFFFFF;border:1px solid #D3E1F1;border-radius:16px;box-shadow:0 20px 50px rgba(2,50,101,.08);overflow:hidden}
-.wd-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid #D3E1F1}
-.wd-t{position:relative;border:0;background:transparent;padding:26px 0 22px;text-align:center;color:#023265;cursor:pointer;font-family:inherit}
-.wd-t+.wd-t{border-left:1px solid #ECF2F8}
-.wd-t b{display:block;font-family:var(--en);font-size:96px;line-height:1;font-weight:200;letter-spacing:-.02em;color:#C5D5E6;transition:color .3s ease}
-.wd-t span{display:block;margin-top:10px;font-size:14px;font-weight:700;color:#8CA3B3;transition:color .3s ease}
-.wd-t::after{content:"";position:absolute;left:28%;right:28%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#1B7CE3,#519CEC,#95C8FF);transform:scaleX(0);transition:transform .35s ease}
-.wd-t:hover b{color:#84ADD9}
-.wd-t.on b{background:linear-gradient(180deg,#023265,#2181E7);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wd-t.on span{color:#023265}
-.wd-t.on::after{transform:scaleX(1)}
-.wd-t:focus-visible{outline:2px solid #519CEC;outline-offset:-4px}
-.wd-pan{display:grid;grid-template-columns:1fr 1.25fr;min-height:200px;animation:wdIn .45s ease}
-.wd-pan[hidden]{display:none}
-.wd-l{padding:34px 40px;border-right:1px solid #ECF2F8}
-.wd-l em{font-style:normal;font-family:var(--en);font-size:14px;font-weight:600;letter-spacing:.04em;color:#0360C2}
-.wd-l h3{margin:6px 0 10px;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#023265}
-.wd-l p{margin:0;font-size:15px;line-height:1.75;color:var(--muted)}
-.wd-r{position:relative;padding:34px 44px;background:linear-gradient(160deg,#F4F9FE,#E7F1FC);display:flex;flex-direction:column;justify-content:center}
-.wd-r::before{content:"\201C";position:absolute;left:24px;top:4px;font-family:'Noto Serif KR',serif;font-size:90px;line-height:1;color:rgba(81,156,236,.28)}
-.wd-r p{position:relative;margin:0;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:18px;line-height:1.9;font-weight:500;color:#023265}
-.wd-r span{margin-top:14px;font-size:13px;font-weight:700;color:#0360C2}
-@keyframes wdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (max-width:760px){
- .wd-t{padding:18px 0 14px}.wd-t b{font-size:46px}.wd-t span{font-size:11px;margin-top:6px;padding:0 2px;line-height:1.35}
- .wd-pan{grid-template-columns:1fr}.wd-l{border-right:0;border-bottom:1px solid #ECF2F8;padding:24px}.wd-r{padding:30px 24px}
- .wd-r{padding-top:52px}.wd-r::before{left:20px;top:6px;font-size:72px}.wd-r p{font-size:16.5px}
-}
-@media (prefers-reduced-motion:reduce){.wd-pan{animation:none}.wd-t b,.wd-t::after{transition:none}}
 /* 일정 목록 (assets/events-data.js가 채움) */
 .ev-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;border-top:1px solid #D3E1F1}
 .ev-item{display:flex;gap:14px;align-items:center;padding:15px 4px;border-bottom:1px solid #D3E1F1;color:#023265;text-decoration:none}
@@ -360,40 +305,6 @@ a.ev-item:hover .ev-t{color:#0360C2}
 </div>
 </section>
 
-<!-- 사명 -->
-<section id="mission" class="sec">
-<div class="wrap">
-<div class="g5-head">
-<h2 class="h2">은혜(GRACE)로<br class="mbr"> <span class="nw">세워지는 교회</span></h2>
-</div>
-<div class="wd" data-wd="wd">
-<div class="wd-row" role="tablist" aria-label="GRACE 다섯 글자">
-<button type="button" class="wd-t on" role="tab" id="wd-tab-0" aria-controls="wd-pan-0" aria-selected="true" tabindex="0"><b>G</b><span>하나님 중심</span></button>
-<button type="button" class="wd-t" role="tab" id="wd-tab-1" aria-controls="wd-pan-1" aria-selected="false" tabindex="-1"><b>R</b><span>말씀의 뿌리</span></button>
-<button type="button" class="wd-t" role="tab" id="wd-tab-2" aria-controls="wd-pan-2" aria-selected="false" tabindex="-1"><b>A</b><span>함께 머묾</span></button>
-<button type="button" class="wd-t" role="tab" id="wd-tab-3" aria-controls="wd-pan-3" aria-selected="false" tabindex="-1"><b>C</b><span>부르심과 섬김</span></button>
-<button type="button" class="wd-t" role="tab" id="wd-tab-4" aria-controls="wd-pan-4" aria-selected="false" tabindex="-1"><b>E</b><span>이웃을 품음</span></button>
-</div>
-<div class="wd-pan" role="tabpanel" id="wd-pan-0" aria-labelledby="wd-tab-0"><div class="wd-l"><em>God</em><h3>하나님 중심</h3><p>우리가 아니라 하나님과 예수 그리스도가 중심인 예배와 삶</p></div><div class="wd-r"><p>그는 몸인 교회의 머리시라 그가 근본이시요 죽은 자들 가운데서 먼저 나신 이시니 이는 친히 만물의 으뜸이 되려 하심이요</p><span>골로새서 1:18 · 개역개정</span></div></div>
-<div class="wd-pan" role="tabpanel" id="wd-pan-1" aria-labelledby="wd-tab-1" hidden><div class="wd-l"><em>Root</em><h3>말씀의 뿌리</h3><p>성경을 함께 읽고 배우며 말씀 위에 서는 교회</p></div><div class="wd-r"><p>그 안에 뿌리를 박으며 세움을 받아 교훈을 받은 대로 믿음에 굳게 서서 감사함을 넘치게 하라</p><span>골로새서 2:7 · 개역개정</span></div></div>
-<div class="wd-pan" role="tabpanel" id="wd-pan-2" aria-labelledby="wd-tab-2" hidden><div class="wd-l"><em>Abide</em><h3>함께 머묾</h3><p>목장에서 삶을 나누고 서로를 돌보는 작은 교회</p></div><div class="wd-r"><p>날마다 마음을 같이하여 성전에 모이기를 힘쓰고 집에서 떡을 떼며 기쁨과 순전한 마음으로 음식을 먹고</p><span>사도행전 2:46 · 개역개정</span></div></div>
-<div class="wd-pan" role="tabpanel" id="wd-pan-3" aria-labelledby="wd-tab-3" hidden><div class="wd-l"><em>Call</em><h3>부르심과 섬김</h3><p>모든 성도가 받은 은사대로 한 자리씩 섬기는 교회</p></div><div class="wd-r"><p>각각 은사를 받은 대로 하나님의 여러 가지 은혜를 맡은 선한 청지기 같이 서로 봉사하라</p><span>베드로전서 4:10 · 개역개정</span></div></div>
-<div class="wd-pan" role="tabpanel" id="wd-pan-4" aria-labelledby="wd-tab-4" hidden><div class="wd-l"><em>Embrace</em><h3>이웃을 품음</h3><p>받은 은혜로 이웃과 지역을 품는 교회</p></div><div class="wd-r"><p>그러므로 그리스도께서 우리를 받아 하나님께 영광을 돌리심과 같이 너희도 서로 받으라</p><span>로마서 15:7 · 개역개정</span></div></div>
-</div>
-</div>
-</section>
-
-<!-- 말씀 모임 · 커넥트 사역 -->
-<section class="sec">
-<div class="wrap">
-<h2 class="h2">말씀으로 모이고,<br class="mbr"> <span class="nw">세상으로 흘러갑니다</span></h2>
-<div class="pc">
-<a href="education.html#koinonia"><img src="assets/home/koinonia.jpg" alt="말씀코이노니아 모임" loading="lazy"><div><small>교육 · 주중 말씀 모임</small><b>말씀코이노니아</b><span>화요일 저녁, 목요일 밤 —<br class="mbr"> 한 장씩 함께 읽고 묻고 나누는 시간</span></div></a>
-<a href="partner.html"><img src="assets/home/given.jpg" alt="기븐미니스트리" loading="lazy"><div><small>커넥트 사역</small><b><span class="nw">50밴드 ·</span> <span class="nw">기븐미니스트리 ·</span> <span class="nw">토닥 ·</span> <span class="nw">더 그레이스</span></b><span>작은교회 연대, 문화사역, 청소년 상담, 방송, 쉘위워십 JB로 교회 밖과 이어집니다.</span></div></a>
-</div>
-</div>
-</section>
-
 <!-- 푸터 -->
 <footer>
 <div class="ft ft-simple">
@@ -427,11 +338,6 @@ a.ev-item:hover .ev-t{color:#0360C2}
 })();
 </script>
 <script src="/assets/return-scroll.js"></script>
-<script id="grace-tabs-js">
-(function(){document.querySelectorAll('.wd').forEach(function(w){var tabs=[].slice.call(w.querySelectorAll('.wd-t')),pans=[].slice.call(w.querySelectorAll('.wd-pan'));
-function show(i,focus){tabs.forEach(function(t,k){var on=k===i;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;pans[k].hidden=!on;});if(focus)tabs[i].focus();}
-tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();show((i+1)%tabs.length,true)}if(e.key==='ArrowLeft'){e.preventDefault();show((i+tabs.length-1)%tabs.length,true)}});});});})();
-</script>
 <script id="hdr-scroll-js">
 (function(){var h=document.getElementById('site-header');if(!h)return;
 function f(){var y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;h.classList.toggle('is-scrolled',y>8);}
