@@ -159,23 +159,6 @@ a.svc-item:hover b{color:var(--gold-text)}
 .pc span{font-size:14px;line-height:1.75;color:var(--muted)}
 @media (max-width:760px){.pc{grid-template-columns:1fr}.pc img{height:220px}}
 
-/* 담임목사 */
-.pastor{display:flex;flex-wrap:wrap;align-items:center;gap:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:40px 0}
-.pastor img{width:112px;height:112px;border-radius:50%;object-fit:cover}
-.pastor div{flex:999 1 400px;min-width:0;display:flex;flex-direction:column;gap:6px}
-.pastor small{font-size:13px;color:var(--gold-text)}
-.pastor b{font-family:var(--serif);font-size:24px;color:var(--ink)}
-.pastor span{font-size:15px;line-height:1.8;color:var(--muted)}
-
-/* 이번 주일 */
-.invite{position:relative;border-radius:6px;overflow:hidden;background:var(--ink)}
-.invite img{position:absolute;top:0;right:0;width:190%;max-width:none;height:100%;object-fit:cover;object-position:100% 60%;opacity:.32}
-.invite-in{position:relative;padding:64px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
-.invite-in div{display:flex;flex-direction:column;gap:10px}
-.invite-in b{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);color:#FFFFFF}
-.invite-in p{margin:0;font-size:15px;color:#DCE0E8}
-@media (max-width:600px){.invite-in{padding:44px 24px}}
-
 /* 푸터 */
 footer{margin-top:96px;background:var(--ink-deep);color:#AEB5C4}
 .ft{max-width:1200px;margin:0 auto;padding:56px 28px 28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px;font-size:14px}
@@ -212,9 +195,6 @@ footer{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(10,104,204,.2
 .mis a:hover,.ql a:hover{border-color:#72B4FB;box-shadow:0 14px 32px rgba(2,50,101,.12)}
 .vision{background:radial-gradient(ellipse 50% 90% at 100% 0%,rgba(81,156,236,.4),transparent 60%),radial-gradient(ellipse 40% 80% at 0% 100%,rgba(10,104,204,.35),transparent 60%),var(--ocean)!important;box-shadow:0 24px 60px rgba(0,27,55,.25)}
 .vision .bar{height:2px;width:56px;background:var(--aqua-grad)}
-.invite{background:var(--ocean)}
-.invite::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,27,55,.85) 0%,rgba(2,50,101,.55) 60%,rgba(10,104,204,.35) 100%);pointer-events:none}
-.invite-in{z-index:1}
 .ql svg,.pc small{color:#0360C2}
 
 /* 간결한 푸터 */
@@ -229,8 +209,6 @@ footer{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(10,104,204,.2
 /* 사명 — GRACE 다섯 길 */
 .g5-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px;margin-bottom:26px}
 .g5-head .h2{margin:0}
-.g5-head p{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
-.g5-head p b{font-family:var(--en);font-weight:700;letter-spacing:.06em;color:#0360C2}
 .wd{background:#FFFFFF;border:1px solid #D3E1F1;border-radius:16px;box-shadow:0 20px 50px rgba(2,50,101,.08);overflow:hidden}
 .wd-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid #D3E1F1}
 .wd-t{position:relative;border:0;background:transparent;padding:26px 0 22px;text-align:center;color:#023265;cursor:pointer;font-family:inherit}
@@ -440,7 +418,6 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <div class="wrap">
 <div class="g5-head">
 <h2 class="h2">은혜(GRACE)로<br class="mbr"> <span class="nw">세워지는 교회</span></h2>
-<p>은혜로 살아가는 은혜교회의 정신을 <span class="nw"><b>GRACE</b> 다섯 글자에 담았습니다.</span><br>글자를 누르면 그 말씀이 열립니다.</p>
 </div>
 <div class="wd" data-wd="wd">
 <div class="wd-row" role="tablist" aria-label="GRACE 다섯 글자">
@@ -467,29 +444,6 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <div class="pc">
 <a href="education.html#koinonia"><img src="assets/home/koinonia.jpg" alt="말씀코이노니아 모임" loading="lazy"><div><small>교육 · 주중 말씀 모임</small><b>말씀코이노니아</b><span>화요일 저녁, 목요일 밤 —<br class="mbr"> 한 장씩 함께 읽고 묻고 나누는 시간</span></div></a>
 <a href="partner.html"><img src="assets/home/given.jpg" alt="기븐미니스트리" loading="lazy"><div><small>커넥트 사역</small><b><span class="nw">50밴드 ·</span> <span class="nw">기븐미니스트리 ·</span> <span class="nw">토닥 ·</span> <span class="nw">더 그레이스</span></b><span>작은교회 연대, 문화사역, 청소년 상담, 방송, 쉘위워십 JB로 교회 밖과 이어집니다.</span></div></a>
-</div>
-</div>
-</section>
-
-<!-- 담임목사 -->
-<section class="sec">
-<div class="wrap">
-<div class="pastor">
-<img src="assets/home/pastor-upper.jpg?v=3" alt="담임목사 박동준" loading="lazy">
-<div><small>담임목사</small><b>박동준</b><span>“지금까지 우리가 원하는 대로 된 것은 없었습니다.<br class="mbr"> 하나님의 예비하심과 인도하심,<br class="mbr"> 그것이 우리가 걸어온 길이고 은혜입니다.”</span></div>
-</div>
-</div>
-</section>
-
-<!-- 이번 주일 -->
-<section class="sec">
-<div class="wrap">
-<div class="invite">
-<img src="assets/home/hero.jpg" alt="" loading="lazy">
-<div class="invite-in">
-<div><span class="en en-light">SEE YOU THIS SUNDAY</span><b>이번 주일, <span class="nw">은혜교회에서</span><br class="mbr"> 함께 예배해요</b><p>주일 오전 11시<span class="dsep"> · </span><br class="mbr">처음 오셔도 편안한 자리가 준비되어 있어요.</p></div>
-<a href="visit.html" class="btn btn-gold">처음 방문하기</a>
-</div>
 </div>
 </div>
 </section>
