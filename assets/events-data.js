@@ -22,7 +22,7 @@ window.GRACE_EVENTS = [
 ];
 
 (function(){
-  var MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  var MON=["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"];
   var WD=["일","월","화","수","목","금","토"];
   function d(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
   function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
@@ -57,7 +57,6 @@ window.GRACE_EVENTS = [
     return '<'+tag+' class="ev-item">'+badge(e)+
       '<span class="ev-b"><span class="ev-t">'+esc(e.title)+soon(e)+'</span>'+
       '<span class="ev-w">'+label(e)+(e.time?' · '+esc(e.time):'')+'</span>'+
-      (e.desc?'<span class="ev-d">'+esc(e.desc)+'</span>':'')+
       '</span></'+(e.href?'a':'div')+'>';
   }
   window.renderGraceEvents=function(el,limit,tag){
