@@ -4,6 +4,7 @@
 // - 픽셀 위치뿐 아니라 눌렀던 링크 주소도 저장해서, 목록이 늦게 그려지거나
 //   글꼴·이미지 때문에 높이가 조금 바뀌어도 정확히 그 항목을 찾아갑니다.
 // - 접혀 있던 목록(details)과 관(room)도 그때 상태대로 다시 펼칩니다.
+//   (교육 페이지 코이노니아 접힘(.kn-fold)은 늘 닫힌 채로 둡니다.)
 (function () {
   if (window.__returnScrollLoaded) return;
   window.__returnScrollLoaded = true;
@@ -99,7 +100,7 @@
     if (!ds.length) return;
     openApplied = true;
     if (ds.length !== state.open.length) return; // 목록 구성이 달라졌으면 건드리지 않음
-    for (var i = 0; i < ds.length; i++) ds[i].open = !!state.open[i];
+    for (var i = 0; i < ds.length; i++) { if (ds[i].classList.contains('kn-fold')) continue; ds[i].open = !!state.open[i]; }
   }
 
   function place() {
@@ -110,7 +111,7 @@
       var room = link.closest && link.closest('.room');
       if (room && room.id && window.__openRoom) { try { window.__openRoom(room.id); } catch (e) {} }
       var d = link.closest && link.closest('details');
-      while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
+      while (d) { if (!d.classList.contains('kn-fold')) d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
       var top = link.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
       var offset = typeof state.top === 'number'
         ? Math.min(Math.max(state.top, 0), window.innerHeight - 60)

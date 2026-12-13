@@ -626,7 +626,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
   }
   items.forEach(function(it){it.querySelector('.acc-btn').addEventListener('click',function(){set(it,!it.classList.contains('open'));});});
   function fromHash(){var h=location.hash.slice(1);if(!h)return;var it=document.getElementById(h);
-    if(it&&it.classList.contains('acc-item')){set(it,true);setTimeout(function(){it.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
+    if(it&&it.classList.contains('acc-item')){setTimeout(function(){it.scrollIntoView({behavior:'smooth',block:'start'});},60);}}
   window.addEventListener('hashchange',fromHash);fromHash();
 })();
 </script>
