@@ -46,6 +46,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .logo{display:flex;flex-direction:column;line-height:1.25}
 .logo b{font-family:var(--serif);font-size:20px;font-weight:800;letter-spacing:-.02em}
 .logo small{font-family:var(--en);font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--gold-soft)}
+/* 로고 아래 교단명: 은혜교회 글자 폭에 양끝 맞춤 */
+.logo{display:inline-flex!important;flex-direction:column;align-items:flex-start;width:max-content}
+.logo .logo-sub{display:block;width:0;min-width:100%;margin-top:3px;font-family:var(--serif);font-size:9px;font-weight:500;letter-spacing:0;line-height:1.1;color:rgba(255,255,255,.8)}
+.logo .logo-sub__row{display:flex;justify-content:space-between}
+.logo .logo-sub i{font-style:normal}
+.logo .logo-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .gnav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;font-size:14px;font-weight:500}
 .gnav a{padding:12px 0;color:rgba(255,255,255,.9)}
 .gnav a:hover{color:var(--gold-soft)}
@@ -216,7 +222,7 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <!-- 헤더 (상단 고정) -->
 <header id="site-header">
 <div class="hdr">
-<a href="index.html" class="logo"><b>은혜교회</b></a>
+<a href="index.html" class="logo"><b>은혜교회</b><small class="logo-sub"><span class="logo-sr">기독교한국침례회</span><span class="logo-sub__row" aria-hidden="true"><i>기</i><i>독</i><i>교</i><i>한</i><i>국</i><i>침</i><i>례</i><i>회</i></span></small></a>
 <button type="button" class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false">
 <span class="if-menuOpen"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
 <span class="if-menuClosed"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
