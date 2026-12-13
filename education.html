@@ -321,6 +321,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 <a href="about.html">교회 소개</a>
 <a href="worship.html">예배</a>
 <a href="education.html" aria-current="page">교육</a>
+<a href="dept.html">부서</a>
 <a href="mission.html">선교</a>
 <a href="groups.html">교제</a>
 <span class="gnav-sep" aria-hidden="true"></span>
@@ -339,6 +340,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 <a href="about.html" data-close-menu>교회 소개<span aria-hidden="true">›</span></a>
 <a href="worship.html" data-close-menu>예배<span aria-hidden="true">›</span></a>
 <a href="education.html" data-close-menu>교육<span aria-hidden="true">›</span></a>
+<a href="dept.html" data-close-menu>부서<span aria-hidden="true">›</span></a>
 <a href="mission.html" data-close-menu>선교<span aria-hidden="true">›</span></a>
 <a href="groups.html" data-close-menu>교제<span aria-hidden="true">›</span></a>
 <span class="mnav-sub">더 보기</span>
@@ -578,112 +580,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 </div>
 </section>
 </div>
-<!-- 주일학교 -->
-<style>
-#sundayschool .ss{max-width:1200px;margin:0 auto;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#FFF8EC 0%,#FFFDF7 55%,#EEF6FF 100%);border:1px solid #F3E3C4;box-shadow:0 8px 22px rgba(2,50,101,.07);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-#sundayschool .ss-img{position:relative;min-height:340px}
-@media (min-width:861px){#sundayschool .ss{overflow:visible}#sundayschool .ss-img>img{border-radius:24px 0 0 24px}#sundayschool .ss-img::after{border-radius:0 0 0 24px}}
-#sundayschool .ss-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#sundayschool .ss-body{padding:34px 34px 30px;display:flex;flex-direction:column;gap:12px}
-#sundayschool .ss-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.14em;color:#B8741A;background:#FFEFD3;border-radius:999px;padding:5px 12px}
-#sundayschool h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;color:#023265;line-height:1.3}
-#sundayschool .ss-desc{margin:0;font-size:15px;line-height:1.75;color:#3F4A60;word-break:keep-all}
-#sundayschool .ss-pills{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#sundayschool .ss-pills li{background:#FFFFFF;border:1px solid #F1E4CC;border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px}
-#sundayschool .ss-pills b{font-size:15px;color:#023265}
-#sundayschool .ss-pills span{font-size:12.5px;line-height:1.55;color:#5B6478;word-break:keep-all}
-#sundayschool .ss-foot{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding-top:16px;border-top:1px solid #EFE3CC}
-#sundayschool .ss-teacher{display:flex;align-items:center;gap:12px}
-#sundayschool .ss-teacher img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 25%;border:2px solid #FFFFFF;box-shadow:0 4px 12px rgba(2,50,101,.12)}
-#sundayschool .ss-teacher small{display:block;font-size:11.5px;font-weight:700;color:#B8741A}
-#sundayschool .ss-teacher b{font-size:16px;color:#023265}
-#sundayschool .ss-meta{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#3F4A60}
-#sundayschool .ss-meta em{font-style:normal;font-weight:700;color:#023265;margin-right:6px}
-#sundayschool .ss-cta{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#023265;color:#FFFFFF;font-size:14px;font-weight:700}
-@media (max-width:860px){#sundayschool .ss{grid-template-columns:1fr}#sundayschool .ss-img{min-height:220px}#sundayschool .ss-body{padding:24px 20px}#sundayschool .ss-pills{grid-template-columns:1fr}#sundayschool .ss-cta{margin-left:0}}
-#sundayschool .ss-img::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(0,36,75,.28));pointer-events:none}
-#sundayschool .ss-inset{position:absolute;z-index:2;left:18px;bottom:-34px;margin:0;width:30%;max-width:170px;background:#FFFFFF;padding:8px 8px 10px;border-radius:16px;box-shadow:0 14px 32px rgba(0,27,55,.28);transform:rotate(-4deg)}
-#sundayschool .ss-inset img{position:static;display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:35% 60%;border-radius:10px}
-#sundayschool .ss-inset figcaption{margin-top:7px;text-align:center;font-size:12px;font-weight:700;color:#B8741A;letter-spacing:-.01em}
-@media (max-width:860px){#sundayschool .ss-img{min-height:260px}#sundayschool .ss-inset{width:34%;left:auto;right:14px;bottom:-58px;padding:6px 6px 8px}#sundayschool .ss-inset figcaption{font-size:10.5px;white-space:nowrap;letter-spacing:-.03em}#sundayschool .ss-body{padding-top:22px}#sundayschool .ss-tag{white-space:nowrap;font-size:10px;letter-spacing:.1em}#sundayschool .ss-body h2{margin-top:30px}#sundayschool .ss{overflow:visible}#sundayschool .ss-img{border-radius:24px 24px 0 0;overflow:visible}#sundayschool .ss-img>img{border-radius:24px 24px 0 0}}
-</style>
-<section id="sundayschool" style="padding: 24px 24px 8px">
-<div class="ss">
-<div class="ss-img"><img src="assets/home/sundayschool.jpg" alt="교회에서 환하게 웃는 주일학교 아이들" loading="lazy" style="object-position:55% 40%"><figure class="ss-inset"><img src="assets/home/ng-child.jpg" alt="나무 아래에서 성경을 읽는 아이" loading="lazy"><figcaption>말씀 안에서 꿈꾸는 아이</figcaption></figure></div>
-<div class="ss-body">
-<h2>꿈꾸는 아이들,<br>은혜교회 주일학교</h2>
-<p class="ss-desc">은혜교회는 다음세대를 생각합니다. 주일학교는 아이들이 하나님을 바라보며 말씀 안에서 꿈꾸고 자라도록 돕는 자리예요.</p>
-<ul class="ss-pills">
-<li><b>말씀</b><span>성경 이야기로 하나님을 알아가요</span></li>
-<li><b>예배</b><span>찬양과 기도로 예배의 기쁨을 배워요</span></li>
-<li><b>사랑</b><span>친구와 선생님과 함께 사랑을 나눠요</span></li>
-</ul>
-<div class="ss-foot">
-<div class="ss-teacher"><img src="assets/home/parkyounghee.jpg" alt="주일학교 담당 박영희 사모" loading="lazy"><div><small>주일학교 담당</small><b>박영희 사모</b></div></div>
-<div class="ss-teacher"><img src="assets/home/choieunchong.jpg" alt="주일학교 담당교사 최은총" loading="lazy"><div><small>담당교사</small><b>최은총 선생님</b></div></div>
-<div class="ss-meta"><span><em>모임</em>매주 주일</span><span><em>대상</em>유치 ~ 초등</span></div>
-<a href="visit.html" class="ss-cta">처음 오시는 가정 환영해요</a>
-</div>
-</div>
-</div>
-</section>
-
-<!-- 청청부 (청년·청소년부) -->
-<style>
-#youth .ss{max-width:1200px;margin:0 auto;border-radius:24px;background:linear-gradient(135deg,#EAF6F4 0%,#F7FCFB 55%,#EEF4FF 100%);border:1px solid #CDE7E2;box-shadow:0 8px 22px rgba(2,50,101,.07);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
-#youth .ss-img{position:relative;min-height:340px;order:2}
-#youth .ss-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0 24px 24px 0}
-#youth .ss-img::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(0,36,75,.28));pointer-events:none;border-radius:0 0 24px 0}
-#youth .ss-body{order:1;padding:34px 34px 30px;display:flex;flex-direction:column;gap:12px}
-#youth .ss-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.14em;color:#1F7F72;background:#D6F0EB;border-radius:999px;padding:5px 12px}
-#youth h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;color:#023265;line-height:1.3}
-#youth .ss-desc{margin:0;font-size:15px;line-height:1.75;color:#3F4A60;word-break:keep-all}
-#youth .ss-pills{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#youth .ss-pills li{background:#FFFFFF;border:1px solid #D4EAE6;border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px}
-#youth .ss-pills b{font-size:15px;color:#023265}
-#youth .ss-pills span{font-size:12.5px;line-height:1.55;color:#5B6478;word-break:keep-all}
-#youth .ss-foot{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding-top:16px;border-top:1px solid #D4EAE6}
-#youth .ss-teacher{display:flex;align-items:center;gap:12px}
-#youth .ss-teacher img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 25%;border:2px solid #FFFFFF;box-shadow:0 4px 12px rgba(2,50,101,.12)}
-#youth .ss-teacher small{display:block;font-size:11.5px;font-weight:700;color:#1F7F72}
-#youth .ss-teacher b{font-size:16px;color:#023265}
-#youth .ss-meta{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#3F4A60}
-#youth .ss-meta em{font-style:normal;font-weight:700;color:#023265;margin-right:6px}
-#youth .ss-cta{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#023265;color:#FFFFFF;font-size:14px;font-weight:700}
-#youth .ss-inset{position:absolute;z-index:2;right:18px;bottom:-34px;margin:0;width:30%;max-width:170px;background:#FFFFFF;padding:8px 8px 10px;border-radius:16px;box-shadow:0 14px 32px rgba(0,27,55,.28);transform:rotate(4deg)}
-#youth .ss-inset img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:60% 30%;border-radius:10px}
-#youth .ss-inset figcaption{margin-top:7px;text-align:center;font-size:12px;font-weight:700;color:#1F7F72;letter-spacing:-.01em}
-#youth .yt-sched{max-width:1200px;margin:46px auto 0;padding:24px 28px 18px;border-radius:20px;background:#FFFFFF;box-shadow:0 8px 22px rgba(2,50,101,.06)}
-#youth .yt-sched-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
-#youth .yt-sched-head h3{margin:8px 0 0;font-size:20px;font-weight:800;color:#023265;letter-spacing:-.02em}
-#youth .yt-sched-head a{font-size:13.5px;font-weight:600;color:#0360C2;white-space:nowrap}
-#youth .yt-sched .evd{background:#E3F4F1}#youth .yt-sched .evd small{color:#1F7F72}
-@media (max-width:860px){#youth .ss{grid-template-columns:1fr}#youth .ss-img{order:0;min-height:260px}#youth .ss-img>img{border-radius:24px 24px 0 0}#youth .ss-img::after{border-radius:0}#youth .ss-inset{width:34%;right:14px;bottom:-58px;padding:6px 6px 8px}#youth .ss-inset figcaption{font-size:10.5px;white-space:nowrap;letter-spacing:-.03em}#youth .ss-body{padding:22px 20px 24px}#youth .ss-tag{font-size:10px;letter-spacing:.1em}#youth .ss-body h2{margin-top:30px}#youth .ss-pills{grid-template-columns:1fr}#youth .ss-cta{margin-left:0}#youth .yt-sched{margin-top:24px;padding:20px 18px 12px}}
-</style>
-<section id="youth" style="padding: 32px 24px 48px">
-<div class="ss">
-<div class="ss-img"><img src="assets/home/youth-main-2.jpg" alt="도심 거리에서 하늘을 바라보는 청년" loading="lazy" style="object-position:58% 30%"><figure class="ss-inset"><img src="assets/home/youth-inset.jpg" alt="성경을 안고 하늘을 바라보며 미소 짓는 청년" loading="lazy" style="object-position:45% 30%"><figcaption>열정으로 꿈꾸는 다음세대</figcaption></figure></div>
-<div class="ss-body">
-<h2>열정의 청년,<br>은혜교회 청청부</h2>
-<p class="ss-desc">청청부는 청소년과 청년이 함께하는 부서예요. 흔들리기 쉬운 시기에 말씀 위에 삶의 뿌리를 내리고, 서로의 고민을 들어 주며 함께 자라 가요.</p>
-<ul class="ss-pills">
-<li><b>말씀</b><span>내 삶의 질문을 말씀 앞에 가져가요</span></li>
-<li><b>예배</b><span>뜨겁게 찬양하고 진심으로 기도해요</span></li>
-<li><b>동행</b><span>형·누나·친구와 함께 걸어가요</span></li>
-</ul>
-<div class="ss-foot">
-<div class="ss-teacher"><img src="assets/home/limdohyung.jpg" alt="청청부 담당 임도형 전도사" loading="lazy"><div><small>청청부 담당</small><b>임도형 전도사</b></div></div>
-<div class="ss-meta"><span><em>모임</em>매주 주일</span><span><em>대상</em>청소년 ~ 청년</span></div>
-<a href="visit.html" class="ss-cta">처음 오는 친구 환영해요</a>
-</div>
-</div>
-</div>
-<div class="yt-sched">
-<div class="yt-sched-head"><div><h3>청청부 다가오는 일정</h3></div><a href="events.html">전체 일정 ›</a></div>
-<div class="ev-list" data-events data-events-tag="youth"></div>
-</div>
-</section>
-
+<div style="height: 40px"></div>
 
 <!-- 푸터 -->
 <footer>
