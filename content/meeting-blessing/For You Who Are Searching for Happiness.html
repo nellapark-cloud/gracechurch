@@ -269,6 +269,52 @@
   @media (max-width:600px){.lang-pick{top:22px;right:16px;padding:5px 6px 5px 12px}.lang-pick label{font-size:.7rem}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style id="mb-visual">
+/* 사진·그림 보강 */
+.ch-photo{position:relative;margin:26px 0 34px;border-radius:22px;overflow:hidden;aspect-ratio:16/8;background:linear-gradient(135deg,#F3E3C3,#E4DEFA);box-shadow:0 18px 40px -18px rgba(40,30,80,.35)}
+.ch-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+.ch-photo:hover img{transform:scale(1.04)}
+.ch-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(20,19,16,.35))}
+.ch-photo .ch-num{position:absolute;left:18px;bottom:14px;z-index:2;font-family:Pretendard,'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(2rem,6vw,3.2rem);line-height:1;color:#fff;letter-spacing:-.03em;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.ch-photo .ch-spark{position:absolute;right:16px;top:14px;z-index:2;width:46px;height:46px;animation:mbspin 14s linear infinite}
+.ch-photo.noimg img{display:none}
+@keyframes mbspin{to{transform:rotate(360deg)}}
+@media (max-width:600px){.ch-photo{aspect-ratio:4/3;border-radius:18px;margin:20px -6px 28px}}
+.hero-photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:.28;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 92%);mask-image:linear-gradient(180deg,#000 30%,transparent 92%)}
+.hero::before{z-index:1}
+.hero-deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-deco svg{position:absolute;animation:mbfloat 7s ease-in-out infinite}
+.hero-deco .d1{left:8%;top:18%;width:54px}
+.hero-deco .d2{right:10%;top:28%;width:34px;animation-delay:-2s}
+.hero-deco .d3{left:14%;bottom:18%;width:90px;animation-delay:-4s}
+.hero-deco .d4{right:12%;bottom:22%;width:70px;animation-delay:-1s}
+@keyframes mbfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media (max-width:600px){.hero-deco .d3,.hero-deco .d4{display:none}}
+h3.sub{display:flex;align-items:center;gap:12px}
+h3.sub::before{content:'';flex:none;width:32px;height:32px;border-radius:10px;background:url(url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l2.2 6.3L20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.7z%22/%3E%3C/svg%3E")) center/16px no-repeat,linear-gradient(135deg,var(--accent),var(--violet));background-repeat:no-repeat;background-position:center;background-size:16px,100%;box-shadow:0 6px 14px -6px rgba(92,70,204,.6)}
+#ch2 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
+#ch3 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16%22/%3E%3Cpath d=%22M3 21h18%22/%3E%3Ccircle cx=%2214.5%22 cy=%2212%22 r=%221%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
+#ch4 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14%22/%3E%3Cpath d=%22M12 17.5h.01%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
+#ch5 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M15.5 8.5l-2 5-5 2 2-5z%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
+#ch6 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
+#ch7 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 9-3 16-9 16z%22/%3E%3Cpath d=%22M4 20c4-4 7-6 11-8%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
+#ch8 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223%22/%3E%3Ccircle cx=%2217%22 cy=%229%22 r=%222.5%22/%3E%3Cpath d=%22M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6%22/%3E%3Cpath d=%22M15 14.5c3 0 6 2 6 5%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
+#ch10 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 18h6M10 21h4%22/%3E%3Cpath d=%22M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
+
+section.block:not(.panel){background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Cg fill=%22%23B8791E%22 opacity=%22.35%22%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%22110%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%22110%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%22110%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%22110%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%22110%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%22110%22 r=%222%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22 fill=%22none%22%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2280%22 stroke=%22%235C46CC%22 stroke-opacity=%22.14%22 stroke-width=%222%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2256%22 stroke=%22%23B8791E%22 stroke-opacity=%22.16%22 stroke-width=%222%22 stroke-dasharray=%224 8%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4% top 60px,left -60px bottom 40px;background-size:110px,220px}
+section.block.panel{background-image:none}
+section.block.panel::before,section.block.panel::after,.invite::before{content:'';position:absolute;left:0;right:0;height:44px;pointer-events:none;background-size:100% 100%}
+section.block.panel::before,.invite::before{top:-43px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 60V30C240 0 480 0 720 26S1200 56 1440 22V60Z%22 fill=%22%23F4F1E9%22/%3E%3C/svg%3E")}
+section.block.panel::after{bottom:-43px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 0V30C240 60 480 60 720 34S1200 4 1440 38V0Z%22 fill=%22%23F4F1E9%22/%3E%3C/svg%3E")}
+section.block.panel{z-index:1}
+.invite{position:relative}
+.case .who::before{content:'';flex:none;width:28px;height:28px;border-radius:50%;background:url(url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%224%22/%3E%3Cpath d=%22M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8%22/%3E%3C/svg%3E")) center/15px no-repeat,linear-gradient(135deg,var(--accent-soft),var(--violet-soft))}
+.reaction{position:relative}
+.reaction::after{content:'';position:absolute;right:16px;top:14px;width:26px;height:26px;opacity:.18;background:url(url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%235C46CC%22%3E%3Cpath d=%22M4 18h6v-6H6c0-2.2 1.8-4 4-4V6C6.7 6 4 8.7 4 12zm10 0h6v-6h-4c0-2.2 1.8-4 4-4V6c-3.3 0-6 2.7-6 6z%22/%3E%3C/svg%3E")) center/contain no-repeat}
+.verse{overflow:hidden}
+.verse::after{content:'';position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22 fill=%22none%22%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2280%22 stroke=%22%23B8791E%22 stroke-opacity=%22.25%22 stroke-width=%222%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2250%22 stroke=%22%235C46CC%22 stroke-opacity=%22.2%22 stroke-width=%222%22 stroke-dasharray=%223 7%22/%3E%3C/svg%3E") center/contain no-repeat}
+.scroll-cue span:first-child:empty{display:none}
+</style>
 </head>
 <body style="background:#FFFFFF;">
 <div class="bg-layer" style="background:#FFFFFF;"></div>
@@ -299,6 +345,13 @@
 
 <!-- HERO -->
 <section class="hero" data-chapter="0">
+  <div class="hero-photo" style="background-image:url(\'https://images.unsplash.com/photo-1640037984424-ac1a02cb742a?auto=format&fit=crop&w=1400&q=70\')"></div>
+  <div class="hero-deco" aria-hidden="true">
+  <svg class="d1" viewBox="0 0 48 48"><path d="M24 2l5 17 17 5-17 5-5 17-5-17L2 24l17-5z" fill="#D9A94B"/></svg>
+  <svg class="d2" viewBox="0 0 48 48"><path d="M24 2l5 17 17 5-17 5-5 17-5-17L2 24l17-5z" fill="#8571E0"/></svg>
+  <svg class="d3" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="44" stroke="#5C46CC" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 8"/><circle cx="50" cy="50" r="20" fill="#B8791E" opacity=".18"/></svg>
+  <svg class="d4" viewBox="0 0 100 100" fill="none"><path d="M10 60c20-30 40 10 60-20s20 10 20 10" stroke="#B8791E" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="30" r="5" fill="#8571E0" opacity=".5"/></svg>
+</div>
   <div class="hero-content">
     <div class="chip"><span class="n"><svg viewBox="0 0 24 24" width="14" height="14" fill="#FFFFFF"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg></span>A Story for Those Seeking a Blessed, Abundant Life</div>
     <div class="hero-subtitle">The Blessing of Encounter</div>
@@ -320,13 +373,12 @@
     </div>
     <p class="lead">This is not a piece meant to be skimmed. It was written slowly and specifically, for everyone who has ever stood before life's hardest questions, and for anyone who wants an honest answer to them.</p>
   </div>
-  <div class="scroll-cue"><span>SCROLL</span><span class="bar"></span></div>
+  <div class="scroll-cue"><span></span><span class="bar"></span></div>
 </section>
 
 <!-- TOC -->
 <section class="block panel" data-chapter="toc" id="toc">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">目</span>TABLE OF CONTENTS</div>
     <h2 class="title">Table of Contents</h2>
     <p class="deck">This piece has 14 chapters in all. Reading them in order is ideal, but if you'd rather jump to a chapter that catches your eye, tap it below.</p>
     <div class="toc-grid">
@@ -351,8 +403,8 @@
 <!-- CH1 -->
 <section class="block" data-chapter="1" id="ch1">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">1</span>THE QUESTION</div>
     <h2 class="title">People Standing Before the Question</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1677172346787-123246aafecd?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">01</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <p class="deck dropcap">People arrive at the same question wearing very different faces. Lives that look nothing alike on the surface still end up, in the quiet of early morning, reaching the same thirst. Here are seven stories that resemble real ones.</p>
 
     <div class="case-grid">
@@ -379,8 +431,8 @@
 <!-- CH2 -->
 <section class="block panel" data-chapter="2" id="ch2">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">2</span>OBSTACLES</div>
     <h2 class="title">Four Obstacles to Encountering God</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1601464996991-0331fe08ca0e?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">02</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <p class="deck">Before diving in, let's first name the places where many people, without realizing it, stop short in front of this encounter.</p>
 
     <h3 class="sub">Self-Sufficiency — "I don't lack anything"</h3>
@@ -402,8 +454,8 @@
 <!-- CH3 -->
 <section class="block" data-chapter="3" id="ch3">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">3</span>ENCOUNTER</div>
     <h2 class="title">What Does It Really Mean to Encounter God</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1570563169510-ac9c2c3cad68?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">03</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <div class="illus" aria-hidden="true">
       <svg viewBox="0 0 200 200" fill="none">
         <path d="M60 170 L60 60 Q60 30 100 30 Q140 30 140 60 L140 170" stroke="var(--violet)" stroke-width="2" stroke-linecap="round"/>
@@ -452,8 +504,8 @@
 <!-- CH4 -->
 <section class="block panel" data-chapter="4" id="ch4">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">4</span>DOUBT</div>
     <h2 class="title">Can Doubt and Faith Coexist</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1532649097480-b67d52743b69?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">04</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <p class="deck">Many people think you need perfect certainty before you can believe. But the stories of biblical figures paint an entirely different picture.</p>
 
     <h3 class="sub">Doubting Thomas</h3>
@@ -472,8 +524,8 @@
 <!-- CH5 -->
 <section class="block" data-chapter="5" id="ch5">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">5</span>THE ANSWER</div>
     <h2 class="title">The Answer to Life That Encounter Brings</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1464788061904-b026adb5422b?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">05</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <div class="illus" aria-hidden="true">
       <svg viewBox="0 0 200 200" fill="none">
         <circle cx="100" cy="100" r="62" stroke="var(--accent)" stroke-width="1.5" opacity="0.6"/>
@@ -505,8 +557,8 @@
 <!-- CH6 -->
 <section class="block panel" data-chapter="6" id="ch6">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">6</span>HAPPINESS, JOY & FREEDOM</div>
     <h2 class="title">True Happiness, Joy, and Freedom</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">06</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <div class="illus" aria-hidden="true">
       <svg viewBox="0 0 200 200" fill="none">
         <path d="M40 130 Q70 90 100 108 Q130 90 160 130" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
@@ -545,8 +597,8 @@
 <!-- CH7 -->
 <section class="block" data-chapter="7" id="ch7">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">7</span>ABUNDANCE</div>
     <h2 class="title">The Secret of True Abundance</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">07</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <div class="illus" aria-hidden="true">
       <svg viewBox="0 0 200 200" fill="none">
         <path d="M70 100 L74 150 Q75 160 90 160 L110 160 Q125 160 126 150 L130 100" stroke="var(--violet)" stroke-width="2" stroke-linecap="round"/>
@@ -574,8 +626,8 @@
 <!-- CH8 -->
 <section class="block panel" data-chapter="8" id="ch8">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">8</span>COMMUNITY</div>
     <h2 class="title">Why It's Hard to Do Alone</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">08</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <p class="deck">This encounter begins as an intensely personal event, but oddly enough, it never stays that way.</p>
 
     <h3 class="sub">Faith Is Personal, But Not Private</h3>
@@ -592,8 +644,8 @@
 <!-- CH9 -->
 <section class="block" data-chapter="9" id="ch9">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">9</span>REACTIONS</div>
     <h2 class="title">Honest Reactions People Have</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">09</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <p class="deck">Reading this far may have stirred up some reaction in you. Whatever it is, there's no need to feel embarrassed about it.</p>
 
     <div class="reaction-grid">
@@ -611,8 +663,8 @@
 <!-- CH10 -->
 <section class="block panel" data-chapter="10" id="ch10">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">10</span>DOES GOD EXIST</div>
     <h2 class="title">How Can We Know God Exists</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">10</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <div class="illus" aria-hidden="true">
       <svg viewBox="0 0 200 200" fill="none">
         <line x1="100" y1="35" x2="100" y2="150" stroke="var(--text-faint)" stroke-width="2"/>
@@ -665,8 +717,8 @@
 <!-- CH11 -->
 <section class="block panel" data-chapter="11" id="ch11">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">11</span>REASON</div>
     <h2 class="title">Approaching It Logically</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1604882737206-8a000c03d8fe?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">11</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <p class="deck">Apart from emotion, for those who need their mind convinced before their heart can move, let's go a little deeper. Tap each of the twelve questions below to open it.</p>
 
     <div class="faq-list">
@@ -748,8 +800,8 @@
 <!-- CH12 -->
 <section class="block" data-chapter="12" id="ch12">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">12</span>AFTERWARD</div>
     <h2 class="title">What Changes After Encountering God</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1505028106030-e07ea1bd80c3?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">12</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <p class="deck">All of this may sound abstract, so let's get more concrete about what actually changes in everyday life.</p>
 
     <div class="life-grid">
@@ -768,8 +820,8 @@
 <!-- CH13 -->
 <section class="block panel" data-chapter="13" id="ch13">
   <div class="wrap reveal">
-    <div class="chip"><span class="n">13</span>NEXT STEP</div>
     <h2 class="title">If You'd Like to Learn More</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1437603568260-1950d3ca6eab?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">13</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <p class="deck">If you've read this far, a curiosity about the next step may have already begun stirring. There's no need for a dramatic beginning.</p>
 
     <div class="step-grid">
@@ -784,7 +836,6 @@
 <!-- Invitation -->
 <section class="invite" data-chapter="14" id="ch14">
   <div class="wrap reveal">
-    <div class="chip" style="margin:0 auto 26px;"><span class="n">14</span>INVITATION</div>
     <div class="illus large" aria-hidden="true">
       <svg viewBox="0 0 200 200" fill="none">
         <circle cx="100" cy="100" r="70" fill="var(--accent)" opacity="0.06"/>
@@ -796,6 +847,7 @@
       </svg>
     </div>
     <h2 class="title">Now, It's Time to Begin Your Own Encounter</h2>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1658104261277-c164ef314d12?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">14</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <p>I hope this piece doesn't end as mere information. Everything explored so far has had one purpose — for you to experience that encounter yourself.</p>
     <p>No grand preparation or perfect understanding is needed. Moses, the woman at the well, Zacchaeus, Paul, Augustine, and C.S. Lewis all met that encounter with no preparation at all. Right here, right now, you might quietly put the following into your own words.</p>
     <div class="prayer-box">
