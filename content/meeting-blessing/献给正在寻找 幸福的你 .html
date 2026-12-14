@@ -237,6 +237,29 @@ section.block.panel{z-index:1}
 .verse::after{content:'';position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22 fill=%22none%22%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2280%22 stroke=%22%23B8791E%22 stroke-opacity=%22.25%22 stroke-width=%222%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2250%22 stroke=%22%235C46CC%22 stroke-opacity=%22.2%22 stroke-width=%222%22 stroke-dasharray=%223 7%22/%3E%3C/svg%3E") center/contain no-repeat}
 .scroll-cue span:first-child:empty{display:none}
 </style>
+<style id="mb-hero2">
+/* 첫 화면: 큰 제목 + 사진 한 장 */
+.hero.hero2{min-height:100vh;min-height:100svh;padding:96px 6vw 56px;display:flex;align-items:center;justify-content:center;background:#fff}
+.hero.hero2::before{display:none}
+.h2-wrap{width:100%;max-width:1180px;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center}
+.h2-text{position:relative}
+.hero2 .hero-title{text-align:left;font-size:clamp(2.9rem,7.2vw,6rem);font-weight:900;line-height:1.06;letter-spacing:-.045em;margin:0;color:#141310;word-break:keep-all}
+.hero2 .hero-title .accent-word{background:linear-gradient(100deg,#B8791E 10%,#5C46CC 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2-go{margin-top:44px;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(20,19,16,.18);color:#141310;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.h2-go:hover{background:#141310;color:#fff;border-color:#141310;transform:translateY(3px)}
+.h2-go svg{width:22px;height:22px}
+.h2-photo{margin:0;position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:linear-gradient(135deg,#F3E3C3,#E4DEFA);box-shadow:0 40px 80px -40px rgba(40,30,80,.45)}
+.h2-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:h2zoom 18s ease-out both}
+@keyframes h2zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media (max-width:820px){
+ .hero.hero2{padding:84px 22px 40px;align-items:flex-start}
+ .h2-wrap{grid-template-columns:1fr;gap:30px}
+ .h2-photo{order:-1;aspect-ratio:4/4.4;border-radius:26px}
+ .hero2 .hero-title{font-size:clamp(2.6rem,12vw,3.6rem)}
+ .h2-go{margin-top:28px;width:50px;height:50px}
+}
+@media (prefers-reduced-motion:reduce){.h2-photo img{animation:none}}
+</style>
 </head>
 <body style="background:#FFFFFF;">
 <div class="bg-layer" style="background:#FFFFFF;"></div>
@@ -266,36 +289,14 @@ section.block.panel{z-index:1}
 </div>
 
 <!-- HERO -->
-<section class="hero" data-chapter="0">
-  <div class="hero-photo" style="background-image:url(\'https://images.unsplash.com/photo-1640037984424-ac1a02cb742a?auto=format&fit=crop&w=1400&q=70\')"></div>
-  <div class="hero-deco" aria-hidden="true">
-  <svg class="d1" viewBox="0 0 48 48"><path d="M24 2l5 17 17 5-17 5-5 17-5-17L2 24l17-5z" fill="#D9A94B"/></svg>
-  <svg class="d2" viewBox="0 0 48 48"><path d="M24 2l5 17 17 5-17 5-5 17-5-17L2 24l17-5z" fill="#8571E0"/></svg>
-  <svg class="d3" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="44" stroke="#5C46CC" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 8"/><circle cx="50" cy="50" r="20" fill="#B8791E" opacity=".18"/></svg>
-  <svg class="d4" viewBox="0 0 100 100" fill="none"><path d="M10 60c20-30 40 10 60-20s20 10 20 10" stroke="#B8791E" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="30" r="5" fill="#8571E0" opacity=".5"/></svg>
-</div>
-  <div class="hero-content">
-    <div class="chip"><span class="n"><svg viewBox="0 0 24 24" width="14" height="14" fill="#FFFFFF"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg></span>献给正在寻找幸福丰盛人生之人的故事</div>
-    <div class="hero-subtitle">相遇的祝福</div>
-    <h1 class="hero-title">献给正在寻找<br><span class="accent-word">幸福</span>的你</h1>
-    <div class="hero-underline"></div>
-    <div class="illus large" aria-hidden="true">
-      <svg viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="145" r="36" fill="var(--accent)" opacity="0.95"/>
-        <g stroke="var(--accent-soft)" stroke-width="2" stroke-linecap="round">
-          <line x1="100" y1="88" x2="100" y2="74"/>
-          <line x1="66" y1="99" x2="55" y2="88"/>
-          <line x1="134" y1="99" x2="145" y2="88"/>
-          <line x1="52" y1="122" x2="36" y2="118"/>
-          <line x1="148" y1="122" x2="164" y2="118"/>
-        </g>
-        <path d="M0 162 Q50 120 100 150 T200 142 L200 200 L0 200 Z" fill="var(--violet-soft)" opacity="0.55"/>
-        <path d="M0 186 Q70 146 120 178 T200 170 L200 200 L0 200 Z" fill="var(--violet)" opacity="0.95"/>
-      </svg>
+<section class="hero hero2" data-chapter="0">
+  <div class="h2-wrap">
+    <div class="h2-text">
+      <h1 class="hero-title">献给正在寻找<br><span class="accent-word">幸福</span>的你</h1>
+      <a class="h2-go" href="#toc" aria-label="목차"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
-    <p class="lead">这不是一篇随手翻阅的文章。它是为每一个曾经站在人生问题面前的人，也为想要诚实回答这个问题的人，用心写下的一段更深入、更具体的文字。</p>
+    <figure class="h2-photo"><img src="https://images.unsplash.com/photo-1505028106030-e07ea1bd80c3?auto=format&fit=crop&w=1400&q=75" alt="" fetchpriority="high" decoding="async" onerror="this.style.display='none'"></figure>
   </div>
-  <div class="scroll-cue"><span></span><span class="bar"></span></div>
 </section>
 
 <!-- TOC -->
@@ -723,7 +724,7 @@ section.block.panel{z-index:1}
 <section class="block" data-chapter="12" id="ch12">
   <div class="wrap reveal">
     <h2 class="title">与神相遇之后，会有什么改变</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1505028106030-e07ea1bd80c3?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">12</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1457530378978-8bac673b8062?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">12</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
     <p class="deck">这一切听起来可能都比较抽象，所以让我们更具体地谈谈日常生活中究竟会发生什么改变。</p>
 
     <div class="life-grid">
