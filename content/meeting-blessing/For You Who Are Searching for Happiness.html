@@ -269,74 +269,137 @@
   @media (max-width:600px){.lang-pick{top:22px;right:16px;padding:5px 6px 5px 12px}.lang-pick label{font-size:.7rem}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<style id="mb-visual">
-/* 사진·그림 보강 */
-.ch-photo{position:relative;margin:26px 0 34px;border-radius:22px;overflow:hidden;aspect-ratio:16/8;background:linear-gradient(135deg,#F3E3C3,#E4DEFA);box-shadow:0 18px 40px -18px rgba(40,30,80,.35)}
-.ch-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
-.ch-photo:hover img{transform:scale(1.04)}
-.ch-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(20,19,16,.35))}
-.ch-photo .ch-num{position:absolute;left:18px;bottom:14px;z-index:2;font-family:Pretendard,'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(2rem,6vw,3.2rem);line-height:1;color:#fff;letter-spacing:-.03em;text-shadow:0 4px 18px rgba(0,0,0,.25)}
-.ch-photo .ch-spark{position:absolute;right:16px;top:14px;z-index:2;width:46px;height:46px;animation:mbspin 14s linear infinite}
-.ch-photo.noimg img{display:none}
-@keyframes mbspin{to{transform:rotate(360deg)}}
-@media (max-width:600px){.ch-photo{aspect-ratio:4/3;border-radius:18px;margin:20px -6px 28px}}
-.hero-photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:.28;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 92%);mask-image:linear-gradient(180deg,#000 30%,transparent 92%)}
-.hero::before{z-index:1}
-.hero-deco{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero-deco svg{position:absolute;animation:mbfloat 7s ease-in-out infinite}
-.hero-deco .d1{left:8%;top:18%;width:54px}
-.hero-deco .d2{right:10%;top:28%;width:34px;animation-delay:-2s}
-.hero-deco .d3{left:14%;bottom:18%;width:90px;animation-delay:-4s}
-.hero-deco .d4{right:12%;bottom:22%;width:70px;animation-delay:-1s}
-@keyframes mbfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@media (max-width:600px){.hero-deco .d3,.hero-deco .d4{display:none}}
-h3.sub{display:flex;align-items:center;gap:12px}
-h3.sub::before{content:'';flex:none;width:32px;height:32px;border-radius:10px;background:url(url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l2.2 6.3L20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.7z%22/%3E%3C/svg%3E")) center/16px no-repeat,linear-gradient(135deg,var(--accent),var(--violet));background-repeat:no-repeat;background-position:center;background-size:16px,100%;box-shadow:0 6px 14px -6px rgba(92,70,204,.6)}
-#ch2 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
-#ch3 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16%22/%3E%3Cpath d=%22M3 21h18%22/%3E%3Ccircle cx=%2214.5%22 cy=%2212%22 r=%221%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
-#ch4 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14%22/%3E%3Cpath d=%22M12 17.5h.01%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
-#ch5 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M15.5 8.5l-2 5-5 2 2-5z%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
-#ch6 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
-#ch7 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 9-3 16-9 16z%22/%3E%3Cpath d=%22M4 20c4-4 7-6 11-8%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
-#ch8 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223%22/%3E%3Ccircle cx=%2217%22 cy=%229%22 r=%222.5%22/%3E%3Cpath d=%22M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6%22/%3E%3Cpath d=%22M15 14.5c3 0 6 2 6 5%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
-#ch10 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 18h6M10 21h4%22/%3E%3Cpath d=%22M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z%22/%3E%3C/svg%3E"),linear-gradient(135deg,var(--accent),var(--violet))}
-
-section.block:not(.panel){background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Cg fill=%22%23B8791E%22 opacity=%22.35%22%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%2210%22 cy=%22110%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%2230%22 cy=%22110%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%2250%22 cy=%22110%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%2270%22 cy=%22110%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%2290%22 cy=%22110%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%2210%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%2230%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%2250%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%2290%22 r=%222%22/%3E%3Ccircle cx=%22110%22 cy=%22110%22 r=%222%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22 fill=%22none%22%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2280%22 stroke=%22%235C46CC%22 stroke-opacity=%22.14%22 stroke-width=%222%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2256%22 stroke=%22%23B8791E%22 stroke-opacity=%22.16%22 stroke-width=%222%22 stroke-dasharray=%224 8%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4% top 60px,left -60px bottom 40px;background-size:110px,220px}
-section.block.panel{background-image:none}
-section.block.panel::before,section.block.panel::after,.invite::before{content:'';position:absolute;left:0;right:0;height:44px;pointer-events:none;background-size:100% 100%}
-section.block.panel::before,.invite::before{top:-43px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 60V30C240 0 480 0 720 26S1200 56 1440 22V60Z%22 fill=%22%23F4F1E9%22/%3E%3C/svg%3E")}
-section.block.panel::after{bottom:-43px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 0V30C240 60 480 60 720 34S1200 4 1440 38V0Z%22 fill=%22%23F4F1E9%22/%3E%3C/svg%3E")}
-section.block.panel{z-index:1}
-.invite{position:relative}
-.case .who::before{content:'';flex:none;width:28px;height:28px;border-radius:50%;background:url(url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%224%22/%3E%3Cpath d=%22M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8%22/%3E%3C/svg%3E")) center/15px no-repeat,linear-gradient(135deg,var(--accent-soft),var(--violet-soft))}
-.reaction{position:relative}
-.reaction::after{content:'';position:absolute;right:16px;top:14px;width:26px;height:26px;opacity:.18;background:url(url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%235C46CC%22%3E%3Cpath d=%22M4 18h6v-6H6c0-2.2 1.8-4 4-4V6C6.7 6 4 8.7 4 12zm10 0h6v-6h-4c0-2.2 1.8-4 4-4V6c-3.3 0-6 2.7-6 6z%22/%3E%3C/svg%3E")) center/contain no-repeat}
-.verse{overflow:hidden}
-.verse::after{content:'';position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22 fill=%22none%22%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2280%22 stroke=%22%23B8791E%22 stroke-opacity=%22.25%22 stroke-width=%222%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2250%22 stroke=%22%235C46CC%22 stroke-opacity=%22.2%22 stroke-width=%222%22 stroke-dasharray=%223 7%22/%3E%3C/svg%3E") center/contain no-repeat}
-.scroll-cue span:first-child:empty{display:none}
-</style>
-<style id="mb-hero2">
-/* 첫 화면: 큰 제목 + 사진 한 장 */
-.hero.hero2{min-height:100vh;min-height:100svh;padding:96px 6vw 56px;display:flex;align-items:center;justify-content:center;background:#fff}
-.hero.hero2::before{display:none}
-.h2-wrap{width:100%;max-width:1180px;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center}
-.h2-text{position:relative}
-.hero2 .hero-title{text-align:left;font-size:clamp(2.9rem,7.2vw,6rem);font-weight:900;line-height:1.06;letter-spacing:-.045em;margin:0;color:#141310;word-break:keep-all}
-.hero2 .hero-title .accent-word{background:linear-gradient(100deg,#B8791E 10%,#5C46CC 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.h2-go{margin-top:44px;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(20,19,16,.18);color:#141310;transition:background .25s,color .25s,border-color .25s,transform .25s}
-.h2-go:hover{background:#141310;color:#fff;border-color:#141310;transform:translateY(3px)}
+<style id="mb-pro">
+:root{--teal:#2D5A58;--teal-d:#1F4442;--ink:#172322;--body:#4A5352;--muted:#8A9392;--rule:#E3E7E6;--lemon:#ECE6A2;--lemon-2:#F7F4D6;
+--accent:var(--teal);--accent-deep:var(--teal-d);--accent-soft:#9DB8B6;--violet:var(--teal);--violet-soft:#6F9492;--gold:var(--teal);--text:var(--ink);--text-soft:var(--body);--text-faint:var(--muted);--bg-panel:#FFFFFF;--line:var(--rule);--line-soft:var(--rule)}
+body{font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;color:var(--body);letter-spacing:-.005em}
+html[lang="ko"] body{word-break:keep-all}
+/* 진행바·고정 버튼 */
+.progress-rail{background:transparent;height:3px}
+.progress-fill{background:var(--teal)}
+.back-btn,.toc-btn,.font-ctrl{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--rule);box-shadow:0 6px 22px rgba(23,35,34,.08);color:var(--ink)}
+.back-btn svg,.toc-btn svg{color:var(--teal)}
+.side-nav button{background:var(--muted);border-color:var(--muted);opacity:.3}
+.side-nav button.active{background:var(--teal);border-color:var(--teal)}
+/* 표지 */
+.hero.cover{display:block;min-height:0;padding:0;background:#fff;overflow:visible}
+.hero.cover::before{display:none}
+.cv-top{position:relative;overflow:hidden;background:var(--teal);min-height:min(80vh,780px);display:flex;align-items:flex-end;padding:140px 8vw 80px}
+.cv-lines{position:absolute;right:-14%;top:-18%;width:min(1000px,130vw);height:auto;pointer-events:none;animation:cvturn 120s linear infinite;transform-origin:50% 50%}
+@keyframes cvturn{to{transform:rotate(360deg)}}
+.cover .hero-title{position:relative;z-index:2;margin:0;text-align:left;font-size:clamp(3rem,8.4vw,6.8rem);line-height:1.04;letter-spacing:-.045em}
+.cover .hero-title .l1{display:block;font-weight:800;color:#fff}
+.cover .hero-title .l2{display:block;font-weight:300;color:var(--lemon)}
+.cover .hero-title .accent-word{background:none;-webkit-text-fill-color:currentColor;color:inherit}
+.cv-bottom{max-width:1180px;margin:0 auto;padding:44px 8vw 8px}
+.h2-go{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:var(--teal);color:var(--lemon);transition:transform .3s,background .3s}
+.h2-go:hover{transform:translateY(4px);background:var(--teal-d)}
 .h2-go svg{width:22px;height:22px}
-.h2-photo{margin:0;position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:linear-gradient(135deg,#F3E3C3,#E4DEFA);box-shadow:0 40px 80px -40px rgba(40,30,80,.45)}
-.h2-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:h2zoom 18s ease-out both}
-@keyframes h2zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-@media (max-width:820px){
- .hero.hero2{padding:84px 22px 40px;align-items:flex-start}
- .h2-wrap{grid-template-columns:1fr;gap:30px}
- .h2-photo{order:-1;aspect-ratio:4/4.4;border-radius:26px}
- .hero2 .hero-title{font-size:clamp(2.6rem,12vw,3.6rem)}
- .h2-go{margin-top:28px;width:50px;height:50px}
+/* 본문 공통 */
+section.block{padding:120px 24px;background:#fff}
+section.block+section.block,section.block+section.invite{border-top:1px solid var(--rule)}
+.wrap{max-width:720px}
+h2.title{font-size:clamp(2rem,4.6vw,3rem);font-weight:800;color:var(--ink);letter-spacing:-.04em;line-height:1.22;margin:0 0 6px}
+html[lang="ko"] h2.title{word-break:keep-all}
+p.deck{font-size:1.12rem;font-weight:500;color:var(--ink);line-height:1.85;margin:26px 0 10px}
+p{font-size:1rem;line-height:1.9;color:var(--body)}
+p strong{color:var(--ink);background:linear-gradient(transparent 62%,var(--lemon-2) 62%)}
+.dropcap:first-letter{color:var(--teal);font-weight:800}
+h3.sub{display:flex;align-items:center;gap:14px;font-size:clamp(1.12rem,2.2vw,1.3rem);font-weight:750;color:var(--ink);letter-spacing:-.02em;margin:56px 0 16px}
+h3.sub::before{content:'';flex:none;width:38px;height:38px;border-radius:50%;background-color:var(--teal);background-repeat:no-repeat;background-position:center;background-size:18px}
+h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ECE6A2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l2.2 6.3L20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.7z%22/%3E%3C/svg%3E")}
+#ch2 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ECE6A2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z%22/%3E%3C/svg%3E")}
+#ch3 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ECE6A2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16%22/%3E%3Cpath d=%22M3 21h18%22/%3E%3Ccircle cx=%2214.5%22 cy=%2212%22 r=%221%22/%3E%3C/svg%3E")}
+#ch4 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ECE6A2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14%22/%3E%3Cpath d=%22M12 17.5h.01%22/%3E%3C/svg%3E")}
+#ch5 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ECE6A2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M15.5 8.5l-2 5-5 2 2-5z%22/%3E%3C/svg%3E")}
+#ch6 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ECE6A2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E")}
+#ch7 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ECE6A2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 9-3 16-9 16z%22/%3E%3Cpath d=%22M4 20c4-4 7-6 11-8%22/%3E%3C/svg%3E")}
+#ch8 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ECE6A2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223%22/%3E%3Ccircle cx=%2217%22 cy=%229%22 r=%222.5%22/%3E%3Cpath d=%22M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6%22/%3E%3Cpath d=%22M15 14.5c3 0 6 2 6 5%22/%3E%3C/svg%3E")}
+#ch10 h3.sub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ECE6A2%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 18h6M10 21h4%22/%3E%3Cpath d=%22M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z%22/%3E%3C/svg%3E")}
+
+/* 장 사진: 흑백 + 청록 번호 상자 */
+.ch-photo{position:relative;width:min(1000px,calc(100vw - 40px));margin:40px 0 44px 50%;transform:translateX(-50%);aspect-ratio:21/9;border-radius:4px;overflow:hidden;background:#DCE3E2}
+.ch-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(1.02);transition:filter .8s ease,transform 1.4s ease}
+.ch-photo:hover img{filter:grayscale(.2) contrast(1.02);transform:scale(1.03)}
+.ch-photo.noimg img{display:none}
+.ch-tag{position:absolute;right:0;bottom:0;z-index:2;background:var(--teal);color:var(--lemon);padding:22px 34px 20px;display:flex;align-items:baseline;gap:4px;line-height:1}
+.ch-tag b{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.04em}
+.ch-tag i{font-style:normal;font-size:clamp(1.2rem,2.6vw,1.7rem);font-weight:300;opacity:.75}
+/* 목차 */
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-top:40px;border-top:2px solid var(--ink)}
+.toc-item{padding:18px 2px;border-bottom:1px solid var(--rule);gap:14px;color:var(--ink)}
+.toc-item:hover{padding-left:8px;color:var(--teal)}
+.toc-item .tn{width:auto;min-width:44px;background:none;-webkit-text-fill-color:currentColor;color:var(--teal);font-weight:800;font-size:1rem}
+.toc-item .tn::after{content:'//';font-weight:300;color:var(--muted);margin-left:1px}
+.toc-item .tt{font-weight:600;font-size:.97rem}
+/* 사례 */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:40px 0 10px;border-top:2px solid var(--ink)}
+.case{background:none;border-radius:0;padding:24px 0;border-bottom:1px solid var(--rule)}
+.case::before{display:none}
+.case .who{font-size:1rem;font-weight:750;color:var(--ink);gap:10px}
+.case .who .badge{background:var(--lemon);color:var(--teal-d);border-radius:3px;font-size:.72rem;letter-spacing:0;padding:3px 9px}
+.case p{font-size:.93rem;line-height:1.85}
+/* 성경 인용 */
+.verse{background:var(--teal);border-radius:4px;padding:44px 40px 38px;margin:52px 0}
+.verse .mark{color:var(--lemon);opacity:.55}
+.verse p{color:#fff;font-size:1.22rem;font-weight:600;line-height:1.75}
+.verse cite{color:var(--lemon);letter-spacing:.02em}
+.verse .vref,.verse .cite-tag{color:var(--lemon)!important;border-color:rgba(236,230,162,.6)!important}
+/* 반응·질문·일상·걸음 */
+.reaction{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:4px;padding:24px}
+.reaction .t{color:var(--ink);font-size:.97rem}
+.reaction p{color:var(--body);font-size:.88rem}
+.faq-item{border:1px solid var(--rule);border-radius:4px;background:#fff}
+.faq-item.open{border-color:var(--teal)}
+.faq-q{font-size:1rem;padding:20px 22px;color:var(--ink)}
+.faq-q .idx{border-radius:50%;width:34px;height:34px;background:var(--teal);color:var(--lemon);font-family:inherit;font-size:.8rem}
+.faq-q .chev{color:var(--teal)}
+.faq-a-inner{padding:0 24px 26px 72px}
+.faq-a-inner p{font-size:.93rem}
+.life-grid{border-top:2px solid var(--ink)}
+.life-row{grid-template-columns:130px 1fr;border-top:none;border-bottom:1px solid var(--rule);padding:24px 0;align-items:start}
+.life-row .when{display:inline-block;justify-self:start;background:var(--teal);color:var(--lemon);font-size:.85rem;font-weight:700;padding:7px 14px;border-radius:3px;line-height:1.3}
+.life-row p{font-size:.95rem}
+.step-grid{gap:0;border-top:2px solid var(--ink)}
+.step{background:none;border-radius:0;border-bottom:1px solid var(--rule);padding:26px 0;grid-template-columns:72px 1fr}
+.step .n{color:var(--teal);font-size:1.7rem;font-weight:800;letter-spacing:-.03em}
+.step .n::after{content:'//';font-weight:300;color:var(--muted);font-size:1.1rem}
+.step .t{color:var(--ink);font-size:1.02rem}
+/* 마지막 초대 */
+.invite{background:var(--teal);padding:130px 24px;text-align:left}
+.invite .wrap{max-width:720px}
+.invite h2.title{color:#fff}
+.invite p{color:rgba(255,255,255,.84);font-size:1rem}
+.invite p strong{color:#fff;background:none}
+.invite .vref,.invite .cite-tag{color:var(--lemon)!important;border-color:rgba(236,230,162,.6)!important}
+.prayer-box{background:#fff;border-radius:4px;max-width:none;margin:44px 0 0;padding:36px 34px}
+.prayer-box .tag2{color:var(--teal);letter-spacing:0;text-transform:none;font-size:.85rem}
+.prayer-box p{color:var(--ink);font-size:.98rem}
+footer{border-top:none}
+footer .brand{color:var(--teal)}
+.vref,.cite-tag{color:var(--teal);border-bottom-color:#9DB8B6!important}
+.vref:hover,.cite-tag:hover{color:var(--teal-d)}
+.vpop .ref{color:var(--teal)}
+/* 나타나기 */
+.reveal{transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+/* 휴대폰 */
+@media (max-width:760px){
+ section.block{padding:84px 22px}
+ .cv-top{min-height:74vh;min-height:74svh;padding:120px 24px 52px}
+ .cv-lines{right:-55%;top:-6%;width:170vw}
+ .cover .hero-title{font-size:clamp(2.6rem,12.5vw,3.8rem)}
+ .cv-bottom{padding:30px 24px 0}
+ .toc-grid,.case-grid{grid-template-columns:1fr}
+ .ch-photo{width:calc(100vw - 28px);aspect-ratio:4/3;margin:30px 0 34px 50%}
+ .ch-tag{padding:14px 20px 12px}
+ .verse{padding:34px 26px 30px}
+ .life-row{grid-template-columns:1fr;gap:10px}
+ .step{grid-template-columns:56px 1fr}
+ .faq-a-inner{padding:0 20px 22px 20px}
+ .invite{padding:96px 22px}
+ .prayer-box{padding:28px 24px}
 }
-@media (prefers-reduced-motion:reduce){.h2-photo img{animation:none}}
+@media (prefers-reduced-motion:reduce){.cv-lines{animation:none}}
 </style>
 </head>
 <body style="background:#FFFFFF;">
@@ -367,14 +430,12 @@ section.block.panel{z-index:1}
 </div>
 
 <!-- HERO -->
-<section class="hero hero2" data-chapter="0">
-  <div class="h2-wrap">
-    <div class="h2-text">
-      <h1 class="hero-title">For You Who Are<br><span class="accent-word">Searching</span> for Happiness</h1>
-      <a class="h2-go" href="#toc" aria-label="목차"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-    </div>
-    <figure class="h2-photo"><img src="https://images.unsplash.com/photo-1505028106030-e07ea1bd80c3?auto=format&fit=crop&w=1400&q=75" alt="" fetchpriority="high" decoding="async" onerror="this.style.display='none'"></figure>
+<section class="hero cover" data-chapter="0">
+  <div class="cv-top">
+    <svg class="cv-lines" viewBox="0 0 1000 840" aria-hidden="true"><g stroke="#ECE6A2" stroke-opacity=".16" stroke-width="1"><line x1="620.0" y1="420.0" x2="894.5" y2="564.0"/><line x1="633.8" y1="427.0" x2="923.3" y2="600.1"/><line x1="619.3" y1="432.5" x2="949.2" y2="639.6"/><line x1="632.4" y1="441.0" x2="867.1" y2="624.0"/><line x1="617.4" y1="444.9" x2="889.9" y2="664.1"/><line x1="629.4" y1="454.7" x2="909.3" y2="707.2"/><line x1="614.1" y1="457.1" x2="830.7" y2="678.9"/><line x1="625.1" y1="468.0" x2="846.9" y2="722.1"/><line x1="609.6" y1="468.8" x2="859.3" y2="767.7"/><line x1="619.4" y1="480.8" x2="786.2" y2="727.4"/><line x1="603.9" y1="480.0" x2="795.4" y2="772.7"/><line x1="612.4" y1="493.0" x2="800.5" y2="819.6"/><line x1="597.1" y1="490.5" x2="734.5" y2="768.4"/><line x1="604.1" y1="504.3" x2="736.5" y2="814.5"/><line x1="589.2" y1="500.3" x2="734.3" y2="861.7"/><line x1="594.8" y1="514.8" x2="677.1" y2="800.8"/><line x1="580.3" y1="509.2" x2="671.9" y2="846.7"/><line x1="584.3" y1="524.1" x2="662.3" y2="892.9"/><line x1="570.5" y1="517.1" x2="615.4" y2="823.8"/><line x1="573.0" y1="532.4" x2="603.1" y2="868.3"/><line x1="560.0" y1="523.9" x2="586.4" y2="912.5"/><line x1="560.8" y1="539.4" x2="550.8" y2="836.9"/><line x1="548.8" y1="529.6" x2="531.7" y2="878.9"/><line x1="548.0" y1="545.1" x2="508.3" y2="919.9"/><line x1="537.1" y1="534.1" x2="485.0" y2="839.7"/><line x1="534.7" y1="549.4" x2="459.5" y2="878.2"/><line x1="524.9" y1="537.4" x2="430.0" y2="915.1"/><line x1="521.0" y1="552.4" x2="419.5" y2="832.2"/><line x1="512.5" y1="539.3" x2="388.3" y2="866.2"/><line x1="507.0" y1="553.8" x2="353.4" y2="898.0"/><line x1="500.0" y1="540.0" x2="356.0" y2="814.5"/><line x1="493.0" y1="553.8" x2="319.9" y2="843.3"/><line x1="487.5" y1="539.3" x2="280.4" y2="869.2"/><line x1="479.0" y1="552.4" x2="296.0" y2="787.1"/><line x1="475.1" y1="537.4" x2="255.9" y2="809.9"/><line x1="465.3" y1="549.4" x2="212.8" y2="829.3"/><line x1="462.9" y1="534.1" x2="241.1" y2="750.7"/><line x1="452.0" y1="545.1" x2="197.9" y2="766.9"/><line x1="451.2" y1="529.6" x2="152.3" y2="779.3"/><line x1="439.2" y1="539.4" x2="192.6" y2="706.2"/><line x1="440.0" y1="523.9" x2="147.3" y2="715.4"/><line x1="427.0" y1="532.4" x2="100.4" y2="720.5"/><line x1="429.5" y1="517.1" x2="151.6" y2="654.5"/><line x1="415.7" y1="524.1" x2="105.5" y2="656.5"/><line x1="419.7" y1="509.2" x2="58.3" y2="654.3"/><line x1="405.2" y1="514.8" x2="119.2" y2="597.1"/><line x1="410.8" y1="500.3" x2="73.3" y2="591.9"/><line x1="395.9" y1="504.3" x2="27.1" y2="582.3"/><line x1="402.9" y1="490.5" x2="96.2" y2="535.4"/><line x1="387.6" y1="493.0" x2="51.7" y2="523.1"/><line x1="396.1" y1="480.0" x2="7.5" y2="506.4"/><line x1="380.6" y1="480.8" x2="83.1" y2="470.8"/><line x1="390.4" y1="468.8" x2="41.1" y2="451.7"/><line x1="374.9" y1="468.0" x2="0.1" y2="428.3"/><line x1="385.9" y1="457.1" x2="80.3" y2="405.0"/><line x1="370.6" y1="454.7" x2="41.8" y2="379.5"/><line x1="382.6" y1="444.9" x2="4.9" y2="350.0"/><line x1="367.6" y1="441.0" x2="87.8" y2="339.5"/><line x1="380.7" y1="432.5" x2="53.8" y2="308.3"/><line x1="366.2" y1="427.0" x2="22.0" y2="273.4"/><line x1="380.0" y1="420.0" x2="105.5" y2="276.0"/><line x1="366.2" y1="413.0" x2="76.7" y2="239.9"/><line x1="380.7" y1="407.5" x2="50.8" y2="200.4"/><line x1="367.6" y1="399.0" x2="132.9" y2="216.0"/><line x1="382.6" y1="395.1" x2="110.1" y2="175.9"/><line x1="370.6" y1="385.3" x2="90.7" y2="132.8"/><line x1="385.9" y1="382.9" x2="169.3" y2="161.1"/><line x1="374.9" y1="372.0" x2="153.1" y2="117.9"/><line x1="390.4" y1="371.2" x2="140.7" y2="72.3"/><line x1="380.6" y1="359.2" x2="213.8" y2="112.6"/><line x1="396.1" y1="360.0" x2="204.6" y2="67.3"/><line x1="387.6" y1="347.0" x2="199.5" y2="20.4"/><line x1="402.9" y1="349.5" x2="265.5" y2="71.6"/><line x1="395.9" y1="335.7" x2="263.5" y2="25.5"/><line x1="410.8" y1="339.7" x2="265.7" y2="-21.7"/><line x1="405.2" y1="325.2" x2="322.9" y2="39.2"/><line x1="419.7" y1="330.8" x2="328.1" y2="-6.7"/><line x1="415.7" y1="315.9" x2="337.7" y2="-52.9"/><line x1="429.5" y1="322.9" x2="384.6" y2="16.2"/><line x1="427.0" y1="307.6" x2="396.9" y2="-28.3"/><line x1="440.0" y1="316.1" x2="413.6" y2="-72.5"/><line x1="439.2" y1="300.6" x2="449.2" y2="3.1"/><line x1="451.2" y1="310.4" x2="468.3" y2="-38.9"/><line x1="452.0" y1="294.9" x2="491.7" y2="-79.9"/><line x1="462.9" y1="305.9" x2="515.0" y2="0.3"/><line x1="465.3" y1="290.6" x2="540.5" y2="-38.2"/><line x1="475.1" y1="302.6" x2="570.0" y2="-75.1"/><line x1="479.0" y1="287.6" x2="580.5" y2="7.8"/><line x1="487.5" y1="300.7" x2="611.7" y2="-26.2"/><line x1="493.0" y1="286.2" x2="646.6" y2="-58.0"/><line x1="500.0" y1="300.0" x2="644.0" y2="25.5"/><line x1="507.0" y1="286.2" x2="680.1" y2="-3.3"/><line x1="512.5" y1="300.7" x2="719.6" y2="-29.2"/><line x1="521.0" y1="287.6" x2="704.0" y2="52.9"/><line x1="524.9" y1="302.6" x2="744.1" y2="30.1"/><line x1="534.7" y1="290.6" x2="787.2" y2="10.7"/><line x1="537.1" y1="305.9" x2="758.9" y2="89.3"/><line x1="548.0" y1="294.9" x2="802.1" y2="73.1"/><line x1="548.8" y1="310.4" x2="847.7" y2="60.7"/><line x1="560.8" y1="300.6" x2="807.4" y2="133.8"/><line x1="560.0" y1="316.1" x2="852.7" y2="124.6"/><line x1="573.0" y1="307.6" x2="899.6" y2="119.5"/><line x1="570.5" y1="322.9" x2="848.4" y2="185.5"/><line x1="584.3" y1="315.9" x2="894.5" y2="183.5"/><line x1="580.3" y1="330.8" x2="941.7" y2="185.7"/><line x1="594.8" y1="325.2" x2="880.8" y2="242.9"/><line x1="589.2" y1="339.7" x2="926.7" y2="248.1"/><line x1="604.1" y1="335.7" x2="972.9" y2="257.7"/><line x1="597.1" y1="349.5" x2="903.8" y2="304.6"/><line x1="612.4" y1="347.0" x2="948.3" y2="316.9"/><line x1="603.9" y1="360.0" x2="992.5" y2="333.6"/><line x1="619.4" y1="359.2" x2="916.9" y2="369.2"/><line x1="609.6" y1="371.2" x2="958.9" y2="388.3"/><line x1="625.1" y1="372.0" x2="999.9" y2="411.7"/><line x1="614.1" y1="382.9" x2="919.7" y2="435.0"/><line x1="629.4" y1="385.3" x2="958.2" y2="460.5"/><line x1="617.4" y1="395.1" x2="995.1" y2="490.0"/><line x1="632.4" y1="399.0" x2="912.2" y2="500.5"/><line x1="619.3" y1="407.5" x2="946.2" y2="531.7"/><line x1="633.8" y1="413.0" x2="978.0" y2="566.6"/></g><circle cx="500" cy="420" r="92" fill="#244B49"/><circle cx="500" cy="420" r="92" fill="none" stroke="#ECE6A2" stroke-opacity=".35"/><g transform="translate(470 390) scale(2.5)" fill="none" stroke="#ECE6A2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></g></svg>
+    <h1 class="hero-title"><span class="l1">For You Who Are</span><span class="l2"><span class="accent-word">Searching</span> for Happiness</span></h1>
   </div>
+  <div class="cv-bottom"><a class="h2-go" href="#toc" aria-label="↓"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
 </section>
 
 <!-- TOC -->
@@ -405,7 +466,7 @@ section.block.panel{z-index:1}
 <section class="block" data-chapter="1" id="ch1">
   <div class="wrap reveal">
     <h2 class="title">People Standing Before the Question</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1677172346787-123246aafecd?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">01</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1677172346787-123246aafecd?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>01</b><i>//</i></span></figure>
     <p class="deck dropcap">People arrive at the same question wearing very different faces. Lives that look nothing alike on the surface still end up, in the quiet of early morning, reaching the same thirst. Here are seven stories that resemble real ones.</p>
 
     <div class="case-grid">
@@ -433,7 +494,7 @@ section.block.panel{z-index:1}
 <section class="block panel" data-chapter="2" id="ch2">
   <div class="wrap reveal">
     <h2 class="title">Four Obstacles to Encountering God</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1601464996991-0331fe08ca0e?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">02</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1601464996991-0331fe08ca0e?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>02</b><i>//</i></span></figure>
     <p class="deck">Before diving in, let's first name the places where many people, without realizing it, stop short in front of this encounter.</p>
 
     <h3 class="sub">Self-Sufficiency — "I don't lack anything"</h3>
@@ -456,17 +517,7 @@ section.block.panel{z-index:1}
 <section class="block" data-chapter="3" id="ch3">
   <div class="wrap reveal">
     <h2 class="title">What Does It Really Mean to Encounter God</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1570563169510-ac9c2c3cad68?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">03</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
-    <div class="illus" aria-hidden="true">
-      <svg viewBox="0 0 200 200" fill="none">
-        <path d="M60 170 L60 60 Q60 30 100 30 Q140 30 140 60 L140 170" stroke="var(--violet)" stroke-width="2" stroke-linecap="round"/>
-        <line x1="60" y1="170" x2="140" y2="170" stroke="var(--violet)" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="126" cy="118" r="3.5" fill="var(--violet)"/>
-        <circle cx="100" cy="95" r="34" fill="var(--accent)" opacity="0.16"/>
-        <circle cx="100" cy="95" r="10" fill="var(--accent)" opacity="0.7"/>
-        <path d="M100 55 L100 40 M132 70 L144 60 M132 120 L144 130 M68 70 L56 60 M68 120 L56 130" stroke="var(--accent-soft)" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-    </div>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1570563169510-ac9c2c3cad68?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>03</b><i>//</i></span></figure>
     <p class="deck">We need to look more closely at what the word "encounter" actually means. Many people mistake faith for a religious system — a list of rules to keep and facts to memorize. But the encounter the Bible describes is fundamentally different from that.</p>
 
     <h3 class="sub">Religion vs. Relationship</h3>
@@ -506,7 +557,7 @@ section.block.panel{z-index:1}
 <section class="block panel" data-chapter="4" id="ch4">
   <div class="wrap reveal">
     <h2 class="title">Can Doubt and Faith Coexist</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1532649097480-b67d52743b69?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">04</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1532649097480-b67d52743b69?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>04</b><i>//</i></span></figure>
     <p class="deck">Many people think you need perfect certainty before you can believe. But the stories of biblical figures paint an entirely different picture.</p>
 
     <h3 class="sub">Doubting Thomas</h3>
@@ -526,19 +577,7 @@ section.block.panel{z-index:1}
 <section class="block" data-chapter="5" id="ch5">
   <div class="wrap reveal">
     <h2 class="title">The Answer to Life That Encounter Brings</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1464788061904-b026adb5422b?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">05</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
-    <div class="illus" aria-hidden="true">
-      <svg viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="100" r="62" stroke="var(--accent)" stroke-width="1.5" opacity="0.6"/>
-        <circle cx="100" cy="100" r="4" fill="var(--accent)"/>
-        <line x1="100" y1="30" x2="100" y2="44" stroke="var(--text-faint)" stroke-width="1.5"/>
-        <line x1="100" y1="156" x2="100" y2="170" stroke="var(--text-faint)" stroke-width="1.5"/>
-        <line x1="30" y1="100" x2="44" y2="100" stroke="var(--text-faint)" stroke-width="1.5"/>
-        <line x1="156" y1="100" x2="170" y2="100" stroke="var(--text-faint)" stroke-width="1.5"/>
-        <path d="M100 100 L88 128 L100 118 L112 128 Z" fill="var(--violet)"/>
-        <path d="M100 100 L112 72 L100 82 L88 72 Z" fill="var(--accent-soft)"/>
-      </svg>
-    </div>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1464788061904-b026adb5422b?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>05</b><i>//</i></span></figure>
     <p class="deck">The change that comes to someone who encounters God begins not with circumstances, but with <strong>the way they see themselves</strong>. This change can be understood across three layers.</p>
 
     <h3 class="sub">Identity — Who Am I</h3>
@@ -559,14 +598,7 @@ section.block.panel{z-index:1}
 <section class="block panel" data-chapter="6" id="ch6">
   <div class="wrap reveal">
     <h2 class="title">True Happiness, Joy, and Freedom</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">06</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
-    <div class="illus" aria-hidden="true">
-      <svg viewBox="0 0 200 200" fill="none">
-        <path d="M40 130 Q70 90 100 108 Q130 90 160 130" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-        <path d="M60 100 Q80 70 100 88 Q120 70 140 100" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
-        <path d="M80 70 Q92 54 100 66 Q108 54 120 70" stroke="var(--accent-soft)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
-      </svg>
-    </div>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>06</b><i>//</i></span></figure>
     <p class="deck">In the end, human beings are creatures that pursue happiness. College, careers, romance, even faith — for many people these are just other names for the longing to be happy. So the real question is this: what is true happiness?</p>
 
     <h3 class="sub">The One Destination Every Human Heads Toward</h3>
@@ -599,15 +631,7 @@ section.block.panel{z-index:1}
 <section class="block" data-chapter="7" id="ch7">
   <div class="wrap reveal">
     <h2 class="title">The Secret of True Abundance</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">07</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
-    <div class="illus" aria-hidden="true">
-      <svg viewBox="0 0 200 200" fill="none">
-        <path d="M70 100 L74 150 Q75 160 90 160 L110 160 Q125 160 126 150 L130 100" stroke="var(--violet)" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="100" cy="100" rx="30" ry="9" stroke="var(--accent)" stroke-width="2"/>
-        <path d="M85 92 Q88 76 100 80 Q112 68 118 84" stroke="var(--accent-soft)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
-        <path d="M78 84 Q80 70 92 72" stroke="var(--violet-soft)" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
-      </svg>
-    </div>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>07</b><i>//</i></span></figure>
     <p class="deck">The apostle Paul writes this letter from prison: "I know both how to be abased, and I know how to abound: every where and in all things I am instructed both to be full and to be hungry." <span class="cite-tag vref" data-ref="Philippians 4:12" data-txt="I know both how to be abased, and I know how to abound: every where and in all things I am instructed both to be full and to be hungry, both to abound and to suffer need.">Philippians 4:12</span></p>
 
     <h3 class="sub">The Weight of the Word "Learned"</h3>
@@ -628,7 +652,7 @@ section.block.panel{z-index:1}
 <section class="block panel" data-chapter="8" id="ch8">
   <div class="wrap reveal">
     <h2 class="title">Why It's Hard to Do Alone</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">08</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>08</b><i>//</i></span></figure>
     <p class="deck">This encounter begins as an intensely personal event, but oddly enough, it never stays that way.</p>
 
     <h3 class="sub">Faith Is Personal, But Not Private</h3>
@@ -646,7 +670,7 @@ section.block.panel{z-index:1}
 <section class="block" data-chapter="9" id="ch9">
   <div class="wrap reveal">
     <h2 class="title">Honest Reactions People Have</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">09</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>09</b><i>//</i></span></figure>
     <p class="deck">Reading this far may have stirred up some reaction in you. Whatever it is, there's no need to feel embarrassed about it.</p>
 
     <div class="reaction-grid">
@@ -665,21 +689,7 @@ section.block.panel{z-index:1}
 <section class="block panel" data-chapter="10" id="ch10">
   <div class="wrap reveal">
     <h2 class="title">How Can We Know God Exists</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">10</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
-    <div class="illus" aria-hidden="true">
-      <svg viewBox="0 0 200 200" fill="none">
-        <line x1="100" y1="35" x2="100" y2="150" stroke="var(--text-faint)" stroke-width="2"/>
-        <line x1="52" y1="68" x2="148" y2="68" stroke="var(--text-faint)" stroke-width="2" stroke-linecap="round"/>
-        <line x1="52" y1="68" x2="38" y2="108" stroke="var(--violet)" stroke-width="1.5"/>
-        <line x1="52" y1="68" x2="70" y2="108" stroke="var(--violet)" stroke-width="1.5"/>
-        <path d="M34 108 Q52 130 74 108" stroke="var(--violet)" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <line x1="148" y1="68" x2="130" y2="108" stroke="var(--accent)" stroke-width="1.5"/>
-        <line x1="148" y1="68" x2="162" y2="108" stroke="var(--accent)" stroke-width="1.5"/>
-        <path d="M126 108 Q148 130 166 108" stroke="var(--accent)" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <path d="M82 150 L100 168 L118 150 Z" fill="var(--text-faint)" opacity="0.35"/>
-        <circle cx="100" cy="35" r="5" fill="var(--text-faint)"/>
-      </svg>
-    </div>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>10</b><i>//</i></span></figure>
     <p class="deck">This is one of humanity's oldest questions. Rather than settling on one side in advance, let's look honestly at how different fields have approached this question — the voices in favor, and the voices of doubt, together.</p>
 
     <h3 class="sub">The Philosophical Approach — Why Is There Something Rather Than Nothing</h3>
@@ -719,7 +729,7 @@ section.block.panel{z-index:1}
 <section class="block panel" data-chapter="11" id="ch11">
   <div class="wrap reveal">
     <h2 class="title">Approaching It Logically</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1604882737206-8a000c03d8fe?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">11</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1604882737206-8a000c03d8fe?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>11</b><i>//</i></span></figure>
     <p class="deck">Apart from emotion, for those who need their mind convinced before their heart can move, let's go a little deeper. Tap each of the twelve questions below to open it.</p>
 
     <div class="faq-list">
@@ -802,7 +812,7 @@ section.block.panel{z-index:1}
 <section class="block" data-chapter="12" id="ch12">
   <div class="wrap reveal">
     <h2 class="title">What Changes After Encountering God</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1457530378978-8bac673b8062?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">12</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1457530378978-8bac673b8062?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>12</b><i>//</i></span></figure>
     <p class="deck">All of this may sound abstract, so let's get more concrete about what actually changes in everyday life.</p>
 
     <div class="life-grid">
@@ -822,7 +832,7 @@ section.block.panel{z-index:1}
 <section class="block panel" data-chapter="13" id="ch13">
   <div class="wrap reveal">
     <h2 class="title">If You'd Like to Learn More</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1437603568260-1950d3ca6eab?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">13</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1437603568260-1950d3ca6eab?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>13</b><i>//</i></span></figure>
     <p class="deck">If you've read this far, a curiosity about the next step may have already begun stirring. There's no need for a dramatic beginning.</p>
 
     <div class="step-grid">
@@ -837,18 +847,8 @@ section.block.panel{z-index:1}
 <!-- Invitation -->
 <section class="invite" data-chapter="14" id="ch14">
   <div class="wrap reveal">
-    <div class="illus large" aria-hidden="true">
-      <svg viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="100" r="70" fill="var(--accent)" opacity="0.06"/>
-        <path d="M60 175 L60 55 Q60 25 100 25 Q140 25 140 55 L140 175" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-        <line x1="60" y1="175" x2="140" y2="175" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="126" cy="118" r="3.5" fill="var(--accent)"/>
-        <path d="M100 175 L100 60" stroke="var(--violet)" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.6"/>
-        <circle cx="100" cy="90" r="8" fill="var(--violet-soft)" opacity="0.9"/>
-      </svg>
-    </div>
     <h2 class="title">Now, It's Time to Begin Your Own Encounter</h2>
-    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1658104261277-c164ef314d12?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-num">14</span><svg class="ch-spark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l4 14 14 6-14 4-4 16-4-16-14-4 14-6z" fill="#fff" opacity=".92"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="8" cy="40" r="2" fill="#fff" opacity=".7"/></svg></figure>
+    <figure class="ch-photo"><img src="https://images.unsplash.com/photo-1658104261277-c164ef314d12?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')"><span class="ch-tag" aria-hidden="true"><b>14</b><i>//</i></span></figure>
     <p>I hope this piece doesn't end as mere information. Everything explored so far has had one purpose — for you to experience that encounter yourself.</p>
     <p>No grand preparation or perfect understanding is needed. Moses, the woman at the well, Zacchaeus, Paul, Augustine, and C.S. Lewis all met that encounter with no preparation at all. Right here, right now, you might quietly put the following into your own words.</p>
     <div class="prayer-box">
