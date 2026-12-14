@@ -1139,7 +1139,7 @@ footer{margin-top:56px}
 <a id="top"></a>
 
 <nav class="rail" aria-label="자료실 관 이동">
-  <a class="rail__mark rail__mark--feature" data-room="room-0b" href="#room-0b"><span class="badge-dot"></span><span>인생질문</span></a>
+  <a class="rail__mark rail__mark--feature" data-room="room-0b" href="content/meeting-blessing/%E1%84%92%E1%85%A2%E1%86%BC%E1%84%87%E1%85%A9%E1%86%A8%E1%84%8B%E1%85%B3%E1%86%AF%20%E1%84%86%E1%85%AE%E1%86%AE%E1%84%82%E1%85%B3%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%83%E1%85%A2%E1%84%8B%E1%85%A6%E1%84%80%E1%85%A6.html"><span class="badge-dot"></span><span>인생질문</span></a>
   <a class="rail__mark rail__mark--feature" data-room="room-0" href="#room-0"><span class="badge-dot"></span><span>신앙철학</span></a>
   <a class="rail__mark rail__mark--feature" data-room="room-0c" href="#room-0c"><span class="badge-dot"></span><span>흔한고민</span></a>
   <a class="rail__mark" data-room="room-1" href="#room-1">I<span>성경공부</span></a>
@@ -1207,7 +1207,7 @@ footer{margin-top:56px}
     <h2 class="lib-h2"><span>자료방</span></h2>
 
     <div class="hero__index" id="toc">
-      <a href="#room-0b" class="featured featured-alt"><span class="badge badge-alt">인생 질문</span><span class="lbl">행복을 묻는 그대에게</span><span class="cnt">보기</span></a>
+      <a href="content/meeting-blessing/%E1%84%92%E1%85%A2%E1%86%BC%E1%84%87%E1%85%A9%E1%86%A8%E1%84%8B%E1%85%B3%E1%86%AF%20%E1%84%86%E1%85%AE%E1%86%AE%E1%84%82%E1%85%B3%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%83%E1%85%A2%E1%84%8B%E1%85%A6%E1%84%80%E1%85%A6.html" class="featured featured-alt"><span class="badge badge-alt">인생 질문</span><span class="lbl">행복을 묻는 그대에게</span><span class="cnt">보기</span></a>
       <a href="#room-0" class="featured"><span class="badge">먼저 읽기</span><span class="lbl">은혜교회의 신앙철학</span><span class="cnt">보기</span></a>
       <a href="#room-0c" class="featured featured-teal"><span class="badge badge-teal">신앙 Q&amp;A</span><span class="lbl">기독교인의 흔한 고민</span><span class="cnt">보기</span></a>
       <a href="#room-1"><span class="num">I</span><span class="lbl">성경공부</span><span class="cnt">보기</span></a>
@@ -1649,6 +1649,8 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
   window.__openRoom = function(id){
     rooms.forEach(function(r){ r.classList.toggle('is-open', r.id === id); });
   };
+  // 인생 질문(행복을 묻는 그대에게)은 목록 대신 한국어 본문을 바로 엽니다. 본문 위 국기로 언어를 바꿉니다.
+  if (current === 'room-0b') { location.replace('content/meeting-blessing/%E1%84%92%E1%85%A2%E1%86%BC%E1%84%87%E1%85%A9%E1%86%A8%E1%84%8B%E1%85%B3%E1%86%AF%20%E1%84%86%E1%85%AE%E1%86%AE%E1%84%82%E1%85%B3%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%83%E1%85%A2%E1%84%8B%E1%85%A6%E1%84%80%E1%85%A6.html'); return; }
   if (current && document.getElementById(current)) {
     document.body.classList.add('room-mode');
     window.__openRoom(current);
