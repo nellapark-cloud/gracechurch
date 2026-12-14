@@ -350,6 +350,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
  .story-step .st-ic{width:44px;height:44px}
 }
 @media (prefers-reduced-motion:reduce){.ph-deco .tw,.wd-l .wd-ic{animation:none}}
+/* GRACE: 다섯 글자 펼침 목록 */
+.gr-acc{display:flex;flex-direction:column;gap:10px}
+.gr-item{background:#FFFFFF;border:1px solid #D3E1F1;border-radius:14px;overflow:hidden}
+.gr-h{margin:0}
+.gr-btn{display:flex;align-items:center;gap:12px;width:100%;padding:16px 18px;border:0;background:transparent;font-family:inherit;text-align:left;color:#023265;cursor:pointer}
+.gr-btn b{flex:none;width:32px;height:32px;border-radius:9px;background:#E7F0F9;color:#0360C2;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gr-t{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.gr-en{font-size:12px;font-weight:600;color:#7C8BA3}
+.gr-chev{width:20px;height:20px;margin-left:auto;flex:none;color:#7C8BA3}
+.gr-btn[aria-expanded="true"] .gr-chev{transform:rotate(180deg)}
+.gr-btn[aria-expanded="true"] b{background:#0360C2;color:#FFFFFF}
+.gr-btn:focus-visible{outline:2px solid #0360C2;outline-offset:-3px}
+.gr-panel{padding:0 18px 18px 62px}
+.gr-d{margin:0 0 12px;font-size:15px;line-height:1.7;color:#3F4A60}
+.gr-v{margin:0;padding:14px 16px;border-radius:10px;background:#F3F7FC;font-size:15px;line-height:1.8;color:#023265}
+.gr-v span{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#0360C2}
+@media (max-width:600px){.gr-btn{padding:14px 14px;gap:10px}.gr-panel{padding:0 14px 14px}}
 </style>
 </head>
 <body>
@@ -491,26 +508,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 <!-- 교회 이야기 -->
 <section id="story" style="padding: 24px 24px 48px">
 <div class="intro-panel">
-<svg class="ip-deco" aria-hidden="true" viewBox="0 0 360 260"><circle cx="270" cy="90" r="120" fill="none" stroke="#B9D6F5" stroke-width="1" stroke-dasharray="3 7"/><circle cx="270" cy="90" r="80" fill="none" stroke="#CFE2F7" stroke-width="1"/><circle cx="270" cy="90" r="56" fill="#FFFFFF" opacity=".5"/><path transform="translate(255 74) scale(1.3)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#95C8FF"/><path transform="translate(150 40) scale(.6)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#BFDEFF"/></svg>
 <div id="about" class="intro-grace" style="display: flex; flex-direction: column; gap: 28px">
 <div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3">은혜(GRACE)로<br>세워지는 교회</h2>
-<span style="font-size: 14px; color: #3F4A60; max-width: 640px">2014년 4월 20일 첫 예배부터 지금까지, 우리를 세운 것은 오직 하나님의 은혜였어요.</span>
 </div>
-<div class="wd" data-wd="ab">
-<div class="wd-row" role="tablist" aria-label="GRACE 다섯 글자">
-<button type="button" class="wd-t on" role="tab" id="ab-tab-0" aria-controls="ab-pan-0" aria-selected="true" tabindex="0"><b>G</b><span>하나님 중심</span><img class="wt-ic" src="assets/ic/dove.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"></button>
-<button type="button" class="wd-t" role="tab" id="ab-tab-1" aria-controls="ab-pan-1" aria-selected="false" tabindex="-1"><b>R</b><span>말씀의 뿌리</span><img class="wt-ic" src="assets/ic/seedling.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"></button>
-<button type="button" class="wd-t" role="tab" id="ab-tab-2" aria-controls="ab-pan-2" aria-selected="false" tabindex="-1"><b>A</b><span>함께 머묾</span><img class="wt-ic" src="assets/ic/people-hugging.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"></button>
-<button type="button" class="wd-t" role="tab" id="ab-tab-3" aria-controls="ab-pan-3" aria-selected="false" tabindex="-1"><b>C</b><span>부르심과 섬김</span><img class="wt-ic" src="assets/ic/handshake.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"></button>
-<button type="button" class="wd-t" role="tab" id="ab-tab-4" aria-controls="ab-pan-4" aria-selected="false" tabindex="-1"><b>E</b><span>이웃을 품음</span><img class="wt-ic" src="assets/ic/globe.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"></button>
+<div class="gr-acc">
+<div class="gr-item"><h3 class="gr-h"><button type="button" class="gr-btn" id="gr-b0" aria-expanded="false" aria-controls="gr-p0"><b>G</b><span class="gr-t">하나님 중심</span><span class="gr-en">God</span><svg class="gr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="gr-panel" id="gr-p0" role="region" aria-labelledby="gr-b0" hidden><p class="gr-d">우리가 아니라 하나님과 예수 그리스도가 중심인 예배와 삶</p><p class="gr-v">그는 몸인 교회의 머리시라 그가 근본이시요 죽은 자들 가운데서 먼저 나신 이시니 이는 친히 만물의 으뜸이 되려 하심이요<span>골로새서 1:18 · 개역개정</span></p></div></div>
+<div class="gr-item"><h3 class="gr-h"><button type="button" class="gr-btn" id="gr-b1" aria-expanded="false" aria-controls="gr-p1"><b>R</b><span class="gr-t">말씀의 뿌리</span><span class="gr-en">Root</span><svg class="gr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="gr-panel" id="gr-p1" role="region" aria-labelledby="gr-b1" hidden><p class="gr-d">성경을 함께 읽고 배우며 말씀 위에 서는 교회</p><p class="gr-v">그 안에 뿌리를 박으며 세움을 받아 교훈을 받은 대로 믿음에 굳게 서서 감사함을 넘치게 하라<span>골로새서 2:7 · 개역개정</span></p></div></div>
+<div class="gr-item"><h3 class="gr-h"><button type="button" class="gr-btn" id="gr-b2" aria-expanded="false" aria-controls="gr-p2"><b>A</b><span class="gr-t">함께 머묾</span><span class="gr-en">Abide</span><svg class="gr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="gr-panel" id="gr-p2" role="region" aria-labelledby="gr-b2" hidden><p class="gr-d">목장에서 삶을 나누고 서로를 돌보는 작은 교회</p><p class="gr-v">날마다 마음을 같이하여 성전에 모이기를 힘쓰고 집에서 떡을 떼며 기쁨과 순전한 마음으로 음식을 먹고<span>사도행전 2:46 · 개역개정</span></p></div></div>
+<div class="gr-item"><h3 class="gr-h"><button type="button" class="gr-btn" id="gr-b3" aria-expanded="false" aria-controls="gr-p3"><b>C</b><span class="gr-t">부르심과 섬김</span><span class="gr-en">Call</span><svg class="gr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="gr-panel" id="gr-p3" role="region" aria-labelledby="gr-b3" hidden><p class="gr-d">모든 성도가 받은 은사대로 한 자리씩 섬기는 교회</p><p class="gr-v">각각 은사를 받은 대로 하나님의 여러 가지 은혜를 맡은 선한 청지기 같이 서로 봉사하라<span>베드로전서 4:10 · 개역개정</span></p></div></div>
+<div class="gr-item"><h3 class="gr-h"><button type="button" class="gr-btn" id="gr-b4" aria-expanded="false" aria-controls="gr-p4"><b>E</b><span class="gr-t">이웃을 품음</span><span class="gr-en">Embrace</span><svg class="gr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="gr-panel" id="gr-p4" role="region" aria-labelledby="gr-b4" hidden><p class="gr-d">받은 은혜로 이웃과 지역을 품는 교회</p><p class="gr-v">그러므로 그리스도께서 우리를 받아 하나님께 영광을 돌리심과 같이 너희도 서로 받으라<span>로마서 15:7 · 개역개정</span></p></div></div>
 </div>
-<div class="wd-pan" role="tabpanel" id="ab-pan-0" aria-labelledby="ab-tab-0"><div class="wd-l"><img class="wd-ic" src="assets/ic/dove.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"><h3>하나님 중심</h3><p>우리가 아니라 하나님과 예수 그리스도가 중심인 예배와 삶</p></div><div class="wd-r"><svg class="wr-deco" aria-hidden="true" viewBox="0 0 260 200"><g fill="none" stroke="#96C3F3" stroke-width="1"><path d="M0 170 Q 80 120 260 140" opacity=".6"/><path d="M0 190 Q 100 140 260 165" opacity=".4"/><path d="M20 200 Q 120 160 260 190" opacity=".3"/></g><path transform="translate(190 40) scale(1)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#BFDEFF"/></svg><p>그는 몸인 교회의 머리시라 그가 근본이시요 죽은 자들 가운데서 먼저 나신 이시니 이는 친히 만물의 으뜸이 되려 하심이요</p><span>골로새서 1:18 · 개역개정</span></div></div>
-<div class="wd-pan" role="tabpanel" id="ab-pan-1" aria-labelledby="ab-tab-1" hidden><div class="wd-l"><img class="wd-ic" src="assets/ic/seedling.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"><h3>말씀의 뿌리</h3><p>성경을 함께 읽고 배우며 말씀 위에 서는 교회</p></div><div class="wd-r"><svg class="wr-deco" aria-hidden="true" viewBox="0 0 260 200"><g fill="none" stroke="#96C3F3" stroke-width="1"><path d="M0 170 Q 80 120 260 140" opacity=".6"/><path d="M0 190 Q 100 140 260 165" opacity=".4"/><path d="M20 200 Q 120 160 260 190" opacity=".3"/></g><path transform="translate(190 40) scale(1)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#BFDEFF"/></svg><p>그 안에 뿌리를 박으며 세움을 받아 교훈을 받은 대로 믿음에 굳게 서서 감사함을 넘치게 하라</p><span>골로새서 2:7 · 개역개정</span></div></div>
-<div class="wd-pan" role="tabpanel" id="ab-pan-2" aria-labelledby="ab-tab-2" hidden><div class="wd-l"><img class="wd-ic" src="assets/ic/people-hugging.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"><h3>함께 머묾</h3><p>목장에서 삶을 나누고 서로를 돌보는 작은 교회</p></div><div class="wd-r"><svg class="wr-deco" aria-hidden="true" viewBox="0 0 260 200"><g fill="none" stroke="#96C3F3" stroke-width="1"><path d="M0 170 Q 80 120 260 140" opacity=".6"/><path d="M0 190 Q 100 140 260 165" opacity=".4"/><path d="M20 200 Q 120 160 260 190" opacity=".3"/></g><path transform="translate(190 40) scale(1)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#BFDEFF"/></svg><p>날마다 마음을 같이하여 성전에 모이기를 힘쓰고 집에서 떡을 떼며 기쁨과 순전한 마음으로 음식을 먹고</p><span>사도행전 2:46 · 개역개정</span></div></div>
-<div class="wd-pan" role="tabpanel" id="ab-pan-3" aria-labelledby="ab-tab-3" hidden><div class="wd-l"><img class="wd-ic" src="assets/ic/handshake.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"><h3>부르심과 섬김</h3><p>모든 성도가 받은 은사대로 한 자리씩 섬기는 교회</p></div><div class="wd-r"><svg class="wr-deco" aria-hidden="true" viewBox="0 0 260 200"><g fill="none" stroke="#96C3F3" stroke-width="1"><path d="M0 170 Q 80 120 260 140" opacity=".6"/><path d="M0 190 Q 100 140 260 165" opacity=".4"/><path d="M20 200 Q 120 160 260 190" opacity=".3"/></g><path transform="translate(190 40) scale(1)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#BFDEFF"/></svg><p>각각 은사를 받은 대로 하나님의 여러 가지 은혜를 맡은 선한 청지기 같이 서로 봉사하라</p><span>베드로전서 4:10 · 개역개정</span></div></div>
-<div class="wd-pan" role="tabpanel" id="ab-pan-4" aria-labelledby="ab-tab-4" hidden><div class="wd-l"><img class="wd-ic" src="assets/ic/globe.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"><h3>이웃을 품음</h3><p>받은 은혜로 이웃과 지역을 품는 교회</p></div><div class="wd-r"><svg class="wr-deco" aria-hidden="true" viewBox="0 0 260 200"><g fill="none" stroke="#96C3F3" stroke-width="1"><path d="M0 170 Q 80 120 260 140" opacity=".6"/><path d="M0 190 Q 100 140 260 165" opacity=".4"/><path d="M20 200 Q 120 160 260 190" opacity=".3"/></g><path transform="translate(190 40) scale(1)" d="M12 2c.6 4.6 2.4 6.9 7 8-4.6 1.1-6.4 3.4-7 8-.6-4.6-2.4-6.9-7-8 4.6-1.1 6.4-3.4 7-8z" fill="#BFDEFF"/></svg><p>그러므로 그리스도께서 우리를 받아 하나님께 영광을 돌리심과 같이 너희도 서로 받으라</p><span>로마서 15:7 · 개역개정</span></div></div>
-</div>
+<script>
+(function(){document.querySelectorAll('.gr-btn').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on?'true':'false');document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});});})();
+</script>
 </div>
 </div>
 </section>
