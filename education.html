@@ -577,6 +577,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 <ul class="kn-q"><li>예수님은 왜 '언제 나라를 회복하시느냐'는 질문 대신 성령과 증인의 사명을 말씀하셨을까요?</li><li>오늘 나에게 '예루살렘과 땅끝'은 어디이고, 그곳에서 어떻게 증인으로 살 수 있을까요?</li></ul>
 </div>
 </li>
+<li class="kn-week" data-date="2027-01-14">
+<div class="kn-when"><b>1월 14일</b><span>목요일</span></div>
+<div class="kn-what">
+<div class="kn-ref"><span class="kn-state"></span>사도행전 2장</div>
+</div>
+</li>
+<li class="kn-week" data-date="2027-01-21">
+<div class="kn-when"><b>1월 21일</b><span>목요일</span></div>
+<div class="kn-what">
+<div class="kn-ref"><span class="kn-state"></span>사도행전 3장</div>
+</div>
+</li>
 </ol>
 </div>
 </div>
@@ -671,8 +683,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
 document.querySelectorAll('.kn-weeks').forEach(function(list){var next=null;
 list.querySelectorAll('.kn-week').forEach(function(w){var d=new Date(w.dataset.date+'T00:00:00');var st=w.querySelector('.kn-state');
 if(w.dataset.off){w.classList.add('is-off');st.textContent='휴강';}else if(d<t){w.classList.add('is-done');st.textContent='나눔 완료';}else if(!next){next=w;w.classList.add('is-next');st.textContent=(+d===+t)?'오늘 모임':'다음 모임';}});
-if(list.classList.contains('kn-weeks--5')){var ws=[].slice.call(list.querySelectorAll('.kn-week')),n=ws.length,cur=n-1;
-for(var k=0;k<n;k++){if(new Date(ws[k].dataset.date+'T00:00:00')>=t){cur=k;break;}}
+if(list.classList.contains('kn-weeks--5')){var ws=[].slice.call(list.querySelectorAll('.kn-week')),n=ws.length,cur=next?ws.indexOf(next):n-1;
 var st0=Math.max(0,Math.min(cur-2,n-5));ws.forEach(function(w,k){if(k<st0||k>=st0+5){w.style.display='none';}else{w.classList.add('kn-in');w.style.animationDelay=((k-st0)*70)+'ms';if(k===cur)w.classList.add('is-cur');}});
 if(window.innerWidth<=900&&ws[cur]){setTimeout(function(){list.scrollLeft=ws[cur].offsetLeft-(list.clientWidth-ws[cur].offsetWidth)/2;},60);}}
 var f=list.closest('.kn-fold'),tag=f&&f.querySelector('.kn-sum-next');
