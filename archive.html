@@ -1102,6 +1102,7 @@ footer{margin-top:56px}
 .pastor-card__t span{font-size:13px;color:#5B6478}
 .pastor-card .stage__cnt{--tone:#7A5A2B;margin:0}
 .pastor-card .stage__cnt::after{content:" ›";color:#A9BDD3}
+.stage .stage__cnt,details.doc-group summary .count,.lib-stats{display:none !important}
 @media (max-width:1000px){.stage-path{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stage::after{display:none}}
 @media (max-width:600px){.stage-path{grid-template-columns:1fr}.stage__name{font-size:22px}}
 /* 단계 하위 페이지 */
@@ -1706,7 +1707,7 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
       else if (title) { var tag = document.createElement('span'); tag.className = 'room__num'; tag.textContent = stageName; title.parentNode.insertBefore(tag, title); }
       if (name && title) { title.textContent = name; document.title = name + ' | 은혜교회 자료실'; }
       var cnt = sm && sm.querySelector('.count'), desc = room.querySelector('.room__desc');
-      if (desc) { desc.textContent = ''; if (cnt) { var obs = function(){ var t = cnt.textContent.replace(/[()]/g, '').trim(); desc.textContent = t; }; obs(); new MutationObserver(obs).observe(cnt, { childList: true, characterData: true, subtree: true }); } }
+      if (desc) desc.remove();
       back.textContent = '← 자료방';
       tabs.remove();
     }
@@ -1799,7 +1800,6 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
         const countEl = document.getElementById('count-' + key);
         if (!list) return;
         const items = manifest[key];
-        if (countEl) countEl.textContent = `(${items ? items.length : 0}건)`;
         if (!items || items.length === 0) {
           list.innerHTML = '<li class="doclist__empty">아직 등록된 자료가 없습니다.</li>';
           return;
@@ -1833,7 +1833,6 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
       document.querySelectorAll('details.doc-group[data-sum]').forEach((g) => {
         const n = g.querySelectorAll(':scope > details.doc-group--nested').length;
         const c = g.querySelector(':scope > summary .count');
-        if (c) c.textContent = `(${n}권)`;
       });
     })
     .catch(() => {
@@ -1976,9 +1975,9 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
     var total = 0;
     document.querySelectorAll('[data-stage]').forEach(function(el){
       var room = document.getElementById(el.getAttribute('data-stage')), cnt = el.querySelector('[data-cnt]');
-      if (!room || !cnt) return;
+      if (!room) return;
       var n = Array.prototype.filter.call(room.querySelectorAll('.doclist a[href]:not([href="#"])'), function(a){ return !a.closest('#admin-content'); }).length;
-      if (n) { cnt.textContent = n.toLocaleString() + '편'; total += n; }
+      total += n;
     });
     // 자료가 하나뿐인 소분류는 목록을 거치지 않고 그 자료로 바로 엽니다.
     function only(list){
@@ -1997,8 +1996,6 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
       var one = subBox && only(subBox.querySelector('.doclist'));
       if (one && subBox.querySelectorAll('.doclist').length === 1) { location.replace(one); return total; }
     }
-    var st = document.getElementById('lib-stats');
-    if (st && total) st.innerHTML = '공개 자료 <b>' + total.toLocaleString() + '편</b> · 로그인 없이 누구나';
     return total;
   }
   var tries = 0; (function tick(){ if (!counts() && tries++ < 20) setTimeout(tick, 300); else setTimeout(counts, 1500); })();
