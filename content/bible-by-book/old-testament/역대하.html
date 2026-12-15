@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>역대하 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>역대하</h1>
+   <p class="hero-lead">솔로몬의 성전으로 시작해 불탄 성전을 지나, <b class="hl-term has-tip" data-tip="페르시아 제국을 세운 왕. 주전 539년 바벨론을 정복하고 이듬해 포로 귀환을 허락했다.">고레스</b>의 "올라갈지어다"로 끝나는 유다 왕들의 이야기</p>
+   <div class="kpis">
+    <div class="kpi"><b>36</b><span>장</span></div>
+    <div class="kpi"><b>4</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">대하 1:1 – 36:23</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="역대하 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V10l6-5 6 5v10"/><path d="M12 14v6"/><path d="M12 2v3"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">역대하</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">마지막 단어가 &quot;올라가라&quot;인 책</text><rect x="44" y="180" width="400" height="43" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="43" rx="4" fill="#0b7f78"/><text x="68" y="208" font-size="15" font-weight="700" fill="#0b7f78">1–9장</text><text x="160" y="208" font-size="16" font-weight="700" fill="#16181c">솔로몬과 성전의 영광</text><rect x="44" y="235" width="400" height="43" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="235" width="8" height="43" rx="4" fill="#8a2f73"/><text x="68" y="262" font-size="15" font-weight="700" fill="#8a2f73">10–20장</text><text x="160" y="262" font-size="16" font-weight="700" fill="#16181c">나라의 분열과 초기 개혁 왕들</text><rect x="44" y="290" width="400" height="43" rx="14" fill="#fff" stroke="#b8862b" stroke-width="1.5"/><rect x="44" y="290" width="8" height="43" rx="4" fill="#b8862b"/><text x="68" y="318" font-size="15" font-weight="700" fill="#b8862b">21–28장</text><text x="160" y="318" font-size="16" font-weight="700" fill="#16181c">흔들리는 다윗 왕가</text><rect x="44" y="345" width="400" height="43" rx="14" fill="#fff" stroke="#2f5fa8" stroke-width="1.5"/><rect x="44" y="345" width="8" height="43" rx="4" fill="#2f5fa8"/><text x="68" y="372" font-size="15" font-weight="700" fill="#2f5fa8">29–36장</text><text x="160" y="372" font-size="16" font-weight="700" fill="#16181c">개혁과 귀환</text></g></svg></div><figcaption>역대하의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 역대하 한눈에 보기</h1>
+    <p class="video-lead">역대하의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/AgRvk1qOAgg" title="바이블프로젝트 역대상하" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">역대상하</span></div>
+    </div>
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/fI2SG9UwTns" title="성경에센스 역대기상하" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">02</span>성경에센스 <span class="vc-sub">역대기상하</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>역대하 전체 서론</h1>
+  <p class="intro-lead">"내 이름으로 일컫는 내 백성이 스스로 낮추고 기도하여… 그들의 땅을 고칠지라"</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>역대기는 본래 한 권의 책으로, 유대 전통은 에스라를 저자로 본다. 저자를 정확히 알 수는 없어 흔히 <b class="hl-term">"역대기 저자"</b>라고 부른다. 고레스의 칙령(주전 538년)으로 끝나고 다윗 자손의 족보가 포로 이후 여러 세대까지 이어지므로(대상 3장), <b class="hl-term">주전 5–4세기</b> 포로에서 돌아온 공동체를 위해 쓰였다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>역사적 배경</h3>
+    <p>역대하는 <b class="hl-term">솔로몬의 즉위(주전 970년경)</b>부터 <b class="hl-term">예루살렘 멸망(주전 586년)</b>, 그리고 <b class="hl-term">고레스의 귀환 칙령(주전 538년)</b>까지 다룬다. 열왕기와 같은 시대를 다루지만, 북이스라엘 왕들의 이야기는 거의 빼고 다윗 왕가와 <b class="hl-term">예루살렘 성전</b>을 중심으로 유다의 역사를 다시 들려준다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>열왕기가 "왜 나라가 망했는가"를 묻는 포로기의 책이라면, 역대기는 "돌아온 우리가 어떻게 다시 시작할 것인가"를 묻는 귀환 공동체의 책이다. 그래서 <b class="hl-term">성전과 예배</b>, <b class="hl-term">스스로 낮추고 구하는 자에게 응답하시는 하나님</b>(7:14), 회개한 왕들의 이야기(르호보암, 므낫세)가 강조된다. 히브리어 성경은 역대하로 끝나므로, 구약의 마지막 단어가 <b class="hl-quote">"올라갈지어다"</b>가 된다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>역대하는 <b class="hl-term">솔로몬과 성전</b>(1–9장), <b class="hl-term">분열 이후 유다 왕들</b>(10–36장)로 크게 나뉜다. 뒷부분은 개혁 왕과 배교 왕이 번갈아 나오며, 히스기야와 요시야의 개혁이 절정을 이룬다. 아래에서는 왕들의 이야기를 세 묶음으로 나누어 보았다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="역대하 전체 구조: 1–9장 솔로몬과 성전의 영광, 10–20장 나라의 분열과 초기 개혁 왕들, 21–28장 흔들리는 다윗 왕가, 29–36장 마지막 개혁과 멸망, 그리고 귀환"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="151.0" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="87.5" y="53" font-size="15" font-weight="700" fill="#0b7f78">1–9장</text><text x="87.5" y="104" font-size="14" font-weight="600" fill="#16181c">솔로몬과 성전</text><rect x="167.0" y="18" width="185.4" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="259.7" y="53" font-size="15" font-weight="700" fill="#8a2f73">10–20장</text><text x="259.7" y="104" font-size="14" font-weight="600" fill="#16181c">분열과 개혁</text><rect x="356.4" y="18" width="133.8" height="58" rx="12" fill="#f8f0e0" stroke="#b8862b" stroke-width="1.5"/><text x="423.3" y="53" font-size="15" font-weight="700" fill="#b8862b">21–28장</text><text x="423.3" y="104" font-size="14" font-weight="600" fill="#16181c">흔들리는 왕가</text><rect x="494.2" y="18" width="133.8" height="58" rx="12" fill="#e7eef9" stroke="#2f5fa8" stroke-width="1.5"/><text x="561.1" y="53" font-size="15" font-weight="700" fill="#2f5fa8">29–36장</text><text x="561.1" y="104" font-size="14" font-weight="600" fill="#16181c">개혁과 귀환</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1&ndash;9장</div>
+        <div class="oi-title">솔로몬과 성전의 영광</div>
+        <div class="oi-body">지혜를 구한 왕, 모리아 산의 성전, 구름으로 가득한 봉헌, 스바 여왕.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">10&ndash;20장</div>
+        <div class="oi-title">나라의 분열과 초기 개혁 왕들</div>
+        <div class="oi-body">르호보암, 아비야, 아사, 여호사밧. 하나님을 구할 때 나라가 평안하다.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">21&ndash;28장</div>
+        <div class="oi-title">흔들리는 다윗 왕가</div>
+        <div class="oi-body">여호람, 아달랴, 요아스, 아마샤, 웃시야, 요담, 아하스. 잘 시작하고 잘못 끝난 왕들.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">29&ndash;36장</div>
+        <div class="oi-title">마지막 개혁과 멸망, 그리고 귀환</div>
+        <div class="oi-body">히스기야의 유월절, 므낫세의 회개, 요시야의 율법책, 불탄 성전과 고레스의 칙령.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/14.%20%EC%97%AD%EB%8C%80%ED%95%98%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EB%8B%A8%EC%96%B4%EA%B0%80%20%EC%98%AC%EB%9D%BC%EA%B0%80%EB%9D%BC%EC%9D%B8%20%EC%B1%85.html">숨은 이야기 · 역대하 ›</a><a href="%EC%97%AD%EB%8C%80%EC%83%81.html">권별 공부 · 역대상 ›</a><a href="%EC%97%B4%EC%99%95%EA%B8%B0%EC%83%81.html">권별 공부 · 열왕기상 ›</a><a href="%EC%97%B4%EC%99%95%EA%B8%B0%ED%95%98.html">권별 공부 · 열왕기하 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 9장</span><b>솔로몬과 성전의 영광</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">지혜를 구한 왕</span>
+      <span class="toc-sub">기브온의 일천 번제, "무엇을 줄꼬 구하라"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">성전 건축 준비</span>
+      <span class="toc-sub">두로 왕 후람, 일꾼 십오만 삼천육백 명</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-num">03</span>
+      <span class="toc-title">모리아 산의 성전</span>
+      <span class="toc-sub">오르난의 타작마당, 지성소, 야긴과 보아스</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
+      <span class="toc-num">04</span>
+      <span class="toc-title">성전의 기구들</span>
+      <span class="toc-sub">놋 제단, 놋 바다, 물두멍, 금 등잔대</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
+      <span class="toc-num">05</span>
+      <span class="toc-title">구름이 가득한 성전</span>
+      <span class="toc-sub">언약궤 안치, 한 소리로 부른 찬양</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
+      <span class="toc-num">06</span>
+      <span class="toc-title">솔로몬의 봉헌 기도</span>
+      <span class="toc-sub">놋 단 위에서 무릎 꿇은 왕, "이곳을 향하여 기도하거든"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
+      <span class="toc-num">07</span>
+      <span class="toc-title">"내 백성이 스스로 낮추고"</span>
+      <span class="toc-sub">하늘에서 내린 불, 7:14의 약속, 두 길</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
+      <span class="toc-num">08</span>
+      <span class="toc-title">솔로몬의 업적과 예배 질서</span>
+      <span class="toc-sub">성읍 건축, 바로의 딸, 날마다의 제사</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
+      <span class="toc-num">09</span>
+      <span class="toc-title">스바 여왕과 솔로몬의 영광</span>
+      <span class="toc-sub">지혜를 시험하러 온 여왕, 금 육백육십육 달란트</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>10 &ndash; 20장</span><b>나라의 분열과 초기 개혁 왕들</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
+      <span class="toc-num">10</span>
+      <span class="toc-title">나라가 갈라지다</span>
+      <span class="toc-sub">르호보암의 거친 대답, 이스라엘의 이탈</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
+      <span class="toc-num">11</span>
+      <span class="toc-title">르호보암의 요새와 남쪽으로 온 레위인</span>
+      <span class="toc-sub">형제와 싸우지 말라, 하나님을 찾는 자들의 이주</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
+      <span class="toc-num">12</span>
+      <span class="toc-title">시삭의 침공과 르호보암의 겸손</span>
+      <span class="toc-sub">"너희가 나를 버렸으므로", 세상 나라를 섬겨 보아야</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
+      <span class="toc-num">13</span>
+      <span class="toc-title">아비야와 소금 언약</span>
+      <span class="toc-sub">"너희는 하나님과 싸우지 말라", 앞뒤로 둘러싸인 전투</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')">
+      <span class="toc-num">14</span>
+      <span class="toc-title">아사의 개혁과 구스 군대</span>
+      <span class="toc-sub">하나님을 찾으니 평안을 주셨다, 백만 대군 앞의 기도</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')">
+      <span class="toc-num">15</span>
+      <span class="toc-title">선지자 아사랴와 언약 갱신</span>
+      <span class="toc-sub">"너희가 그를 찾으면 그가 너희와 만나시려니와"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')">
+      <span class="toc-num">16</span>
+      <span class="toc-title">아사의 마지막</span>
+      <span class="toc-sub">아람을 의지한 왕, "여호와의 눈은 온 땅을 두루 감찰하사"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')">
+      <span class="toc-num">17</span>
+      <span class="toc-title">율법책을 들고 다닌 여호사밧</span>
+      <span class="toc-sub">마음을 높여 여호와의 길을 걷다, 순회 교사들</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')">
+      <span class="toc-num">18</span>
+      <span class="toc-title">아합과 손잡은 여호사밧</span>
+      <span class="toc-sub">미가야 선지자, 변장한 아합의 죽음</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')">
+      <span class="toc-num">19</span>
+      <span class="toc-title">재판관을 세운 여호사밧</span>
+      <span class="toc-sub">예후의 책망, "하나님께는 불의도 없으시고"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')">
+      <span class="toc-num">20</span>
+      <span class="toc-title">군대 앞에 세운 찬양대</span>
+      <span class="toc-sub">"우리는 어떻게 할 줄도 알지 못하옵고 오직 주만 바라보나이다"</span>
+    </a></div></div>
+<div class="toc-part p3"><div class="toc-part-h"><span>21 &ndash; 28장</span><b>흔들리는 다윗 왕가</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')">
+      <span class="toc-num">21</span>
+      <span class="toc-title">악한 왕 여호람</span>
+      <span class="toc-sub">아합의 딸과의 결혼, 엘리야의 편지, 아무도 아끼지 않은 죽음</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')">
+      <span class="toc-num">22</span>
+      <span class="toc-title">아달랴의 반역과 숨겨진 아이</span>
+      <span class="toc-sub">아하시야의 죽음, 왕의 씨를 진멸한 태후, 성전에 숨긴 요아스</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')">
+      <span class="toc-num">23</span>
+      <span class="toc-title">여호야다와 일곱 살 왕</span>
+      <span class="toc-sub">성전에서 열린 대관식, "왕이여 만세수를 하옵소서"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')">
+      <span class="toc-num">24</span>
+      <span class="toc-title">요아스의 성전 수리와 스가랴의 피</span>
+      <span class="toc-sub">헌금궤, 여호야다의 죽음 이후, 돌에 맞은 선지자</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')">
+      <span class="toc-num">25</span>
+      <span class="toc-title">반쯤 온전한 아마샤</span>
+      <span class="toc-sub">은 백 달란트의 용병, 에돔의 신을 섬긴 승리자</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')">
+      <span class="toc-num">26</span>
+      <span class="toc-title">강성해지자 교만해진 웃시야</span>
+      <span class="toc-sub">기이한 도우심, 분향하다 이마에 돋은 나병</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')">
+      <span class="toc-num">27</span>
+      <span class="toc-title">바르게 행한 요담</span>
+      <span class="toc-sub">성전에 들어가지 않은 왕, "그의 길을 바르게 하였으므로"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')">
+      <span class="toc-num">28</span>
+      <span class="toc-title">가장 악한 왕 아하스와 오뎃 선지자</span>
+      <span class="toc-sub">자녀를 불사른 왕, 포로를 돌려보낸 북쪽 사람들</span>
+    </a></div></div>
+<div class="toc-part p4"><div class="toc-part-h"><span>29 &ndash; 36장</span><b>마지막 개혁과 멸망, 그리고 귀환</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')">
+      <span class="toc-num">29</span>
+      <span class="toc-title">히스기야의 성전 정결</span>
+      <span class="toc-sub">첫째 해 첫째 달에 문을 열다, 열엿새 동안의 청소</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')">
+      <span class="toc-num">30</span>
+      <span class="toc-title">조롱받은 유월절 초대장</span>
+      <span class="toc-sub">둘째 달의 유월절, "선하신 여호와여 사하옵소서"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')">
+      <span class="toc-num">31</span>
+      <span class="toc-title">넘치도록 쌓인 헌물</span>
+      <span class="toc-sub">우상을 부수고, 셋째 달부터 일곱째 달까지 쌓은 더미</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch32')" onkeydown="if(event.key==='Enter')goTo(event,'ch32')">
+      <span class="toc-num">32</span>
+      <span class="toc-title">산헤립의 침공과 히스기야</span>
+      <span class="toc-sub">성 밖 샘물을 막다, "우리와 함께 하는 이가 그와 함께 하는 자보다 크니"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch33')" onkeydown="if(event.key==='Enter')goTo(event,'ch33')">
+      <span class="toc-num">33</span>
+      <span class="toc-title">므낫세의 회개</span>
+      <span class="toc-sub">가장 악한 왕, 갈고리에 꿰여 끌려가 드린 기도</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch34')" onkeydown="if(event.key==='Enter')goTo(event,'ch34')">
+      <span class="toc-num">34</span>
+      <span class="toc-title">요시야와 발견된 율법책</span>
+      <span class="toc-sub">여덟 살 왕, 성전에서 찾은 책, 옷을 찢은 왕</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch35')" onkeydown="if(event.key==='Enter')goTo(event,'ch35')">
+      <span class="toc-num">35</span>
+      <span class="toc-title">요시야의 유월절과 므깃도의 죽음</span>
+      <span class="toc-sub">사무엘 이후 가장 큰 유월절, 듣지 않은 경고</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch36')" onkeydown="if(event.key==='Enter')goTo(event,'ch36')">
+      <span class="toc-num">36</span>
+      <span class="toc-title">불탄 성전과 "올라갈지어다"</span>
+      <span class="toc-sub">마지막 네 왕, 칠십 년의 안식, 고레스의 칙령</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 지혜를 구한 왕</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 1:1-17</span><span class="ref-item">솔로몬 즉위 주전 970년경</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">기브온 <b class="hl-term has-tip" data-tip="언덕 위에 만든 제단. 가나안의 우상 숭배와 섞이기 쉬워 선지자들이 거듭 책망했다.">산당</b>의 일천 번제</div>
+          <div class="flow-body">솔로몬은 온 이스라엘과 함께 기브온으로 간다. 그곳에 모세가 광야에서 만든 회막과 브살렐이 만든 놋 제단이 있었다. 솔로몬은 그 제단 위에 일천 희생으로 번제를 드린다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-12절</div>
+        <div>
+          <div class="flow-title">"무엇을 줄꼬 너는 구하라"</div>
+          <div class="flow-body">그날 밤 하나님이 나타나 물으신다. 솔로몬은 <b class="hl-quote">"주는 이제 내게 지혜와 지식을 주사 이 백성 앞에서 출입하게 하옵소서"</b> 구한다. 하나님은 부와 재물과 존영, 원수의 생명이나 장수를 구하지 않고 백성을 재판하기 위해 지혜를 구한 것을 기뻐하시며 모든 것을 더해 주신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-17절</div>
+        <div>
+          <div class="flow-title">금과 은이 돌 같이</div>
+          <div class="flow-body">솔로몬의 병거와 마병이 많아지고, 예루살렘에 은금이 돌 같이 흔해졌으며, 백향목이 평지의 뽕나무 같이 많아졌다. 애굽에서 말을 들여왔다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 먼저 예배의 자리로 간다</div>
+        <div class="teach-body">솔로몬은 왕위에 오르자 먼저 하나님께 예배하러 갔다. 모든 시작은 하나님 앞에서 해야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 구하는 것이 마음을 드러낸다</div>
+        <div class="teach-body">하나님은 무엇을 구하느냐를 보신다. 백성을 섬기기 위한 지혜를 구한 솔로몬에게 하나님은 구하지 않은 것까지 주셨다(마 6:33).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 복이 올무가 될 수도 있다</div>
+        <div class="teach-body">애굽에서 말을 많이 들여온 것은 신명기 17:16이 경계한 일이었다. 하나님이 주신 복을 어떻게 쓰느냐가 다음 시험이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">역대하는 열왕기와 같은 시대를 다르게 들려줘요. 열왕기가 "왜 망했나"를 묻는다면, 역대기는 "어떻게 다시 시작할까"를 물어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>역대하는 왜 솔로몬의 실패를 거의 말하지 않을까?</div>
+        <div class="deep-body">열왕기상 11장은 솔로몬이 이방 여인들 때문에 우상을 섬긴 일을 자세히 기록한다. 역대하는 그 부분을 거의 생략하고 성전 건축자 솔로몬에 집중한다. 실패를 숨기려는 것이 아니라, 포로에서 돌아와 성전을 다시 세우는 공동체에게 성전과 예배의 의미를 보여 주려는 목적 때문이다. 두 책을 함께 읽을 때 솔로몬의 온전한 모습이 보인다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 성전 건축 준비</a></nav>
+</section>
+
+<section class="chapter part1" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · 성전 건축 준비</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 2:1-18</span><span class="ref-item">왕상 5장</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">"하늘들의 하늘이라도 주를 용납하지 못하겠거든"</div>
+          <div class="flow-body">솔로몬은 여호와의 이름을 위해 성전을 짓기로 한다. <b class="hl-quote">"하늘들과 하늘들의 하늘이라도 주를 용납하지 못하겠거든 내가 누구이기에 어찌 능히 그를 위하여 성전을 건축하리요"</b> 다만 그 앞에 분향하려 할 뿐이라고 고백한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-16절</div>
+        <div>
+          <div class="flow-title">두로 왕 후람과의 협력</div>
+          <div class="flow-body">솔로몬은 두로 왕 후람에게 금, 은, 놋, 철과 자색, 홍색, 청색 실을 다룰 기술자와 레바논의 백향목, 잣나무, 백단목을 청한다. 후람은 기뻐하며, 단 지파 여인의 아들로 재주 있는 <b class="hl-term">후람아비</b>를 보낸다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">17-18절</div>
+        <div>
+          <div class="flow-title">이방인 일꾼들</div>
+          <div class="flow-body">솔로몬은 이스라엘 땅에 사는 이방 사람 십오만 삼천육백 명을 세어 짐꾼과 채석꾼과 감독으로 삼는다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 건물에 갇히지 않으신다</div>
+        <div class="teach-body">솔로몬은 가장 큰 성전을 지으면서도 하나님을 담을 수 없다고 고백했다. 예배당은 하나님을 가두는 곳이 아니라 하나님 앞에 나아가는 곳이다(행 7:48-49).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님의 일에 이방인도 쓰임받는다</div>
+        <div class="teach-body">두로의 왕과 기술자, 이방인 일꾼들이 성전 건축에 함께했다. 하나님의 집은 처음부터 모든 민족을 향해 열려 있었다(사 56:7).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 은사와 재능은 하나님의 집을 위해 쓰인다</div>
+        <div class="teach-body">후람아비의 기술은 성막의 브살렐처럼(출 31:1-5) 하나님을 섬기는 데 쓰였다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>후람과 히람은 같은 사람인가?</div>
+        <div class="deep-body">열왕기상 5장에서는 두로 왕을 "히람"이라 부르고, 역대하는 "후람"이라 부른다. 같은 이름의 다른 표기다. 또 기술자 "후람아비"는 열왕기상 7:13-14의 "히람"과 같은 사람으로, 열왕기는 그의 어머니를 납달리 지파 과부로, 역대하는 단 지파 여인으로 기록한다. 어머니가 단 지파 출신으로 납달리 지역에 살았다는 등 두 기록을 조화시키는 설명이 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 지혜를 구한 왕</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 모리아 산의 성전</a></nav>
+</section>
+
+<section class="chapter part1" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>3장 · 모리아 산의 성전</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 3:1-17</span><span class="ref-item">창 22:2 · 대상 21:18-26</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-2절</div>
+        <div>
+          <div class="flow-title">모리아 산, 오르난의 타작마당</div>
+          <div class="flow-body">솔로몬은 예루살렘 <b class="hl-term">모리아 산</b>에 성전을 짓기 시작한다. 그곳은 여호와께서 다윗에게 나타나신 곳, 다윗이 정한 여부스 사람 <b class="hl-term">오르난의 타작마당</b>이었다. 왕이 된 지 넷째 해 둘째 달 둘째 날이었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">3-14절</div>
+        <div>
+          <div class="flow-title">성전과 지성소</div>
+          <div class="flow-body">성전의 길이는 육십 <b class="hl-term has-tip" data-tip="팔꿈치에서 가운뎃손가락 끝까지의 길이. 약 45cm.">규빗</b>, 너비는 이십 규빗이었다. 지성소는 사방 이십 규빗으로 정금 육백 달란트로 입혔다. 지성소 안에 날개를 편 두 그룹을 만들고, 청색, 자색, 홍색 실과 고운 베로 휘장을 만들었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-17절</div>
+        <div>
+          <div class="flow-title">야긴과 보아스</div>
+          <div class="flow-body">성전 앞에 두 기둥을 세우고 오른쪽 것을 <b class="hl-term">야긴</b>(그가 세우리라), 왼쪽 것을 <b class="hl-term">보아스</b>(그에게 능력이 있다)라 이름 지었다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 같은 장소에 쌓인 은혜의 역사</div>
+        <div class="teach-body">모리아 산은 아브라함이 이삭을 드리려던 곳(창 22:2), 다윗이 재앙을 멈추려 제사한 곳(대상 21장), 그리고 성전이 선 곳이다. 하나님은 같은 장소에서 대신하는 제물의 이야기를 이어 가신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 지성소는 하나님의 임재를 위한 곳이다</div>
+        <div class="teach-body">가장 귀한 금이 지성소에 쓰였다. 우리 삶에서도 가장 귀한 자리는 하나님께 드려져야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 기둥의 이름이 신앙고백이다</div>
+        <div class="teach-body">"그가 세우리라", "그에게 능력이 있다." 성전을 드나드는 사람마다 이 고백을 지나갔다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>왜 역대하만 성전 자리를 "모리아 산"이라고 밝힐까?</div>
+        <div class="deep-body">구약에서 "모리아"라는 이름은 창세기 22:2와 역대하 3:1에만 나온다. 역대기 저자는 성전 자리가 아브라함이 이삭을 바치려던 곳이자, 다윗이 오르난의 타작마당에서 제사하여 재앙이 그친 곳임을 함께 밝힌다. 하나님이 친히 준비하신 제물(여호와 이레)의 장소에 성전이 세워졌다는 것이다. 교회는 이 흐름이 같은 예루살렘에서 드려진 그리스도의 희생으로 완성되었다고 본다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 성전 건축 준비</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>다음 장</small>4장 · 성전의 기구들</a></nav>
+</section>
+
+<section class="chapter part1" id="ch4">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>4장 · 성전의 기구들</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 4:1-22</span><span class="ref-item">출 27장 · 30장</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">놋 제단과 놋 바다</div>
+          <div class="flow-body">길이와 너비 이십 규빗의 <b class="hl-term">놋 제단</b>, 지름 열 규빗의 둥근 <b class="hl-term">놋 바다</b>가 만들어진다. 바다는 열두 소 위에 놓였는데 셋씩 동서남북을 향했다. 바다는 제사장들이 씻는 데 쓰였고, 열 개의 물두멍에서는 번제물을 씻었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-10절</div>
+        <div>
+          <div class="flow-title">금 등잔대와 상</div>
+          <div class="flow-body">금 등잔대 열 개와 상 열 개, 금 대접 백 개를 만들었다. 제사장의 뜰과 큰 뜰과 문들도 만들었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-22절</div>
+        <div>
+          <div class="flow-title">후람의 일과 솔로몬의 금 기구</div>
+          <div class="flow-body">후람은 솥과 부삽과 대접, 두 기둥과 기둥머리 장식을 완성한다. 솔로몬은 금 제단, 진설병 상, 정금 등잔대와 꽃과 등잔과 부젓가락을 만든다. 놋은 너무 많아 무게를 다 달지 못했다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 씻음 없이는 섬길 수 없다</div>
+        <div class="teach-body">놋 바다와 물두멍은 제사장과 제물을 씻는 곳이었다. 하나님께 나아가는 자는 먼저 깨끗해져야 한다(히 10:22).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 빛과 떡이 늘 있는 집</div>
+        <div class="teach-body">등잔대와 진설병 상이 열 개씩 있었다. 하나님의 집에는 꺼지지 않는 빛과 끊이지 않는 양식이 있다. 예수님은 자신을 세상의 빛, 생명의 떡이라 하셨다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 작은 기구 하나도 정성으로</div>
+        <div class="teach-body">부삽과 부젓가락까지 기록되었다. 하나님의 일에는 작은 것이 없다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>놋 바다는 얼마나 컸을까?</div>
+        <div class="deep-body">지름 열 규빗(약 4.5m), 높이 다섯 규빗(약 2.3m)이었다. 역대하 4:5는 삼천 밧, 열왕기상 7:26은 이천 밧을 담았다고 기록한다. 한 밧을 약 22리터로 보면 4만 4천~6만 6천 리터 정도다. 두 숫자의 차이는 평소 채우는 양과 최대로 담을 수 있는 양의 차이로 보거나, 측정 방식의 차이로 설명한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>이전 장</small>3장 · 모리아 산의 성전</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>다음 장</small>5장 · 구름이 가득한 성전</a></nav>
+</section>
+
+<section class="chapter part1" id="ch5">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>5장 · 구름이 가득한 성전</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 5:1-14</span><span class="ref-item">5:13-14</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-10절</div>
+        <div>
+          <div class="flow-title">언약궤가 지성소로</div>
+          <div class="flow-body">성전 공사를 마치자 솔로몬은 다윗 성 시온에서 언약궤를 메어 올린다. 셀 수 없이 많은 양과 소를 잡아 제사하고, 제사장들이 언약궤를 지성소 그룹들의 날개 아래 둔다. 궤 안에는 호렙에서 모세가 넣은 두 돌판 외에는 아무것도 없었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-13절</div>
+        <div>
+          <div class="flow-title">한 소리로 부른 찬양</div>
+          <div class="flow-body">모든 제사장이 스스로 성결하게 하고, <b class="hl-term has-tip" data-tip="레위 지파 사람. 성전에서 제사장을 돕고 노래하며 율법을 가르쳤다.">레위인</b> 노래하는 자들이 세마포를 입고 제금과 비파와 수금을 잡고 섰으며, 나팔 부는 제사장 백이십 명이 함께했다. <b class="hl-quote">"나팔 부는 자와 노래하는 자들이 일제히 소리를 내어 여호와를 찬송하며 감사하는데… 선하시도다 그의 자비하심이 영원히 있도다"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-14절</div>
+        <div>
+          <div class="flow-title">구름이 가득하여</div>
+          <div class="flow-body">그때 <b class="hl-quote">"여호와의 전에 구름이 가득한지라 제사장들이 그 구름으로 말미암아 능히 서서 섬기지 못하였으니"</b> 하나님의 영광이 성전에 가득했기 때문이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님의 영광은 하나 된 찬양 가운데 임한다</div>
+        <div class="teach-body">"일제히", "한 소리로." 수많은 사람이 한마음으로 찬양할 때 하나님의 영광이 임했다. 오순절에도 제자들이 한마음으로 모였을 때 성령이 임하셨다(행 2:1-4).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 예배의 중심은 말씀이다</div>
+        <div class="teach-body">언약궤 안에는 두 돌판만 있었다. 화려한 성전의 중심에 하나님의 말씀이 있었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님의 임재 앞에 사람의 일은 멈춘다</div>
+        <div class="teach-body">제사장들은 구름 때문에 서서 섬기지 못했다. 예배의 절정은 우리의 수고가 아니라 하나님의 임재다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">나팔 120개와 노래하는 사람들이 한 소리를 냈을 때 구름이 가득했어요. 예배는 함께 한 소리를 낼 때 가장 아름다워요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"선하시도다 그의 자비하심이 영원히 있도다"</div>
+        <div class="deep-body">이 고백은 역대기에서 중요한 순간마다 나온다. 언약궤를 옮길 때(대상 16:34), 성전 봉헌 때(5:13; 7:3), 여호사밧의 찬양대가 적군 앞에 섰을 때(20:21), 그리고 에스라 시대 성전 기초를 놓을 때(스 3:11)이다. "자비하심"은 히브리어 <b class="hl-term has-tip" data-tip="히브리어로 변함없는 사랑, 언약에 신실한 사랑. &quot;인애&quot;, &quot;인자&quot;로 옮긴다.">헤세드</b>, 변함없는 언약의 사랑이다. 시편 136편은 이 후렴을 스물여섯 번 반복한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>이전 장</small>4장 · 성전의 기구들</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>다음 장</small>6장 · 솔로몬의 봉헌 기도</a></nav>
+</section>
+
+<section class="chapter part1" id="ch6">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>6장 · 솔로몬의 봉헌 기도</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 6:1-42</span><span class="ref-item">왕상 8장</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">하나님의 약속을 기억하며</div>
+          <div class="flow-body">솔로몬은 하나님이 다윗에게 하신 약속, 다윗의 아들이 성전을 지으리라는 말씀이 이루어졌다고 찬송한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-21절</div>
+        <div>
+          <div class="flow-title">놋 단 위에서 무릎 꿇고</div>
+          <div class="flow-body">솔로몬은 뜰 가운데 세운 놋 단에 올라가 온 회중 앞에서 무릎을 꿇고 하늘을 향해 손을 편다. "주야로 이 성전을 향하여 눈을 여시며… 주의 종이 이곳을 향하여 비는 기도를 들으시옵소서."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">22-42절</div>
+        <div>
+          <div class="flow-title">일곱 가지 경우의 기도</div>
+          <div class="flow-body">이웃에게 범죄할 때, 적에게 패할 때, 비가 오지 않을 때, 기근과 전염병이 있을 때, 이방인이 기도할 때, 전쟁에 나갈 때, 포로로 잡혀갔을 때 이곳을 향해 기도하면 들으시고 용서해 달라고 구한다. <b class="hl-quote">"범죄하지 아니하는 사람이 없사오니"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 기도는 약속을 붙드는 것이다</div>
+        <div class="teach-body">솔로몬은 하나님이 하신 말씀을 근거로 기도했다. 우리도 하나님의 약속을 붙들고 기도할 수 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 왕도 무릎을 꿇는다</div>
+        <div class="teach-body">역대하만 솔로몬이 놋 단 위에서 무릎 꿇었다고 기록한다. 가장 높은 사람이 가장 낮은 자세로 하나님 앞에 섰다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 기도의 집은 모든 민족을 위한 집이다</div>
+        <div class="teach-body">솔로몬은 이방인의 기도까지 들어 달라고 구했다. 예수님은 성전을 "만민이 기도하는 집"이라 하셨다(막 11:17).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 포로된 땅에서도 기도는 들린다</div>
+        <div class="teach-body">솔로몬은 백성이 포로로 끌려가서 성전을 향해 기도하는 날까지 내다보았다. 다니엘은 바벨론에서 예루살렘을 향해 하루 세 번 기도했다(단 6:10).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>역대하의 기도는 왜 열왕기와 끝이 다를까?</div>
+        <div class="deep-body">열왕기상 8장은 출애굽을 기억하며 기도를 마친다. 역대하 6:41-42는 시편 132:8-10을 인용하여 "여호와 하나님이여 일어나 들어가사… 주의 기름 부음 받은 자에게서 얼굴을 돌리지 마옵시고 주의 종 다윗에게 베푸신 은총을 기억하옵소서"로 마친다. 다윗 언약과 기름 부음 받은 왕(메시아)에 대한 소망을 강조하는 역대기의 관심이 드러난다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>이전 장</small>5장 · 구름이 가득한 성전</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>다음 장</small>7장 · "내 백성이 스스로 낮추고"</a></nav>
+</section>
+
+<section class="chapter part1" id="ch7">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>7장 · "내 백성이 스스로 낮추고"</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 7:1-22</span><span class="ref-item">7:14</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">하늘에서 내린 불</div>
+          <div class="flow-body">솔로몬의 기도가 끝나자 <b class="hl-quote">"불이 하늘에서부터 내려와서 그 번제물과 제물들을 사르고 여호와의 영광이 그 성전에 가득하니"</b>. 백성은 엎드려 "선하시도다 그의 자비하심이 영원히 있도다" 하며 경배한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-11절</div>
+        <div>
+          <div class="flow-title">일곱 날의 봉헌과 일곱 날의 절기</div>
+          <div class="flow-body">소 이만 이천 마리와 양 십이만 마리로 봉헌식을 하고, 이어 일곱 날 동안 <b class="hl-term has-tip" data-tip="일곱째 달 15일부터 이레 동안 초막에 살며 광야 생활과 추수를 기억하는 절기.">초막절</b>을 지킨다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-22절</div>
+        <div>
+          <div class="flow-title">"내 이름으로 일컫는 내 백성이"</div>
+          <div class="flow-body">하나님이 밤에 나타나 말씀하신다. <b class="hl-quote">"내 이름으로 일컫는 내 백성이 그들의 악한 길에서 떠나 스스로 낮추고 기도하여 내 얼굴을 찾으면 내가 하늘에서 듣고 그들의 죄를 사하고 그들의 땅을 고칠지라"</b>. 그러나 하나님을 버리면 이 성전도 사람들의 웃음거리가 될 것이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 회복의 네 걸음</div>
+        <div class="teach-body">스스로 낮추고, 기도하고, 하나님의 얼굴을 찾고, 악한 길에서 떠나는 것. 하나님은 그런 백성의 죄를 사하고 땅을 고치신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님의 응답은 불처럼 분명하다</div>
+        <div class="teach-body">엘리야 때처럼(왕상 18:38) 하나님은 불로 응답하셨다. 하나님은 기도를 들으시는 분이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 복과 경고는 함께 주어진다</div>
+        <div class="teach-body">하나님은 약속과 함께 경고도 주셨다. 성전이 있다고 자동으로 안전한 것은 아니다. 역대하 36장은 이 경고가 이루어진 장면이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">7:14는 우리 교회 기도 모임에서도 자주 붙드는 말씀이에요. 역대하는 이 약속대로 낮춘 왕과 낮추지 않은 왕의 이야기를 계속 들려줘요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>7:14는 역대하 전체의 열쇠</div>
+        <div class="deep-body">역대기 저자는 이 약속을 기준으로 이후 왕들을 평가한다. "스스로 낮추다(카나)"라는 말은 르호보암(12:6-7), 히스기야(32:26), 므낫세(33:12, 19), 요시야(34:27)의 회개 장면에서 다시 나오고, 낮추지 않은 왕들(33:23 아몬; 36:12 <b class="hl-term has-tip" data-tip="유다의 마지막 왕(재위 주전 597–586년). 바벨론에 반역했다가 눈이 뽑힌 채 끌려갔다.">시드기야</b>)과 대조된다. 포로에서 돌아온 백성에게 이 말씀은 "지금도 하나님은 낮추고 구하는 자에게 응답하신다"는 소망이었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>이전 장</small>6장 · 솔로몬의 봉헌 기도</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>다음 장</small>8장 · 솔로몬의 업적과 예배 질서</a></nav>
+</section>
+
+<section class="chapter part1" id="ch8">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>8장 · 솔로몬의 업적과 예배 질서</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 8:1-18</span><span class="ref-item">8:13</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-10절</div>
+        <div>
+          <div class="flow-title">성읍과 국고성 건축</div>
+          <div class="flow-body">이십 년에 걸쳐 성전과 왕궁을 지은 뒤 솔로몬은 여러 성읍과 국고성, 병거성, 마병성을 건축한다. 남아 있던 가나안 족속들은 역군으로 삼았지만 이스라엘 자손은 종으로 삼지 않았다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11절</div>
+        <div>
+          <div class="flow-title">바로의 딸을 위한 궁</div>
+          <div class="flow-body">솔로몬은 바로의 딸을 다윗 성에서 따로 지은 궁으로 옮긴다. "여호와의 궤가 이른 곳은 다 거룩함이니 내 아내가 이스라엘 왕 다윗의 왕궁에 살지 못하리라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-18절</div>
+        <div>
+          <div class="flow-title">다윗이 정한 대로</div>
+          <div class="flow-body">솔로몬은 모세의 명령대로 매일과 안식일과 초하루와 세 절기에 번제를 드리고, 다윗이 정한 대로 제사장과 레위인과 문지기의 반열을 세운다. 오빌에서 금 사백오십 달란트를 들여온다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 예배에는 질서가 있다</div>
+        <div class="teach-body">매일, 매주, 매달, 매년의 예배가 정해져 있었다. 꾸준한 예배의 리듬이 신앙을 지킨다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 앞 세대가 세운 것을 이어 간다</div>
+        <div class="teach-body">솔로몬은 다윗이 정한 예배 질서를 그대로 따랐다. 믿음의 유산은 이어 갈 때 빛난다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 거룩함을 인식하는 것은 좋지만 타협은 남는다</div>
+        <div class="teach-body">솔로몬은 거룩한 곳을 구별하려 했지만, 이방 왕의 딸과의 결혼 자체가 이후 문제가 되었다(왕상 11:1-8).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"금 사백오십 달란트"는 얼마일까?</div>
+        <div class="deep-body">한 달란트는 약 34kg이다. 금 450달란트는 약 15톤으로, 오늘날 금값으로 따지면 수조 원에 이르는 양이다. 열왕기상 9:28은 420달란트로 기록하는데, 운송 비용이나 기록 방식의 차이로 설명한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>이전 장</small>7장 · "내 백성이 스스로 낮추고"</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>다음 장</small>9장 · 스바 여왕과 솔로몬의 영광</a></nav>
+</section>
+
+<section class="chapter part1" id="ch9">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>9장 · 스바 여왕과 솔로몬의 영광</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 9:1-31</span><span class="ref-item">마 12:42</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">스바 여왕의 방문</div>
+          <div class="flow-body">스바 여왕이 솔로몬의 명성을 듣고 어려운 문제로 시험하러 온다. 솔로몬의 지혜와 궁전과 신하들과 여호와의 전에 올라가는 층계를 보고 정신이 황홀해진다. <b class="hl-quote">"내가 들은 소문보다 더하도다"</b>. 그녀는 여호와를 송축한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-28절</div>
+        <div>
+          <div class="flow-title">솔로몬의 부</div>
+          <div class="flow-body">해마다 들어오는 금이 육백육십육 달란트였다. 큰 방패 이백 개와 작은 방패 삼백 개를 쳐서 만든 금으로 입히고, 상아 보좌를 정금으로 입혔다. 은을 귀히 여기지 않았다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">29-31절</div>
+        <div>
+          <div class="flow-title">솔로몬의 죽음</div>
+          <div class="flow-body">솔로몬은 사십 년 동안 다스리고 조상들과 함께 잤으며, 아들 르호보암이 왕이 되었다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 지혜는 하나님께로 이끈다</div>
+        <div class="teach-body">스바 여왕은 솔로몬의 지혜를 보고 하나님을 찬양했다. 하나님의 백성의 지혜와 삶은 세상 사람들이 하나님을 알게 하는 통로다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 솔로몬보다 더 큰 이가 여기 있다</div>
+        <div class="teach-body">예수님은 남방 여왕이 솔로몬의 지혜를 들으러 땅끝에서 왔다고 하시며 "솔로몬보다 더 큰 이가 여기 있느니라" 하셨다(마 12:42).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 영광의 절정이 내리막의 시작일 수 있다</div>
+        <div class="teach-body">넘치는 금과 말과 병거는 신명기 17:16-17이 경계한 것이었다. 역대하는 솔로몬의 영광 바로 다음 장에서 나라가 갈라진다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>금 666 달란트는 얼마일까?</div>
+        <div class="deep-body">한 달란트를 약 34kg으로 보면 666달란트는 약 23톤의 금이다. 오늘날 금값으로 수조 원에 이르는 양이 해마다 들어온 셈이다. 이 숫자는 요한계시록 13:18의 "육백육십육"과 같아, 일부 해석자는 사람의 영광과 부의 한계를 보여 주는 숫자로 연결하기도 한다. 다만 역대하 본문 자체는 솔로몬의 부가 얼마나 컸는지를 보여 주는 기록이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>이전 장</small>8장 · 솔로몬의 업적과 예배 질서</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>다음 장</small>10장 · 나라가 갈라지다</a></nav>
+</section>
+
+<section class="chapter part2" id="ch10">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>10장 · 나라가 갈라지다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 10:1-19</span><span class="ref-item">왕상 12장 · 분열 주전 930년</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-5절</div>
+        <div>
+          <div class="flow-title">"멍에를 가볍게 하소서"</div>
+          <div class="flow-body">르호보암이 세겜에서 왕이 되려 할 때, 애굽에서 돌아온 여로보암과 온 이스라엘이 청한다. "왕의 아버지가 우리의 멍에를 무겁게 하였으나 이제 가볍게 하소서 그리하시면 우리가 왕을 섬기겠나이다."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-15절</div>
+        <div>
+          <div class="flow-title">원로와 젊은이의 조언</div>
+          <div class="flow-body">원로들은 "백성을 후대하여 기쁘게 하고 선한 말을 하면 영원히 종이 되리이다" 했지만, 르호보암은 함께 자란 젊은이들의 말을 따른다. <b class="hl-quote">"내 아버지는 채찍으로 너희를 징계하였으나 나는 전갈 채찍으로 하리라"</b>. 이는 아히야를 통해 하신 말씀을 이루시려고 하나님께서 그렇게 되게 하신 것이었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-19절</div>
+        <div>
+          <div class="flow-title">"다윗이여 이제 너는 네 집이나 돌아보라"</div>
+          <div class="flow-body">이스라엘은 다윗 집을 떠나 장막으로 돌아가고, 르호보암은 유다 성읍에 사는 이스라엘 자손만 다스린다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 지도자는 섬기는 자다</div>
+        <div class="teach-body">원로들의 조언은 "백성을 섬기면 백성이 섬긴다"는 것이었다. 예수님도 큰 자가 되려면 섬기는 자가 되라 하셨다(막 10:43-44).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 조언을 고르는 기준이 운명을 가른다</div>
+        <div class="teach-body">르호보암은 듣기 좋은 말을 해 준 친구들을 택했다. 지혜는 내 편이 아니라 바른 말을 듣는 데서 시작된다(잠 15:22).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 사람의 어리석음 속에서도 하나님의 말씀은 이루어진다</div>
+        <div class="teach-body">"하나님께서 그렇게 되게 하신 것이라." 하나님은 사람의 선택을 통해서도 자신의 말씀을 이루신다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>역대하는 왜 북이스라엘 왕들의 이야기를 하지 않을까?</div>
+        <div class="deep-body">열왕기는 남북 왕들을 번갈아 기록하지만, 역대하는 분열 이후 북이스라엘 왕들을 유다와 관계될 때만 언급한다. 역대기 저자에게 하나님의 약속은 다윗 왕가와 예루살렘 성전에 있었기 때문이다. 그렇다고 북쪽 사람들을 버린 것은 아니다. 히스기야는 북쪽 사람들까지 유월절에 초대했고(30장), 역대기는 "온 이스라엘"이라는 말을 자주 쓴다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>이전 장</small>9장 · 스바 여왕과 솔로몬의 영광</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>다음 장</small>11장 · 르호보암의 요새와 남쪽으로 온 레위인</a></nav>
+</section>
+
+<section class="chapter part2" id="ch11">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>11장 · 르호보암의 요새와 남쪽으로 온 레위인</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 11:1-23</span><span class="ref-item">11:16</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">"너희 형제와 싸우지 말고"</div>
+          <div class="flow-body">르호보암이 군사 십팔만 명을 모아 이스라엘과 싸우려 하자, 하나님의 사람 스마야를 통해 말씀하신다. "너희는 올라가지 말라 너희 형제와 싸우지 말고 각기 집으로 돌아가라 이 일이 나로 말미암아 된 것이라." 그들은 순종한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-12절</div>
+        <div>
+          <div class="flow-title">요새를 쌓다</div>
+          <div class="flow-body">르호보암은 베들레헴, <b class="hl-term has-tip" data-tip="베들레헴 남쪽 약 9km의 마을. 아모스의 고향.">드고아</b>, 라기스, 헤브론 등 유다 곳곳에 견고한 성읍을 쌓고 양식과 무기를 둔다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-17절</div>
+        <div>
+          <div class="flow-title">하나님을 찾는 사람들이 남쪽으로</div>
+          <div class="flow-body">여로보암이 레위 사람들을 쫓아내고 숫염소와 송아지 우상을 위해 제사장을 세우자, <b class="hl-quote">"이스라엘 모든 지파 중에 마음을 굳게 하고 이스라엘 하나님 여호와를 찾는 자들이"</b> 예루살렘으로 온다. 그들 덕분에 유다가 삼 년 동안 강해졌다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 순종은 싸우지 않는 용기이기도 하다</div>
+        <div class="teach-body">르호보암은 말씀 앞에서 군대를 돌렸다. 형제와의 싸움을 멈추는 것도 하나님께 순종하는 일이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님을 찾는 사람들이 공동체를 강하게 한다</div>
+        <div class="teach-body">북쪽에서 내려온 레위인과 신실한 사람들이 유다를 강하게 했다. 숫자보다 하나님을 찾는 마음이 공동체의 힘이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 다윗과 솔로몬의 길로 행한 삼 년</div>
+        <div class="teach-body">"그들이 삼 년 동안 다윗과 솔로몬의 길로 행하였음이라." 좋은 시작이 오래 이어지려면 계속 그 길을 걸어야 한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>레위인들은 왜 재산을 버리고 남쪽으로 왔을까?</div>
+        <div class="deep-body">여로보암은 <b class="hl-term has-tip" data-tip="&quot;하나님의 집&quot;. 야곱이 꿈을 꾼 곳이었지만 북이스라엘 때 금송아지를 세운 성소가 되었다.">벧엘</b>과 단에 금송아지를 세우고 아무나 제사장으로 세웠다(왕상 12:31). 레위인들은 그 체제 안에서는 하나님을 바르게 섬길 수 없었기에 "들과 산업을 떠나" 유다로 왔다(11:14). 신앙을 위해 삶의 터전을 버린 사람들이었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>이전 장</small>10장 · 나라가 갈라지다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>다음 장</small>12장 · 시삭의 침공과 르호보암의 겸손</a></nav>
+</section>
+
+<section class="chapter part2" id="ch12">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>12장 · 시삭의 침공과 르호보암의 겸손</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 12:1-16</span><span class="ref-item">12:8</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">강해지자 율법을 버리다</div>
+          <div class="flow-body">르호보암의 나라가 견고해지고 세력이 강해지자 그와 온 이스라엘이 여호와의 율법을 버렸다. 르호보암 제오년에 애굽 왕 <b class="hl-term">시삭</b>이 병거 천이백 대와 마병 육만 명을 이끌고 올라와 유다의 견고한 성읍들을 빼앗는다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-8절</div>
+        <div>
+          <div class="flow-title">스스로 낮추다</div>
+          <div class="flow-body">선지자 스마야가 "너희가 나를 버렸으므로 나도 너희를 버려 시삭의 손에 넘겼노라" 하자, 방백들과 왕이 <b class="hl-quote">"여호와는 의로우시다"</b> 하며 스스로 낮춘다. 하나님은 그들을 멸하지 않으시고 조금 구원하시되 <b class="hl-quote">"그들이 시삭의 종이 되어 나를 섬기는 것과 세상 나라들을 섬기는 것이 어떠한지 알게 되리라"</b> 하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-16절</div>
+        <div>
+          <div class="flow-title">금 방패 대신 놋 방패</div>
+          <div class="flow-body">시삭은 성전과 왕궁의 보물, 솔로몬이 만든 금 방패를 빼앗아 간다. 르호보암은 놋 방패를 만들어 대신한다. 그는 마음을 다하여 여호와를 구하지 아니하였다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 형통할 때 하나님을 떠나기 쉽다</div>
+        <div class="teach-body">"견고하고 세력이 강해지매 율법을 버렸다." 신앙의 위기는 고난보다 형통 속에서 더 자주 온다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 낮춤은 심판을 줄인다</div>
+        <div class="teach-body">"여호와는 의로우시다"는 고백으로 낮춘 르호보암과 백성은 완전한 멸망을 면했다. 7:14의 약속이 처음으로 이루어진 장면이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님을 섬기는 것과 세상을 섬기는 것의 차이</div>
+        <div class="teach-body">하나님은 세상 나라를 섬기는 고단함을 겪게 하셔서, 하나님을 섬기는 것이 자유임을 알게 하셨다(마 11:29-30).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 금 방패가 놋 방패가 되었다</div>
+        <div class="teach-body">겉모양은 유지했지만 영광은 사라졌다. 영적인 쇠퇴는 종종 그럴듯한 대체품으로 가려진다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>시삭의 침공은 역사 기록에 남아 있을까?</div>
+        <div class="deep-body">애굽 제22왕조의 바로 쇼셍크 1세(시삭)는 카르낙 신전 벽에 자신이 정복한 팔레스타인 지역 성읍 이름 150여 개를 새겼다. 주전 925년 무렵의 원정으로, 므깃도에서는 그의 승전비 조각도 발견되었다. 성경 기록과 애굽 기록이 같은 사건을 서로 다른 시각에서 전한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>이전 장</small>11장 · 르호보암의 요새와 남쪽으로 온 레위인</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>다음 장</small>13장 · 아비야와 소금 언약</a></nav>
+</section>
+
+<section class="chapter part2" id="ch13">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>13장 · 아비야와 소금 언약</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 13:1-22</span><span class="ref-item">13:5</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">스마라임 산 위의 연설</div>
+          <div class="flow-body">아비야는 군사 사십만, 여로보암은 팔십만을 이끌고 맞선다. 아비야는 산 위에서 외친다. "여호와께서 이스라엘 나라를 영원히 다윗과 그의 자손에게 소금 언약으로 주신 것을 너희가 알 것이 아니냐." 우리에게는 여호와가 계시고 율법대로 섬기는 제사장들이 있다. <b class="hl-quote">"이스라엘 자손들아 너희 조상들의 하나님 여호와와 싸우지 말라 너희가 형통하지 못하리라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-20절</div>
+        <div>
+          <div class="flow-title">앞뒤로 둘러싸였을 때</div>
+          <div class="flow-body">여로보암은 복병을 두어 유다를 앞뒤로 둘러싼다. 유다 사람들이 여호와께 부르짖고 제사장들이 나팔을 불자, 하나님이 여로보암과 온 이스라엘을 치신다. <b class="hl-quote">"유다 자손이 이긴 것은 그들이 그들의 조상들의 하나님 여호와를 의지하였음이라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">21-22절</div>
+        <div>
+          <div class="flow-title">아비야의 집</div>
+          <div class="flow-body">아비야는 점점 강해졌다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님이 함께하시는 편이 이긴다</div>
+        <div class="teach-body">숫자로는 절반이었지만 유다가 이겼다. 승리의 근거는 군대가 아니라 하나님을 의지하는 데 있었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 앞뒤가 막혔을 때 부르짖으라</div>
+        <div class="teach-body">유다 사람들은 포위되었을 때 하나님께 부르짖었다. 길이 보이지 않을 때 위로 향하는 길은 언제나 열려 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 언약은 변하지 않는다</div>
+        <div class="teach-body">소금은 썩지 않게 하는 것이다. 하나님의 언약은 소금처럼 변하지 않는다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"소금 언약"은 무슨 뜻일까?</div>
+        <div class="deep-body">소금은 음식을 썩지 않게 하므로 영원하고 변하지 않는 언약을 상징했다. 레위기 2:13은 모든 소제물에 "네 하나님의 언약의 소금"을 치라고 하고, 민수기 18:19는 제사장에게 주신 몫을 "영원한 소금 언약"이라 부른다. 고대 근동에서 함께 소금을 먹는 것은 깨지지 않는 우정의 약속이었다. 아비야는 다윗 언약이 그런 언약이라고 말한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>이전 장</small>12장 · 시삭의 침공과 르호보암의 겸손</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>다음 장</small>14장 · 아사의 개혁과 구스 군대</a></nav>
+</section>
+
+<section class="chapter part2" id="ch14">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>14장 · 아사의 개혁과 구스 군대</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 14:1-15</span><span class="ref-item">14:11</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">이방 제단을 없애다</div>
+          <div class="flow-body">아사는 하나님 보시기에 선과 정의를 행했다. 이방 제단과 산당을 없애고 주상을 깨뜨리고 <b class="hl-term has-tip" data-tip="가나안의 여신, 또는 그 여신을 상징하는 나무 기둥.">아세라</b> 목상을 찍었으며, 유다에게 여호와를 찾고 율법을 행하게 했다. <b class="hl-quote">"우리가 우리 하나님 여호와를 찾았으므로 주께서 우리 사방에 평안을 주셨느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-12절</div>
+        <div>
+          <div class="flow-title">구스 사람 세라의 백만 대군</div>
+          <div class="flow-body">구스 사람 세라가 군사 백만 명과 병거 삼백 대를 이끌고 마레사까지 온다. 아사는 부르짖는다. <b class="hl-quote">"여호와여 힘이 강한 자와 약한 자 사이에는 주밖에 도와 줄 이가 없사오니 우리 하나님 여호와여 우리를 도우소서 우리가 주를 의지하오며 주의 이름을 의탁하옵고"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-15절</div>
+        <div>
+          <div class="flow-title">하나님이 치시다</div>
+          <div class="flow-body">여호와께서 구스 사람들을 치시니 그들이 도망하고, 유다는 많은 물건을 노략한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님을 찾을 때 평안이 온다</div>
+        <div class="teach-body">아사의 개혁 뒤에는 평안이 따랐다. 평안은 환경이 아니라 하나님을 찾는 삶의 열매다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 강한 자와 약한 자 사이에 하나님이 계신다</div>
+        <div class="teach-body">아사의 기도는 우리의 약함을 인정하고 하나님만 의지하는 고백이다. 하나님 앞에서 강약의 차이는 의미가 없다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 평안할 때 준비한다</div>
+        <div class="teach-body">아사는 평안한 때에 성읍을 쌓고 군대를 정비했다. 평안은 게으름이 아니라 준비의 시간이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"백만 명"이라는 숫자</div>
+        <div class="deep-body">고대 기록에서 군대의 숫자는 매우 크게 나오는 경우가 많다. 히브리어 "엘레프"는 "천"이라는 뜻 외에 "부대, 씨족 단위"라는 뜻도 있어, 실제 병력은 더 적었을 것으로 보는 견해가 있다. 어느 쪽이든 본문의 요점은 유다가 감당할 수 없는 압도적인 군대였다는 것이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>이전 장</small>13장 · 아비야와 소금 언약</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>다음 장</small>15장 · 선지자 아사랴와 언약 갱신</a></nav>
+</section>
+
+<section class="chapter part2" id="ch15">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>15장 · 선지자 아사랴와 언약 갱신</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 15:1-19</span><span class="ref-item">15:2</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">아사랴의 말씀</div>
+          <div class="flow-body">하나님의 영이 오뎃의 아들 아사랴에게 임한다. <b class="hl-quote">"너희가 여호와와 함께 하면 여호와께서 너희와 함께 하실지라 너희가 만일 그를 찾으면 그가 너희와 만나게 되시려니와 너희가 만일 그를 버리면 그도 너희를 버리시리라"</b>. "너희는 강하게 하라 너희의 손이 약하지 않게 하라 너희 행위에는 상급이 있음이라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-15절</div>
+        <div>
+          <div class="flow-title">마음을 다하여 맹세하다</div>
+          <div class="flow-body">아사는 용기를 내어 가증한 물건을 없애고 제단을 새로 쌓는다. 유다와 베냐민, 그리고 에브라임과 므낫세와 시므온에서 온 사람들이 함께 모여 마음을 다하고 뜻을 다하여 하나님을 찾기로 언약한다. "온 마음으로 맹세하고… 여호와께서도 그들을 만나 주시고 그들의 사방에 평안을 주셨더라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-19절</div>
+        <div>
+          <div class="flow-title">어머니의 우상도</div>
+          <div class="flow-body">아사는 어머니 마아가가 아세라의 가증한 목상을 만들었으므로 태후의 자리를 폐하고 그 목상을 찍어 기드론 시냇가에서 불사른다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 찾는 자가 만난다</div>
+        <div class="teach-body">"너희가 그를 찾으면 그가 너희와 만나게 되시려니와." 예레미야 29:13과 마태복음 7:7로 이어지는 약속이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 개혁은 가장 가까운 곳에서 시작한다</div>
+        <div class="teach-body">아사는 어머니의 우상까지 없앴다. 신앙의 결단은 가족 관계 안에서도 시험받는다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 함께 맹세하는 공동체</div>
+        <div class="teach-body">남과 북에서 모인 사람들이 함께 언약을 새롭게 했다. 공동체가 함께 결단할 때 큰 기쁨이 있다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"산당은 없애지 아니하였으나"는 무슨 뜻인가?</div>
+        <div class="deep-body">15:17은 아사가 산당을 다 없애지는 못했지만 그 마음이 일평생 온전했다고 말한다. 14:3, 5에서는 산당을 없앴다고 하는데, 유다의 산당은 없앴지만 북쪽 지역(이스라엘)의 산당은 남았다는 뜻이거나, 우상의 산당은 없앴지만 여호와께 제사하던 산당은 남았다는 뜻으로 보기도 한다. 완전한 개혁이 얼마나 어려운지를 보여 준다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>이전 장</small>14장 · 아사의 개혁과 구스 군대</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>다음 장</small>16장 · 아사의 마지막</a></nav>
+</section>
+
+<section class="chapter part2" id="ch16">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>16장 · 아사의 마지막</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 16:1-14</span><span class="ref-item">16:9</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">아람 왕을 돈으로 사다</div>
+          <div class="flow-body">이스라엘 왕 바아사가 라마를 건축하여 길을 막자, 아사는 성전과 왕궁의 은금을 아람 왕 벤하닷에게 보내 동맹을 맺는다. 벤하닷이 이스라엘을 치자 바아사는 라마 공사를 멈춘다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-10절</div>
+        <div>
+          <div class="flow-title">선견자 하나니의 책망</div>
+          <div class="flow-body">선견자 하나니가 말한다. 구스와 룹 사람의 큰 군대를 하나님이 넘기신 것은 왕이 여호와를 의지했기 때문이었다. <b class="hl-quote">"여호와의 눈은 온 땅을 두루 감찰하사 전심으로 자기에게 향하는 자들을 위하여 능력을 베푸시나니"</b>. 아사는 노하여 선견자를 옥에 가두고 백성 중 몇 사람을 학대한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-14절</div>
+        <div>
+          <div class="flow-title">병들어도 의원들에게만</div>
+          <div class="flow-body">아사는 왕이 된 지 삼십구 년에 발에 병이 들어 심히 위독했으나 <b class="hl-quote">"병이 있을 때에 그가 여호와께 구하지 아니하고 의원들에게 구하였더라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 잘 시작한 사람도 끝까지 지켜야 한다</div>
+        <div class="teach-body">백만 대군 앞에서 하나님을 의지했던 아사가 말년에는 사람을 의지했다. 믿음은 한 번의 승리가 아니라 끝까지의 걸음이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님은 전심으로 향하는 자를 찾으신다</div>
+        <div class="teach-body">하나님의 눈은 온 땅을 두루 살피신다. 찾으시는 것은 능력 있는 사람이 아니라 마음이 온전히 하나님께 향한 사람이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 책망을 거부하면 마음이 굳어진다</div>
+        <div class="teach-body">아사는 바른 말을 한 선지자를 옥에 가두었다. 책망을 들을 귀를 잃는 것이 쇠퇴의 신호다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 의술은 하나님의 선물이지만</div>
+        <div class="teach-body">본문은 의원을 찾은 것 자체를 탓하지 않는다. 하나님을 찾지 않고 의원에게만 의지한 것이 문제였다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>16:9는 어떤 맥락의 말씀인가?</div>
+        <div class="deep-body">"여호와의 눈은 온 땅을 두루 감찰하사 전심으로 자기에게 향하는 자들을 위하여 능력을 베푸시나니"는 위로의 말씀으로 자주 인용되지만, 원래는 하나님을 의지하지 않은 왕을 책망하는 말씀이었다. 하나님은 도울 준비가 되어 계신데, 아사는 그 하나님 대신 아람 왕을 찾았다. 그래서 이 말씀은 위로이면서 동시에 "왜 나를 찾지 않았느냐"는 질문이기도 하다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>이전 장</small>15장 · 선지자 아사랴와 언약 갱신</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>다음 장</small>17장 · 율법책을 들고 다닌 여호사밧</a></nav>
+</section>
+
+<section class="chapter part2" id="ch17">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>17장 · 율법책을 들고 다닌 여호사밧</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 17:1-19</span><span class="ref-item">17:9</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">다윗의 처음 길로</div>
+          <div class="flow-body">여호사밧은 그의 조상 다윗의 처음 길로 행하고 바알들에게 구하지 않았다. <b class="hl-quote">"그가 전심으로 여호와의 길을 걸어"</b> 산당과 아세라 목상을 유다에서 제거했다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-9절</div>
+        <div>
+          <div class="flow-title">율법을 가르치는 순회단</div>
+          <div class="flow-body">왕위에 오른 지 삼 년에 방백들과 레위인과 제사장들을 유다 여러 성읍에 보내 가르치게 한다. <b class="hl-quote">"그들이 여호와의 율법책을 가지고 유다에서 가르치되 그 모든 유다 성읍들로 두루 다니며 백성들을 가르쳤더라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-19절</div>
+        <div>
+          <div class="flow-title">주변 나라들이 두려워하다</div>
+          <div class="flow-body">여호와께서 주변 나라들에게 두려움을 주셔서 여호사밧과 싸우지 못하게 하시고, 블레셋과 아라비아 사람들이 예물을 가져온다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 말씀 교육이 나라를 세운다</div>
+        <div class="teach-body">여호사밧은 군대보다 먼저 말씀을 가르치는 사람들을 보냈다. 말씀을 아는 백성이 강한 백성이다(신 6:6-7).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 마음을 높이되 교만이 아니라 용기로</div>
+        <div class="teach-body">17:6의 "마음을 높여"는 하나님의 길에서 담대해졌다는 뜻이다. 하나님을 향한 마음은 높아지고 사람 앞에서는 겸손해야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 말씀이 있는 곳에 평안이 있다</div>
+        <div class="teach-body">말씀 교육 뒤에 주변 나라들이 싸움을 걸지 않았다. 하나님은 말씀을 따르는 공동체를 지키신다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>여호사밧의 순회 교육과 오늘의 교회</div>
+        <div class="deep-body">여호사밧은 방백(행정가), 레위인, 제사장을 함께 보냈다. 말씀 교육이 제사장만의 일이 아니라 지도자 전체의 일이었다. 에스라와 느헤미야 시대에도 레위인들이 백성에게 율법을 깨닫게 했다(느 8:7-8). 말씀을 생활 가까이에서 가르치는 것이 개혁의 핵심이었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>이전 장</small>16장 · 아사의 마지막</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>다음 장</small>18장 · 아합과 손잡은 여호사밧</a></nav>
+</section>
+
+<section class="chapter part2" id="ch18">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>18장 · 아합과 손잡은 여호사밧</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 18:1-34</span><span class="ref-item">왕상 22장</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">악한 왕과의 동맹</div>
+          <div class="flow-body">여호사밧은 부와 영광이 크면서도 아합과 사돈을 맺는다. 아합이 길르앗 라못을 치자고 하자 여호사밧은 "먼저 여호와의 말씀이 어떠하신지 물어보소서" 한다. 사백 명의 선지자가 모두 "올라가소서" 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-27절</div>
+        <div>
+          <div class="flow-title">미가야의 홀로 다른 예언</div>
+          <div class="flow-body">여호사밧이 "이 외에 우리가 물을 만한 여호와의 선지자가 여기 있지 아니하니이까" 묻는다. 아합이 미워하는 <b class="hl-term">미가야</b>가 불려 오고, 그는 <b class="hl-quote">"여호와께서 내게 말씀하시는 것 곧 그것을 내가 말하리라"</b> 한다. 그는 이스라엘이 목자 없는 양처럼 흩어지는 환상과, 거짓말하는 영이 선지자들의 입에 들어간 환상을 전한다. 아합은 그를 옥에 가둔다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">28-34절</div>
+        <div>
+          <div class="flow-title">변장한 왕과 우연한 화살</div>
+          <div class="flow-body">아합은 변장하고 여호사밧은 왕복을 입고 싸운다. 아람 군대가 여호사밧을 에워싸자 그가 부르짖으니 하나님이 그를 도우신다. 한 사람이 무심코 쏜 화살이 아합의 갑옷 솔기를 뚫고, 아합은 해 질 무렵 죽는다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 악한 사람과 멍에를 같이 메지 말라</div>
+        <div class="teach-body">여호사밧은 좋은 왕이었지만 아합과의 동맹으로 위험에 빠졌다(고후 6:14). 좋은 사람도 잘못된 관계에서 흔들린다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 다수가 아니라 말씀을 따르라</div>
+        <div class="teach-body">사백 명이 같은 말을 해도 하나님의 말씀이 아니면 소용없다. 미가야는 혼자였지만 진리를 말했다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님의 말씀은 변장으로 피할 수 없다</div>
+        <div class="teach-body">아합은 변장했지만 "무심코" 쏜 화살에 맞았다. 하나님의 말씀은 반드시 이루어진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 부르짖는 자를 하나님이 도우신다</div>
+        <div class="teach-body">적에게 둘러싸인 여호사밧이 부르짖자 하나님이 도우셨다(18:31). 역대하만 이 장면을 덧붙인다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"거짓말하는 영"을 하나님이 보내셨다는 것은 무슨 뜻일까?</div>
+        <div class="deep-body">미가야의 환상에서 하나님은 아합을 꾀어 길르앗 라못에서 죽게 할 자를 찾으시고, 한 영이 거짓말하는 영이 되겠다고 나선다(18:19-22). 하나님이 악을 만드신다는 뜻이 아니라, 진리를 거부하고 거짓을 원하는 자를 그 거짓에 넘기시는 심판을 묘사한 것이다(롬 1:24-28; 살후 2:10-12). 그러면서도 하나님은 미가야를 통해 진실을 분명히 알려 주셨다. 아합은 들을 기회가 있었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>이전 장</small>17장 · 율법책을 들고 다닌 여호사밧</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>다음 장</small>19장 · 재판관을 세운 여호사밧</a></nav>
+</section>
+
+<section class="chapter part2" id="ch19">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>19장 · 재판관을 세운 여호사밧</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 19:1-11</span><span class="ref-item">19:7</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">선견자 예후의 책망</div>
+          <div class="flow-body">여호사밧이 평안히 돌아오자 선견자 예후가 말한다. <b class="hl-quote">"왕이 악한 자를 돕고 여호와를 미워하는 자들을 사랑하는 것이 옳으니이까"</b>. 그러나 왕에게 선한 일도 있다고 말한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-7절</div>
+        <div>
+          <div class="flow-title">재판관들에게 한 당부</div>
+          <div class="flow-body">여호사밧은 브엘세바에서 에브라임 산지까지 다니며 백성을 여호와께로 돌아오게 하고, 성읍마다 재판관을 세운다. <b class="hl-quote">"너희가 재판하는 것이 사람을 위하여 할 것인지 여호와를 위하여 할 것인지를 잘 살피라… 우리의 하나님 여호와께서는 불의함도 없으시고 치우침도 없으시고 뇌물을 받는 일도 없으시니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-11절</div>
+        <div>
+          <div class="flow-title">예루살렘의 최고 법정</div>
+          <div class="flow-body">예루살렘에 레위인과 제사장과 족장들을 세워 어려운 소송을 맡긴다. "너희는 여호와를 경외하고 진실과 성심으로 이 일을 행하라… 강하게 행하라 여호와께서 선한 자와 함께 하실지로다."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 책망을 받고 다시 일어서다</div>
+        <div class="teach-body">아사와 달리 여호사밧은 책망을 받고 오히려 개혁을 더 넓혔다. 책망은 다시 일어서는 기회가 될 수 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 공정함은 하나님의 성품이다</div>
+        <div class="teach-body">재판관은 하나님을 대신하여 재판하는 자다. 하나님께 치우침이 없으시니 재판관도 치우치면 안 된다(신 16:18-20).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 직장에서의 일도 하나님 앞에서 한다</div>
+        <div class="teach-body">"사람을 위하여 할 것인지 여호와를 위하여 할 것인지." 모든 일을 주께 하듯 하라는 말씀과 같다(골 3:23).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"여호사밧"이라는 이름</div>
+        <div class="deep-body">여호사밧은 "여호와께서 재판하신다"라는 뜻이다. 재판 제도를 정비한 그의 업적과 이름이 잘 어울린다. 요엘 3장의 "여호사밧 골짜기(판결 골짜기)"도 같은 이름이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>이전 장</small>18장 · 아합과 손잡은 여호사밧</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>다음 장</small>20장 · 군대 앞에 세운 찬양대</a></nav>
+</section>
+
+<section class="chapter part2" id="ch20">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>20장 · 군대 앞에 세운 찬양대</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 20:1-37</span><span class="ref-item">20:12 · 20:21-22</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-13절</div>
+        <div>
+          <div class="flow-title">큰 무리 앞에서의 기도</div>
+          <div class="flow-body">모압과 암몬과 마온 사람들의 큰 무리가 쳐들어온다. 여호사밧은 두려워 여호와께로 낯을 향하고 온 유다에 금식을 공포한다. 성전 새 뜰 앞에서 기도한다. <b class="hl-quote">"우리를 치러 오는 이 큰 무리를 우리가 대적할 능력이 없고 어떻게 할 줄도 알지 못하옵고 오직 주만 바라보나이다"</b>. 온 유다가 아내와 자녀와 어린이와 함께 여호와 앞에 섰다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-19절</div>
+        <div>
+          <div class="flow-title">"이 전쟁은 너희에게 속한 것이 아니요"</div>
+          <div class="flow-body">레위 사람 야하시엘에게 여호와의 영이 임한다. <b class="hl-quote">"이 큰 무리로 말미암아 두려워하거나 놀라지 말라 이 전쟁은 너희에게 속한 것이 아니요 하나님께 속한 것이니라"</b>. "너희는 대열을 이루고 서서 너희와 함께 한 여호와가 구원하는 것을 보라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-30절</div>
+        <div>
+          <div class="flow-title">찬양대가 앞서 가다</div>
+          <div class="flow-body">여호사밧은 노래하는 자들을 택하여 거룩한 예복을 입히고 군대 앞에서 행하며 "여호와께 감사하세 그의 자비하심이 영원하도다" 하게 한다. <b class="hl-quote">"그 노래와 찬송이 시작될 때에 여호와께서 복병을 두어"</b> 적들이 서로 쳐 죽인다. 유다는 사흘 동안 노략하고 넷째 날에 <b class="hl-term">브라가 골짜기(축복의 골짜기)</b>에 모여 여호와를 송축한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">31-37절</div>
+        <div>
+          <div class="flow-title">여호사밧의 마지막</div>
+          <div class="flow-body">여호사밧은 이스라엘 왕 아하시야와 함께 배를 만들었다가 그 배들이 부서진다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 어떻게 할 줄 모를 때 주를 바라보라</div>
+        <div class="teach-body">여호사밧의 기도는 무력함의 고백이었다. 그러나 그 고백이 승리의 시작이었다. 모를 때 할 수 있는 가장 좋은 일은 하나님을 바라보는 것이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 싸움은 하나님께 속했다</div>
+        <div class="teach-body">"이 전쟁은 너희에게 속한 것이 아니요 하나님께 속한 것이니라." 사무엘상 17:47에서 다윗이 골리앗 앞에서 한 고백과 같다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 찬양은 믿음의 선포다</div>
+        <div class="teach-body">아직 아무것도 이루어지지 않았을 때 찬양대가 앞서 나갔다. 찬양은 결과를 보기 전에 하나님을 신뢰한다는 선언이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 위기의 골짜기가 축복의 골짜기로</div>
+        <div class="teach-body">두려움으로 시작한 이야기가 브라가(축복) 골짜기의 찬양으로 끝났다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">군대 앞에 찬양대를 세운 전쟁이에요. 아직 아무 일도 일어나지 않았을 때 "감사하세"를 불렀어요. 그 노래가 시작될 때 하나님이 일하셨어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>브라가 골짜기는 어디인가?</div>
+        <div class="deep-body">브라가는 히브리어로 "축복"이라는 뜻이다. 베들레헴과 헤브론 사이, 드고아 근처의 골짜기로 보며, 지금도 아랍어 지명 "와디 베레이쿳"에 그 이름이 남아 있다고 본다. 이 사건 이후 사람들이 그곳을 "축복의 골짜기"라 불렀다(20:26).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>이전 장</small>19장 · 재판관을 세운 여호사밧</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>다음 장</small>21장 · 악한 왕 여호람</a></nav>
+</section>
+
+<section class="chapter part3" id="ch21">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>21장 · 악한 왕 여호람</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 21:1-20</span><span class="ref-item">21:20</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">형제들을 죽이다</div>
+          <div class="flow-body">여호사밧의 아들 여호람은 왕이 되자 모든 아우와 방백 몇 사람을 칼로 죽인다. 그는 아합의 딸(아달랴)을 아내로 맞아 아합의 집과 같이 이스라엘 왕들의 길을 걸었다. 그러나 여호와께서 다윗과 세우신 언약 때문에 다윗의 집을 멸하지 않으셨다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-15절</div>
+        <div>
+          <div class="flow-title">에돔의 반역과 엘리야의 편지</div>
+          <div class="flow-body">에돔과 립나가 배반한다. 그리고 선지자 <b class="hl-term">엘리야</b>의 편지가 그에게 이른다. 아버지 여호사밧과 아사의 길로 가지 않고 아우들을 죽였으므로 큰 재앙이 있을 것이며 창자에 중병이 들리라는 내용이었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-20절</div>
+        <div>
+          <div class="flow-title">아끼는 자 없이</div>
+          <div class="flow-body">블레셋과 아라비아 사람들이 쳐들어와 왕궁의 재물과 아들들과 아내들을 빼앗아 간다. 여호람은 창자의 불치병으로 죽는다. <b class="hl-quote">"그가 세상을 떠날 때에 아끼는 자가 없었으며"</b> 왕들의 묘실에 장사되지도 못했다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 결혼과 관계는 신앙의 방향을 바꾼다</div>
+        <div class="teach-body">여호사밧이 맺은 아합 집과의 사돈 관계가 아들 대에 열매를 맺었다. 잘못된 관계의 대가는 다음 세대가 치른다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님은 다윗 언약을 지키신다</div>
+        <div class="teach-body">최악의 왕 아래서도 하나님은 다윗의 등불을 끄지 않으셨다. 하나님의 신실함은 사람의 불신실함보다 크다(딤후 2:13).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 사랑받지 못한 죽음</div>
+        <div class="teach-body">"아끼는 자가 없었다"는 짧은 평가가 그의 생애를 말해 준다. 사람을 죽여 얻은 왕좌는 아무도 슬퍼하지 않는 끝을 맞았다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>엘리야의 편지는 언제 쓰였을까?</div>
+        <div class="deep-body">열왕기하 2장에 따르면 엘리야는 여호사밧 시대에 하늘로 올라갔다. 그래서 엘리야가 여호람 시대에 편지를 보낸 것을 두고, 엘리야가 생전에 미리 써 둔 예언의 편지였다는 견해, 여호람이 아버지와 함께 다스리던 시기(공동 섭정)에 보낸 것이라는 견해 등이 있다. 열왕기의 연대에서 여호람은 여호사밧 생전부터 함께 다스렸기 때문에 시기가 겹칠 수 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>이전 장</small>20장 · 군대 앞에 세운 찬양대</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>다음 장</small>22장 · 아달랴의 반역과 숨겨진 아이</a></nav>
+</section>
+
+<section class="chapter part3" id="ch22">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>22장 · 아달랴의 반역과 숨겨진 아이</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 22:1-12</span><span class="ref-item">왕하 11장</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">아하시야와 예후의 혁명</div>
+          <div class="flow-body">여호람의 막내아들 아하시야가 왕이 된다. 어머니 아달랴가 그를 꾀어 악을 행하게 한다. 그는 이스라엘 왕 요람을 문병하러 갔다가, 하나님이 아합의 집을 멸하려고 기름 부으신 예후에게 죽임을 당한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-12절</div>
+        <div>
+          <div class="flow-title">왕의 씨를 진멸하려 한 아달랴</div>
+          <div class="flow-body">아달랴는 아들이 죽은 것을 보고 일어나 유다 집의 왕국의 씨를 모두 진멸한다. 그러나 왕의 딸 <b class="hl-term">여호사브앗</b>이 아하시야의 아들 <b class="hl-term">요아스</b>를 몰래 빼내어 유모와 함께 침실에 숨긴다. 그녀는 제사장 여호야다의 아내였다. 요아스는 성전에서 여섯 해 동안 숨어 지낸다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 다윗의 등불이 꺼질 뻔한 순간</div>
+        <div class="teach-body">다윗의 자손이 한 아이만 남았다. 메시아의 계보가 끊길 위기에서 하나님은 한 여인의 용기로 그 등불을 지키셨다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 숨겨진 시간도 하나님의 시간이다</div>
+        <div class="teach-body">요아스는 여섯 해 동안 성전에 숨어 있었다. 보이지 않는 시간에도 하나님의 계획은 자라고 있었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 한 사람의 용기가 역사를 바꾼다</div>
+        <div class="teach-body">여호사브앗은 목숨을 걸고 아이를 숨겼다. 모세의 어머니와 바로의 딸처럼, 성경에는 생명을 지킨 여인들의 이야기가 이어진다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>아달랴는 누구인가?</div>
+        <div class="deep-body">아달랴는 북이스라엘 왕 아합과 이세벨의 딸(또는 오므리의 손녀)로, 유다 왕 여호람과 결혼했다. 남편과 아들이 죽자 스스로 왕위에 올라 약 육 년 동안 유다를 다스렸다. 다윗 왕조에서 다윗의 자손이 아닌 사람이 왕좌에 앉은 유일한 기간이다. 이세벨이 북이스라엘에 바알 숭배를 퍼뜨렸듯, 아달랴는 유다에 바알 숭배를 들여왔다(24:7).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>이전 장</small>21장 · 악한 왕 여호람</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>다음 장</small>23장 · 여호야다와 일곱 살 왕</a></nav>
+</section>
+
+<section class="chapter part3" id="ch23">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>23장 · 여호야다와 일곱 살 왕</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 23:1-21</span><span class="ref-item">왕하 11장</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">제사장 여호야다의 언약</div>
+          <div class="flow-body">일곱째 해에 여호야다가 용기를 내어 백부장들과 언약을 맺고, 레위인과 족장들을 예루살렘에 모은다. 안식일에 들어오고 나가는 레위인들이 성전을 지키게 하고, 왕자를 데리고 나와 면류관을 씌우고 율법책을 주어 왕으로 삼는다. <b class="hl-quote">"왕이여 만세수를 하옵소서"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-15절</div>
+        <div>
+          <div class="flow-title">"반역이로다 반역이로다"</div>
+          <div class="flow-body">아달랴가 백성이 달리며 왕을 찬송하는 소리를 듣고 성전에 들어왔다가, 왕이 기둥 곁에 서 있는 것을 보고 옷을 찢으며 외친다. 여호야다는 그녀를 성전 밖으로 끌어내 죽이게 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-21절</div>
+        <div>
+          <div class="flow-title">언약을 새롭게 하다</div>
+          <div class="flow-body">여호야다는 자기와 온 백성과 왕 사이에 여호와의 백성이 되리라는 언약을 세운다. 백성은 바알의 신당을 허물고 바알의 제사장 맛단을 죽인다. 온 백성이 즐거워하고 성읍이 평온하였다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님의 때에 숨겨진 것이 드러난다</div>
+        <div class="teach-body">여섯 해를 기다린 여호야다는 일곱째 해에 움직였다. 하나님의 때를 기다리는 인내와, 그때가 왔을 때의 용기가 함께 필요하다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 왕에게 율법책을 주다</div>
+        <div class="teach-body">대관식에서 일곱 살 왕은 율법책을 받았다(신 17:18-20). 지도자의 첫 번째 무기는 하나님의 말씀이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 언약 갱신이 개혁의 시작이다</div>
+        <div class="teach-body">왕을 세운 뒤 가장 먼저 한 일은 하나님과의 언약을 새롭게 하는 것이었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"증거의 율법책"은 무엇인가?</div>
+        <div class="deep-body">23:11의 "율법책(증거)"은 왕이 지켜야 할 하나님의 언약 문서를 가리킨다. 신명기 17:18-20은 왕이 율법서의 등사본을 곁에 두고 평생 읽으라고 명령한다. 고대 근동에서 왕의 대관식에 언약 문서를 건네는 일은 왕이 그 법 아래 있다는 표시였다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>이전 장</small>22장 · 아달랴의 반역과 숨겨진 아이</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>다음 장</small>24장 · 요아스의 성전 수리와 스가랴의 피</a></nav>
+</section>
+
+<section class="chapter part3" id="ch24">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>24장 · 요아스의 성전 수리와 스가랴의 피</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 24:1-27</span><span class="ref-item">마 23:35</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-14절</div>
+        <div>
+          <div class="flow-title">성전 수리와 헌금궤</div>
+          <div class="flow-body">요아스는 여호야다가 사는 동안 여호와 보시기에 정직하게 행했다. 그는 성전을 보수하기로 하고, 성전 문 밖에 <b class="hl-term">궤</b>를 만들어 두어 모세가 명한 세를 거두게 한다. 백성과 방백들이 기뻐하며 가득 채운다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-19절</div>
+        <div>
+          <div class="flow-title">여호야다가 죽자</div>
+          <div class="flow-body">여호야다가 백삼십 세에 죽어 다윗 성 왕들의 묘실에 장사된다. 그 후 유다 방백들이 왕에게 절하자 왕이 그들의 말을 듣고, 그들은 성전을 버리고 아세라 목상과 우상을 섬긴다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-27절</div>
+        <div>
+          <div class="flow-title">성전 뜰에서 돌에 맞은 스가랴</div>
+          <div class="flow-body">하나님의 영이 여호야다의 아들 <b class="hl-term">스가랴</b>에게 임하여 "너희가 어찌하여 여호와의 명령을 거역하여 스스로 형통하지 못하게 하느냐" 한다. 백성이 왕의 명령으로 그를 성전 뜰 안에서 돌로 쳐 죽인다. 그는 죽으며 <b class="hl-quote">"여호와는 감찰하시고 신원하여 주옵소서"</b> 한다. 이듬해 아람 군대가 쳐들어오고, 요아스는 신하들에게 살해된다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 신앙을 사람에게 기대면 그 사람이 떠날 때 흔들린다</div>
+        <div class="teach-body">요아스의 신앙은 여호야다에게 기대어 있었다. 스승이 떠나자 무너졌다. 각자가 하나님과 직접 서야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 기쁨으로 드리는 헌물</div>
+        <div class="teach-body">백성은 성전 수리를 위해 기뻐하며 헌금궤를 채웠다. 즐겨 내는 자를 하나님이 사랑하신다(고후 9:7).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 은혜를 잊은 배신</div>
+        <div class="teach-body">요아스는 자신을 살려 준 여호야다의 아들을 죽였다. 은혜를 잊는 것은 가장 깊은 타락이다(24:22).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>예수님이 말씀하신 "사가랴의 피"</div>
+        <div class="deep-body">예수님은 "의인 아벨의 피로부터 성전과 제단 사이에서 너희가 죽인 바라갸의 아들 사가랴의 피까지"(마 23:35)라고 하셨다. 히브리어 성경은 창세기로 시작해 역대하로 끝나므로, 아벨(창 4장)부터 스가랴(대하 24장)까지는 "성경 처음부터 끝까지" 흘린 의인의 피를 뜻한다. "바라갸의 아들"이라는 표현은 선지자 스가랴(슥 1:1)와 혼동되었다는 견해, 여호야다의 다른 이름이라는 견해 등이 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>이전 장</small>23장 · 여호야다와 일곱 살 왕</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')"><small>다음 장</small>25장 · 반쯤 온전한 아마샤</a></nav>
+</section>
+
+<section class="chapter part3" id="ch25">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>25장 · 반쯤 온전한 아마샤</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 25:1-28</span><span class="ref-item">25:2</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">온전한 마음으로 하지 아니하였더라</div>
+          <div class="flow-body">아마샤는 여호와 보시기에 정직하게 행하였으나 <b class="hl-quote">"온전한 마음으로 행하지 아니하였더라"</b>. 왕위가 견고해지자 아버지를 죽인 신하들을 죽였지만, 모세의 율법대로 그 자녀들은 죽이지 않았다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-13절</div>
+        <div>
+          <div class="flow-title">은 백 달란트로 산 용병</div>
+          <div class="flow-body">아마샤는 은 백 달란트로 이스라엘 용사 십만 명을 고용한다. 하나님의 사람이 "여호와께서 이스라엘 곧 에브라임 온 자손과 함께 하지 아니하시나니" 하며 돌려보내라 한다. 아마샤가 "백 달란트는 어찌할까" 묻자 <b class="hl-quote">"여호와께서 능히 이보다 많은 것을 왕에게 주실 수 있나이다"</b> 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-28절</div>
+        <div>
+          <div class="flow-title">에돔의 신을 섬기다</div>
+          <div class="flow-body">에돔을 이기고 돌아온 아마샤는 세일 자손의 신들을 가져와 자기 신으로 세우고 경배한다. 선지자의 책망을 무시하고 이스라엘 왕 요아스에게 싸움을 걸었다가 크게 패하고, 결국 반역자들에게 죽임을 당한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 반쯤 온전한 마음은 위험하다</div>
+        <div class="teach-body">아마샤는 옳은 일을 했지만 마음이 온전하지 않았다. 하나님은 행동과 함께 마음 전체를 원하신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 손해를 감수하는 순종</div>
+        <div class="teach-body">은 백 달란트를 포기하는 것은 큰 손해였다. 그러나 하나님은 그보다 많이 주실 수 있다. 순종의 비용을 하나님께 맡기라.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 이긴 뒤에 무너지기 쉽다</div>
+        <div class="teach-body">에돔을 이긴 아마샤는 진 나라의 신을 섬겼다. 승리 뒤의 교만과 어리석음을 경계해야 한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>은 백 달란트는 얼마나 될까?</div>
+        <div class="deep-body">한 달란트는 약 34kg이므로 은 백 달란트는 약 3.4톤이다. 은 한 <b class="hl-term has-tip" data-tip="무게이자 돈의 단위. 은 한 세겔은 약 11.4g으로, 당시 일꾼의 넉 달 품삯쯤이었다.">세겔</b>(약 11.4g)이 일꾼의 넉 달 품삯쯤이었으니, 은 백 달란트(30만 세겔)는 일꾼 수만 명의 한 해 품삯에 해당한다. 오늘날로 환산하면 수천억 원에 이르는 큰돈이다. 아마샤가 망설인 이유가 이해된다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>이전 장</small>24장 · 요아스의 성전 수리와 스가랴의 피</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')"><small>다음 장</small>26장 · 강성해지자 교만해진 웃시야</a></nav>
+</section>
+
+<section class="chapter part3" id="ch26">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>26장 · 강성해지자 교만해진 웃시야</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 26:1-23</span><span class="ref-item">사 6:1</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-15절</div>
+        <div>
+          <div class="flow-title">하나님을 찾을 동안 형통하다</div>
+          <div class="flow-body">웃시야는 열여섯 살에 왕이 되어 오십이 년을 다스렸다. 하나님의 묵시를 밝히 아는 스가랴가 사는 날에 하나님을 찾았고, 그가 여호와를 찾을 동안에는 하나님이 형통하게 하셨다. 블레셋과 아라비아를 이기고, 망대를 세우고, 들에 우물을 파고, 농사를 좋아했다. 성 위에서 화살과 돌을 쏘는 기계를 만들었다. <b class="hl-quote">"그가 기이한 도우심을 얻어 강성하여짐이었더라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-21절</div>
+        <div>
+          <div class="flow-title">교만하여 성전에 들어가다</div>
+          <div class="flow-body"><b class="hl-quote">"그가 강성하여지매 그의 마음이 교만하여 악을 행하되"</b> 여호와의 성전에 들어가 향단에 분향하려 했다. 제사장 아사랴와 제사장 팔십 명이 막았으나 웃시야가 화를 내자, 그 이마에 나병이 생긴다. 그는 죽는 날까지 별궁에 살았고, 아들 요담이 나라를 다스렸다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">22-23절</div>
+        <div>
+          <div class="flow-title">나병환자라 하여</div>
+          <div class="flow-body">그가 죽자 "그는 나병환자라" 하여 왕들의 묘실 곁 땅에 장사되었다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 형통의 비결은 하나님을 찾는 것이다</div>
+        <div class="teach-body">"그가 여호와를 찾을 동안에는." 웃시야의 형통은 하나님을 찾는 동안만 이어졌다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 도우심을 받다가 도우심을 잊는다</div>
+        <div class="teach-body">기이한 도우심으로 강해진 사람이 그 도우심을 잊고 교만해졌다. 은혜를 받은 사람일수록 겸손해야 한다(신 8:17-18).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님이 정하신 경계를 넘지 말라</div>
+        <div class="teach-body">분향은 제사장의 일이었다(민 16:40; 18:7). 왕이라도 하나님이 정하신 질서를 넘을 수 없다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"웃시야 왕이 죽던 해에"</div>
+        <div class="deep-body">이사야는 "웃시야 왕이 죽던 해에 내가 본즉 주께서 높이 들린 보좌에 앉으셨는데"(사 6:1)라고 기록한다. 오십이 년을 다스리며 나라를 크게 일으킨 왕이 나병환자로 쓸쓸히 죽은 해, 이사야는 영원한 왕이신 하나님의 보좌를 보았다. 땅의 왕이 무너질 때 하늘의 왕을 본 것이다. 웃시야 때의 지진은 아모스 1:1과 스가랴 14:5에도 언급된다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')"><small>이전 장</small>25장 · 반쯤 온전한 아마샤</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')"><small>다음 장</small>27장 · 바르게 행한 요담</a></nav>
+</section>
+
+<section class="chapter part3" id="ch27">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>27장 · 바르게 행한 요담</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 27:1-9</span><span class="ref-item">27:6</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-2절</div>
+        <div>
+          <div class="flow-title">아버지의 선한 길을 따르되</div>
+          <div class="flow-body">요담은 아버지 웃시야의 모든 행위대로 여호와 보시기에 정직히 행하였으나 <b class="hl-quote">"여호와의 성전에는 들어가지 아니하였고"</b> 백성은 여전히 부패하였다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">3-5절</div>
+        <div>
+          <div class="flow-title">성전 윗문을 건축하다</div>
+          <div class="flow-body">요담은 여호와의 전 윗문을 건축하고 오벨 성벽을 많이 증축하였다. 암몬을 이겨 조공을 받았다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-9절</div>
+        <div>
+          <div class="flow-title">"점점 강하여졌더라"</div>
+          <div class="flow-body"><b class="hl-quote">"요담이 그의 하나님 여호와 앞에서 자기 길을 바르게 하였으므로 점점 강하여졌더라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 아버지의 장점은 따르고 잘못은 피하다</div>
+        <div class="teach-body">요담은 웃시야의 선한 길은 따랐지만 성전에 들어가는 잘못은 되풀이하지 않았다. 앞 세대에게서 배울 것과 버릴 것을 분별해야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 지도자가 바르게 행해도 백성은 따로 부패할 수 있다</div>
+        <div class="teach-body">"백성은 여전히 부패하였더라." 한 사람의 신앙이 공동체 전체를 자동으로 바꾸지는 않는다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님 앞에서 자기 길을 바르게</div>
+        <div class="teach-body">요담의 강함은 하나님 앞에서 자기 길을 바르게 한 데서 왔다. 작은 일을 성실히 하는 것이 힘이 된다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>요담의 이야기는 왜 이렇게 짧을까?</div>
+        <div class="deep-body">역대하 27장은 아홉 절에 불과하다. 큰 개혁이나 극적인 사건은 없지만, 역대기 저자는 그를 흠 없이 평가한 몇 안 되는 왕으로 기록한다. 화려한 업적보다 하나님 앞에서 바르게 사는 것이 더 중요하다는 것을 짧은 기록이 보여 준다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')"><small>이전 장</small>26장 · 강성해지자 교만해진 웃시야</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')"><small>다음 장</small>28장 · 가장 악한 왕 아하스와 오뎃 선지자</a></nav>
+</section>
+
+<section class="chapter part3" id="ch28">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>28장 · 가장 악한 왕 아하스와 오뎃 선지자</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 28:1-27</span><span class="ref-item">28:22</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">아하스의 악</div>
+          <div class="flow-body">아하스는 바알의 우상을 만들고 힌놈의 아들 골짜기에서 분향하며 자녀들을 불사른다. 하나님은 그를 아람 왕과 이스라엘 왕 베가의 손에 넘기시고, 유다에서 하루에 십이만 명이 죽고 이십만 명이 포로로 끌려간다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-15절</div>
+        <div>
+          <div class="flow-title">오뎃 선지자와 자비로운 사마리아 사람들</div>
+          <div class="flow-body">사마리아에 여호와의 선지자 <b class="hl-term">오뎃</b>이 있어 군대에게 말한다. "너희가 이제 유다와 예루살렘의 무리를 압제하여 노예로 삼고자 하는도다 너희는 너희 하나님 여호와께 범죄함이 없느냐." 에브라임 지도자들이 일어나 포로들에게 옷과 신을 주고, 먹이고 마시게 하고, 기름을 바르고, 약한 자는 나귀에 태워 여리고까지 데려다준다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-27절</div>
+        <div>
+          <div class="flow-title">곤고할 때 더욱 범죄하다</div>
+          <div class="flow-body">아하스는 앗수르 왕에게 도움을 구하고 성전의 재물을 보냈지만 앗수르는 도리어 그를 곤고하게 했다. <b class="hl-quote">"이 아하스 왕이 곤고할 때에 더욱 여호와께 범죄하여"</b> 다메섹 신들에게 제사하고, 성전 기구를 부수고, 성전 문을 닫았다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 고난 앞에서 마음이 굳어질 수도 있다</div>
+        <div class="teach-body">고난은 사람을 하나님께 돌아오게도 하지만, 아하스처럼 더 멀어지게도 한다. 고난 앞에서 어느 쪽으로 향하느냐가 중요하다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 원수 나라에서 나온 자비</div>
+        <div class="teach-body">유다를 이긴 북쪽 사람들이 포로를 먹이고 입혀 돌려보냈다. 예수님의 선한 사마리아인 비유(눅 10:30-37)를 떠올리게 하는 장면이다. 실제로 여리고로 데려다주었다는 점까지 닮았다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 성전 문을 닫은 왕</div>
+        <div class="teach-body">아하스는 성전 문을 닫았다. 하나님께 나아가는 길을 스스로 막는 것이 가장 큰 비극이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>선한 사마리아인 비유와 역대하 28장</div>
+        <div class="deep-body">예수님의 비유에서 강도 만난 사람은 예루살렘에서 여리고로 내려가는 길에 있었고, 사마리아 사람이 그를 돌보았다. 역대하 28:15에서 사마리아(북이스라엘) 사람들은 유다 포로들에게 옷을 입히고, 먹이고, 기름을 바르고, 약한 자를 나귀에 태워 여리고까지 데려다주었다. 많은 학자는 예수님이 이 장면을 염두에 두고 비유를 들려주셨다고 본다. 유대인과 사마리아인 사이의 적대가 깊던 시대에 듣는 이들의 마음을 찌르는 이야기였다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')"><small>이전 장</small>27장 · 바르게 행한 요담</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')"><small>다음 장</small>29장 · 히스기야의 성전 정결</a></nav>
+</section>
+
+<section class="chapter part4" id="ch29">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>29장 · 히스기야의 성전 정결</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 29:1-36</span><span class="ref-item">29:3</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">첫째 해 첫째 달</div>
+          <div class="flow-body">히스기야는 스물다섯 살에 왕이 되었다. <b class="hl-quote">"첫째 해 첫째 달에 여호와의 전 문들을 열고 수리하고"</b> 제사장과 레위 사람들을 모아 말한다. "이제 너희는 성결하게 하고 또 너희 조상들의 하나님 여호와의 전을 성결하게 하여 그 더러운 것을 성소에서 없애라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-19절</div>
+        <div>
+          <div class="flow-title">성전을 청소하다</div>
+          <div class="flow-body">레위 사람들이 첫째 달 초하루에 성결하게 하기 시작해, 성전 안의 더러운 것을 끌어내 기드론 시내로 가져간다. 열엿새 만에 일을 마치고 아하스가 버린 기구들을 다시 갖추어 놓는다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-36절</div>
+        <div>
+          <div class="flow-title">다시 시작된 예배</div>
+          <div class="flow-body">속죄제와 번제가 드려지고, 레위 사람들이 다윗의 악기를 잡고 다윗과 아삽의 시로 찬송한다. 번제를 드리기 시작할 때 여호와의 노래가 시작되었다. 이 일이 갑자기 되었으나 하나님이 백성을 위하여 예비하셨으므로 히스기야와 백성이 기뻐하였다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 개혁은 미루지 않는다</div>
+        <div class="teach-body">히스기야는 왕이 된 첫째 해 첫째 달에 성전 문을 열었다. 하나님께 돌아가는 일은 나중이 아니라 지금 시작해야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 먼저 더러운 것을 끌어내야 한다</div>
+        <div class="teach-body">새것을 들이기 전에 쌓인 더러운 것을 버려야 했다. 회개는 우리 안의 쓰레기를 하나님 앞에 끌어내는 일이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 예배의 회복은 기쁨으로 이어진다</div>
+        <div class="teach-body">속죄제 뒤에 찬양이 시작되었다. 죄가 해결될 때 찬양이 회복된다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>아버지는 성전 문을 닫고 아들은 열었다</div>
+        <div class="deep-body">아하스는 성전 문을 닫았고(28:24), 그의 아들 히스기야는 왕이 되자마자 그 문을 열었다(29:3). 악한 아버지 아래서 자란 아들이 정반대의 길을 택했다. 역대기는 신앙이 자동으로 대물림되지 않지만, 악한 유산도 끊어 낼 수 있음을 보여 준다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')"><small>이전 장</small>28장 · 가장 악한 왕 아하스와 오뎃 선지자</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')"><small>다음 장</small>30장 · 조롱받은 유월절 초대장</a></nav>
+</section>
+
+<section class="chapter part4" id="ch30">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>30장 · 조롱받은 유월절 초대장</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 30:1-27</span><span class="ref-item">민 9:10-11</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">남과 북에 보낸 초대장</div>
+          <div class="flow-body">히스기야는 온 이스라엘과 유다에 사람을 보내고 에브라임과 므낫세에도 편지를 보내 예루살렘에서 유월절을 지키자고 초대한다. 제사장들이 아직 충분히 성결하게 하지 못했으므로 둘째 달에 지키기로 한다. 보발꾼들이 <b class="hl-quote">"이스라엘 자손들아 너희는 아브라함과 이삭과 이스라엘의 하나님 여호와께로 돌아오라"</b> 전했지만 사람들은 그들을 조롱하며 비웃었다. 그러나 아셀과 므낫세와 스불론 중 몇 사람은 스스로 겸손한 마음으로 예루살렘에 왔다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-20절</div>
+        <div>
+          <div class="flow-title">결례를 다 지키지 못한 사람들을 위한 기도</div>
+          <div class="flow-body">많은 사람이 스스로 깨끗하게 하지 못한 채 유월절 양을 먹었다. 히스기야가 기도한다. <b class="hl-quote">"선하신 여호와여 사하옵소서 결심하고 하나님 곧 그의 조상들의 하나님 여호와를 구하는 사람은 비록 성소의 결례대로 스스로 깨끗하게 못하였을지라도 사하옵소서"</b>. 여호와께서 들으시고 백성을 고치셨다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">21-27절</div>
+        <div>
+          <div class="flow-title">솔로몬 이후 처음 있는 큰 기쁨</div>
+          <div class="flow-body">무교절을 칠 일 동안 크게 즐거움으로 지키고, 온 회중이 의논하여 칠 일을 더 지킨다. <b class="hl-quote">"솔로몬 이후로 이러한 기쁨이 예루살렘에 없었더라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 초대는 거절당해도 멈추지 않는다</div>
+        <div class="teach-body">많은 사람이 비웃었지만 몇 사람은 겸손히 왔다. 복음의 초대도 그렇다(눅 14:16-24).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 규칙보다 마음을 보시는 하나님</div>
+        <div class="teach-body">결례를 다 지키지 못한 이들이 있었지만, 하나님은 하나님을 구하는 마음을 보시고 용서하셨다. 예수님도 "안식일은 사람을 위하여 있는 것"이라 하셨다(막 2:27).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 함께 지키는 절기는 기쁨이 넘친다</div>
+        <div class="teach-body">칠 일을 더 지킬 만큼 기뻤다. 갈라졌던 남과 북의 백성이 함께 예배할 때 솔로몬 이후 최고의 기쁨이 있었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>둘째 달에 유월절을 지켜도 되었을까?</div>
+        <div class="deep-body">유월절은 원래 첫째 달 열나흗날이었다. 그러나 민수기 9:10-11은 시체에 닿아 부정하거나 먼 길에 있는 사람은 둘째 달 열나흗날에 지킬 수 있다고 허락한다. 히스기야는 제사장들이 충분히 성결하지 못하고 백성이 다 모이지 못한 상황에서 이 규정을 적용했다. 율법 안에 이미 은혜의 여지가 있었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')"><small>이전 장</small>29장 · 히스기야의 성전 정결</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')"><small>다음 장</small>31장 · 넘치도록 쌓인 헌물</a></nav>
+</section>
+
+<section class="chapter part4" id="ch31">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>31장 · 넘치도록 쌓인 헌물</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 31:1-21</span><span class="ref-item">31:21</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1절</div>
+        <div>
+          <div class="flow-title">우상을 부수다</div>
+          <div class="flow-body">유월절을 마친 이스라엘 무리가 유다 성읍들로 나가 주상을 깨뜨리고 아세라 목상을 찍고 산당과 제단을 헐어 버린다. 에브라임과 므낫세까지 가서 다 없앤다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">2-10절</div>
+        <div>
+          <div class="flow-title">쌓인 헌물 더미</div>
+          <div class="flow-body">히스기야는 제사장과 레위인의 반열을 정하고, 백성에게 그들의 몫을 주라고 명한다. 백성이 곡식과 새 포도주와 기름과 꿀과 모든 소산의 처음 것과 십일조를 많이 가져와, 셋째 달부터 일곱째 달까지 <b class="hl-term">더미</b>를 쌓았다. 대제사장 아사랴가 말한다. "백성이 예물을 여호와의 전에 드리기 시작함으로부터 우리가 족하게 먹었으나 남은 것이 많으니."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-21절</div>
+        <div>
+          <div class="flow-title">공정한 분배</div>
+          <div class="flow-body">성전에 방을 준비하고 헌물을 성실히 맡겨 관리하게 하며, 각 성읍의 제사장들에게 공평하게 나누어 준다. <b class="hl-quote">"그가 행하는 모든 일 곧 하나님의 전을 섬기는 일에나 율법에나 계명에나 그의 하나님을 찾고 한마음으로 행하여 형통하였더라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 예배의 회복은 삶의 변화로 이어진다</div>
+        <div class="teach-body">유월절 예배를 마친 백성이 스스로 우상을 부수러 나갔다. 참된 예배는 삶을 바꾼다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 드림이 넘칠 때 섬기는 사람들이 산다</div>
+        <div class="teach-body">헌물이 넘치자 제사장과 레위인들이 마음껏 섬길 수 있었다. 말라기 3:10의 약속처럼 하나님의 집에 양식이 넘쳤다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 맡은 것을 성실하고 공평하게</div>
+        <div class="teach-body">헌물을 맡은 사람들은 성실하게 관리하고 공평하게 나누었다. 드리는 것만큼 관리하는 것도 하나님 앞의 일이다(고전 4:2).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 한마음으로 행하여 형통</div>
+        <div class="teach-body">히스기야의 형통의 비결은 "하나님을 찾고 한마음으로" 행한 것이었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>셋째 달부터 일곱째 달까지</div>
+        <div class="deep-body">셋째 달은 오순절(칠칠절) 무렵 밀 추수가 끝나는 때이고, 일곱째 달은 포도와 올리브 수확이 끝나는 초막절 무렵이다. 백성이 한 해 추수 내내 처음 것을 가져와 넉 달 동안 더미가 쌓였다는 뜻이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')"><small>이전 장</small>30장 · 조롱받은 유월절 초대장</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch32')" onkeydown="if(event.key==='Enter')goTo(event,'ch32')"><small>다음 장</small>32장 · 산헤립의 침공과 히스기야</a></nav>
+</section>
+
+<section class="chapter part4" id="ch32">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>32장 · 산헤립의 침공과 히스기야</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 32:1-33</span><span class="ref-item">왕하 18–20장 · 사 36–39장</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">"강하고 담대하라"</div>
+          <div class="flow-body">히스기야의 이 모든 충성된 일 후에 앗수르 왕 <b class="hl-term">산헤립</b>이 쳐들어온다. 히스기야는 성 밖의 물 근원을 막고, 무너진 성벽을 보수하고, 무기를 만든다. 그리고 백성에게 말한다. <b class="hl-quote">"너희는 강하고 담대하라… 우리와 함께 하는 이가 그와 함께 하는 자보다 크니 그와 함께 하는 자는 육신의 팔이요 우리와 함께 하는 자는 우리의 하나님 여호와시라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-23절</div>
+        <div>
+          <div class="flow-title">조롱과 기도와 천사</div>
+          <div class="flow-body">산헤립의 신하들은 히스기야의 하나님을 다른 나라 신들과 같다고 조롱한다. 히스기야와 선지자 이사야가 기도하자, 여호와께서 한 천사를 보내 앗수르 진영의 용사와 지휘관을 멸하신다. 산헤립은 부끄러워 돌아가 자기 신전에서 아들들에게 죽임을 당한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">24-33절</div>
+        <div>
+          <div class="flow-title">병과 교만과 시험</div>
+          <div class="flow-body">히스기야가 병들어 죽게 되었을 때 기도하자 하나님이 표징을 주신다. 그러나 <b class="hl-quote">"히스기야가 그 받은 은혜를 보답하지 아니하고 마음이 교만하였으므로"</b> 진노가 임했다가, 스스로 낮추자 그의 날에는 내리지 않았다. 바벨론 사신이 왔을 때 하나님은 <b class="hl-quote">"그를 떠나시고 그의 마음에 있는 것을 다 알고자 하사 시험하셨더라"</b>. 그는 기혼의 윗샘물을 막아 다윗 성 서쪽으로 곧게 끌어들였다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 준비와 믿음은 함께 간다</div>
+        <div class="teach-body">히스기야는 물길을 막고 성벽을 쌓았지만, 진짜 의지는 하나님께 있었다. 최선을 다해 준비하고 결과는 하나님께 맡긴다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 우리와 함께하시는 이가 더 크다</div>
+        <div class="teach-body">엘리사가 사환에게 한 말(왕하 6:16)과 같다. 눈에 보이는 군대보다 함께하시는 하나님이 크시다(요일 4:4).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 은혜 뒤의 교만을 경계하라</div>
+        <div class="teach-body">병에서 나은 히스기야가 교만해졌다. 큰 은혜를 받은 뒤가 오히려 위험한 때다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 하나님은 마음을 시험하신다</div>
+        <div class="teach-body">하나님이 히스기야를 "떠나신" 것은 그의 마음에 무엇이 있는지 드러내기 위해서였다(신 8:2).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>히스기야 터널(실로암 터널)</div>
+        <div class="deep-body">32:30의 "기혼의 윗샘물을 막아 그 아래로 좇아 다윗 성 서쪽으로 곧게 끌어들였으니"는 지금도 예루살렘에 남아 있는 약 533m 길이의 지하 수로를 가리킨다. 1880년 이 터널 안에서 양쪽에서 파 들어온 일꾼들이 만난 순간을 기록한 히브리어 비문(실로암 비문)이 발견되었다. 이 수로는 예수님이 맹인을 보내신 실로암 못(요 9:7)으로 이어진다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')"><small>이전 장</small>31장 · 넘치도록 쌓인 헌물</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch33')" onkeydown="if(event.key==='Enter')goTo(event,'ch33')"><small>다음 장</small>33장 · 므낫세의 회개</a></nav>
+</section>
+
+<section class="chapter part4" id="ch33">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>33장 · 므낫세의 회개</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 33:1-25</span><span class="ref-item">33:12-13</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-10절</div>
+        <div>
+          <div class="flow-title">유다에서 가장 악한 왕</div>
+          <div class="flow-body">므낫세는 열두 살에 왕이 되어 오십오 년을 다스렸다. 아버지 히스기야가 헐어 버린 산당을 다시 세우고, 바알과 아세라를 섬기고, 하늘의 일월성신을 경배하고, 힌놈의 아들 골짜기에서 아들들을 불사르고, 점치고 무당과 박수를 신임하였다. 하나님의 전에 우상을 세웠다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-13절</div>
+        <div>
+          <div class="flow-title">갈고리에 꿰여 바벨론으로</div>
+          <div class="flow-body">하나님이 앗수르 왕의 군대 지휘관들을 보내시니, 그들이 므낫세를 사로잡아 쇠사슬로 결박하여 바벨론으로 끌고 간다. <b class="hl-quote">"그가 환난을 당하여 그의 하나님 여호와께 간구하고 그의 조상들의 하나님 앞에서 크게 겸손하여 기도하였으므로 하나님이 그의 기도를 받으시며… 그가 예루살렘에 돌아와서 다시 왕위에 앉게 하시매 므낫세가 그제서야 여호와께서 하나님이신 줄을 알았더라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-25절</div>
+        <div>
+          <div class="flow-title">돌아온 므낫세와 아몬</div>
+          <div class="flow-body">므낫세는 이방 신들과 우상을 성전에서 제거하고 여호와의 제단을 보수한다. 그의 아들 아몬은 아버지가 만든 우상에게 제사하고, <b class="hl-quote">"그의 아버지 므낫세가 스스로 겸손함 같이 여호와 앞에서 스스로 겸손하지 아니하고"</b> 신하들에게 살해된다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님의 용서에는 한계가 없다</div>
+        <div class="teach-body">가장 악한 왕도 낮추고 기도하자 하나님이 들으셨다. 7:14의 약속이 가장 극적으로 이루어진 장면이다. 우리가 너무 멀리 갔다고 생각할 때도 하나님은 돌아오는 길을 열어 두신다(눅 15:20).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 고난이 하나님을 알게 했다</div>
+        <div class="teach-body">"므낫세가 그제서야 여호와께서 하나님이신 줄을 알았더라." 쇠사슬이 그를 하나님께 이끌었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 회개는 다음 세대가 대신할 수 없다</div>
+        <div class="teach-body">아버지는 낮췄지만 아들은 낮추지 않았다. 각 세대가 스스로 하나님 앞에서 겸손해야 한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">가장 악한 왕이었던 므낫세도 쇠사슬에 묶인 채 기도하자 하나님이 들으셨어요. 역대하가 포로에서 돌아온 사람들에게 꼭 들려주고 싶었던 이야기예요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>열왕기에는 왜 므낫세의 회개가 없을까?</div>
+        <div class="deep-body">열왕기하 21장은 므낫세의 악만 기록하고, 그의 죄 때문에 유다가 결국 망하게 되었다고 말한다(왕하 21:11-15; 24:3-4). 역대하는 그의 회개 이야기를 덧붙인다. 열왕기는 포로기 사람들에게 "왜 망했는가"를, 역대기는 귀환 공동체에게 "가장 악한 자도 돌이킬 수 있다"를 말하려 했기 때문이다. 앗수르 기록에는 므낫세가 앗수르 왕 에살핫돈과 아슈르바니팔에게 조공을 바친 왕으로 이름이 나온다. 앗수르 왕이 바벨론에서 다스리던 시기도 있어, 그가 바벨론으로 끌려간 기록과 어울린다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch32')" onkeydown="if(event.key==='Enter')goTo(event,'ch32')"><small>이전 장</small>32장 · 산헤립의 침공과 히스기야</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch34')" onkeydown="if(event.key==='Enter')goTo(event,'ch34')"><small>다음 장</small>34장 · 요시야와 발견된 율법책</a></nav>
+</section>
+
+<section class="chapter part4" id="ch34">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>34장 · 요시야와 발견된 율법책</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 34:1-33</span><span class="ref-item">왕하 22–23장</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">어려서부터 하나님을 찾다</div>
+          <div class="flow-body">요시야는 여덟 살에 왕이 되었다. <b class="hl-quote">"아직도 어렸을 때 곧 왕위에 있은 지 팔 년에 그의 조상 다윗의 하나님을 비로소 찾고"</b> 열두째 해에는 유다와 예루살렘을 정결하게 하기 시작해 산당과 아세라 목상과 우상들을 제거했다. 북쪽 납달리까지 가서 우상을 부쉈다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-21절</div>
+        <div>
+          <div class="flow-title">성전에서 발견된 율법책</div>
+          <div class="flow-body">열여덟째 해에 성전을 수리하던 중 대제사장 힐기야가 <b class="hl-quote">"모세가 전한 여호와의 율법책"</b>을 발견한다. 서기관 사반이 왕 앞에서 읽자 왕이 옷을 찢는다. "우리 조상들이 여호와의 말씀을 지키지 아니하고 이 책에 기록된 모든 것을 따라 행하지 아니하였으므로."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">22-33절</div>
+        <div>
+          <div class="flow-title">여선지자 훌다와 언약 갱신</div>
+          <div class="flow-body">왕의 사람들이 여선지자 <b class="hl-term">훌다</b>에게 묻는다. 훌다는 재앙이 올 것이나, 왕이 마음이 연하여 겸손했으므로 그의 생전에는 보지 않으리라고 전한다. 요시야는 모든 백성을 모아 율법책을 읽어 들려주고, 마음을 다하고 목숨을 다하여 그 언약을 지키기로 하나님 앞에서 언약을 세운다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 어려서부터 하나님을 찾는 복</div>
+        <div class="teach-body">요시야는 열여섯 살에 하나님을 찾기 시작했다. 청년의 때에 창조주를 기억하라는 말씀(전 12:1)이 이루어진 삶이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 잃어버린 말씀을 다시 찾다</div>
+        <div class="teach-body">성전 안에서 율법책이 잊혀 있었다. 예배당 안에서도 말씀이 잊힐 수 있다. 말씀을 다시 읽을 때 개혁이 시작된다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 말씀 앞에 마음이 연해지다</div>
+        <div class="teach-body">요시야는 말씀을 듣고 옷을 찢었다. 하나님은 말씀 앞에 떠는 겸손한 마음을 보신다(사 66:2).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 하나님은 여선지자를 통해서도 말씀하셨다</div>
+        <div class="teach-body">왕의 신하들은 예레미야나 스바냐가 아니라 훌다를 찾아갔다. 하나님은 여성을 통해서도 왕과 나라에 말씀을 주셨다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>발견된 "율법책"은 무엇이었을까?</div>
+        <div class="deep-body">많은 학자는 요시야 때 발견된 책을 신명기 또는 그 핵심 부분으로 본다. 요시야의 개혁 내용, 곧 예배 장소를 예루살렘 한 곳으로 모으고 산당을 없애고 유월절을 지킨 일이 신명기 12장과 16장의 명령과 잘 맞기 때문이다. 므낫세의 긴 배교 기간에 성전에서 말씀이 잊혔다가 다시 발견된 것이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch33')" onkeydown="if(event.key==='Enter')goTo(event,'ch33')"><small>이전 장</small>33장 · 므낫세의 회개</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch35')" onkeydown="if(event.key==='Enter')goTo(event,'ch35')"><small>다음 장</small>35장 · 요시야의 유월절과 므깃도의 죽음</a></nav>
+</section>
+
+<section class="chapter part4" id="ch35">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>35장 · 요시야의 유월절과 므깃도의 죽음</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 35:1-27</span><span class="ref-item">35:18</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-19절</div>
+        <div>
+          <div class="flow-title">사무엘 이후 처음 있는 유월절</div>
+          <div class="flow-body">요시야는 예루살렘에서 첫째 달 열나흗날에 유월절을 지킨다. 언약궤를 성전에 두게 하고, 레위인들에게 반열대로 섬기게 하며, 자기 소유에서 양과 염소 삼만 마리와 수소 삼천 마리를 백성에게 준다. <b class="hl-quote">"선지자 사무엘 이후로 이스라엘 가운데서 유월절을 이같이 지키지 못하였고"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-24절</div>
+        <div>
+          <div class="flow-title">듣지 않은 경고</div>
+          <div class="flow-body">애굽 왕 <b class="hl-term">느고</b>가 갈그미스를 치러 올라갈 때 요시야가 나가서 막는다. 느고가 "하나님이 나에게 명령하사 속히 하라 하셨은즉 나와 함께 계신 하나님을 거스르지 말라" 하지만, 요시야는 변장하고 므깃도 골짜기에서 싸우다가 활에 맞아 죽는다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">25절</div>
+        <div>
+          <div class="flow-title">예레미야의 애가</div>
+          <div class="flow-body">예레미야가 요시야를 위해 애가를 지었고, 노래하는 남녀가 지금까지 요시야를 슬피 노래하여 이스라엘에 규례가 되었다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 말씀을 따른 예배는 기쁨이 크다</div>
+        <div class="teach-body">율법책을 다시 찾은 요시야는 율법대로 유월절을 지켰다. 말씀으로 회복된 예배는 사무엘 이후 최고의 예배가 되었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 좋은 사람도 한 번의 고집으로 무너질 수 있다</div>
+        <div class="teach-body">요시야는 위대한 개혁자였지만, 하나님께 묻지 않고 전쟁에 나갔다. 끝까지 하나님께 묻는 겸손이 필요하다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님은 뜻밖의 통로로도 말씀하신다</div>
+        <div class="teach-body">이방 왕 느고의 입을 통해서도 하나님의 경고가 왔다(35:22). 듣는 귀가 열려 있어야 한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>요시야는 왜 느고를 막으러 나갔을까?</div>
+        <div class="deep-body">주전 609년 앗수르는 바벨론에게 수도를 잃고 하란과 갈그미스로 밀려나 있었다. 애굽 왕 느고 2세는 앗수르를 도우러 북쪽으로 올라갔다. 요시야는 앗수르가 다시 살아나는 것을 막으려 했거나, 애굽이 지나가는 것을 막으려 했던 것으로 보인다. 그의 죽음 이후 유다는 애굽과 바벨론 사이에서 급격히 무너졌다. 스가랴 12:11의 "므깃도 골짜기의 애통"은 이때의 애도로 본다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch34')" onkeydown="if(event.key==='Enter')goTo(event,'ch34')"><small>이전 장</small>34장 · 요시야와 발견된 율법책</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch36')" onkeydown="if(event.key==='Enter')goTo(event,'ch36')"><small>다음 장</small>36장 · 불탄 성전과 "올라갈지어다"</a></nav>
+</section>
+
+<section class="chapter part4" id="ch36">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>36장 · 불탄 성전과 "올라갈지어다"</h1>
+      <div class="ref-strip">
+        <span class="ref-item">대하 36:1-23</span><span class="ref-item">스 1:1-3 · 렘 25:11-12</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-10절</div>
+        <div>
+          <div class="flow-title">무너져 가는 왕위</div>
+          <div class="flow-body">여호아하스는 석 달 만에 애굽으로 끌려가고, 여호야김은 바벨론 왕 <b class="hl-term has-tip" data-tip="신바빌로니아의 왕(재위 주전 605–562년). 예루살렘을 무너뜨리고 백성을 포로로 끌고 갔다.">느부갓네살</b>에게 쇠사슬로 묶이며, 여호야긴은 석 달 열흘 만에 바벨론으로 끌려간다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-21절</div>
+        <div>
+          <div class="flow-title">"부지런히 타이르셨으나"</div>
+          <div class="flow-body">시드기야는 예레미야 앞에서 겸손하지 않았고 느부갓네살을 배반하였다. <b class="hl-quote">"그들의 조상들의 하나님 여호와께서 그의 백성과 그가 계신 곳을 아끼사 부지런히 그의 사신들을 그 백성에게 보내어 타이르셨으나 그의 백성이 하나님의 사신들을 비웃고 그의 말씀을 멸시하며"</b> 고칠 수 없게 되었다. 바벨론 군대가 성전을 불사르고 성벽을 헐고 백성을 사로잡아 간다. <b class="hl-quote">"이에 토지가 황폐하여 안식년을 누림 같이 안식하여 칠십 년을 지냈으니"</b> 예레미야의 말씀을 이룬 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">22-23절</div>
+        <div>
+          <div class="flow-title">"올라갈지어다"</div>
+          <div class="flow-body">바사 왕 <b class="hl-term">고레스</b> 원년에 여호와께서 예레미야의 입으로 하신 말씀을 이루시려고 고레스의 마음을 감동시키신다. <b class="hl-quote">"너희 중에 그의 백성 된 자는 다 올라갈지어다 너희 하나님 여호와께서 함께 하시기를 원하노라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 부지런히 타이르신다</div>
+        <div class="teach-body">심판 전에 하나님은 선지자들을 "부지런히" 보내셨다. 하나님의 심판은 갑작스러운 분노가 아니라 오랜 인내 끝에 온다(벧후 3:9).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 땅의 안식이 지켜지다</div>
+        <div class="teach-body">백성이 지키지 않은 안식년을 땅이 칠십 년 동안 누렸다(레 26:34-35). 하나님의 말씀은 결국 이루어진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 불탄 성전이 끝이 아니다</div>
+        <div class="teach-body">역대하는 폐허로 끝나지 않고 "올라갈지어다"로 끝난다. 하나님은 심판 뒤에 다시 시작할 길을 여신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 이방 왕의 마음도 움직이시는 하나님</div>
+        <div class="teach-body">하나님은 페르시아 왕 고레스의 마음을 감동시키셨다. 왕의 마음이 여호와의 손에 있다(잠 21:1).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">역대하는 불탄 성전으로 끝날 것 같다가 "올라갈지어다" 한마디로 문을 열어요. 하나님의 이야기는 폐허에서 끝나지 않아요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>히브리어 성경의 마지막 단어 "올라갈지어다"</div>
+        <div class="deep-body">히브리어 성경은 율법, 선지서, 성문서 순서로 배열되며 역대하가 맨 마지막 책이다. 그래서 히브리어 성경 전체의 마지막 단어가 "베야알(올라갈지어다)"이다. 창세기 1장의 창조로 시작한 성경이 예루살렘으로 "올라가라"는 부름으로 끝나는 것이다. 우리 성경은 말라기로 끝나 엘리야를 기다리는 약속에서 신약으로 넘어가고, 히브리어 성경은 귀환의 부름으로 끝나 오실 이를 기다린다. 에스라 1:1-3은 이 칙령을 거의 그대로 이어받아 이야기를 계속한다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>"칠십 년"은 어떻게 계산할까?</div>
+        <div class="deep-body">예레미야 25:11-12와 29:10은 바벨론의 칠십 년을 말한다. 첫 포로가 끌려간 주전 605년부터 첫 귀환(주전 538/537년)까지로 보거나, 성전이 불탄 주전 586년부터 성전이 다시 완공된 주전 516년까지로 보기도 한다. 두 계산 모두 약 칠십 년이 된다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch35')" onkeydown="if(event.key==='Enter')goTo(event,'ch35')"><small>이전 장</small>35장 · 요시야의 유월절과 므깃도의 죽음</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>

@@ -1150,6 +1150,19 @@ html body .doclist.doclist--cards a.doc-card:hover{background:#F7FAFD !important
 .doc-card__ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .doclist--cards .doc-card .title{grid-area:t;font-size:16px !important;font-weight:700 !important;color:#023265 !important;line-height:1.45;align-self:end}
 .doc-card__note{grid-area:n;font-size:13.5px;line-height:1.5;color:#5B6478;font-family:Pretendard,'Noto Sans KR',sans-serif;align-self:start}
+
+/* 권별 공부 목록: 번호 + 여러 칸 */
+html body .doclist.doclist--books{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px !important;border-top:0 !important;padding:2px 0 14px !important;margin:6px 0 10px !important}
+html body .doclist.doclist--books li{border:0 !important;margin:0 !important;min-width:0}
+html body .doclist.doclist--books a{display:flex !important;align-items:center !important;gap:12px !important;height:100% !important;padding:13px 14px !important;background:#FFFFFF !important;border:1px solid #DCE6F2 !important;border-radius:12px !important;transition:border-color .15s,background .15s}
+html body .doclist.doclist--books a::after{display:none !important}
+html body .doclist.doclist--books a:hover{border-color:#519CEC !important;background:#F5F9FE !important;padding-left:14px !important}
+.doclist--books .bnum{flex:none;width:30px;height:30px;border-radius:9px;background:#EEF4FB;color:#0360C2;font:700 13px/30px Pretendard,'Noto Sans KR',sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.doclist--books .title{font-size:15.5px !important;font-weight:700 !important;line-height:1.35 !important;color:#023265 !important}
+.doclist--books .title small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:#5B6478}
+@media (max-width:1023px){html body .doclist.doclist--books{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:719px){html body .doclist.doclist--books{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px !important}html body .doclist.doclist--books a{padding:11px 10px !important;gap:9px !important}.doclist--books .bnum{width:26px;height:26px;line-height:26px;font-size:12px}.doclist--books .title{font-size:14.5px !important}}
+@media (max-width:340px){html body .doclist.doclist--books{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1795,6 +1808,14 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
     rooms.forEach(r => io.observe(r));
   }
 
+  // 성경 66권 순서 번호 (구약 1~39, 신약 40~66)
+  const BIBLE_BOOKS = ['창세기','출애굽기','레위기','민수기','신명기','여호수아','사사기','룻기','사무엘상','사무엘하','열왕기상','열왕기하','역대상','역대하','에스라','느헤미야','에스더','욥기','시편','잠언','전도서','아가','이사야','예레미야','예레미야애가','에스겔','다니엘','호세아','요엘','아모스','오바댜','요나','미가','나훔','하박국','스바냐','학개','스가랴','말라기','마태복음','마가복음','누가복음','요한복음','사도행전','로마서','고린도전서','고린도후서','갈라디아서','에베소서','빌립보서','골로새서','데살로니가전서','데살로니가후서','디모데전서','디모데후서','디도서','빌레몬서','히브리서','야고보서','베드로전서','베드로후서','요한1서','요한2서','요한3서','유다서','요한계시록'];
+  const BIBLE_NO = (t) => {
+    if (BIBLE_BOOKS.includes(t)) return BIBLE_BOOKS.indexOf(t) + 1;
+    const head = t.split(/[\s(]/)[0];
+    const i = BIBLE_BOOKS.indexOf(head);
+    return i >= 0 ? i + 1 : 0;
+  };
   // 카드로 보여 줄 자료와 짧은 설명 (제목: [설명, 아이콘])
   const DOC_NOTES = {
     newcomers: {
@@ -1819,6 +1840,18 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
         }
         const notes = DOC_NOTES[key];
         if (notes) list.classList.add('doclist--cards');
+        // 권별 공부: 성경 순서 번호를 붙여 여러 칸으로 보여 줌
+        if (key === 'bible_by_book-old' || key === 'bible_by_book-new') {
+          list.classList.add('doclist--books');
+          list.innerHTML = items.map((it) => {
+            const t = (it.title || '').normalize('NFC');
+            const n = BIBLE_NO(t);
+            const m = t.match(/^(.+?)\s*(\d부)\s*\((.+)\)$/);
+            const name = m ? `${m[1]}<small>${m[2]} · ${m[3]}</small>` : t;
+            return `<li><a href="${it.file || '#'}"><span class="bnum">${n || ''}</span><span class="title">${name}</span></a></li>`;
+          }).join('');
+          return;
+        }
         list.innerHTML = items.map((it) => {
           const note = notes ? notes[(it.title || '').normalize('NFC')] : null;
           if (note) {
