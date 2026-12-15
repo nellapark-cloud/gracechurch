@@ -1,705 +1,246 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8">
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>창세기 연구 — 2부 아브라함(12-25장)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
 <style>
-@page {
-  size: A4;
-  margin: 20mm 15mm 18mm 15mm;
-  @bottom-center {
-    content: counter(page);
-    font-family: "Noto Sans CJK KR";
-    font-size: 9pt;
-    color: #9a9184;
-  }
-}
-@page :first {
-  margin: 0;
-  @bottom-center { content: ''; }
-}
-@page toc {
-  @bottom-center { content: ''; }
-}
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
 
-*{ box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
 
-.quick-nav{ display: none; }
-.floating-nav{ display: none; }
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
 
-:root{
-  --cream:#faf6ef;
-  --cream-deep:#f2ebdd;
-  --navy:#20304d;
-  --navy-soft:#3c5273;
-  --gold:#b8863b;
-  --gold-soft:#d8b073;
-  --ink:#2c2a25;
-  --ink-soft:#6b6459;
-  --line:#e2d9c6;
-  --white:#ffffff;
-}
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
 
-body{
-  margin:0;
-  background:var(--white);
-  color:var(--ink);
-  font-family:"Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
-  font-size: 10.3pt;
-  line-height: 1.75;
-}
-
-b, strong { font-weight: 700; }
-
-/* ===== COVER ===== */
-.cover{
-  break-after: page;
-  height: 297mm;
-  background: var(--navy);
-  color: var(--white);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  padding: 0 20mm;
-}
-.cover .eyebrow{
-  font-size: 11pt;
-  letter-spacing: 0.28em;
-  color: var(--gold-soft);
-  font-weight: 600;
-  text-transform: uppercase;
-  margin-bottom: 22px;
-}
-.cover h1{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 42pt;
-  font-weight: 700;
-  margin: 0 0 16px;
-  letter-spacing: -0.01em;
-}
-.cover .cover-sub{
-  font-size: 13pt;
-  color: #c9d0e0;
-  font-weight: 400;
-  margin-bottom: 40px;
-}
-.cover .cover-line{
-  width: 60px;
-  height: 2px;
-  background: var(--gold-soft);
-  margin: 0 auto 40px;
-}
-.cover .cover-range{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 12pt;
-  color: var(--gold-soft);
-  letter-spacing: 0.05em;
-}
-.cover .cover-note{
-  margin-top: 60px;
-  font-size: 9.5pt;
-  color: #8b96ad;
-}
-
-/* ===== INTRO ===== */
-.intro-page{
-  break-after: page;
-  padding-top: 4mm;
-}
-.page-label{
-  font-size: 10pt;
-  letter-spacing: 0.2em;
-  color: var(--gold);
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.intro-page h1{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 22pt;
-  color: var(--navy);
-  font-weight: 700;
-  margin: 0 0 4mm;
-}
-.intro-page .intro-lead{
-  font-size: 11pt;
-  color: var(--ink-soft);
-  margin-bottom: 8mm;
-  line-height: 1.7;
-}
-.intro-block{
-  margin-bottom: 7mm;
-  break-inside: avoid;
-}
-.intro-block h3{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 13pt;
-  color: var(--navy-soft);
-  font-weight: 700;
-  margin: 0 0 3mm;
-  padding-left: 10px;
-  border-left: 3px solid var(--gold-soft);
-}
-.intro-block p{
-  margin: 0 0 2.5mm;
-  text-align: justify;
-  word-break: keep-all;
-}
-.intro-block b{ color: var(--navy-soft); }
-
-.intro-outline{
-  display: flex;
-  gap: 4mm;
-  margin-top: 3mm;
-}
-.intro-outline .oi{
-  flex: 1;
-  background: var(--cream-deep);
-  border-radius: 5px;
-  padding: 4mm 4.5mm;
-  border-top: 3px solid var(--gold-soft);
-}
-.intro-outline .oi .oi-tag{
-  font-size: 8.5pt;
-  color: var(--gold);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  margin-bottom: 2mm;
-}
-.intro-outline .oi .oi-title{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-weight: 700;
-  color: var(--navy);
-  font-size: 10.5pt;
-  margin-bottom: 1.5mm;
-}
-.intro-outline .oi .oi-body{
-  font-size: 9pt;
-  color: var(--ink-soft);
-  line-height: 1.6;
-}
-
-/* ===== TOC ===== */
-.toc-page{
-  page: toc;
-  break-after: page;
-}
-.toc-page h1{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 22pt;
-  color: var(--navy);
-  font-weight: 700;
-  margin: 0 0 10mm;
-}
-.toc-list{
-  display: block;
-}
-.toc-item{
-  display: flex;
-  align-items: baseline;
-  text-decoration: none;
-  color: var(--ink);
-  padding: 3.2mm 0;
-  border-bottom: 1px solid var(--line);
-  break-inside: avoid;
-}
-.toc-num{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 10.5pt;
-  font-weight: 700;
-  color: var(--gold);
-  width: 16mm;
-  flex-shrink: 0;
-}
-.toc-title{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 11.5pt;
-  font-weight: 600;
-  color: var(--navy);
-  flex-shrink: 0;
-}
-.toc-sub{
-  font-size: 9pt;
-  color: var(--ink-soft);
-  margin-left: 6px;
-  flex-shrink: 1;
-}
-.toc-fill{
-  flex: 1;
-  border-bottom: 1px dotted var(--ink-soft);
-  margin: 0 3mm 1.5mm;
-  opacity: 0.5;
-}
-.toc-page-num{
-  font-size: 10pt;
-  color: var(--navy-soft);
-  font-weight: 600;
-  flex-shrink: 0;
-}
-.toc-page-num::after{
-  content: target-counter(attr(href), page);
-}
-
-/* ===== CHAPTER (reused component styles, print-tuned) ===== */
-.chapter{
-  break-before: page;
-}
-.chapter-head{
-  margin-bottom: 6mm;
-  padding-bottom: 4mm;
-  border-bottom: 2px solid var(--navy);
-  display: flex;
-  align-items: flex-start;
-  gap: 4mm;
-}
-.chapter-icon-badge{
-  flex-shrink: 0;
-  width: 13mm; height: 13mm;
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--gold-soft);
-  display: flex; align-items: center; justify-content: center;
-}
-.chapter-icon-badge .chapter-icon{ width: 60%; height: 60%; }
-.chapter-head-text{ flex: 1; min-width: 0; }
-.chapter-eyebrow{
-  font-size: 9pt;
-  letter-spacing: 0.2em;
-  color: var(--gold);
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 2mm;
-}
-.chapter-head h1{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 19pt;
-  font-weight: 700;
-  color: var(--navy);
-  margin: 0 0 2mm;
-}
-.chapter-head .chapter-sub{
-  font-size: 9.5pt;
-  color: var(--ink-soft);
-}
-.chapter-head .ref-strip{
-  display:flex; gap: 6px; flex-wrap: wrap; margin-top: 3mm;
-}
-.chapter-head .ref-item{
-  font-size: 8pt;
-  color: var(--navy-soft);
-  padding: 2px 8px;
-  background: var(--cream-deep);
-  border-radius: 10px;
-}
-
-section.sub{ margin-bottom: 6mm; }
-.sec-head{ display:flex; align-items:baseline; gap:8px; margin-bottom:2mm; }
-.sec-num{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:9.5pt; color:var(--gold); font-weight:700; }
-h2{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:14pt; color:var(--navy); font-weight:700; margin:0; }
-.sec-desc{ color:var(--ink-soft); font-size:9pt; margin:0 0 3.5mm; }
-
-.flow{ display:flex; flex-direction:column; }
-.flow-item{
-  display:grid; grid-template-columns: 22mm 1fr; gap: 4mm;
-  padding: 3mm 0; border-top:1px solid var(--line);
-  break-inside: avoid;
-}
-.flow-item:last-child{ border-bottom:1px solid var(--line); }
-.flow-range{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:9pt; color:var(--gold); font-weight:700; }
-.flow-title{ font-weight:700; color:var(--navy); font-size:10.3pt; margin-bottom:1.5mm; }
-.flow-body{ color:var(--ink); font-size: 9.6pt; line-height:1.7; text-align:justify; word-break: keep-all; }
-.flow-body b{ color:var(--navy-soft); font-weight:600; }
-
-.teach-grid{ display:flex; flex-direction:column; gap: 3mm; }
-.teach-card{
-  background: var(--cream); border:1px solid var(--line); border-left:3px solid var(--gold-soft);
-  border-radius:4px; padding: 3.5mm 4mm; break-inside: avoid;
-}
-.teach-title{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:10.6pt; font-weight:700; color:var(--navy); margin-bottom:1.5mm; }
-.teach-body{ font-size:9.6pt; color:var(--ink); text-align:justify; word-break: keep-all; }
-
-.deep-wrap{
-  background: var(--navy); border-radius:6px; padding: 5mm 5.5mm; margin-top: 2mm;
-}
-.deep-wrap .sec-num{ color: var(--gold-soft); }
-.deep-wrap h2{ color: var(--white); }
-.deep-wrap .sec-desc{ color:#b9c2d4; }
-.deep-item{ padding: 3.5mm 0; border-top:1px solid rgba(255,255,255,0.14); break-inside: avoid; }
-.deep-item:first-of-type{ margin-top: 2mm; }
-.deep-num{
-  display:inline-flex; align-items:center; justify-content:center;
-  width:5.5mm; height:5.5mm; border:1px solid var(--gold-soft); color:var(--gold-soft);
-  border-radius:50%; font-size:8.5pt; font-weight:700; margin-right: 2mm;
-}
-.deep-title{
-  display:flex; align-items:center; font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:10.6pt;
-  font-weight:700; color:var(--white); margin-bottom: 2.5mm;
-}
-.deep-body{ font-size:9.6pt; color:#d8ddea; padding-left: 7.5mm; text-align:justify; word-break: keep-all; }
-.deep-body b{ color: var(--gold-soft); font-weight:600; }
-.view-list{ padding-left:7.5mm; margin-top: 2.5mm; display:flex; flex-direction:column; gap: 2mm; }
-.view{ background: rgba(255,255,255,0.07); border-radius:4px; padding: 2mm 3mm; font-size:8.8pt; color:#c9d0e0; }
-.view b{ color: var(--gold-soft); }
-
-.verse-box{
-  margin: 3mm 0 3mm 7.5mm; background: rgba(216,176,115,0.1); border:1px solid rgba(216,176,115,0.35);
-  border-radius:5px; padding: 3mm 3.5mm; break-inside: avoid;
-}
-.verse-ref{ font-size:8pt; color:var(--gold-soft); font-weight:700; margin-bottom:1.5mm; }
-.verse-text{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:10pt; color:var(--white); line-height:1.7; }
-.verse-text .hinge{ color:var(--gold-soft); font-weight:700; background:rgba(216,176,115,0.2); padding:0 4px; border-radius:3px; }
-.greek-tag{
-  display:inline-block; font-size:7.5pt; color:var(--navy); background:var(--gold-soft);
-  padding:1px 6px; border-radius:8px; font-weight:700; margin-left:4px;
-}
-
-.split-table{
-  margin: 3mm 0 3mm 7.5mm; display:grid; grid-template-columns: 1fr 1fr;
-  border:1px solid rgba(255,255,255,0.18); border-radius:5px; overflow:hidden; break-inside: avoid;
-}
-.split-col{ padding: 3mm 3.2mm; }
-.split-col.a{ background: rgba(216,176,115,0.12); border-right:1px solid rgba(255,255,255,0.18); }
-.split-col.b{ background: rgba(255,255,255,0.05); }
-.split-label{ font-size:7.5pt; font-weight:700; margin-bottom:1.5mm; }
-.split-col.a .split-label{ color: var(--gold-soft); }
-.split-col.b .split-label{ color:#8fa3c7; }
-.split-event{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:10pt; font-weight:700; color:var(--white); margin-bottom:1mm; }
-.split-detail{ font-size:8.4pt; color:#c9d0e0; line-height:1.6; }
-.split-verse{ font-size:7.5pt; color:var(--gold-soft); margin-top:1.5mm; }
-
-.hinge-note{
-  margin: 3mm 0 1mm 7.5mm; font-size:9pt; color:#c9d0e0; background:rgba(255,255,255,0.06);
-  border-left:2px solid var(--gold-soft); padding: 2.5mm 3.5mm; border-radius:0 4px 4px 0; break-inside: avoid;
-}
-.hinge-note b{ color: var(--gold-soft); }
-
-/* ===== SPEECH BUBBLE (supplementary explanation) ===== */
-.speech-bubble{
-  display: flex;
-  gap: 3mm;
-  align-items: flex-start;
-  background: var(--cream-deep);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 4mm 5mm;
-  margin: 5mm 0 2mm;
-  break-inside: avoid;
-}
-.speech-bubble .sb-avatar{
-  width: 8mm; height: 8mm; min-width: 8mm;
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--gold-soft);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 10pt;
-}
-.speech-bubble .sb-text{
-  font-size: 9.3pt;
-  color: var(--navy-soft);
-  line-height: 1.7;
-}
-.speech-bubble .sb-text b{ color: var(--navy); }
-
-/* ===== HIGHLIGHTER EMPHASIS — full-coverage, category-colored ===== */
-/* hl-quote  = 성경 본문 직접 인용구 (테라코타)   */
-/* hl-greek  = 헬라어·원어 표현 (틸)              */
-/* hl-term   = 핵심 개념·신학 용어 (골드, 기본값)  */
-
-/* light backgrounds: flow/teach/intro/speech-bubble */
-.flow-body b.hl-term, .teach-body b.hl-term, .intro-block p b.hl-term, .sb-text b.hl-term{
-  background: #f1dfba; color: #7a5220; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-.flow-body b.hl-quote, .teach-body b.hl-quote, .intro-block p b.hl-quote, .sb-text b.hl-quote{
-  background: #f2dcd3; color: #9a4632; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-.flow-body b.hl-greek, .teach-body b.hl-greek, .intro-block p b.hl-greek, .sb-text b.hl-greek{
-  background: #d7ebe6; color: #235f56; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-
-/* dark background: deep-wrap (verse-box, hinge-note, view, deep-body) */
-.deep-body b.hl-term, .verse-text b.hl-term, .hinge-note b.hl-term, .view b.hl-term{
-  background: rgba(216,176,115,0.28); color: #f3dfb8; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-.deep-body b.hl-quote, .verse-text b.hl-quote, .hinge-note b.hl-quote, .view b.hl-quote{
-  background: rgba(224,122,105,0.26); color: #f0b8a8; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-.deep-body b.hl-greek, .verse-text b.hl-greek, .hinge-note b.hl-greek, .view b.hl-greek{
-  background: rgba(110,196,188,0.26); color: #a9e6dd; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-
-/* hl-insight = 더 깊은 설명이 필요한 구절 (하늘색), 클릭 시 팝업 */
-.flow-body b.hl-insight, .teach-body b.hl-insight, .intro-block p b.hl-insight, .sb-text b.hl-insight{
-  background: #d7ebf7; color: #1c5f85; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-.deep-body b.hl-insight, .verse-text b.hl-insight, .hinge-note b.hl-insight, .view b.hl-insight{
-  background: rgba(120,190,230,0.28); color: #bfe3f8; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-b.has-insight{ cursor: pointer; }
-b.has-insight:after{
-  content: "\25C6"; font-size: 0.55em; margin-left: 2px; vertical-align: super; opacity: 0.85;
-}
-
-/* clickable (has a glossary tip) */
-b.has-tip{ cursor: pointer; }
-b.has-tip:after{
-  content: "ⓘ"; font-size: 0.65em; margin-left: 2px; vertical-align: super;
-  opacity: 0.75;
-}
-
-/* ===== TERM TOOLTIP BUBBLE (screen only) ===== */
-#termTip{
-  display: none;
-  position: absolute;
-  z-index: 500;
-  max-width: 280px;
-  background: var(--white);
-  color: var(--ink);
-  font-size: 13px;
-  line-height: 1.65;
-  padding: 12px 15px;
-  border-radius: 10px;
-  border-top: 4px solid var(--gold);
-  box-shadow: 0 6px 24px rgba(0,0,0,0.22);
-}
-#termTip::before{
-  content: "";
-  position: absolute;
-  top: -5px; left: 16px;
-  width: 12px; height: 12px;
-  background: var(--white);
-  box-shadow: -2px -2px 3px rgba(0,0,0,0.04);
-  transform: rotate(45deg);
-}
-#termTip .tip-close{
-  position: absolute; top: 6px; right: 9px;
-  width: 20px; height: 20px; border-radius: 50%;
-  background: var(--cream-deep);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--navy-soft); font-size: 12px; cursor: pointer;
-}
-#termTip .tip-close:hover{ background: var(--line); }
-
-/* ===== INSIGHT POPUP (memo-style modal) — screen only ===== */
-#insightOverlay{
-  display: none;
-  position: fixed; inset: 0; z-index: 800;
-  background: rgba(20,28,42,0.55);
-  align-items: center; justify-content: center;
-  padding: 24px;
-}
-#insightOverlay.open{ display: flex; }
-#insightCard{
-  background: var(--white);
-  max-width: 480px; width: 100%;
-  max-height: 80vh; overflow-y: auto;
-  border-radius: 14px;
-  padding: 26px 26px 22px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-  position: relative;
-  border-top: 5px solid #4fa3d1;
-}
-#insightCard .insight-eyebrow{
-  font-size: 11px; letter-spacing: 0.14em; color: #4fa3d1; font-weight: 700;
-  text-transform: uppercase; margin-bottom: 8px;
-}
-#insightCard h3{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 18px; color: var(--navy); font-weight: 700; margin: 0 0 12px; line-height: 1.4;
-}
-#insightCard .insight-body{
-  font-size: 14.5px; line-height: 1.85; color: var(--ink); white-space: pre-line;
-}
-#insightCard .insight-close{
-  position: absolute; top: 14px; right: 16px;
-  width: 28px; height: 28px; border-radius: 50%;
-  background: var(--cream-deep); color: var(--navy-soft);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 15px;
-}
-#insightCard .insight-close:hover{ background: var(--line); }
-
-/* ===== SCREEN-ONLY RESPONSIVE + READABILITY OVERRIDES ===== */
-/* The rules above are tuned for A4 print (mm units, fixed page height).
-   On screen — especially narrow/mobile windows — those fixed widths can
-   overflow, and print-sized fonts read small. These rules make the same
-   document maximally readable on any screen size without touching what
-   actually gets printed. */
-html{ background:#ddd; scroll-behavior: smooth; }
-  body{
-    max-width: 880px;
-    margin: 0 auto;
-    background: var(--white);
-    box-shadow: 0 0 24px rgba(0,0,0,0.12);
-    font-size: 16px;
-    line-height: 1.85;
-  }
-  .cover{ height: auto; min-height: 60vh; padding: 60px 24px; }
-  .cover h1{ font-size: 34pt; }
-  .intro-page, .toc-page, .chapter{ padding: 0 4vw; }
-
-  .intro-page h1, .toc-page h1{ font-size: 24px; }
-  .intro-lead{ font-size: 15px; }
-  .intro-block h3{ font-size: 16px; }
-  .intro-block p{ font-size: 15.5px; line-height: 1.85; }
-  .intro-outline{ flex-wrap: wrap; }
-  .intro-outline .oi{ flex: 1 1 220px; }
-  .intro-outline .oi-title{ font-size: 13px; }
-  .intro-outline .oi-body{ font-size: 12.5px; }
-
-  .toc-item{ flex-wrap: wrap; padding: 4mm 0; }
-  .toc-title{ white-space: normal; font-size: 15px; }
-  .toc-sub{ flex-basis: 100%; margin-left: 16mm; font-size: 12.5px; }
-  .toc-fill{ display: none; }
-  .toc-num{ font-size: 13px; }
-  .toc-page-num{ font-size: 13px; }
-
-  .chapter-eyebrow{ font-size: 11px; }
-  .chapter-head h1{ font-size: 25px; }
-  .chapter-head .chapter-sub{ font-size: 13.5px; }
-  .chapter-head .ref-item{ font-size: 11px; }
-
-  h2{ font-size: 19px; }
-  .sec-num{ font-size: 13px; }
-  .sec-desc{ font-size: 13.5px; }
-
-  .flow-item{ grid-template-columns: 1fr; gap: 1.5mm; }
-  .flow-range{ font-size: 12.5px; }
-  .flow-title{ font-size: 16px; }
-  .flow-body{ font-size: 15px; line-height: 1.8; }
-
-  .teach-title{ font-size: 16px; }
-  .teach-body{ font-size: 15px; line-height: 1.8; }
-  .teach-card{ padding: 4mm 5mm; }
-
-  .deep-title{ font-size: 16px; }
-  .deep-body{ font-size: 15px; line-height: 1.8; }
-  .view{ font-size: 13px; }
-
-  .split-table{ grid-template-columns: 1fr; }
-  .split-col.a{ border-right:none; border-bottom:1px solid rgba(255,255,255,0.18); }
-  .split-event{ font-size: 15px; }
-  .split-detail{ font-size: 13px; }
-
-  .verse-text{ font-size: 16px; }
-  .verse-ref{ font-size: 11.5px; }
-
-  .hinge-note{ font-size: 13.5px; }
-
-  .sb-text{ font-size: 14.5px; }
-
-  .verse-box, .split-table, .hinge-note{ margin-left: 0; }
-  .deep-body, .view-list{ padding-left: 0; }
-  * { min-width: 0; }
-
-  /* quick chapter-jump nav */
-  .quick-nav{
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(250,246,239,0.96);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line);
-    padding: 10px 4vw;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    font-size: 13px;
-  }
-  .quick-nav .qn-title{
-    font-weight: 700; color: var(--navy); white-space: nowrap;
-    text-decoration: none;
-  }
-  .quick-nav .qn-toc-link{
-    color: var(--navy-soft); text-decoration: none; font-size: 13px;
-    padding: 5px 12px; border: 1px solid var(--line); border-radius: 14px;
-    white-space: nowrap;
-  }
-  .quick-nav .qn-toc-link:hover{ background: var(--cream-deep); }
-
-  .floating-nav{
-    position: fixed; right: 18px; bottom: 18px; z-index: 100;
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .floating-nav a{
-    width: 46px; height: 46px; border-radius: 50%;
-    background: var(--navy); color: var(--gold-soft); font-size: 18px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.28); cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    text-decoration: none;
-    transition: transform 0.15s, background 0.15s;
-  }
-  .floating-nav a:hover{ background: var(--navy-soft); transform: scale(1.06); }
-  .floating-nav a:active{ transform: scale(0.96); }
-
-@media (max-width: 640px){
-  body{ box-shadow:none; }
-  .cover h1{ font-size: 26pt; }
-  .intro-page h1, .toc-page h1{ font-size: 20px; }
-  .chapter-head h1{ font-size: 21px; }
-  .quick-nav{ padding: 8px 3.5vw; }
-}
-
-/* Screen-friendly rules above are now the default (baseline) so that any
-   viewer — including ones that don't evaluate @media correctly — shows a
-   clean, readable layout. Printing restores the compact A4-tuned look. */
-@media print{
-  html{ background: var(--white); }
-  body{
-    max-width: none; margin: 0; box-shadow: none;
-    font-size: 10.3pt; line-height: 1.75;
-  }
-  .cover{ height: 297mm; padding: 0 20mm; }
-  .cover h1{ font-size: 42pt; }
-  .intro-page, .toc-page, .chapter{ padding: 0; }
-  .quick-nav, .floating-nav, #insightOverlay, #termTip{ display: none !important; }
-}
-
-/* 개관 영상 */
-.video-intro{margin:0 0 12mm;padding-bottom:9mm;border-bottom:1px solid var(--line,#e2d9c6)}
-.video-intro .video-lead{color:var(--ink-soft,#6b6459);margin:0 0 5mm;line-height:1.7}
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.video-card{background:#fff;border:1px solid var(--line,#e2d9c6);border-radius:12px;overflow:hidden}
-.video-frame{position:relative;padding-top:56.25%;background:#000}
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-cap{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:700;color:var(--navy,#20304d)}
-.video-cap .vc-num{font-size:.85em;color:var(--gold,#b8863b);letter-spacing:.1em}
-.video-cap .vc-sub{font-weight:400;color:var(--ink-soft,#6b6459);font-size:.9em}
-.video-next{margin-top:5mm;color:var(--ink-soft,#6b6459);text-align:center;font-size:.95em}
-@media print{.video-intro{display:none}}
-</style><body>
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
 <div id="top"></div>
 <div id="termTip"></div>
 <div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
 
-<div class="quick-nav">
-  <a class="qn-title" role="button" tabindex="0" onclick="goTo(event,'top')" onkeydown="if(event.key==='Enter')goTo(event,'top')">📖 창세기 연구 · 2부</a>
-  <a class="qn-toc-link" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차 ▾</a>
-</div>
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
 
-<div class="cover">
-  <div class="eyebrow">은혜교회 성경공부 시리즈</div>
-  <h1>창세기 연구</h1>
-  <div class="cover-sub">부르심에서 팥죽 한 그릇까지 — 2부 아브라함 내러티브(12–25장)</div>
-  <div class="cover-line"></div>
-  <div><span class="cover-range">창 12:1 – 25:34</span>&nbsp;&nbsp;·&nbsp;&nbsp;<span class="cover-range">구조 · 교훈 · 심화 질문</span></div>
-  <div class="cover-note">
-    전 14장 · 구조 · 신학적·목회적 교훈 · 심화 질문<br/><br/>
-    <span style="color:#d8b073;">■</span> 핵심 신학 용어　
-    <span style="color:#e07a69;">■</span> 성경 본문 인용　
-    <span style="color:#6ec4bc;">■</span> 원어(히브리어)　
-    <span style="color:#78bee6;">■</span> 더 알아보기(탭하여 열람)
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>창세기 2부 · 아브라함</h1>
+   <p class="hero-lead">부르심에서 팥죽 한 그릇까지 &mdash; 12&ndash;25장</p>
+   <div class="kpis">
+    <div class="kpi"><b>14</b><span>장</span></div>
+    <div class="kpi"><b>4</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">창 12:1 &ndash; 25:34</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
   </div>
-</div>
+  <figure class="hero-fig"><div class="pclip"><div class="pimg" style="background-image:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Ur_Nammu_code_Istanbul_cropped.jpg?width=900&quot;)" role="img" aria-label="우르에서 나온 우르남무 법전 점토판"></div></div><figcaption>아브람의 고향 우르에서 나온 우르남무 법전 점토판 · 위키미디어 공용</figcaption></figure>
+ </div>
+</header>
 
 <div class="intro-page">
   <div class="video-intro" id="videos">
-    <div class="page-label">Watch First</div>
     <h1>먼저 영상으로 창세기 한눈에 보기</h1>
     <p class="video-lead">창세기의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
     <div class="video-grid">
@@ -712,10 +253,7 @@ html{ background:#ddd; scroll-behavior: smooth; }
       <div class="video-cap"><span class="vc-num">02</span>성경에센스 <span class="vc-sub">창세기</span></div>
     </div>
     </div>
-    <div class="video-next">영상을 다 보셨다면, 아래 서론부터 차근차근 읽어 보세요 ↓</div>
   </div>
-
-  <div class="page-label">Introduction</div>
   <h1>창세기 2부 서론 — 아브라함 내러티브(창 12-25장)</h1>
   <p class="intro-lead">떠남으로 시작된 믿음, 언약으로 완성되어 가는 여정.</p>
 
@@ -741,6 +279,21 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <div class="intro-block">
     <h3>전체 구조 개관 (2부, 12-25장)</h3>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="창세기 2부 전체 구조: 12–14장 부르심과 첫 시험들, 15–17장 언약의 확증, 18–20장 심판과 중보, 그리고 반복된 실패, 21–25장 약속의 성취와 다음 세대로">
+<g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle">
+<rect x="12.0" y="18" width="128.9" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/>
+<text x="76.4" y="53" font-size="15" font-weight="700" fill="#0b7f78">12–14장</text>
+<text x="76.4" y="104" font-size="14" font-weight="600" fill="#16181c">부르심과 첫 시험</text>
+<rect x="144.9" y="18" width="128.9" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/>
+<text x="209.3" y="53" font-size="15" font-weight="700" fill="#8a2f73">15–17장</text>
+<text x="209.3" y="104" font-size="14" font-weight="600" fill="#16181c">언약의 확증</text>
+<rect x="277.7" y="18" width="128.9" height="58" rx="12" fill="#f8f0e0" stroke="#b8862b" stroke-width="1.5"/>
+<text x="342.1" y="53" font-size="15" font-weight="700" fill="#b8862b">18–20장</text>
+<text x="342.1" y="104" font-size="14" font-weight="600" fill="#16181c">심판과 중보</text>
+<rect x="410.6" y="18" width="217.4" height="58" rx="12" fill="#e7eef9" stroke="#2f5fa8" stroke-width="1.5"/>
+<text x="519.3" y="53" font-size="15" font-weight="700" fill="#2f5fa8">21–25장</text>
+<text x="519.3" y="104" font-size="14" font-weight="600" fill="#16181c">약속의 성취</text>
+</g></svg>
     <div class="intro-outline">
       <div class="oi">
         <div class="oi-tag">12-14장</div>
@@ -772,117 +325,74 @@ html{ background:#ddd; scroll-behavior: smooth; }
 </div>
 
 <div class="toc-page" id="toc">
-  <div class="page-label">Contents · 2부</div>
-  <h1>목차 — 아브라함 내러티브 (12-25장)</h1>
-  <div class="toc-list">
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>12 &ndash; 14장</span><b>부르심과 첫 시험들</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
       <span class="toc-num">12</span>
       <span class="toc-title">아브람의 부르심</span>
       <span class="toc-sub">떠나라는 명령과 땅·자손·복의 약속</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
       <span class="toc-num">13</span>
       <span class="toc-title">아브람과 롯의 분리</span>
       <span class="toc-sub">관대함의 선택과 소돔을 향한 시선</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')">
       <span class="toc-num">14</span>
       <span class="toc-title">전쟁과 멜기세덱</span>
       <span class="toc-sub">롯을 구출한 아브람, 그리고 신비로운 왕제사장</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')">
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>15 &ndash; 17장</span><b>언약의 확증</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')">
       <span class="toc-num">15</span>
       <span class="toc-title">언약 체결</span>
       <span class="toc-sub">믿음으로 여겨진 의, 그리고 쪼갠 짐승 사이로</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')">
       <span class="toc-num">16</span>
       <span class="toc-title">하갈과 이스마엘</span>
       <span class="toc-sub">인간의 조급함이 낳은 갈등</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')">
       <span class="toc-num">17</span>
       <span class="toc-title">할례 언약과 이름의 변경</span>
       <span class="toc-sub">아브람에서 아브라함으로, 사래에서 사라로</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')">
+    </a></div></div>
+<div class="toc-part p3"><div class="toc-part-h"><span>18 &ndash; 20장</span><b>심판과 중보, 그리고 반복된 실패</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')">
       <span class="toc-num">18</span>
       <span class="toc-title">세 사람의 방문과 소돔을 위한 중보</span>
       <span class="toc-sub">환대, 웃음, 그리고 의인을 위한 간구</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')">
       <span class="toc-num">19</span>
       <span class="toc-title">소돔의 멸망</span>
       <span class="toc-sub">심판의 불과 뒤돌아본 롯의 아내</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')">
       <span class="toc-num">20</span>
       <span class="toc-title">그랄에서의 아비멜렉</span>
       <span class="toc-sub">반복되는 실패, 그리고 이방 왕의 정직함</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')">
+    </a></div></div>
+<div class="toc-part p4"><div class="toc-part-h"><span>21 &ndash; 25장</span><b>약속의 성취와 다음 세대로</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')">
       <span class="toc-num">21</span>
       <span class="toc-title">이삭의 출생과 하갈의 추방</span>
       <span class="toc-sub">웃음이 현실이 되다</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')">
       <span class="toc-num">22</span>
       <span class="toc-title">이삭을 바치라 하심</span>
       <span class="toc-sub">가장 큰 시험, 그리고 여호와 이레</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')">
       <span class="toc-num">23</span>
       <span class="toc-title">사라의 죽음과 매장지 구입</span>
       <span class="toc-sub">약속의 땅에서의 첫 소유</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')">
       <span class="toc-num">24</span>
       <span class="toc-title">이삭의 신부 리브가</span>
       <span class="toc-sub">기도로 인도받은 만남</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')">
       <span class="toc-num">25</span>
       <span class="toc-title">아브라함의 죽음과 야곱·에서의 출생</span>
       <span class="toc-sub">한 시대가 저물고, 새로운 갈등이 태어나다</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num"></span>
-    </a>
-  </div>
+    </a></div></div>
 </div>
 
-<section class="chapter" id="ch12">
+<section class="chapter part1" id="ch12">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 L24 8 L38 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="24" y1="8" x2="24" y2="2" stroke="currentColor" stroke-width="2"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 12</div>
       <h1>12장 · 아브람의 부르심</h1>
-      <div class="chapter-sub">떠나라는 명령과 땅·자손·복의 약속</div>
       <div class="ref-strip">
         <span class="ref-item">창 12:1-20</span>
       </div>
@@ -891,7 +401,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">12:1-9</div>
@@ -912,7 +421,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">떠남이 곧 믿음의 시작</div>
@@ -945,7 +453,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>아브람의 부르심이 순전히 그의 의로움 때문이었는가?</div>
         <div class="deep-body">본문은 아브람이 부름받기 전 어떤 공로를 세웠는지 전혀 언급하지 않는다. 여호수아 24:2은 오히려 아브람의 조상들이 "다른 신들을 섬겼다"고 명시한다. 이는 부르심이 순전히 하나님의 은혜로운 주권적 선택에 근거함을 보여주며, 로마서 4장에서 바울이 아브라함의 의가 행위가 아니라 믿음으로 말미암았다고 논증하는 신학적 기초가 된다.</div>
@@ -956,16 +463,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>다음 장</small>13장 · 아브람과 롯의 분리</a></nav>
 </section>
 
-
-<section class="chapter" id="ch13">
+<section class="chapter part1" id="ch13">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h16M26 24h16" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 13</div>
       <h1>13장 · 아브람과 롯의 분리</h1>
-      <div class="chapter-sub">관대함의 선택과 소돔을 향한 시선</div>
       <div class="ref-strip">
         <span class="ref-item">창 13:1-18</span>
       </div>
@@ -974,7 +479,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">13:1-13</div>
@@ -995,7 +499,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">관대함이 신뢰에서 나온다</div>
@@ -1028,7 +531,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>아브람의 양보가 단순한 미덕인가, 전략적 지혜인가?</div>
         <div class="deep-body">본문은 아브람의 동기를 명시하지 않지만, 문맥상 그가 하나님의 약속(12:7, 땅에 대한 약속)을 이미 받은 상태였다는 점이 중요하다. 즉 그의 관대함은 손해를 감수하는 순수한 미덕이면서 동시에, 이미 약속으로 보장된 미래를 신뢰하기에 가능한 여유이기도 하다. 신앙적 미덕과 약속에 대한 확신은 본문에서 서로 배타적이지 않다.</div>
@@ -1039,16 +541,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>이전 장</small>12장 · 아브람의 부르심</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>다음 장</small>14장 · 전쟁과 멜기세덱</a></nav>
 </section>
 
-
-<section class="chapter" id="ch14">
+<section class="chapter part1" id="ch14">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 14</div>
       <h1>14장 · 전쟁과 멜기세덱</h1>
-      <div class="chapter-sub">롯을 구출한 아브람, 그리고 신비로운 왕제사장</div>
       <div class="ref-strip">
         <span class="ref-item">창 14:1-24</span>
       </div>
@@ -1057,7 +557,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">14:1-16</div>
@@ -1078,7 +577,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">가족을 향한 희생적 개입</div>
@@ -1111,7 +609,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>멜기세덱은 역사적으로 정확히 누구였는가?</div>
         <div class="deep-body">본문은 그의 출신이나 계보를 전혀 밝히지 않는다. 일부 유대 전통은 그를 노아의 아들 셈과 동일시하기도 하지만 본문에 명시적 근거는 없다. 히브리서 저자는 오히려 이 정보의 '부재' 자체(족보 없음)를 신학적으로 활용하여 그를 영원한 제사장직의 예표로 제시한다. 역사적 정체보다 그의 신학적 기능(왕이자 제사장, 그리스도의 예표)이 성경 해석에서 훨씬 중요하게 다뤄진다.</div>
@@ -1122,16 +619,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>이전 장</small>13장 · 아브람과 롯의 분리</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>다음 장</small>15장 · 언약 체결</a></nav>
 </section>
 
-
-<section class="chapter" id="ch15">
+<section class="chapter part2" id="ch15">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12v24M38 12v24" stroke="currentColor" stroke-width="2"/><path d="M10 12l6 8-6 8M38 12l-6 8 6 8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 15</div>
       <h1>15장 · 언약 체결</h1>
-      <div class="chapter-sub">믿음으로 여겨진 의, 그리고 쪼갠 짐승 사이로</div>
       <div class="ref-strip">
         <span class="ref-item">창 15:1-21</span>
       </div>
@@ -1140,7 +635,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">15:1-6</div>
@@ -1161,7 +655,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">믿음으로 여겨진 의 — 구원론의 초석</div>
@@ -1194,7 +687,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>아브람이 '믿었다'는 것은 정확히 무엇을 믿은 것인가? 단순한 지적 동의인가, 인격적 신뢰인가?</div>
         <div class="deep-body">히브리어 '헤에민'은 단순한 사실 인정이 아니라 '견고히 붙들다, 신뢰로 의지하다'는 능동적 의미를 담고 있다. 아브람은 자손이 별처럼 많아질 것이라는, 인간적으로 불가능해 보이는 약속(그는 이미 노년이고 사래는 불임이었다)을 하나님의 성품과 능력에 근거해 신뢰로 붙든 것이다. 이는 지적 동의를 넘어 삶 전체를 거는 인격적 신뢰였다.</div>
@@ -1205,16 +697,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>이전 장</small>14장 · 전쟁과 멜기세덱</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>다음 장</small>16장 · 하갈과 이스마엘</a></nav>
 </section>
 
-
-<section class="chapter" id="ch16">
+<section class="chapter part2" id="ch16">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 40c0-8 5-14 10-14s10 6 10 14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 30q4 8 0 14M42 30q-4 8 0 14" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 16</div>
       <h1>16장 · 하갈과 이스마엘</h1>
-      <div class="chapter-sub">인간의 조급함이 낳은 갈등</div>
       <div class="ref-strip">
         <span class="ref-item">창 16:1-16</span>
       </div>
@@ -1223,7 +713,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">16:1-6</div>
@@ -1244,7 +733,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">인간적 방법으로 하나님의 약속을 이루려는 시도의 결과</div>
@@ -1277,7 +765,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>사래의 계획은 당시 문화적으로 정당했는가, 아니면 명백한 불신앙이었는가?</div>
         <div class="deep-body">고대 근동의 법전들(누지 문서, 함무라비 법전 등)은 실제로 불임 아내가 여종을 통해 후사를 얻는 관행을 법적으로 인정했다. 이런 의미에서 사래의 제안은 당대 기준으로 '비정상적'이지 않았다. 그러나 성경 내러티브는 이를 단순히 문화적 관습으로 중립적으로 서술하지 않고, 그 결과(가정불화, 지속되는 갈등)를 통해 은연중에 부정적으로 평가한다. 문화적으로 용인된 방법이라 해도 하나님의 구체적 약속(자손이 아브람의 몸에서 날 것, 15:4)을 우회하려 한 것은 신뢰의 결핍을 보여준다는 것이 일반적 해석이다.</div>
@@ -1288,16 +775,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>이전 장</small>15장 · 언약 체결</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>다음 장</small>17장 · 할례 언약과 이름의 변경</a></nav>
 </section>
 
-
-<section class="chapter" id="ch17">
+<section class="chapter part2" id="ch17">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 24l4 4 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 17</div>
       <h1>17장 · 할례 언약과 이름의 변경</h1>
-      <div class="chapter-sub">아브람에서 아브라함으로, 사래에서 사라로</div>
       <div class="ref-strip">
         <span class="ref-item">창 17:1-27</span>
       </div>
@@ -1306,7 +791,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">17:1-8</div>
@@ -1327,7 +811,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">이름의 변경 — 정체성이 소명을 앞서 결정됨</div>
@@ -1360,7 +843,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>할례라는 표징이 왜 하필 생식 기관에 행해졌는가?</div>
         <div class="deep-body">이는 이 언약의 핵심 내용(후손과 자손의 번성)과 직결된다. 자녀를 낳는 바로 그 신체 부위에 언약의 표징을 새김으로써, 후손 하나하나가 태어날 때마다 자신이 하나님의 약속 아래 있는 언약 백성임을 몸으로 기억하게 하려는 상징적 의도가 있다는 것이 일반적 해석이다.</div>
@@ -1371,16 +853,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>이전 장</small>16장 · 하갈과 이스마엘</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>다음 장</small>18장 · 세 사람의 방문과 소돔을 위한 중보</a></nav>
 </section>
 
-
-<section class="chapter" id="ch18">
+<section class="chapter part3" id="ch18">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20l8-8 8 8 8-8 8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20v18h28V20" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 18</div>
       <h1>18장 · 세 사람의 방문과 소돔을 위한 중보</h1>
-      <div class="chapter-sub">환대, 웃음, 그리고 의인을 위한 간구</div>
       <div class="ref-strip">
         <span class="ref-item">창 18:1-33</span>
       </div>
@@ -1389,7 +869,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">18:1-15</div>
@@ -1410,7 +889,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">나그네 환대 — 손님 속에 숨은 하나님</div>
@@ -1443,7 +921,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>세 사람 중 한 명이 '여호와'로 지칭되는 것(18:1, 13절 등)을 어떻게 이해해야 하는가?</div>
         <div class="deep-body">본문은 세 명 중 한 명을 명시적으로 '여호와'로, 다른 둘을 훗날 19:1에서 '천사'로 밝힌다. 이는 구약에서 종종 나타나는 신현(theophany) 패턴이며, 특히 삼위일체론적 관점에서는 이를 성자의 선재적 현현으로 이해하는 전통이 있다(초대교회 교부들부터 이어짐). 본문 자체는 이 정체성에 대한 조직신학적 설명을 제공하지 않지만, 하나님이 인격적이고 가시적인 방식으로 아브라함과 교제하셨다는 사실 자체가 신학적으로 중요하다.</div>
@@ -1454,16 +931,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>이전 장</small>17장 · 할례 언약과 이름의 변경</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>다음 장</small>19장 · 소돔의 멸망</a></nav>
 </section>
 
-
-<section class="chapter" id="ch19">
+<section class="chapter part3" id="ch19">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10h11l-9 7 3 11-9-7-9 7 3-11-9-7h11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 40h36" stroke="currentColor" stroke-width="2"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 19</div>
       <h1>19장 · 소돔의 멸망</h1>
-      <div class="chapter-sub">심판의 불과 뒤돌아본 롯의 아내</div>
       <div class="ref-strip">
         <span class="ref-item">창 19:1-38</span>
       </div>
@@ -1472,7 +947,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">19:1-29</div>
@@ -1493,7 +967,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">죄악의 관영함과 정의로운 심판</div>
@@ -1526,7 +999,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>소돔의 죄는 정확히 무엇이었는가 — 성적인 죄에 국한되는가, 더 넓은 불의를 포함하는가?</div>
         <div class="deep-body">본문의 즉각적 사건(19:5)은 명백히 성적 폭력을 포함하지만, 에스겔 16:49-50은 소돔의 죄를 훨씬 넓게 정의한다 — 교만, 풍족함 속의 안일, 가난한 자를 돕지 않음, 그리고 '가증한 일'(성적 부도덕을 포함하는 포괄적 표현으로 이해됨). 유다서 7절은 특히 "다른 육체를 따라 가다가 음란하며"라는 표현으로 성적 부도덕을 강조한다. 현대 학자들은 이 본문이 단일한 죄가 아니라 사회 전체의 총체적 부패(경제적 불의, 나그네에 대한 극단적 적대감, 성적 폭력을 포함)를 겨냥한다고 보는 것이 균형 잡힌 해석이라고 본다.</div>
@@ -1537,16 +1009,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>이전 장</small>18장 · 세 사람의 방문과 소돔을 위한 중보</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>다음 장</small>20장 · 그랄에서의 아비멜렉</a></nav>
 </section>
 
-
-<section class="chapter" id="ch20">
+<section class="chapter part3" id="ch20">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c-9 7-15 13-15 21a15 15 0 0030 0c0-8-6-14-15-21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="27" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 20</div>
       <h1>20장 · 그랄에서의 아비멜렉</h1>
-      <div class="chapter-sub">반복되는 실패, 그리고 이방 왕의 정직함</div>
       <div class="ref-strip">
         <span class="ref-item">창 20:1-18</span>
       </div>
@@ -1555,7 +1025,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">20:1-18</div>
@@ -1569,7 +1038,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">성숙한 신앙인의 반복되는 실패</div>
@@ -1602,7 +1070,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>이 사건과 12장의 애굽 사건이 실제로 별개의 사건인가, 아니면 같은 전승의 다른 버전인가?</div>
         <div class="deep-body">두 사건은 배경(애굽 vs 그랄), 등장인물(바로 vs 아비멜렉), 세부 전개가 다르지만 핵심 구조(기근/이주, 아내를 누이라 속임, 이방 통치자의 개입, 하나님의 심판적 경고, 재물을 받고 떠남)가 매우 유사하다. 일부 비평학자들은 이를 동일한 구전 전승의 변형된 두 버전으로 본다. 그러나 본문을 있는 그대로 받아들이는 전통적 독법에서는, 아브라함이 동일한 두려움의 패턴에 두 번 빠진 것으로 이해하며, 이는 오히려 인간의 반복되는 연약함에 대한 정직한 증언으로 읽는다(26장에서 이삭도 동일한 패턴을 그의 아내 리브가에게 반복한다는 점도 이 해석을 뒷받침한다).</div>
@@ -1613,16 +1080,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>이전 장</small>19장 · 소돔의 멸망</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>다음 장</small>21장 · 이삭의 출생과 하갈의 추방</a></nav>
 </section>
 
-
-<section class="chapter" id="ch21">
+<section class="chapter part4" id="ch21">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42V20a10 10 0 0120 0v22" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 21</div>
       <h1>21장 · 이삭의 출생과 하갈의 추방</h1>
-      <div class="chapter-sub">웃음이 현실이 되다</div>
       <div class="ref-strip">
         <span class="ref-item">창 21:1-34</span>
       </div>
@@ -1631,7 +1096,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">21:1-7</div>
@@ -1659,7 +1123,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">하나님은 말씀하신 대로 행하신다</div>
@@ -1692,7 +1155,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>이스마엘이 이삭을 '놀린' 것(9절)이 정확히 무엇을 의미하며, 왜 그렇게 심각한 추방으로 이어졌는가?</div>
         <div class="deep-body">히브리어 '메차헤크'(놀리다, 희롱하다)는 앞서 이삭의 이름의 어원인 '차하크'(웃다)와 동일한 어근이다. 일부 학자들은 이를 단순한 어린아이의 장난이 아니라 상속권을 둘러싼 조롱이나 학대적 행위(갈라디아서 4:29은 이를 '박해'로 해석함)로 이해한다. 사라의 강경한 반응은 단지 감정적 질투가 아니라, 이삭의 상속권을 명확히 하려는 실질적 우려에서 비롯되었을 가능성이 크며, 하나님도 이 요구를 승인하신다(12절).</div>
@@ -1703,16 +1165,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>이전 장</small>20장 · 그랄에서의 아비멜렉</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>다음 장</small>22장 · 이삭을 바치라 하심</a></nav>
 </section>
 
-
-<section class="chapter" id="ch22">
+<section class="chapter part4" id="ch22">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v20M14 26h20M18 30l6 8 6-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 40h28" stroke="currentColor" stroke-width="2"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 22</div>
       <h1>22장 · 이삭을 바치라 하심</h1>
-      <div class="chapter-sub">가장 큰 시험, 그리고 여호와 이레</div>
       <div class="ref-strip">
         <span class="ref-item">창 22:1-24</span>
       </div>
@@ -1721,7 +1181,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">22:1-8</div>
@@ -1742,7 +1201,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">믿음의 극한 시험 — 이해를 넘어선 순종</div>
@@ -1775,7 +1233,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>하나님이 인신 제사를 명하신 것처럼 보이는 이 본문을 어떻게 도덕적으로 이해해야 하는가?</div>
         <div class="deep-body">이는 성경에서 가장 윤리적으로 도전적인 본문 중 하나다. 몇 가지 중요한 신학적 고려사항이 있다: 첫째, 본문 자체가 처음부터 이것이 '시험'(1절)이라고 명시하여, 독자에게 이것이 하나님의 진정한 의도(실제로 인신 제사를 원하심)가 아니라 아브라함의 신앙을 시험하기 위한 특수한 상황임을 미리 알려준다. 둘째, 결정적 순간에 하나님은 실제로 이삭을 죽이는 것을 막으신다 — 이는 하나님이 인신 제사를 혐오하신다는 것을 오히려 극적으로 확증하는 사건이다(레 18:21, 신 12:31은 인신 제사를 가나안의 가증한 관습으로 명시적으로 정죄한다). 셋째, 이 사건은 고대 근동에서 실제로 인신 제사가 흔했던 시대적 배경 속에서, 이스라엘의 하나님이 그런 신들과 근본적으로 다르다는 것을 이 극적인 '중단'을 통해 선언하는 것으로 이해할 수 있다.</div>
@@ -1786,16 +1243,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>이전 장</small>21장 · 이삭의 출생과 하갈의 추방</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>다음 장</small>23장 · 사라의 죽음과 매장지 구입</a></nav>
 </section>
 
-
-<section class="chapter" id="ch23">
+<section class="chapter part4" id="ch23">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="18" width="28" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18l14-10 14 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 23</div>
       <h1>23장 · 사라의 죽음과 매장지 구입</h1>
-      <div class="chapter-sub">약속의 땅에서의 첫 소유</div>
       <div class="ref-strip">
         <span class="ref-item">창 23:1-20</span>
       </div>
@@ -1804,7 +1259,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">23:1-20</div>
@@ -1818,7 +1272,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">나그네이면서 동시에 상속자 — 이미와 아직의 신앙</div>
@@ -1851,7 +1304,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>이 장이 단지 부동산 거래의 세부사항처럼 보이는데, 왜 성경이 이렇게 상세히 기록하는가?</div>
         <div class="deep-body">고대 근동의 법적 관습에 정통한 학자들은 이 장의 협상 과정(공개적 성문에서의 증인 앞 거래, 정확한 은의 무게 명시 등)이 실제 고대 근동의 부동산 매매 계약 형식을 정확히 반영한다고 지적한다. 이는 단순한 문학적 장식이 아니라, 이스라엘 후손들에게 이 땅에 대한 법적으로 명확하고 반박 불가능한 소유권 증거를 제공하려는 의도로 이해된다. 약속의 땅에 대한 하나님의 언약이 단지 영적·추상적 개념이 아니라 구체적이고 법적으로 검증 가능한 역사적 실체임을 강조하는 신학적 목적을 지닌 것이다.</div>
@@ -1862,16 +1314,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>이전 장</small>22장 · 이삭을 바치라 하심</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>다음 장</small>24장 · 이삭의 신부 리브가</a></nav>
 </section>
 
-
-<section class="chapter" id="ch24">
+<section class="chapter part4" id="ch24">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 20l14-8M30 24h10M22 30l12 6" stroke="currentColor" stroke-width="1.6"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 24</div>
       <h1>24장 · 이삭의 신부 리브가</h1>
-      <div class="chapter-sub">기도로 인도받은 만남</div>
       <div class="ref-strip">
         <span class="ref-item">창 24:1-67</span>
       </div>
@@ -1880,7 +1330,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">24:1-27</div>
@@ -1901,7 +1350,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">구체적인 것을 구하는 기도의 정당성</div>
@@ -1934,7 +1382,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>종의 기도(구체적 표징을 구함)는 오늘날 신자들에게도 기도의 모범으로 그대로 적용될 수 있는가, 아니면 특수한 상황에 국한된 것인가?</div>
         <div class="deep-body">이 사례는 흔히 '양털 시험'(사사기 6장 기드온의 사례와 함께)이라는 개념으로 오늘날 인도하심을 구하는 기도의 근거로 자주 인용된다. 다만 신중한 해석가들은 이것이 구속사의 특수한 국면(족장 시대, 아직 기록된 계시가 완성되지 않은 시기)에서 있었던 특별한 사례이며, 오늘날에는 성경 전체의 완성된 계시와 성령의 인도하심(요 16:13)이라는 훨씬 풍성한 자원이 있다는 점을 함께 고려해야 한다고 본다. 그럼에도 이 본문은 하나님이 구체적이고 실제적인 기도에 신실하게 응답하실 수 있는 분이라는 원리 자체는 여전히 유효한 것으로 받아들여진다.</div>
@@ -1945,16 +1392,14 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>이전 장</small>23장 · 사라의 죽음과 매장지 구입</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')"><small>다음 장</small>25장 · 아브라함의 죽음과 야곱·에서의 출생</a></nav>
 </section>
 
-
-<section class="chapter" id="ch25">
+<section class="chapter part4" id="ch25">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="31" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">GENESIS 25</div>
       <h1>25장 · 아브라함의 죽음과 야곱·에서의 출생</h1>
-      <div class="chapter-sub">한 시대가 저물고, 새로운 갈등이 태어나다</div>
       <div class="ref-strip">
         <span class="ref-item">창 25:1-34</span>
       </div>
@@ -1963,7 +1408,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">전체 장의 흐름을 따라 핵심 장면을 살펴봅니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">25:1-18</div>
@@ -1984,7 +1428,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">평온한 죽음 — 약속을 신뢰하며 맞이한 마지막</div>
@@ -2017,7 +1460,6 @@ html{ background:#ddd; scroll-behavior: smooth; }
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>하나님이 야곱을 선택하신 것이 그의 행위와 무관하다면, 왜 그는 이후 삶에서 그토록 많은 고난(라반에게 속음, 자녀들 사이의 불화 등)을 겪어야 했는가?</div>
         <div class="deep-body">이는 무조건적 선택(로마서 9장의 주권적 은혜)과 인과응보적 훈육이 성경 안에서 어떻게 공존하는지를 보여주는 흥미로운 사례다. 하나님의 선택은 야곱의 공로와 무관했지만, 그가 선택된 이후의 삶에서 저지른 구체적 잘못(속임수)에 대해서는 여전히 자연스러운 결과(그 자신이 라반에게 속고, 아들들 사이의 속임수와 배신을 경험함)를 통해 훈육받는다. 이는 하나님의 은혜로운 선택이 인간을 도덕적 책임에서 면제시키지 않으며, 오히려 선택받은 자일수록 더욱 하나님의 성품을 닮아가도록 다듬어지는 과정을 겪는다는 것을 보여준다.</div>
@@ -2028,18 +1470,8 @@ html{ background:#ddd; scroll-behavior: smooth; }
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>이전 장</small>24장 · 이삭의 신부 리브가</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
 </section>
-
-
-<div class="floating-nav">
-  <a role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')" title="목차로">📑</a>
-  <a role="button" tabindex="0" onclick="goTo(event,'top')" onkeydown="if(event.key==='Enter')goTo(event,'top')" title="처음으로">⌃</a>
-</div>
-
-<div class="final-footer" style="text-align:center; padding: 14mm 4vw 20mm; color:var(--ink-soft); font-size:9pt; letter-spacing:0.04em;">
-  기독교한국침례회 은혜교회
-</div>
-
 <script>
 var INSIGHTS_DATA = [{"title": "\"땅의 모든 족속이 너로 말미암아 복을 얻으리라\" — 구속사 전체의 씨앗", "body": "이 구절은 창세기 3:15의 원시복음에 이은 두 번째 결정적 구속사적 약속이다. 아담 이후 인류 전체에 임한 저주(3장)와 뿔뿔이 흩어짐(11장 바벨) 직후에, 한 사람을 통해 '모든 족속'이 복을 받을 것이라는 약속이 주어진다는 것은 문학적으로도 신학적으로도 의미심장하다. 사도 바울은 갈라디아서 3:16에서 이 '후손'이 궁극적으로 그리스도를 가리킨다고 해석하며, 아브라함 언약이 결국 온 열방을 향한 복음의 예언이었음을 선언한다."}, {"title": "소돔에 대한 조기 경고의 문학적 기능", "body": "13:13의 짧은 경고(\"소돔 사람은... 큰 죄인이었더라\")는 당장은 아무 영향이 없어 보이지만, 독자에게 다가올 19장의 심판을 미리 예고하는 문학적 복선이다. 고대 히브리 서사는 이런 식으로 인물의 선택에 대한 암묵적 평가를 사건이 벌어지기 훨씬 전에 미리 심어두는 경우가 많으며, 이는 독자로 하여금 롯의 선택을 단순한 사업적 결정이 아니라 영적으로 위험한 결정으로 읽도록 유도한다."}, {"title": "십분의 일 — '모든 것'의 십일조", "body": "14:20의 표현은 특정 소유물이 아니라 '모든 것'(포로에서 되찾은 전리품 전체)의 십분의 일을 가리킨다. 이는 훗날 이스라엘의 십일조 제도가 소출과 가축에 국한된 것과 비교할 때, 아브람의 십일조가 훨씬 더 포괄적이고 자발적인 감사의 표현이었음을 보여준다. 히브리서 저자는 이 사건을 근거로 레위 지파(아직 태어나지도 않았던, 아브람의 허리 속에 있던 자손)조차 멜기세덱에게 십일조를 바친 셈이라는 정교한 논증을 펼친다(히 7:9-10)."}, {"title": "의로 '여겨졌다'의 회계적 뉘앙스", "body": "히브리어 '하샤브'(여기다)는 상업·회계 문서에서 '계산하다, 장부에 기입하다'는 뜻으로 자주 사용되는 단어다. 이는 아브람의 믿음이 마치 회계장부에 '의'로 기록되는 것과 같은 이미지를 전달하며, 바울이 로마서 4:4-5에서 '삯'과 '은혜'를 대조하며 행위가 아닌 믿음으로 의가 '값없이 계산된다'는 논증을 펼칠 때 이 원어의 회계적 뉘앙스가 신학적으로 중요하게 작용한다."}, {"title": "브엘라해로이 — 이름에 새겨진 신앙 고백", "body": "하갈이 만난 샘의 이름 '브엘라해로이'(14절)는 '나를 살피시는 살아계신 이의 우물'이라는 뜻이다. 지명에 신학적 고백을 새기는 것은 창세기 전체에서 반복되는 패턴으로(예: 벧엘 '하나님의 집', 브엘세바 '맹세의 우물'), 이는 단순한 지리적 표지가 아니라 하나님을 만난 구체적 경험을 후대에 전하는 신앙적 기념비의 역할을 한다."}, {"title": "엘 샤다이라는 이름이 처음 등장하는 맥락", "body": "'엘 샤다이'(전능하신 하나님)라는 칭호가 성경에서 처음 등장하는 곳이 바로 이 구절이며, 그 문맥이 인간적으로 완전히 불가능한 상황(99세 노인의 출산)이라는 점은 의미심장하다. 이 이름은 이후 출애굽기 6:3에서 하나님이 모세에게 자신을 '여호와'로 온전히 계시하시기 전, 족장들에게 알려진 이름으로 다시 언급되며, 초자연적 능력으로 불가능을 가능케 하시는 하나님의 성품을 강조하는 칭호로 자리잡는다."}, {"title": "사라의 웃음과 아브라함의 웃음의 차이", "body": "17장에서 아브라함이 웃었을 때(17절)는 하나님이 특별히 책망하지 않으셨지만, 18장에서 사라가 웃자(12절) 하나님은 이를 직접 지적하시며 \"내가 웃었나이다\"라는 사라의 부인까지 정정하신다(15절). 이 차이에 대해 명확한 본문적 이유는 제시되지 않지만, 사라의 웃음이 좀 더 노골적인 회의(\"내가 노쇠하였고... 내가 어찌 낙을 보리요\")를 담고 있었다는 문맥적 뉘앙스가 있다. 어느 쪽이든 두 사람의 인간적 웃음은 결국 태어날 아들의 이름 '이삭'(웃음) 안에서 하나님의 유머와 은혜로 승화된다."}, {"title": "소금 기둥이 된 것에 대한 지리적·지질학적 배경", "body": "사해 남단 지역은 역사적으로 염분이 매우 높은 지형과 유황·역청 매장지로 알려져 있으며, 오늘날에도 '롯의 아내'라 불리는 소금 기둥 모양의 암염 지형이 관광지로 남아 있다. 본문의 사건을 문자적 초자연적 심판으로 이해하든, 실제 지질학적 재해(유황과 역청의 폭발적 연소)와 결합된 신적 심판으로 이해하든, 창세기 저자는 이 지역의 실제 지리적 특징을 배경으로 독자들에게 생생하고 검증 가능한 심판의 증거로 이 사건을 제시하고 있다."}, {"title": "\"온전한 마음과 깨끗한 손\"이라는 아비멜렉의 항변", "body": "이 표현은 훗날 시편에서 예배자의 자격을 묘사하는 데 반복적으로 사용되는 언어와 유사하다(시 24:4, \"손이 깨끗하며 마음이 청결하며\"). 이방 왕의 입에서 이런 표현이 나온다는 것은, 도덕적 정직함에 대한 인식이 특정 종교 공동체에 국한되지 않고 인간의 보편적 양심(로마서 2장이 말하는 '마음에 새긴 율법')에 뿌리내리고 있음을 보여주는 흥미로운 사례다."}, {"title": "브엘세바라는 지명에 담긴 이중적 의미", "body": "'브엘세바'(בְּאֵר שֶׁבַע)는 히브리어로 '일곱의 우물' 또는 '맹세의 우물' 두 가지로 해석될 수 있는 언어유희를 담고 있다. 아브라함이 아비멜렉에게 일곱 마리 암양 새끼를 증거로 주고(30절) 맹세를 맺었다는 사실이 이 두 의미를 모두 satisfying한다. 이 지명은 이후 성경 전체에서 이스라엘 땅의 남쪽 경계를 나타내는 관용구(\"단에서 브엘세바까지\")로 반복 사용되며, 족장들의 신앙 여정에서 중요한 지리적·신학적 이정표로 남는다."}, {"title": "\"여호와의 산에서 준비되리라\"는 격언의 형성", "body": "14절 후반부 \"오늘날까지 사람들이 이르기를 여호와의 산에서 준비되리라 하더라\"는 표현은, 이 사건이 창세기 저자 당대에 이미 하나의 신앙적 격언으로 굳어져 있었음을 보여준다. 이는 위기의 순간에 인간이 스스로 해결책을 만들어낼 수 없을 때, 하나님이 정확한 시점에 필요를 준비하신다는 이스라엘 백성의 집단적 신앙 고백으로 대대로 전해졌으며, 이후 성전이 세워진 바로 그 산에서 이 격언이 문자 그대로 계속 성취되었다는 점에서 더욱 깊은 의미를 지닌다."}, {"title": "\"은 사백 세겔\"의 실제 가치", "body": "이는 고대 근동 기준으로 상당히 높은 가격이었다(에스겔 45:12 등에 나타나는 표준 세겔 무게로 환산하면 노동자의 수년 치 임금에 해당하는 것으로 추정된다). 에브론은 처음에 겉으로는 거저 주는 척하며 정중한 언사로 협상을 시작했지만, 결국 매우 높은 가격을 제시했고 아브라함은 흥정 없이 그대로 지불했다. 이는 고대 근동의 정교한 예의 바른 협상 관습(겉으로는 겸양하지만 실제로는 최대한의 이익을 추구하는)을 생생하게 보여주는 동시에, 아브라함이 이 거래에서 어떤 흠결도 남기지 않으려는 신중함을 다시 확인시켜준다."}, {"title": "낙타에게 물을 긷는 일의 실제적 규모", "body": "고대 근동에서 갈증 난 낙타 한 마리는 한 번에 상당한 양(수십 리터에 이를 수 있음)의 물을 마실 수 있었다. 종이 데려온 낙타가 열 마리였다는 점(24:10)을 고려하면, 리브가가 자원하여 감당한 일은 결코 사소한 친절이 아니라 우물에서 물을 긷고 나르는 일을 수십 차례 반복해야 하는 상당한 육체적 노동이었다. 이런 배경 지식은 그녀의 자발적 섬김이 얼마나 이례적이고 후한 것이었는지를 훨씬 더 생생하게 이해하게 해준다."}, {"title": "\"두 국민이 네 태중에 있다\"는 예언의 역사적 성취", "body": "리브가에게 주신 예언(23절, \"두 국민이 네 태중에 있구나... 큰 자가 어린 자를 섬기리라\")은 단지 개인적 형제 관계를 넘어, 이후 이스라엘(야곱의 후손)과 에돔(에서의 후손) 두 민족 사이의 역사적 관계를 예고하는 것으로 이해된다. 실제로 에돔은 사울과 다윗 시대(삼하 8:14)에 이스라엘에게 정복당하며, 이 예언은 개인 차원과 민족 차원 모두에서 성취되는 이중적 구조를 지닌다. 말라기 1:2-3의 \"내가 야곱은 사랑하였고 에서는 미워하였다\"는 표현도 이 민족적 차원의 예언과 연결하여 이해하는 것이 균형 잡힌 해석이다."}];
 
@@ -2085,7 +1517,7 @@ document.addEventListener('click', function(e){
     tip.textContent = term.getAttribute('data-tip');
     var closeBtn = document.createElement('span');
     closeBtn.className = 'tip-close';
-    closeBtn.textContent = '✕';
+    closeBtn.textContent = '\u2715';
     tip.appendChild(closeBtn);
 
     var rect = term.getBoundingClientRect();
@@ -2109,5 +1541,8 @@ document.addEventListener('keydown', function(e){
   }
 });
 </script>
-
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
 </body></html>

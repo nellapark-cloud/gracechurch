@@ -1,675 +1,259 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8">
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>민수기 연구 — 전권 합본</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
 <style>
-@page {
-  size: A4;
-  margin: 20mm 15mm 18mm 15mm;
-  @bottom-center {
-    content: counter(page);
-    font-family: "Noto Sans CJK KR";
-    font-size: 9pt;
-    color: #9a9184;
-  }
-}
-@page :first {
-  margin: 0;
-  @bottom-center { content: ''; }
-}
-@page toc {
-  @bottom-center { content: ''; }
-}
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
 
-*{ box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
 
-.quick-nav{ display: none; }
-.floating-nav{ display: none; }
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
 
-:root{
-  --cream:#faf6ef;
-  --cream-deep:#f2ebdd;
-  --navy:#20304d;
-  --navy-soft:#3c5273;
-  --gold:#b8863b;
-  --gold-soft:#d8b073;
-  --ink:#2c2a25;
-  --ink-soft:#6b6459;
-  --line:#e2d9c6;
-  --white:#ffffff;
-}
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
 
-body{
-  margin:0;
-  background:var(--white);
-  color:var(--ink);
-  font-family:"Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
-  font-size: 10.3pt;
-  line-height: 1.75;
-}
-
-b, strong { font-weight: 700; }
-
-/* ===== COVER ===== */
-.cover{
-  break-after: page;
-  height: 297mm;
-  background: var(--navy);
-  color: var(--white);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  padding: 0 20mm;
-}
-.cover .eyebrow{
-  font-size: 11pt;
-  letter-spacing: 0.28em;
-  color: var(--gold-soft);
-  font-weight: 600;
-  text-transform: uppercase;
-  margin-bottom: 22px;
-}
-.cover .cover-series{
-  font-size: 12pt;
-  letter-spacing: 0.1em;
-  color: var(--white);
-  font-weight: 600;
-  margin-bottom: 14px;
-}
-.cover h1{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 42pt;
-  font-weight: 700;
-  margin: 0 0 16px;
-  letter-spacing: -0.01em;
-}
-.cover .cover-sub{
-  font-size: 13pt;
-  color: #c9d0e0;
-  font-weight: 400;
-  margin-bottom: 40px;
-}
-.cover .cover-line{
-  width: 60px;
-  height: 2px;
-  background: var(--gold-soft);
-  margin: 0 auto 40px;
-}
-.cover .cover-range{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 12pt;
-  color: var(--gold-soft);
-  letter-spacing: 0.05em;
-}
-.cover .cover-note{
-  margin-top: 60px;
-  font-size: 9.5pt;
-  color: #8b96ad;
-}
-.cover .cover-church{
-  margin-top: 10px;
-  font-size: 10.5pt;
-  color: var(--gold-soft);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-.doc-footer{
-  text-align: center;
-  padding: 14mm 0 4mm;
-  font-size: 10pt;
-  font-weight: 600;
-  color: var(--navy-soft);
-  letter-spacing: 0.03em;
-  border-top: 1px solid var(--line);
-  margin: 10mm 20mm 0;
-}
-
-/* ===== INTRO ===== */
-.intro-page{
-  break-after: page;
-  padding-top: 4mm;
-}
-.page-label{
-  font-size: 10pt;
-  letter-spacing: 0.2em;
-  color: var(--gold);
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.intro-page h1{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 22pt;
-  color: var(--navy);
-  font-weight: 700;
-  margin: 0 0 4mm;
-}
-.intro-page .intro-lead{
-  font-size: 11pt;
-  color: var(--ink-soft);
-  margin-bottom: 8mm;
-  line-height: 1.7;
-}
-.intro-block{
-  margin-bottom: 7mm;
-  break-inside: avoid;
-}
-.intro-block h3{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 13pt;
-  color: var(--navy-soft);
-  font-weight: 700;
-  margin: 0 0 3mm;
-  padding-left: 10px;
-  border-left: 3px solid var(--gold-soft);
-}
-.intro-block p{
-  margin: 0 0 2.5mm;
-  text-align: justify;
-  word-break: keep-all;
-}
-.intro-block b{ color: var(--navy-soft); }
-
-.intro-outline{
-  display: flex;
-  gap: 4mm;
-  margin-top: 3mm;
-}
-.intro-outline .oi{
-  flex: 1;
-  background: var(--cream-deep);
-  border-radius: 5px;
-  padding: 4mm 4.5mm;
-  border-top: 3px solid var(--gold-soft);
-}
-.intro-outline .oi .oi-tag{
-  font-size: 8.5pt;
-  color: var(--gold);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  margin-bottom: 2mm;
-}
-.intro-outline .oi .oi-title{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-weight: 700;
-  color: var(--navy);
-  font-size: 10.5pt;
-  margin-bottom: 1.5mm;
-}
-.intro-outline .oi .oi-body{
-  font-size: 9pt;
-  color: var(--ink-soft);
-  line-height: 1.6;
-}
-
-/* ===== TOC ===== */
-.toc-page{
-  page: toc;
-  break-after: page;
-}
-.toc-page h1{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 22pt;
-  color: var(--navy);
-  font-weight: 700;
-  margin: 0 0 10mm;
-}
-.toc-list{
-  display: block;
-}
-.toc-item{
-  display: flex;
-  align-items: baseline;
-  text-decoration: none;
-  color: var(--ink);
-  padding: 3.2mm 0;
-  border-bottom: 1px solid var(--line);
-  break-inside: avoid;
-}
-.toc-num{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 10.5pt;
-  font-weight: 700;
-  color: var(--gold);
-  width: 16mm;
-  flex-shrink: 0;
-}
-.toc-title{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 11.5pt;
-  font-weight: 600;
-  color: var(--navy);
-  flex-shrink: 0;
-}
-.toc-sub{
-  font-size: 9pt;
-  color: var(--ink-soft);
-  margin-left: 6px;
-  flex-shrink: 1;
-}
-.toc-fill{
-  flex: 1;
-  border-bottom: 1px dotted var(--ink-soft);
-  margin: 0 3mm 1.5mm;
-  opacity: 0.5;
-}
-.toc-page-num{
-  font-size: 10pt;
-  color: var(--navy-soft);
-  font-weight: 600;
-  flex-shrink: 0;
-}
-.toc-page-num::after{
-  content: target-counter(attr(href), page);
-}
-
-/* ===== CHAPTER ===== */
-.chapter{
-  break-before: page;
-}
-.chapter-head{
-  margin-bottom: 6mm;
-  padding-bottom: 4mm;
-  border-bottom: 2px solid var(--navy);
-  display: flex;
-  align-items: flex-start;
-  gap: 4mm;
-}
-.chapter-icon-badge{
-  flex-shrink: 0;
-  width: 13mm; height: 13mm;
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--gold-soft);
-  display: flex; align-items: center; justify-content: center;
-}
-.chapter-icon-badge .chapter-icon{ width: 60%; height: 60%; }
-.chapter-head-text{ flex: 1; min-width: 0; }
-.chapter-eyebrow{
-  font-size: 9pt;
-  letter-spacing: 0.2em;
-  color: var(--gold);
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 2mm;
-}
-.chapter-head h1{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 19pt;
-  font-weight: 700;
-  color: var(--navy);
-  margin: 0 0 2mm;
-}
-.chapter-head .chapter-sub{
-  font-size: 9.5pt;
-  color: var(--ink-soft);
-}
-.chapter-head .ref-strip{
-  display:flex; gap: 6px; flex-wrap: wrap; margin-top: 3mm;
-}
-.chapter-head .ref-item{
-  font-size: 8pt;
-  color: var(--navy-soft);
-  padding: 2px 8px;
-  background: var(--cream-deep);
-  border-radius: 10px;
-}
-
-section.sub{ margin-bottom: 6mm; }
-.sec-head{ display:flex; align-items:baseline; gap:8px; margin-bottom:2mm; }
-.sec-num{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:9.5pt; color:var(--gold); font-weight:700; }
-h2{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:14pt; color:var(--navy); font-weight:700; margin:0; }
-.sec-desc{ color:var(--ink-soft); font-size:9pt; margin:0 0 3.5mm; }
-
-.flow{ display:flex; flex-direction:column; }
-.flow-item{
-  display:grid; grid-template-columns: 22mm 1fr; gap: 4mm;
-  padding: 3mm 0; border-top:1px solid var(--line);
-  break-inside: avoid;
-}
-.flow-item:last-child{ border-bottom:1px solid var(--line); }
-.flow-range{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:9pt; color:var(--gold); font-weight:700; }
-.flow-title{ font-weight:700; color:var(--navy); font-size:10.3pt; margin-bottom:1.5mm; }
-.flow-body{ color:var(--ink); font-size: 9.6pt; line-height:1.7; text-align:justify; word-break: keep-all; }
-.flow-body b{ color:var(--navy-soft); font-weight:600; }
-
-.teach-grid{ display:flex; flex-direction:column; gap: 3mm; }
-.teach-card{
-  background: var(--cream); border:1px solid var(--line); border-left:3px solid var(--gold-soft);
-  border-radius:4px; padding: 3.5mm 4mm; break-inside: avoid;
-}
-.teach-title{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:10.6pt; font-weight:700; color:var(--navy); margin-bottom:1.5mm; }
-.teach-body{ font-size:9.6pt; color:var(--ink); text-align:justify; word-break: keep-all; }
-
-.deep-wrap{
-  background: var(--navy); border-radius:6px; padding: 5mm 5.5mm; margin-top: 2mm;
-}
-.deep-wrap .sec-num{ color: var(--gold-soft); }
-.deep-wrap h2{ color: var(--white); }
-.deep-wrap .sec-desc{ color:#b9c2d4; }
-.deep-item{ padding: 3.5mm 0; border-top:1px solid rgba(255,255,255,0.14); break-inside: avoid; }
-.deep-item:first-of-type{ margin-top: 2mm; }
-.deep-num{
-  display:inline-flex; align-items:center; justify-content:center;
-  width:5.5mm; height:5.5mm; border:1px solid var(--gold-soft); color:var(--gold-soft);
-  border-radius:50%; font-size:8.5pt; font-weight:700; margin-right: 2mm;
-}
-.deep-title{
-  display:flex; align-items:center; font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:10.6pt;
-  font-weight:700; color:var(--white); margin-bottom: 2.5mm;
-}
-.deep-body{ font-size:9.6pt; color:#d8ddea; padding-left: 7.5mm; text-align:justify; word-break: keep-all; }
-.deep-body b{ color: var(--gold-soft); font-weight:600; }
-.view-list{ padding-left:7.5mm; margin-top: 2.5mm; display:flex; flex-direction:column; gap: 2mm; }
-.view{ background: rgba(255,255,255,0.07); border-radius:4px; padding: 2mm 3mm; font-size:8.8pt; color:#c9d0e0; }
-.view b{ color: var(--gold-soft); }
-
-.verse-box{
-  margin: 3mm 0 3mm 7.5mm; background: rgba(216,176,115,0.1); border:1px solid rgba(216,176,115,0.35);
-  border-radius:5px; padding: 3mm 3.5mm; break-inside: avoid;
-}
-.verse-ref{ font-size:8pt; color:var(--gold-soft); font-weight:700; margin-bottom:1.5mm; }
-.verse-text{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:10pt; color:var(--white); line-height:1.7; }
-.verse-text .hinge{ color:var(--gold-soft); font-weight:700; background:rgba(216,176,115,0.2); padding:0 4px; border-radius:3px; }
-.greek-tag{
-  display:inline-block; font-size:7.5pt; color:var(--navy); background:var(--gold-soft);
-  padding:1px 6px; border-radius:8px; font-weight:700; margin-left:4px;
-}
-
-.hinge-note{
-  margin: 3mm 0 1mm 7.5mm; font-size:9pt; color:#c9d0e0; background:rgba(255,255,255,0.06);
-  border-left:2px solid var(--gold-soft); padding: 2.5mm 3.5mm; border-radius:0 4px 4px 0; break-inside: avoid;
-}
-.hinge-note b{ color: var(--gold-soft); }
-
-/* ===== SPEECH BUBBLE ===== */
-.speech-bubble{
-  display: flex;
-  gap: 3mm;
-  align-items: flex-start;
-  background: var(--cream-deep);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 4mm 5mm;
-  margin: 5mm 0 2mm;
-  break-inside: avoid;
-}
-.speech-bubble .sb-avatar{
-  width: 8mm; height: 8mm; min-width: 8mm;
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--gold-soft);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 10pt;
-}
-.speech-bubble .sb-text{
-  font-size: 9.3pt;
-  color: var(--navy-soft);
-  line-height: 1.7;
-}
-.speech-bubble .sb-text b{ color: var(--navy); }
-
-/* ===== HIGHLIGHTER EMPHASIS ===== */
-.flow-body b.hl-term, .teach-body b.hl-term, .intro-block p b.hl-term, .sb-text b.hl-term{
-  background: #f1dfba; color: #7a5220; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-.flow-body b.hl-quote, .teach-body b.hl-quote, .intro-block p b.hl-quote, .sb-text b.hl-quote{
-  background: #f2dcd3; color: #9a4632; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-.flow-body b.hl-greek, .teach-body b.hl-greek, .intro-block p b.hl-greek, .sb-text b.hl-greek{
-  background: #d7ebe6; color: #235f56; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-
-.deep-body b.hl-term, .verse-text b.hl-term, .hinge-note b.hl-term, .view b.hl-term{
-  background: rgba(216,176,115,0.28); color: #f3dfb8; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-.deep-body b.hl-quote, .verse-text b.hl-quote, .hinge-note b.hl-quote, .view b.hl-quote{
-  background: rgba(224,122,105,0.26); color: #f0b8a8; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-.deep-body b.hl-greek, .verse-text b.hl-greek, .hinge-note b.hl-greek, .view b.hl-greek{
-  background: rgba(110,196,188,0.26); color: #a9e6dd; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-
-/* hl-insight = 더 깊은 설명이 필요한 구절 (하늘색), 클릭 시 팝업 */
-.flow-body b.hl-insight, .teach-body b.hl-insight, .intro-block p b.hl-insight, .sb-text b.hl-insight{
-  background: #d7ebf7; color: #1c5f85; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-.deep-body b.hl-insight, .verse-text b.hl-insight, .hinge-note b.hl-insight, .view b.hl-insight{
-  background: rgba(120,190,230,0.28); color: #bfe3f8; padding: 1px 4px; border-radius: 3px; font-weight: 700;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px;
-}
-b.has-insight{ cursor: pointer; }
-b.has-insight:after{
-  content: "\25C6"; font-size: 0.55em; margin-left: 2px; vertical-align: super; opacity: 0.85;
-}
-
-/* ===== INSIGHT POPUP (memo-style modal) — screen only ===== */
-#insightOverlay{
-  display: none;
-  position: fixed; inset: 0; z-index: 800;
-  background: rgba(20,28,42,0.55);
-  align-items: center; justify-content: center;
-  padding: 24px;
-}
-#insightOverlay.open{ display: flex; }
-#insightCard{
-  background: var(--white);
-  max-width: 480px; width: 100%;
-  max-height: 80vh; overflow-y: auto;
-  border-radius: 14px;
-  padding: 26px 26px 22px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-  position: relative;
-  border-top: 5px solid #4fa3d1;
-}
-#insightCard .insight-eyebrow{
-  font-size: 11px; letter-spacing: 0.14em; color: #4fa3d1; font-weight: 700;
-  text-transform: uppercase; margin-bottom: 8px;
-}
-#insightCard h3{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 18px; color: var(--navy); font-weight: 700; margin: 0 0 12px; line-height: 1.4;
-}
-#insightCard .insight-body{
-  font-size: 14.5px; line-height: 1.85; color: var(--ink); white-space: pre-line;
-}
-#insightCard .insight-close{
-  position: absolute; top: 14px; right: 16px;
-  width: 28px; height: 28px; border-radius: 50%;
-  background: var(--cream-deep); color: var(--navy-soft);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 15px;
-}
-#insightCard .insight-close:hover{ background: var(--line); }
-
-.print-only-static b.has-tip{ cursor: default; }
-@media screen{
-  b.has-tip{ cursor: pointer; }
-  b.has-tip:after{
-    content: "ⓘ"; font-size: 0.65em; margin-left: 2px; vertical-align: super;
-    opacity: 0.75;
-  }
-}
-
-#termTip{
-  display: none;
-  position: absolute;
-  z-index: 500;
-  max-width: 280px;
-  background: var(--navy);
-  color: #e8ecf4;
-  font-size: 13px;
-  line-height: 1.6;
-  padding: 10px 13px;
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-}
-#termTip::before{
-  content: "";
-  position: absolute;
-  top: -6px; left: 16px;
-  width: 12px; height: 12px;
-  background: var(--navy);
-  transform: rotate(45deg);
-}
-#termTip .tip-close{
-  position: absolute; top: 4px; right: 8px;
-  color: var(--gold-soft); font-size: 14px; cursor: pointer; opacity: 0.8;
-}
-
-@media screen {
-  html{ background:#ddd; scroll-behavior: smooth; }
-  body{
-    max-width: 880px;
-    margin: 0 auto;
-    background: var(--white);
-    box-shadow: 0 0 24px rgba(0,0,0,0.12);
-    font-size: 16px;
-    line-height: 1.85;
-  }
-  .cover{ height: auto; min-height: 60vh; padding: 60px 24px; }
-  .cover h1{ font-size: 34pt; }
-  .intro-page, .toc-page, .chapter{ padding: 0 4vw; }
-
-  .intro-page h1, .toc-page h1{ font-size: 24px; }
-  .intro-lead{ font-size: 15px; }
-  .intro-block h3{ font-size: 16px; }
-  .intro-block p{ font-size: 15.5px; line-height: 1.85; }
-  .intro-outline{ flex-wrap: wrap; }
-  .intro-outline .oi{ flex: 1 1 220px; }
-  .intro-outline .oi-title{ font-size: 13px; }
-  .intro-outline .oi-body{ font-size: 12.5px; }
-
-  .toc-item{ flex-wrap: wrap; padding: 4mm 0; }
-  .toc-title{ white-space: normal; font-size: 15px; }
-  .toc-sub{ flex-basis: 100%; margin-left: 16mm; font-size: 12.5px; }
-  .toc-fill{ display: none; }
-  .toc-num{ font-size: 13px; }
-  .toc-page-num{ font-size: 13px; }
-
-  .chapter-eyebrow{ font-size: 11px; }
-  .chapter-head h1{ font-size: 25px; }
-  .chapter-head .chapter-sub{ font-size: 13.5px; }
-  .chapter-head .ref-item{ font-size: 11px; }
-
-  h2{ font-size: 19px; }
-  .sec-num{ font-size: 13px; }
-  .sec-desc{ font-size: 13.5px; }
-
-  .flow-item{ grid-template-columns: 1fr; gap: 1.5mm; }
-  .flow-range{ font-size: 12.5px; }
-  .flow-title{ font-size: 16px; }
-  .flow-body{ font-size: 15px; line-height: 1.8; }
-
-  .teach-title{ font-size: 16px; }
-  .teach-body{ font-size: 15px; line-height: 1.8; }
-  .teach-card{ padding: 4mm 5mm; }
-
-  .deep-title{ font-size: 16px; }
-  .deep-body{ font-size: 15px; line-height: 1.8; }
-  .view{ font-size: 13px; }
-
-  .verse-text{ font-size: 16px; }
-  .verse-ref{ font-size: 11.5px; }
-
-  .hinge-note{ font-size: 13.5px; }
-
-  .sb-text{ font-size: 14.5px; }
-
-  .verse-box, .hinge-note{ margin-left: 0; }
-  .deep-body, .view-list{ padding-left: 0; }
-  * { min-width: 0; }
-
-  .quick-nav{
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(250,246,239,0.96);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line);
-    padding: 10px 4vw;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    font-size: 13px;
-  }
-  .quick-nav .qn-title{
-    font-weight: 700; color: var(--navy); white-space: nowrap;
-    text-decoration: none;
-  }
-  .quick-nav .qn-toc-link{
-    color: var(--navy-soft); text-decoration: none; font-size: 13px;
-    padding: 5px 12px; border: 1px solid var(--line); border-radius: 14px;
-    white-space: nowrap;
-  }
-  .quick-nav .qn-toc-link:hover{ background: var(--cream-deep); }
-
-  .floating-nav{
-    position: fixed; right: 18px; bottom: 18px; z-index: 100;
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .floating-nav a{
-    width: 46px; height: 46px; border-radius: 50%;
-    background: var(--navy); color: var(--gold-soft); font-size: 18px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.28); cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    text-decoration: none;
-    transition: transform 0.15s, background 0.15s;
-  }
-  .floating-nav a:hover{ background: var(--navy-soft); transform: scale(1.06); }
-  .floating-nav a:active{ transform: scale(0.96); }
-}
-@media screen and (max-width: 640px){
-  body{ box-shadow:none; }
-  .cover h1{ font-size: 26pt; }
-  .intro-page h1, .toc-page h1{ font-size: 20px; }
-  .chapter-head h1{ font-size: 21px; }
-  .quick-nav{ padding: 8px 3.5vw; }
-}
-
-/* 개관 영상 */
-.video-intro{margin:0 0 12mm;padding-bottom:9mm;border-bottom:1px solid var(--line,#e2d9c6)}
-.video-intro .video-lead{color:var(--ink-soft,#6b6459);margin:0 0 5mm;line-height:1.7}
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.video-card{background:#fff;border:1px solid var(--line,#e2d9c6);border-radius:12px;overflow:hidden}
-.video-frame{position:relative;padding-top:56.25%;background:#000}
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-cap{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:700;color:var(--navy,#20304d)}
-.video-cap .vc-num{font-size:.85em;color:var(--gold,#b8863b);letter-spacing:.1em}
-.video-cap .vc-sub{font-weight:400;color:var(--ink-soft,#6b6459);font-size:.9em}
-.video-next{margin-top:5mm;color:var(--ink-soft,#6b6459);text-align:center;font-size:.95em}
-@media print{.video-intro{display:none}}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-</head><body>
+</head>
+<body>
 <div id="top"></div>
 <div id="termTip"></div>
 <div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
 
-<div class="quick-nav">
-  <a class="qn-title" role="button" tabindex="0" onclick="goTo(event,'top')" onkeydown="if(event.key==='Enter')goTo(event,'top')">📖 민수기 연구</a>
-  <a class="qn-toc-link" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차 ▾</a>
-</div>
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
 
-<div class="cover">
-  <div class="cover-series">은혜교회 성경공부 시리즈</div>
-  <div class="eyebrow">BIBLE STUDY &middot; BOOK OF NUMBERS</div>
-  <h1>민수기 연구</h1>
-  <div class="cover-sub">시내산에서 모압 평지까지 &mdash; 전체 36장 성경 연구</div>
-  <div class="cover-line"></div>
-  <div><span class="cover-range">민 1:1 &ndash; 36:13</span>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<span class="cover-range">구조 &middot; 교훈 &middot; 심화 질문</span></div>
-  <div class="cover-note">전 36장 &middot; 구조 &middot; 신학적&middot;목회적 교훈 &middot; 심화 질문</div>
-</div>
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>민수기 연구</h1>
+   <p class="hero-lead">시내산에서 모압 평지까지 &mdash; 전체 36장 성경 연구</p>
+   <div class="kpis">
+    <div class="kpi"><b>36</b><span>장</span></div>
+    <div class="kpi"><b>3</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">민 1:1 &ndash; 36:13</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 400 300" role="img" aria-label="성막을 중심으로 둘러선 열두 지파의 진영">
+<rect width="400" height="300" fill="#f5f7f8"/>
+<g font-family="IBM Plex Sans KR,Pretendard,sans-serif" font-weight="700" text-anchor="middle">
+<rect x="150" y="110" width="100" height="80" rx="10" fill="#f8f0e0" stroke="#b8862b" stroke-width="2"/>
+<rect x="215" y="128" width="24" height="44" rx="4" fill="#8a2f73" opacity=".25"/>
+<text x="185" y="156" font-size="15" fill="#16181c">성막</text>
+<rect x="118" y="82" width="164" height="136" rx="18" fill="none" stroke="#0b7f78" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="200" y="232" font-size="11" fill="#0b7f78">레위인</text>
+<g font-size="12" fill="#0b7f78"><rect x="300" y="92" width="86" height="116" rx="14" fill="#e3f4f2"/><text x="343" y="122">유다</text><text x="343" y="152">잇사갈</text><text x="343" y="182">스불론</text></g>
+<g font-size="12" fill="#8a2f73"><rect x="122" y="236" width="156" height="50" rx="14" fill="#f7e9f3"/><text x="160" y="266">르우벤</text><text x="200" y="266">시므온</text><text x="240" y="266">갓</text></g>
+<g font-size="12" fill="#b8862b"><rect x="14" y="92" width="86" height="116" rx="14" fill="#f8f0e0"/><text x="57" y="122">에브라임</text><text x="57" y="152">므낫세</text><text x="57" y="182">베냐민</text></g>
+<g font-size="12" fill="#2f5fa8"><rect x="122" y="14" width="156" height="50" rx="14" fill="#e7eef9"/><text x="160" y="44">단</text><text x="200" y="44">아셀</text><text x="240" y="44">납달리</text></g>
+<g font-size="11" fill="#5d6470" font-weight="600"><text x="343" y="226">동</text><text x="200" y="298" dy="-2">남</text><text x="57" y="226">서</text><text x="290" y="34">북</text></g>
+</g></svg></div><figcaption>성막을 가운데 두고 사방에 진 친 열두 지파(민 2장)</figcaption></figure>
+ </div>
+</header>
 
 <div class="intro-page">
   <div class="video-intro" id="videos">
-    <div class="page-label">Watch First</div>
     <h1>먼저 영상으로 민수기 한눈에 보기</h1>
     <p class="video-lead">민수기의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
     <div class="video-grid">
@@ -682,10 +266,7 @@ b.has-insight:after{
       <div class="video-cap"><span class="vc-num">02</span>성경에센스 <span class="vc-sub">민수기</span></div>
     </div>
     </div>
-    <div class="video-next">영상을 다 보셨다면, 아래 서론부터 차근차근 읽어 보세요 ↓</div>
   </div>
-
-  <div class="page-label">Introduction</div>
   <h1>민수기 전체 서론</h1>
   <p class="intro-lead">광야를 걷는 하나님의 백성, 실패와 신실하심이 함께 기록된 여정.</p>
 
@@ -711,6 +292,18 @@ b.has-insight:after{
 
   <div class="intro-block">
     <h3>전체 구조 개관</h3>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="민수기 전체 구조: 1–10장 시내산에서의 마지막 준비, 11–25장 광야의 실패와 심판의 세대, 26–36장 새 세대와 약속의 땅을 향한 채비">
+<g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle">
+<rect x="12.0" y="18" width="168.2" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/>
+<text x="96.1" y="53" font-size="15" font-weight="700" fill="#0b7f78">1–10장</text>
+<text x="96.1" y="104" font-size="14" font-weight="600" fill="#16181c">시내산의 준비</text>
+<rect x="184.2" y="18" width="254.3" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/>
+<text x="311.4" y="53" font-size="15" font-weight="700" fill="#8a2f73">11–25장</text>
+<text x="311.4" y="104" font-size="14" font-weight="600" fill="#16181c">광야의 실패</text>
+<rect x="442.6" y="18" width="185.4" height="58" rx="12" fill="#f8f0e0" stroke="#b8862b" stroke-width="1.5"/>
+<text x="535.3" y="53" font-size="15" font-weight="700" fill="#b8862b">26–36장</text>
+<text x="535.3" y="104" font-size="14" font-weight="600" fill="#16181c">새 세대의 채비</text>
+</g></svg>
     <div class="intro-outline">
       <div class="oi">
         <div class="oi-tag">1 &ndash; 10장</div>
@@ -737,272 +330,161 @@ b.has-insight:after{
 </div>
 
 <div class="toc-page" id="toc">
-  <div class="page-label">Contents</div>
   <h1>목차</h1>
-  <div class="toc-list">
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 10장</span><b>시내산에서의 마지막 준비</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
       <span class="toc-num">01</span>
       <span class="toc-title">이름으로 불리는 백성</span>
       <span class="toc-sub">인구조사와 진영의 질서</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch1"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
       <span class="toc-num">02</span>
       <span class="toc-title">깃발 아래 정렬된 진영</span>
       <span class="toc-sub">성막을 중심으로 한 배치</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch2"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
       <span class="toc-num">03</span>
       <span class="toc-title">맏아들을 대신하는 지파</span>
       <span class="toc-sub">레위인의 구별과 계수</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch3"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
       <span class="toc-num">04</span>
       <span class="toc-title">어깨에 짊어진 거룩한 짐</span>
       <span class="toc-sub">레위인의 구체적 봉사</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch4"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
       <span class="toc-num">05</span>
       <span class="toc-title">공동체를 정결하게</span>
       <span class="toc-sub">부정한 자의 격리와 억울함의 해소</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch5"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
       <span class="toc-num">06</span>
       <span class="toc-title">특별히 구별된 시간</span>
       <span class="toc-sub">나실인의 서원과 제사장의 축복</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch6"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
       <span class="toc-num">07</span>
       <span class="toc-title">열두 번 반복되는 정성</span>
       <span class="toc-sub">지파 지도자들의 봉헌 예물</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch7"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
       <span class="toc-num">08</span>
       <span class="toc-title">빛을 비추는 등잔대</span>
       <span class="toc-sub">레위인의 정결례와 봉사 시작</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch8"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
       <span class="toc-num">09</span>
       <span class="toc-title">구름이 이끄는 걸음</span>
       <span class="toc-sub">두 번째 유월절과 인도하시는 임재</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch9"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
       <span class="toc-num">10</span>
       <span class="toc-title">은나팔이 울리는 신호</span>
       <span class="toc-sub">시내산을 떠나 행진을 시작하다</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch10"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>11 &ndash; 25장</span><b>광야의 실패와 심판의 세대</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
       <span class="toc-num">11</span>
       <span class="toc-title">만나에 지친 마음</span>
       <span class="toc-sub">불평과 은혜, 그리고 나눠지는 영</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch11"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
       <span class="toc-num">12</span>
       <span class="toc-title">입에서 입으로 하시는 말씀</span>
       <span class="toc-sub">미리암과 아론의 도전</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch12"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
       <span class="toc-num">13</span>
       <span class="toc-title">같은 것을 보고 다르게 말하다</span>
       <span class="toc-sub">열두 정탐꾼의 보고</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch13"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')">
       <span class="toc-num">14</span>
       <span class="toc-title">믿지 못한 세대의 대가</span>
       <span class="toc-sub">반역과 사십 년의 심판</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch14"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')">
       <span class="toc-num">15</span>
       <span class="toc-title">옷자락의 술이 기억하게 하는 것</span>
       <span class="toc-sub">제사 규례와 안식일, 옷단의 술</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch15"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')">
       <span class="toc-num">16</span>
       <span class="toc-title">땅이 입을 벌리다</span>
       <span class="toc-sub">고라의 반역</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch16"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')">
       <span class="toc-num">17</span>
       <span class="toc-title">싹이 난 마른 지팡이</span>
       <span class="toc-sub">아론의 지팡이가 증언하다</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch17"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')">
       <span class="toc-num">18</span>
       <span class="toc-title">몫으로 주어진 소명</span>
       <span class="toc-sub">제사장과 레위인의 책임과 분깃</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch18"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')">
       <span class="toc-num">19</span>
       <span class="toc-title">죽음을 씻어내는 재</span>
       <span class="toc-sub">붉은 암송아지의 정결례</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch19"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')">
       <span class="toc-num">20</span>
       <span class="toc-title">반석을 두 번 친 대가</span>
       <span class="toc-sub">므리바의 물과 두 지도자의 죽음</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch20"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')">
       <span class="toc-num">21</span>
       <span class="toc-title">쳐다보면 사는 뱀</span>
       <span class="toc-sub">놋뱀과 광야의 승리들</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch21"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')">
       <span class="toc-num">22</span>
       <span class="toc-title">나귀가 본 것을 보지 못한 선견자</span>
       <span class="toc-sub">발락과 발람의 만남</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch22"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')">
       <span class="toc-num">23</span>
       <span class="toc-title">저주하러 왔다가 축복한 입</span>
       <span class="toc-sub">발람의 첫 두 신탁</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch23"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')">
       <span class="toc-num">24</span>
       <span class="toc-title">야곱에게서 나오는 별</span>
       <span class="toc-sub">발람의 마지막 신탁과 미래를 보다</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch24"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')">
       <span class="toc-num">25</span>
       <span class="toc-title">열정으로 막아선 재앙</span>
       <span class="toc-sub">바알브올과 비느하스의 열심</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch25"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')">
+    </a></div></div>
+<div class="toc-part p3"><div class="toc-part-h"><span>26 &ndash; 36장</span><b>새 세대와 약속의 땅을 향한 채비</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')">
       <span class="toc-num">26</span>
       <span class="toc-title">새로운 세대의 계수</span>
       <span class="toc-sub">두 번째 인구조사</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch26"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')">
       <span class="toc-num">27</span>
       <span class="toc-title">딸들도 상속받을 수 있는가</span>
       <span class="toc-sub">슬로브핫의 딸들과 여호수아의 위임</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch27"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')">
       <span class="toc-num">28</span>
       <span class="toc-title">끊이지 않는 예배의 리듬</span>
       <span class="toc-sub">정기적으로 드리는 제사들</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch28"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')">
       <span class="toc-num">29</span>
       <span class="toc-title">나팔 소리와 거룩한 모임</span>
       <span class="toc-sub">가을 절기들의 제사 규정</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch29"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')">
       <span class="toc-num">30</span>
       <span class="toc-title">입 밖에 낸 말의 무게</span>
       <span class="toc-sub">서원에 관한 규례</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch30"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')">
       <span class="toc-num">31</span>
       <span class="toc-title">정결하게 하는 전쟁의 뒷정리</span>
       <span class="toc-sub">미디안과의 전쟁과 그 결과</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch31"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch32')" onkeydown="if(event.key==='Enter')goTo(event,'ch32')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch32')" onkeydown="if(event.key==='Enter')goTo(event,'ch32')">
       <span class="toc-num">32</span>
       <span class="toc-title">요단 건너편에 머물기로 한 선택</span>
       <span class="toc-sub">르우벤과 갓의 요청</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch32"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch33')" onkeydown="if(event.key==='Enter')goTo(event,'ch33')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch33')" onkeydown="if(event.key==='Enter')goTo(event,'ch33')">
       <span class="toc-num">33</span>
       <span class="toc-title">걸어온 길을 되짚어보다</span>
       <span class="toc-sub">광야 여정의 전체 노정</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch33"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch34')" onkeydown="if(event.key==='Enter')goTo(event,'ch34')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch34')" onkeydown="if(event.key==='Enter')goTo(event,'ch34')">
       <span class="toc-num">34</span>
       <span class="toc-title">선 하나로 그려진 약속의 땅</span>
       <span class="toc-sub">가나안의 경계와 분배 책임자</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch34"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch35')" onkeydown="if(event.key==='Enter')goTo(event,'ch35')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch35')" onkeydown="if(event.key==='Enter')goTo(event,'ch35')">
       <span class="toc-num">35</span>
       <span class="toc-title">실수로 생명을 빼앗은 자의 피난처</span>
       <span class="toc-sub">레위인의 성읍과 도피성</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch35"></span>
-    </a>
-    <a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch36')" onkeydown="if(event.key==='Enter')goTo(event,'ch36')">
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch36')" onkeydown="if(event.key==='Enter')goTo(event,'ch36')">
       <span class="toc-num">36</span>
       <span class="toc-title">이름이 지켜지는 마지막 이야기</span>
       <span class="toc-sub">슬로브핫 딸들의 결혼 규정</span>
-      <span class="toc-fill"></span>
-      <span class="toc-page-num" href="#ch36"></span>
-    </a>
-  </div>
+    </a></div></div>
 </div>
 
-
-<section class="chapter" id="ch1">
+<section class="chapter part1" id="ch1">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 1</div>
       <h1>1장 &middot; 이름으로 불리는 백성</h1>
-      <div class="chapter-sub">민수기 1장 &mdash; 인구조사와 진영의 질서</div>
       <div class="ref-strip">
         <span class="ref-item">민 1:1-54</span>
       <span class="ref-item">인구조사</span>
@@ -1013,7 +495,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-16절</div>
@@ -1041,7 +522,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 이름이 불리는 공동체</div>
@@ -1074,7 +554,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>인구조사 숫자(603,550명)를 둘러싼 논쟁</div>
         <div class="deep-body">이 숫자를 문자 그대로 받아들일지, 히브리어 '엘레프'(אֶלֶף, 보통 '천'으로 번역)를 '부대' 혹은 '씨족 단위'로 재해석해야 할지에 대해 학자들 사이에 논쟁이 있다. 문자적으로 읽을 경우 광야의 인구 부양력 문제가 제기되기 때문이다. 어느 쪽을 택하든 본문의 신학적 메시지 — 하나님이 자기 백성을 낱낱이 세신다는 것 — 는 달라지지 않는다는 데는 이견이 없다.</div>
@@ -1085,15 +564,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 깃발 아래 정렬된 진영</a></nav>
 </section>
 
-<section class="chapter" id="ch2">
+<section class="chapter part1" id="ch2">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 2</div>
       <h1>2장 &middot; 깃발 아래 정렬된 진영</h1>
-      <div class="chapter-sub">민수기 2장 &mdash; 성막을 중심으로 한 배치</div>
       <div class="ref-strip">
         <span class="ref-item">민 2:1-34</span>
       <span class="ref-item">진영 배치</span>
@@ -1104,7 +582,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-2절</div>
@@ -1132,7 +609,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 질서는 임재를 향한다</div>
@@ -1165,7 +641,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>정사각형 진영 구조와 고대 근동 군사 진영의 유사성</div>
         <div class="deep-body">고고학자들은 이 사방 진영 구조가 이집트를 비롯한 고대 근동의 군사 야영 배치와 유사한 형태를 지닌다고 지적한다. 이스라엘이 광야에서 실제로 사용했을 법한 실용적 대형에 신학적 의미(성막 중심성)를 결합했다는 해석이 설득력을 얻는다.</div>
@@ -1176,15 +651,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 이름으로 불리는 백성</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 맏아들을 대신하는 지파</a></nav>
 </section>
 
-<section class="chapter" id="ch3">
+<section class="chapter part1" id="ch3">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 3</div>
       <h1>3장 &middot; 맏아들을 대신하는 지파</h1>
-      <div class="chapter-sub">민수기 3장 &mdash; 레위인의 구별과 계수</div>
       <div class="ref-strip">
         <span class="ref-item">민 3:1-51</span>
       <span class="ref-item">레위인</span>
@@ -1195,7 +669,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">11-13절</div>
@@ -1223,7 +696,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 대속의 원리가 제도화되다</div>
@@ -1256,7 +728,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>장자 속량과 출애굽기 13장의 관계</div>
         <div class="deep-body">출애굽기 13:1-2, 11-16은 모든 장자가 본래 하나님께 속한다는 원리를 유월절 사건과 연결지어 선언한다. 민수기 3장은 이 신학적 선언을 실제 제도(레위인이 장자를 대신함, 남는 차액은 속전으로 지불)로 구체화한 실행 규정이라 할 수 있다.</div>
@@ -1267,15 +738,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 깃발 아래 정렬된 진영</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>다음 장</small>4장 · 어깨에 짊어진 거룩한 짐</a></nav>
 </section>
 
-<section class="chapter" id="ch4">
+<section class="chapter part1" id="ch4">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 4</div>
       <h1>4장 &middot; 어깨에 짊어진 거룩한 짐</h1>
-      <div class="chapter-sub">민수기 4장 &mdash; 레위인의 구체적 봉사</div>
       <div class="ref-strip">
         <span class="ref-item">민 4:1-49</span>
       <span class="ref-item">봉사 연령</span>
@@ -1286,7 +756,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">3, 23, 30절</div>
@@ -1314,7 +783,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 은퇴가 있는 봉사</div>
@@ -1347,7 +815,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>고핫 자손에게 주어진 유독 엄중한 경고의 의미</div>
         <div class="deep-body">4:15, 20절은 고핫 자손이 성물을 '만지지 말고 보지도 말라'고 거듭 경고하며 그 형벌이 죽음이라고 명시한다. 이는 지성물을 다루는 일이 특권이자 동시에 극도의 위험을 동반하는 일이었음을 보여주며, 훗날 웃사의 죽음(삼하 6장)이 바로 이 규정을 어긴 결과로 해석되곤 한다.</div>
@@ -1358,15 +825,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>이전 장</small>3장 · 맏아들을 대신하는 지파</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>다음 장</small>5장 · 공동체를 정결하게</a></nav>
 </section>
 
-<section class="chapter" id="ch5">
+<section class="chapter part1" id="ch5">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 5</div>
       <h1>5장 &middot; 공동체를 정결하게</h1>
-      <div class="chapter-sub">민수기 5장 &mdash; 부정한 자의 격리와 억울함의 해소</div>
       <div class="ref-strip">
         <span class="ref-item">민 5:1-31</span>
       <span class="ref-item">진영 정결</span>
@@ -1377,7 +843,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-4절</div>
@@ -1405,7 +870,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 공동체를 향한 신중한 보호</div>
@@ -1438,7 +902,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>소타 예식을 오늘날 어떻게 읽을 것인가</div>
         <div class="deep-body">이 예식은 현대의 관점에서 여성에게만 적용되는 불균형한 규정으로 보일 수 있다. 그러나 고대 근동의 다른 법전들과 비교할 때, 증거 없이 남편이 마음대로 아내를 처벌하거나 버릴 수 없게 하고 신적 재판에 결과를 맡기게 했다는 점에서, 오히려 여성을 보호하는 방향의 제한 조치로 기능했다는 것이 다수 학자의 평가다. 이후 유대 전통에서 이 예식은 실제로 거의 시행되지 않다가 성전 파�괴 이후 폐지되었다.</div>
@@ -1449,15 +912,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>이전 장</small>4장 · 어깨에 짊어진 거룩한 짐</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>다음 장</small>6장 · 특별히 구별된 시간</a></nav>
 </section>
 
-<section class="chapter" id="ch6">
+<section class="chapter part1" id="ch6">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 6</div>
       <h1>6장 &middot; 특별히 구별된 시간</h1>
-      <div class="chapter-sub">민수기 6장 &mdash; 나실인의 서원과 제사장의 축복</div>
       <div class="ref-strip">
         <span class="ref-item">민 6:1-27</span>
       <span class="ref-item">나실인</span>
@@ -1468,7 +930,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-8절</div>
@@ -1496,7 +957,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 자발적으로 택하는 구별</div>
@@ -1529,7 +989,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>나실인 서원과 삼손, 사무엘의 관계</div>
         <div class="deep-body">삼손(삿 13장)과 사무엘(삼상 1장)은 태어나기 전부터 부모에 의해 나실인으로 구별된 경우로, 민수기 6장의 자발적 서원과는 다른 '평생 나실인'의 사례다. 삼손이 결국 머리털이 잘리며 능력을 잃는 사건은 나실인 서원의 상징성이 얼마나 중요했는지를 역설적으로 보여준다.</div>
@@ -1540,15 +999,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>이전 장</small>5장 · 공동체를 정결하게</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>다음 장</small>7장 · 열두 번 반복되는 정성</a></nav>
 </section>
 
-<section class="chapter" id="ch7">
+<section class="chapter part1" id="ch7">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 7</div>
       <h1>7장 &middot; 열두 번 반복되는 정성</h1>
-      <div class="chapter-sub">민수기 7장 &mdash; 지파 지도자들의 봉헌 예물</div>
       <div class="ref-strip">
         <span class="ref-item">민 7:1-89</span>
       <span class="ref-item">봉헌 예물</span>
@@ -1559,7 +1017,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-9절</div>
@@ -1587,7 +1044,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 반복되는 기록의 존중</div>
@@ -1620,7 +1076,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>왜 성경은 동일한 내용을 열두 번 반복했을까</div>
         <div class="deep-body">문학적으로 보면 축약해도 무방했을 이 본문을 굳이 열두 번 반복한 것은, 고대 근동 문헌에서 왕이나 신에게 바친 봉헌 목록을 낱낱이 기록해 후대에 남기는 관행과 유사하다는 지적이 있다. 신학적으로는 어느 한 지파의 예물도 생략되거나 뭉뚱그려지지 않는다는, 하나님 앞에서 각 지파가 개별적으로 존중받는다는 메시지로 읽힌다.</div>
@@ -1631,15 +1086,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>이전 장</small>6장 · 특별히 구별된 시간</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>다음 장</small>8장 · 빛을 비추는 등잔대</a></nav>
 </section>
 
-<section class="chapter" id="ch8">
+<section class="chapter part1" id="ch8">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 8</div>
       <h1>8장 &middot; 빛을 비추는 등잔대</h1>
-      <div class="chapter-sub">민수기 8장 &mdash; 레위인의 정결례와 봉사 시작</div>
       <div class="ref-strip">
         <span class="ref-item">민 8:1-26</span>
       <span class="ref-item">등잔대</span>
@@ -1650,7 +1104,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-4절</div>
@@ -1678,7 +1131,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 정확히 향해야 할 빛</div>
@@ -1711,7 +1163,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>등잔대 빛의 방향(1-4절)이 갖는 상징성</div>
         <div class="deep-body">일곱 등잔이 등잔대 '앞으로' 비추게 하라는 이 짧은 규정은 얼핏 사소해 보이지만, 성막 안의 빛이 흩어지지 않고 하나로 모여 특정한 방향(진설병 상 쪽)을 비추도록 설계되었다는 점에서 예배의 초점이 흐트러지지 않아야 한다는 상징으로 읽는 해석이 있다.</div>
@@ -1722,15 +1173,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>이전 장</small>7장 · 열두 번 반복되는 정성</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>다음 장</small>9장 · 구름이 이끄는 걸음</a></nav>
 </section>
 
-<section class="chapter" id="ch9">
+<section class="chapter part1" id="ch9">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 9</div>
       <h1>9장 &middot; 구름이 이끄는 걸음</h1>
-      <div class="chapter-sub">민수기 9장 &mdash; 두 번째 유월절과 인도하시는 임재</div>
       <div class="ref-strip">
         <span class="ref-item">민 9:1-23</span>
       <span class="ref-item">유월절</span>
@@ -1741,7 +1191,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">6-14절</div>
@@ -1769,7 +1218,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 놓친 자를 위한 두 번째 기회</div>
@@ -1802,7 +1250,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>둘째 유월절 조항이 보여주는 율법의 유연성</div>
         <div class="deep-body">이 규정은 종종 율법이 경직된 규칙 모음이 아니라, 정당한 사정이 있는 사람을 위한 조정의 여지를 스스로 마련해두고 있음을 보여주는 대표적 사례로 언급된다. 훗날 히스기야 시대(대하 30장)에도 실제로 둘째 달 유월절이 시행된 역사적 기록이 남아 있다.</div>
@@ -1813,15 +1260,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>이전 장</small>8장 · 빛을 비추는 등잔대</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>다음 장</small>10장 · 은나팔이 울리는 신호</a></nav>
 </section>
 
-<section class="chapter" id="ch10">
+<section class="chapter part1" id="ch10">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 10</div>
       <h1>10장 &middot; 은나팔이 울리는 신호</h1>
-      <div class="chapter-sub">민수기 10장 &mdash; 시내산을 떠나 행진을 시작하다</div>
       <div class="ref-strip">
         <span class="ref-item">민 10:1-36</span>
       <span class="ref-item">은나팔</span>
@@ -1832,7 +1278,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-10절</div>
@@ -1860,7 +1305,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 소통의 도구가 되는 신호</div>
@@ -1893,7 +1337,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>모세가 호밥에게 동행을 청한 것과 하나님의 인도하심의 관계</div>
         <div class="deep-body">구름이 이미 인도하고 있는데(9장) 왜 모세는 굳이 인간 안내자의 지리적 지식이 필요했을까 하는 질문이 제기된다. 이는 신적 인도와 인간의 지혜로운 준비가 서로 배타적이지 않다는 점, 곧 하나님의 인도하심을 믿으면서도 실제적인 준비를 게을리하지 않는 균형을 보여주는 사례로 읽힌다.</div>
@@ -1904,15 +1347,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>이전 장</small>9장 · 구름이 이끄는 걸음</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>다음 장</small>11장 · 만나에 지친 마음</a></nav>
 </section>
 
-<section class="chapter" id="ch11">
+<section class="chapter part2" id="ch11">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 11</div>
       <h1>11장 &middot; 만나에 지친 마음</h1>
-      <div class="chapter-sub">민수기 11장 &mdash; 불평과 은혜, 그리고 나눠지는 영</div>
       <div class="ref-strip">
         <span class="ref-item">민 11:1-35</span>
       <span class="ref-item">만</span>
@@ -1923,7 +1365,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">4-9절</div>
@@ -1951,7 +1392,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 채워짐 속의 지겨움</div>
@@ -1984,7 +1424,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>모세의 리더십 위기(11-15절)와 번아웃의 언어</div>
         <div class="deep-body">모세는 "내가 이 모든 백성을 배었나이까... 내가 이 모든 백성의 목마를 어디서 구하여 그들에게 주겠나이까"라며 사실상 죽기를 구하는 극단적 탈진 상태를 토로한다(11:11-15). 이는 성경 인물 중 가장 생생한 '리더십 번아웃'의 기록 중 하나로 자주 인용되며, 하나님의 응답은 책망이 아니라 짐을 나눌 구조(칠십 장로)를 마련해주시는 것이었다.</div>
@@ -1995,15 +1434,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>이전 장</small>10장 · 은나팔이 울리는 신호</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>다음 장</small>12장 · 입에서 입으로 하시는 말씀</a></nav>
 </section>
 
-<section class="chapter" id="ch12">
+<section class="chapter part2" id="ch12">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 12</div>
       <h1>12장 &middot; 입에서 입으로 하시는 말씀</h1>
-      <div class="chapter-sub">민수기 12장 &mdash; 미리암과 아론의 도전</div>
       <div class="ref-strip">
         <span class="ref-item">민 12:1-16</span>
       <span class="ref-item">미리암</span>
@@ -2014,7 +1452,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-2절</div>
@@ -2042,7 +1479,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 은밀한 비방의 위험성</div>
@@ -2075,7 +1511,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>구스 여인 논란의 실제 배경</div>
         <div class="deep-body">이 여인이 십보라(미디안 여인)를 가리키는지, 아니면 모세가 재혼한 구스(에티오피아/누비아) 출신의 다른 여인인지에 대한 논쟁이 있다. 어느 쪽이든 본문은 미리암과 아론의 반발 이유를 인종적 문제보다 모세의 독보적 권위에 대한 시기로 명시적으로 지목한다(2절).</div>
@@ -2086,15 +1521,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>이전 장</small>11장 · 만나에 지친 마음</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>다음 장</small>13장 · 같은 것을 보고 다르게 말하다</a></nav>
 </section>
 
-<section class="chapter" id="ch13">
+<section class="chapter part2" id="ch13">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 13</div>
       <h1>13장 &middot; 같은 것을 보고 다르게 말하다</h1>
-      <div class="chapter-sub">민수기 13장 &mdash; 열두 정탐꾼의 보고</div>
       <div class="ref-strip">
         <span class="ref-item">민 13:1-33</span>
       <span class="ref-item">정탐꾼</span>
@@ -2105,7 +1539,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-20절</div>
@@ -2133,7 +1566,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 같은 사실, 다른 해석</div>
@@ -2166,7 +1598,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>여호수아와 갈렙만 다른 보고를 한 이유</div>
         <div class="deep-body">본문은 명시적 이유를 설명하지 않지만, 후속 본문(14:24)은 갈렙에게 '다른 마음'(루아흐 아헤레트)이 있었다고 말한다. 이는 지식이나 용기의 문제가 아니라 하나님에 대한 근본적인 신뢰의 태도가 달랐음을 시사하는 표현으로 흔히 해석된다.</div>
@@ -2177,15 +1608,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>이전 장</small>12장 · 입에서 입으로 하시는 말씀</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>다음 장</small>14장 · 믿지 못한 세대의 대가</a></nav>
 </section>
 
-<section class="chapter" id="ch14">
+<section class="chapter part2" id="ch14">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 14</div>
       <h1>14장 &middot; 믿지 못한 세대의 대가</h1>
-      <div class="chapter-sub">민수기 14장 &mdash; 반역과 사십 년의 심판</div>
       <div class="ref-strip">
         <span class="ref-item">민 14:1-45</span>
       <span class="ref-item">반역</span>
@@ -2196,7 +1626,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-4절</div>
@@ -2224,7 +1653,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 감정이 만드는 왜곡된 기억</div>
@@ -2257,7 +1685,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>하나님이 '뜻을 돌이키신다'는 표현을 어떻게 이해할 것인가</div>
         <div class="deep-body">20절 "내가 네 말대로 사하노라"는 하나님의 불변성 교리와 긴장을 이루는 것처럼 보일 수 있다. 다수의 해석자들은 이를 하나님의 본질이 변한다는 뜻이 아니라, 기도라는 인격적 관계 안에서 하나님이 응답하시는 방식을 인간의 언어로 서술한 신인동형론적 표현으로 이해한다.</div>
@@ -2268,15 +1695,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>이전 장</small>13장 · 같은 것을 보고 다르게 말하다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>다음 장</small>15장 · 옷자락의 술이 기억하게 하는 것</a></nav>
 </section>
 
-<section class="chapter" id="ch15">
+<section class="chapter part2" id="ch15">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 15</div>
       <h1>15장 &middot; 옷자락의 술이 기억하게 하는 것</h1>
-      <div class="chapter-sub">민수기 15장 &mdash; 제사 규례와 안식일, 옷단의 술</div>
       <div class="ref-strip">
         <span class="ref-item">민 15:1-41</span>
       <span class="ref-item">안식일 위반</span>
@@ -2287,7 +1713,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">32-36절</div>
@@ -2315,7 +1740,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 작아 보이는 계명의 무게</div>
@@ -2348,7 +1772,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>안식일 위반자 처형과 오늘날의 적용 문제</div>
         <div class="deep-body">이 사건은 구약의 신정 국가 형법이 오늘날 그대로 적용될 수 없다는 것을 보여주는 대표적 사례로 자주 언급된다. 대다수 그리스도인 해석자들은 이를 안식일의 신성함에 대한 당시의 극단적 강조로 이해하되, 신약 시대 이후 이 특정 형벌 규정이 문자적으로 계승되지 않는다는 점에 폭넓게 동의한다.</div>
@@ -2359,15 +1782,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>이전 장</small>14장 · 믿지 못한 세대의 대가</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>다음 장</small>16장 · 땅이 입을 벌리다</a></nav>
 </section>
 
-<section class="chapter" id="ch16">
+<section class="chapter part2" id="ch16">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 16</div>
       <h1>16장 &middot; 땅이 입을 벌리다</h1>
-      <div class="chapter-sub">민수기 16장 &mdash; 고라의 반역</div>
       <div class="ref-strip">
         <span class="ref-item">민 16:1-50</span>
       <span class="ref-item">고라의 반역</span>
@@ -2378,7 +1800,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-3절</div>
@@ -2406,7 +1827,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 은사를 넘어서는 자리 욕심</div>
@@ -2439,7 +1859,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>고라 반역의 세 갈래 불만: 제사장직, 정치적 리더십, 약속의 땅</div>
         <div class="deep-body">학자들은 이 반역이 사실 세 그룹의 서로 다른 불만이 결합된 사건이라고 분석한다. 고라(레위인)는 제사장직에, 다단과 아비람(르우벤 지파)은 모세의 정치적 리더십에, 그리고 다른 이백오십 명은 아직 약속의 땅에 들어가지 못한 것에 대한 불만을 각각 대변했을 가능성이 있다는 것이다.</div>
@@ -2450,15 +1869,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>이전 장</small>15장 · 옷자락의 술이 기억하게 하는 것</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>다음 장</small>17장 · 싹이 난 마른 지팡이</a></nav>
 </section>
 
-<section class="chapter" id="ch17">
+<section class="chapter part2" id="ch17">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 17</div>
       <h1>17장 &middot; 싹이 난 마른 지팡이</h1>
-      <div class="chapter-sub">민수기 17장 &mdash; 아론의 지팡이가 증언하다</div>
       <div class="ref-strip">
         <span class="ref-item">민 17:1-13</span>
       <span class="ref-item">아론의 지팡이</span>
@@ -2469,7 +1887,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-5절</div>
@@ -2497,7 +1914,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 다투지 않고 침묵으로 답하시는 하나님</div>
@@ -2530,7 +1946,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>살구나무(שָׁקֵד, 샤케드)라는 나무의 언어유희</div>
         <div class="deep-body">히브리어로 살구나무를 뜻하는 '샤케드'는 '깨어 있다, 지켜보다'를 뜻하는 동사 '샤카드'와 어근이 같다. 예레미야 1:11-12에서도 이 언어유희가 등장해, 하나님이 자기 말씀을 '지켜' 이루신다는 의미로 사용된다. 아론의 지팡이에 하필 살구꽃이 핀 것도 하나님이 자신의 택하심을 '지켜 이루신다'는 상징으로 읽는 해석이 있다.</div>
@@ -2541,15 +1956,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>이전 장</small>16장 · 땅이 입을 벌리다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>다음 장</small>18장 · 몫으로 주어진 소명</a></nav>
 </section>
 
-<section class="chapter" id="ch18">
+<section class="chapter part2" id="ch18">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 18</div>
       <h1>18장 &middot; 몫으로 주어진 소명</h1>
-      <div class="chapter-sub">민수기 18장 &mdash; 제사장과 레위인의 책임과 분깃</div>
       <div class="ref-strip">
         <span class="ref-item">민 18:1-32</span>
       <span class="ref-item">제사장 책임</span>
@@ -2560,7 +1974,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-7절</div>
@@ -2588,7 +2001,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 특권과 무게는 함께 온다</div>
@@ -2621,7 +2033,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>이중 십일조 구조와 후대 유대교의 변형</div>
         <div class="deep-body">민수기 18장의 십일조는 레위인이 받고 다시 제사장에게 십분의 일을 드리는 단일 구조였지만, 신명기 14장은 별도의 '둘째 십일조'(절기를 위한 것)를 언급하여 후대 유대 전통에서는 여러 십일조가 존재했던 것으로 보인다. 이 두 본문의 관계를 조화시키는 방식에 대해 유대 전통 안에서도 다양한 해석이 발전했다.</div>
@@ -2632,15 +2043,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>이전 장</small>17장 · 싹이 난 마른 지팡이</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>다음 장</small>19장 · 죽음을 씻어내는 재</a></nav>
 </section>
 
-<section class="chapter" id="ch19">
+<section class="chapter part2" id="ch19">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 19</div>
       <h1>19장 &middot; 죽음을 씻어내는 재</h1>
-      <div class="chapter-sub">민수기 19장 &mdash; 붉은 암송아지의 정결례</div>
       <div class="ref-strip">
         <span class="ref-item">민 19:1-22</span>
       <span class="ref-item">붉은 암송아지</span>
@@ -2651,7 +2061,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-10절</div>
@@ -2679,7 +2088,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 죽음이라는 근원적 부정</div>
@@ -2712,7 +2120,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>붉은 암송아지 규례를 '훅카'(חֻקָּה, 이해할 수 없는 율례)로 부르는 유대 전통</div>
         <div class="deep-body">랍비 전통은 이 규례를 대표적인 '훅카', 곧 이유를 설명할 수 없는 절대적 순종의 영역으로 분류해왔다. 심지어 솔로몬조차 이 규례의 논리는 이해하지 못했다는 미드라쉬 전승이 전해질 정도로, 이는 신앙이 전부 이성적으로 설명 가능한 것은 아니라는 점을 상징하는 본문으로 다뤄진다.</div>
@@ -2723,15 +2130,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>이전 장</small>18장 · 몫으로 주어진 소명</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>다음 장</small>20장 · 반석을 두 번 친 대가</a></nav>
 </section>
 
-<section class="chapter" id="ch20">
+<section class="chapter part2" id="ch20">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 20</div>
       <h1>20장 &middot; 반석을 두 번 친 대가</h1>
-      <div class="chapter-sub">민수기 20장 &mdash; 므리바의 물과 두 지도자의 죽음</div>
       <div class="ref-strip">
         <span class="ref-item">민 20:1-29</span>
       <span class="ref-item">므리바</span>
@@ -2742,7 +2148,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">2-13절</div>
@@ -2770,7 +2175,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 순종의 방식도 순종의 일부다</div>
@@ -2803,7 +2207,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>모세의 죄가 정확히 무엇이었는가에 대한 다양한 해석</div>
         <div class="deep-body">본문은 모세의 죄를 "나를 믿지 아니하고 내 거룩함을 이스라엘 자손의 눈앞에 나타내지 아니한" 것으로 규정하는데(12절), 그 구체적 내용에 대해 (1)반석을 치라는 이전 명령(출 17장)과 혼동해 하나님께 순종하지 않은 것, (2)분노하며 "우리가 너희를 위하여 이 반석에서 물을 내랴"(10절)라고 하나님이 아닌 자신의 공로처럼 말한 것, (3)단순한 분노 표출 등 여러 해석이 제시되어 왔다. 다수 해석은 (2)의 '자기 공로화'를 핵심 문제로 본다.</div>
@@ -2814,15 +2217,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>이전 장</small>19장 · 죽음을 씻어내는 재</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>다음 장</small>21장 · 쳐다보면 사는 뱀</a></nav>
 </section>
 
-<section class="chapter" id="ch21">
+<section class="chapter part2" id="ch21">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 21</div>
       <h1>21장 &middot; 쳐다보면 사는 뱀</h1>
-      <div class="chapter-sub">민수기 21장 &mdash; 놋뱀과 광야의 승리들</div>
       <div class="ref-strip">
         <span class="ref-item">민 21:1-35</span>
       <span class="ref-item">놋뱀</span>
@@ -2833,7 +2235,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">4-9절</div>
@@ -2861,7 +2262,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 원망의 반복과 그 결과</div>
@@ -2894,7 +2294,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>놋뱀과 훗날 히스기야의 파괴(왕하 18:4)</div>
         <div class="deep-body">이 놋뱀은 훗날 '느후스단'이라는 이름으로 불리며 이스라엘 백성이 우상처럼 숭배하는 대상이 되어, 히스기야 왕이 이를 부수어버린다. 본래 구원의 상징이었던 것이 시간이 지나 우상화될 수 있다는 것은, 은혜의 상징 자체를 예배하는 것과 그 상징이 가리키는 대상(하나님)을 예배하는 것의 차이를 뚜렷이 보여주는 사례다.</div>
@@ -2905,15 +2304,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>이전 장</small>20장 · 반석을 두 번 친 대가</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>다음 장</small>22장 · 나귀가 본 것을 보지 못한 선견자</a></nav>
 </section>
 
-<section class="chapter" id="ch22">
+<section class="chapter part2" id="ch22">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 22</div>
       <h1>22장 &middot; 나귀가 본 것을 보지 못한 선견자</h1>
-      <div class="chapter-sub">민수기 22장 &mdash; 발락과 발람의 만남</div>
       <div class="ref-strip">
         <span class="ref-item">민 22:1-41</span>
       <span class="ref-item">발람</span>
@@ -2924,7 +2322,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">5-7절</div>
@@ -2952,7 +2349,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 영적 분별력의 위태로움</div>
@@ -2985,7 +2381,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>발람이라는 인물에 대한 성경 내 평가의 이중성</div>
         <div class="deep-body">민수기 본문에서 발람은 하나님의 말씀을 어느 정도 신실하게 전달하는 모습으로 그려지지만, 이후 민수기 31:16과 베드로후서 2:15, 유다서 11, 요한계시록 2:14은 그를 탐욕과 배교의 대명사로 매우 부정적으로 평가한다. 이러한 이중적 평가는 발람이 표면적으로는 하나님의 말씀을 전했지만 내적으로는 재물을 향한 욕심에 사로잡혀 있었다는 복합적 인물상을 반영하는 것으로 이해된다.</div>
@@ -2996,15 +2391,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>이전 장</small>21장 · 쳐다보면 사는 뱀</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>다음 장</small>23장 · 저주하러 왔다가 축복한 입</a></nav>
 </section>
 
-<section class="chapter" id="ch23">
+<section class="chapter part2" id="ch23">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 23</div>
       <h1>23장 &middot; 저주하러 왔다가 축복한 입</h1>
-      <div class="chapter-sub">민수기 23장 &mdash; 발람의 첫 두 신탁</div>
       <div class="ref-strip">
         <span class="ref-item">민 23:1-30</span>
       <span class="ref-item">신탁</span>
@@ -3015,7 +2409,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">7-10절</div>
@@ -3043,7 +2436,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 사람이 막을 수 없는 하나님의 뜻</div>
@@ -3076,7 +2468,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>발람의 신탁과 이스라엘 초기 시가 문학의 관계</div>
         <div class="deep-body">발람의 신탁은 히브리 시가의 평행법 구조를 정교하게 사용하는 초기 시 문학의 훌륭한 예로 평가된다. 이방 선지자의 입에서 나온 이 시들이 어떻게 이스라엘의 신앙 문헌 안에 원형 그대로 보존되었는지는 구약 문헌 형성사의 흥미로운 질문으로 남아 있다.</div>
@@ -3087,15 +2478,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>이전 장</small>22장 · 나귀가 본 것을 보지 못한 선견자</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>다음 장</small>24장 · 야곱에게서 나오는 별</a></nav>
 </section>
 
-<section class="chapter" id="ch24">
+<section class="chapter part2" id="ch24">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 24</div>
       <h1>24장 &middot; 야곱에게서 나오는 별</h1>
-      <div class="chapter-sub">민수기 24장 &mdash; 발람의 마지막 신탁과 미래를 보다</div>
       <div class="ref-strip">
         <span class="ref-item">민 24:1-25</span>
       <span class="ref-item">별의 신탁</span>
@@ -3106,7 +2496,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-9절</div>
@@ -3134,7 +2523,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 저항해도 완성되는 말씀</div>
@@ -3167,7 +2555,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>'별'과 '규' 예언의 메시아적 해석사</div>
         <div class="deep-body">이 구절은 쿰란 공동체(사해문서)에서 이미 메시아적으로 해석되었고, 유대 역사가 요세푸스도 이를 로마에 대한 반란을 이끈 시몬 바르 코크바('별의 아들')의 이름과 연결지어 언급한다. 그리스도인들은 이를 다윗과 궁극적으로 그리스도를 가리키는 예언으로 읽어왔으며, 마태복음의 동방박사가 '별'을 따라간 것도 이 예언과 연결짓는 해석 전통이 있다.</div>
@@ -3178,15 +2565,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>이전 장</small>23장 · 저주하러 왔다가 축복한 입</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')"><small>다음 장</small>25장 · 열정으로 막아선 재앙</a></nav>
 </section>
 
-<section class="chapter" id="ch25">
+<section class="chapter part2" id="ch25">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 25</div>
       <h1>25장 &middot; 열정으로 막아선 재앙</h1>
-      <div class="chapter-sub">민수기 25장 &mdash; 바알브올과 비느하스의 열심</div>
       <div class="ref-strip">
         <span class="ref-item">민 25:1-18</span>
       <span class="ref-item">바알브올</span>
@@ -3197,7 +2583,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-3절</div>
@@ -3225,7 +2610,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 슬픔 중에도 뻔뻔한 죄의 위험</div>
@@ -3258,7 +2642,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>비느하스의 행동을 오늘날 어떻게 평가할 것인가</div>
         <div class="deep-body">이 사건을 오늘날의 개인적 행동 지침으로 그대로 적용하는 것은 위험하다는 데 대다수 해석자들이 동의한다. 비느하스는 사적 개인이 아니라 제사장이라는 공적 직분자로서, 공동체 전체가 목격하는 가운데 진행 중인 재앙을 멈추기 위해 행동했다. 이는 개인적 분노에 따른 임의적 폭력과는 신학적으로 구별되어야 한다는 것이 균형 잡힌 해석의 핵심이다.</div>
@@ -3269,15 +2652,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>이전 장</small>24장 · 야곱에게서 나오는 별</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')"><small>다음 장</small>26장 · 새로운 세대의 계수</a></nav>
 </section>
 
-<section class="chapter" id="ch26">
+<section class="chapter part3" id="ch26">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 26</div>
       <h1>26장 &middot; 새로운 세대의 계수</h1>
-      <div class="chapter-sub">민수기 26장 &mdash; 두 번째 인구조사</div>
       <div class="ref-strip">
         <span class="ref-item">민 26:1-65</span>
       <span class="ref-item">둘째 인구조사</span>
@@ -3288,7 +2670,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-4절</div>
@@ -3316,7 +2697,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 심판 가운데도 이어지는 세대</div>
@@ -3349,7 +2729,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>두 인구조사(1장, 26장) 수치의 거의 동일한 총계</div>
         <div class="deep-body">1장의 총계(603,550명)와 26장의 총계(601,730명)가 거의 흡사하다는 점은 흥미로운 논의를 낳는다. 사십 년의 광야 심판과 죽음에도 불구하고 전체 인구가 크게 줄지 않았다는 것은, 하나님이 이스라엘을 완전히 진멸하지 않고 신실하게 보존하셨다는 신학적 메시지로 읽힌다.</div>
@@ -3360,15 +2739,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')"><small>이전 장</small>25장 · 열정으로 막아선 재앙</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')"><small>다음 장</small>27장 · 딸들도 상속받을 수 있는가</a></nav>
 </section>
 
-<section class="chapter" id="ch27">
+<section class="chapter part3" id="ch27">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 27</div>
       <h1>27장 &middot; 딸들도 상속받을 수 있는가</h1>
-      <div class="chapter-sub">민수기 27장 &mdash; 슬로브핫의 딸들과 여호수아의 위임</div>
       <div class="ref-strip">
         <span class="ref-item">민 27:1-23</span>
       <span class="ref-item">슬로브핫의 딸</span>
@@ -3379,7 +2757,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-4절</div>
@@ -3407,7 +2784,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 정당한 요구는 존중받아야 한다</div>
@@ -3440,7 +2816,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>고대 근동 상속법과 비교했을 때 이 규정의 독특성</div>
         <div class="deep-body">고대 근동의 여러 법전에서도 딸의 상속권을 부분적으로 인정하는 사례가 있지만, 이스라엘의 경우 하나님께 직접 문의하여 얻은 신적 계시를 통해 법이 개정되었다는 점이 독특하다. 이는 율법이 처음부터 완결된 고정 체계가 아니라, 실제 삶의 필요에 응답하며 발전해가는 살아있는 계시였음을 보여주는 대표적 사례로 다뤄진다.</div>
@@ -3451,15 +2826,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')"><small>이전 장</small>26장 · 새로운 세대의 계수</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')"><small>다음 장</small>28장 · 끊이지 않는 예배의 리듬</a></nav>
 </section>
 
-<section class="chapter" id="ch28">
+<section class="chapter part3" id="ch28">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 28</div>
       <h1>28장 &middot; 끊이지 않는 예배의 리듬</h1>
-      <div class="chapter-sub">민수기 28장 &mdash; 정기적으로 드리는 제사들</div>
       <div class="ref-strip">
         <span class="ref-item">민 28:1-31</span>
       <span class="ref-item">정기 제사</span>
@@ -3470,7 +2844,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-8절</div>
@@ -3498,7 +2871,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 특별함이 아니라 꾸준함</div>
@@ -3531,7 +2903,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>레위기 23장과 민수기 28-29장 절기 규정의 관계</div>
         <div class="deep-body">레위기 23장이 절기의 '의미와 지킬 날짜'를 다룬다면, 민수기 28-29장은 그 절기마다 정확히 어떤 제물을 얼마나 드려야 하는지 '제사의 세부 실행 규정'을 다룬다. 두 본문은 서로 보완적이며, 함께 읽을 때 이스라엘 절기 제도의 전체 그림이 완성된다는 것이 정경비평학적 관찰이다.</div>
@@ -3542,15 +2913,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')"><small>이전 장</small>27장 · 딸들도 상속받을 수 있는가</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')"><small>다음 장</small>29장 · 나팔 소리와 거룩한 모임</a></nav>
 </section>
 
-<section class="chapter" id="ch29">
+<section class="chapter part3" id="ch29">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 29</div>
       <h1>29장 &middot; 나팔 소리와 거룩한 모임</h1>
-      <div class="chapter-sub">민수기 29장 &mdash; 가을 절기들의 제사 규정</div>
       <div class="ref-strip">
         <span class="ref-item">민 29:1-40</span>
       <span class="ref-item">나팔절</span>
@@ -3561,7 +2931,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-6절</div>
@@ -3589,7 +2958,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 소리로 시작되는 거룩한 절기</div>
@@ -3622,7 +2990,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>초막절 제물이 매일 하나씩 줄어드는 이유에 대한 추정</div>
         <div class="deep-body">총 70마리의 수소(13+12+11+10+9+8+7)가 드려지는 이 독특한 구조에 대해, 유대 전통은 이를 '세상 열방을 위한 제사'로 해석하며 70이라는 숫자를 창세기 10장의 열방 목록과 연결짓는다. 이스라엘이 자기 자신만이 아니라 온 세상을 위해 중보하는 제사장적 사명을 감당한다는 신학적 해석이다.</div>
@@ -3633,15 +3000,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')"><small>이전 장</small>28장 · 끊이지 않는 예배의 리듬</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')"><small>다음 장</small>30장 · 입 밖에 낸 말의 무게</a></nav>
 </section>
 
-<section class="chapter" id="ch30">
+<section class="chapter part3" id="ch30">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 30</div>
       <h1>30장 &middot; 입 밖에 낸 말의 무게</h1>
-      <div class="chapter-sub">민수기 30장 &mdash; 서원에 관한 규례</div>
       <div class="ref-strip">
         <span class="ref-item">민 30:1-16</span>
       <span class="ref-item">서원 규례</span>
@@ -3652,7 +3018,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">2절</div>
@@ -3680,7 +3045,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 말에는 결과가 따른다</div>
@@ -3713,7 +3077,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>이 규정을 오늘날 성평등의 관점에서 어떻게 읽을 것인가</div>
         <div class="deep-body">현대 독자에게 이 본문은 분명 불편한 지점이 있다. 그러나 학자들은 이 규정의 핵심 관심사가 여성의 열등함을 전제하는 것이 아니라, 가족 구성원 전체가 서로의 서원에 대해 공동 책임을 지는 고대 가족 경제 구조 안에서 성급한 서원으로부터 개인(그리고 가족 전체의 재정)을 보호하려는 실용적 장치였다는 점을 강조한다. 아버지에게도 매이지 않은 과부나 이혼녀에게는 온전한 자기 결정권이 주어졌다는 것도 이 규정이 여성을 획일적으로 다루지 않았음을 보여준다.</div>
@@ -3724,15 +3087,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')"><small>이전 장</small>29장 · 나팔 소리와 거룩한 모임</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')"><small>다음 장</small>31장 · 정결하게 하는 전쟁의 뒷정리</a></nav>
 </section>
 
-<section class="chapter" id="ch31">
+<section class="chapter part3" id="ch31">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 31</div>
       <h1>31장 &middot; 정결하게 하는 전쟁의 뒷정리</h1>
-      <div class="chapter-sub">민수기 31장 &mdash; 미디안과의 전쟁과 그 결과</div>
       <div class="ref-strip">
         <span class="ref-item">민 31:1-54</span>
       <span class="ref-item">미디안 전쟁</span>
@@ -3743,7 +3105,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-6절</div>
@@ -3771,7 +3132,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 유혹의 근원을 진지하게 다루시는 하나님</div>
@@ -3804,7 +3164,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>발람이 미디안 여인들을 통한 유혹을 조언했다는 16절의 폭로</div>
         <div class="deep-body">22-24장에서는 발람이 하나님의 말씀만 전하는 신실한 모습으로 그려지지만, 31:16은 바알브올 사건의 배후에 발람의 조언이 있었음을 밝힌다. 이는 발람이 이스라엘을 직접 저주할 수는 없었지만, 우회적으로 그들을 죄에 빠뜨리는 방법을 알려주었다는 것을 시사하며, 겉으로 신실해 보이는 말과 실제 숨은 동기가 다를 수 있다는 냉정한 통찰을 준다.</div>
@@ -3815,15 +3174,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')"><small>이전 장</small>30장 · 입 밖에 낸 말의 무게</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch32')" onkeydown="if(event.key==='Enter')goTo(event,'ch32')"><small>다음 장</small>32장 · 요단 건너편에 머물기로 한 선택</a></nav>
 </section>
 
-<section class="chapter" id="ch32">
+<section class="chapter part3" id="ch32">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 32</div>
       <h1>32장 &middot; 요단 건너편에 머물기로 한 선택</h1>
-      <div class="chapter-sub">민수기 32장 &mdash; 르우벤과 갓의 요청</div>
       <div class="ref-strip">
         <span class="ref-item">민 32:1-42</span>
       <span class="ref-item">요단 동편 정착</span>
@@ -3834,7 +3192,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-5절</div>
@@ -3862,7 +3219,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 개인의 필요와 공동체의 책임 사이</div>
@@ -3895,7 +3251,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>르우벤과 갓의 선택이 이후 이스라엘 역사에 미친 영향</div>
         <div class="deep-body">요단 동편에 정착한 지파들은 이후 사사기와 열왕기 역사에서 서편 지파들과 다소 분리된 정체성을 갖게 되며, 훗날 앗수르의 침공으로 가장 먼저 포로로 끌려가는 지파가 된다(왕하 15:29, 대상 5:26). 일부 해석자들은 32장의 결정이 장기적으로 이 지파들을 이스라엘 중심부로부터 지리적·영적으로 멀어지게 한 요인이 되었을 가능성을 지적한다.</div>
@@ -3906,15 +3261,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')"><small>이전 장</small>31장 · 정결하게 하는 전쟁의 뒷정리</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch33')" onkeydown="if(event.key==='Enter')goTo(event,'ch33')"><small>다음 장</small>33장 · 걸어온 길을 되짚어보다</a></nav>
 </section>
 
-<section class="chapter" id="ch33">
+<section class="chapter part3" id="ch33">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 33</div>
       <h1>33장 &middot; 걸어온 길을 되짚어보다</h1>
-      <div class="chapter-sub">민수기 33장 &mdash; 광야 여정의 전체 노정</div>
       <div class="ref-strip">
         <span class="ref-item">민 33:1-56</span>
       <span class="ref-item">여정 기록</span>
@@ -3925,7 +3279,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-2절</div>
@@ -3953,7 +3306,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 기록되는 여정의 가치</div>
@@ -3986,7 +3338,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>여정 기록의 지명들과 실제 지리적 위치 비정 문제</div>
         <div class="deep-body">33장에 언급된 사십여 개 지명 중 상당수는 오늘날 정확한 위치를 특정하기 어렵다. 이는 고대 지명이 시대에 따라 변화하고 소멸했기 때문으로, 출애굽 경로에 대한 지리적 재구성은 여전히 활발한 학문적 논의의 대상이다. 본문의 신학적 목적(하나님의 신실한 인도의 증언)은 정확한 지리 비정 여부와 무관하게 유효하다는 것이 다수 해석자의 입장이다.</div>
@@ -3997,15 +3348,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch32')" onkeydown="if(event.key==='Enter')goTo(event,'ch32')"><small>이전 장</small>32장 · 요단 건너편에 머물기로 한 선택</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch34')" onkeydown="if(event.key==='Enter')goTo(event,'ch34')"><small>다음 장</small>34장 · 선 하나로 그려진 약속의 땅</a></nav>
 </section>
 
-<section class="chapter" id="ch34">
+<section class="chapter part3" id="ch34">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 34</div>
       <h1>34장 &middot; 선 하나로 그려진 약속의 땅</h1>
-      <div class="chapter-sub">민수기 34장 &mdash; 가나안의 경계와 분배 책임자</div>
       <div class="ref-strip">
         <span class="ref-item">민 34:1-29</span>
       <span class="ref-item">땅의 경계</span>
@@ -4016,7 +3366,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-12절</div>
@@ -4044,7 +3393,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 막연하지 않은 구체적 약속</div>
@@ -4077,7 +3425,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>이상적 경계와 실제 역사 속 이스라엘 영토의 차이</div>
         <div class="deep-body">34장이 규정하는 이상적 경계는 다윗과 솔로몬 시대의 최대 영토와도 완전히 일치하지 않으며, 이스라엘 역사상 이 경계가 문자 그대로 완전히 실현된 적은 없다는 것이 역사적 관찰이다. 이는 이 본문이 단순한 지리적 기록을 넘어, 하나님이 약속하신 '이상적 온전함'을 표현하는 신학적 청사진의 성격도 함께 지니고 있음을 시사한다.</div>
@@ -4088,15 +3435,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch33')" onkeydown="if(event.key==='Enter')goTo(event,'ch33')"><small>이전 장</small>33장 · 걸어온 길을 되짚어보다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch35')" onkeydown="if(event.key==='Enter')goTo(event,'ch35')"><small>다음 장</small>35장 · 실수로 생명을 빼앗은 자의 피난처</a></nav>
 </section>
 
-<section class="chapter" id="ch35">
+<section class="chapter part3" id="ch35">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 35</div>
       <h1>35장 &middot; 실수로 생명을 빼앗은 자의 피난처</h1>
-      <div class="chapter-sub">민수기 35장 &mdash; 레위인의 성읍과 도피성</div>
       <div class="ref-strip">
         <span class="ref-item">민 35:1-34</span>
       <span class="ref-item">도피성</span>
@@ -4107,7 +3453,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-8절</div>
@@ -4135,7 +3480,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 보복의 악순환을 끊는 장치</div>
@@ -4168,7 +3512,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>도피성 제도와 고대 근동의 성소 피난 관습 비교</div>
         <div class="deep-body">고대 근동 여러 문화에는 신전이나 제단으로 도망치면 일시적으로 보호받는 성소 피난 관습이 있었다(왕상 1:50의 아도니야 사례 참고). 이스라엘의 도피성은 이런 배경을 공유하면서도, 특정 성소가 아니라 지정된 여섯 성읍이라는 접근 가능한 제도로 전국에 마련했다는 점에서 훨씬 체계적이고 공정한 사법 제도로 발전했다는 평가를 받는다.</div>
@@ -4179,15 +3522,14 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch34')" onkeydown="if(event.key==='Enter')goTo(event,'ch34')"><small>이전 장</small>34장 · 선 하나로 그려진 약속의 땅</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch36')" onkeydown="if(event.key==='Enter')goTo(event,'ch36')"><small>다음 장</small>36장 · 이름이 지켜지는 마지막 이야기</a></nav>
 </section>
 
-<section class="chapter" id="ch36">
+<section class="chapter part3" id="ch36">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">NUMBERS 36</div>
       <h1>36장 &middot; 이름이 지켜지는 마지막 이야기</h1>
-      <div class="chapter-sub">민수기 36장 &mdash; 슬로브핫 딸들의 결혼 규정</div>
       <div class="ref-strip">
         <span class="ref-item">민 36:1-13</span>
       <span class="ref-item">지파 간 결혼</span>
@@ -4198,7 +3540,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리한다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-4절</div>
@@ -4226,7 +3567,6 @@ b.has-insight:after{
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적&middot;목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 권리와 공동체적 책임의 균형</div>
@@ -4259,7 +3599,6 @@ b.has-insight:after{
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">함께 씨름할 가치가 있는 지점들.</p>
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>27장과 36장, 슬로브핫 딸들 이야기가 민수기의 수미상관 구조를 이루는 방식</div>
         <div class="deep-body">슬로브핫의 딸들 이야기가 민수기 후반부의 시작(27장)과 마지막 장(36장)을 각각 열고 닫는다는 점은 우연이 아니라는 것이 문학적 분석의 관찰이다. 이 두 본문 사이에 절기, 서원, 전쟁, 땅의 경계 등 공동체 전체를 위한 규정들이 배치되고, 다시 이 개인적이고 구체적인 이야기로 책이 마무리되는 구조는, 민수기 전체가 공동체의 큰 그림과 개인의 구체적 삶 모두를 동시에 품고 있음을 보여준다.</div>
@@ -4270,15 +3609,8 @@ b.has-insight:after{
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch35')" onkeydown="if(event.key==='Enter')goTo(event,'ch35')"><small>이전 장</small>35장 · 실수로 생명을 빼앗은 자의 피난처</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
 </section>
-
-<div class="doc-footer">기독교한국침례회 은혜교회</div>
-
-<div class="floating-nav">
-  <a role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')" title="목차로">📑</a>
-  <a role="button" tabindex="0" onclick="goTo(event,'top')" onkeydown="if(event.key==='Enter')goTo(event,'top')" title="처음으로">⌃</a>
-</div>
-
 <script>
 var INSIGHTS_DATA = [null, {"title": "이 숫자를 어떻게 읽어야 할까", "body": "육십만 삼천오백오십 명이라는 총계는 상상하기 어려운 규모예요. 이 숫자를 문자 그대로 읽으면 여성과 아이들까지 합쳐 이백만 명이 넘는 인구가 광야를 이동했다는 뜻이 되죠.\n\n그래서 일부 학자들은 히브리어 '엘레프'(천)를 '부대'나 '씨족'을 가리키는 다른 단위로 재해석하기도 해요. 숫자를 어떻게 읽든, 본문이 전하려는 메시지는 같아요 — 하나님은 자기 백성을 뭉뚱그리지 않고 하나하나 세신다는 것이죠."}, {"title": "육십만 명이 어떻게 질서 있게 행진했을까", "body": "육십만이 넘는 인원이 가족과 가축까지 이끌고 이동한다는 건 상상만 해도 아찔한 규모예요. 그런데 2장은 이 거대한 무리가 결코 우왕좌왕하지 않았다고 말합니다.\n\n동서남북 네 진영으로, 각자의 깃발 아래, 정해진 순서로 움직였다는 거죠. 큰 공동체일수록 오히려 더 세심한 질서가 필요하다는 걸, 이 오래된 진영 배치가 보여줍니다."}, {"title": "왜 하필 레위인이 장자를 대신했을까", "body": "출애굽 열째 재앙의 밤, 이스라엘의 모든 장자는 죽음을 면했어요. 그 순간부터 모든 장자는 이미 하나님의 것이었죠.\n\n그런데 매번 수많은 장자를 개별적으로 구별해 성막에서 봉사하게 하는 건 현실적이지 않았을 거예요. 그래서 레위 지파 전체가 그 모든 장자를 '대표해서' 대신하는 방식이 마련된 거죠. 한 지파가 온 이스라엘의 빚을 대신 짊어진 셈이에요."}, {"title": "왜 고핫 자손은 지성물을 보지도 못하게 했을까", "body": "언약궤와 상, 등잔대 같은 가장 거룩한 기구들을 옮기는 일은 얼핏 영광스러운 임무처럼 보여요. 그런데 정작 그걸 맡은 고핫 자손은 제사장이 다 덮은 후에야 손댈 수 있었고, 직접 보면 죽는다는 경고까지 받았죠.\n\n영광스러운 자리일수록 오히려 더 많은 보호 장치가 필요했다는 거예요. 가까움이 곧 안전을 뜻하지는 않는다는 사실을, 이 엄중한 규정이 말해줍니다."}, {"title": "배상에 오분의 일을 더하라는 이유", "body": "잘못을 저질렀을 때 원래 값만 돌려주면 되는 게 아니라 오분의 일을 더 얹어 갚으라는 규정이에요. 손해를 원상 복구하는 것만으로는 충분하지 않다는 거죠.\n\n이 '더함'은 일종의 성의 표시예요. 관계가 깨졌던 그 시간에 대한 대가를 함께 치르는 셈이죠. 훗날 삭개오가 네 배로 갚겠다고 나선 것도, 이 원칙을 훌쩍 뛰어넘는 회개의 열매였습니다."}, {"title": "나실인은 왜 포도주까지 끊어야 했을까", "body": "포도주 자체가 죄는 아니에요. 오히려 성경 여러 곳에서 포도주는 기쁨과 축복의 상징으로 등장하죠. 그런데 나실인 서원 기간에는 그 좋은 것조차 내려놓아야 했어요.\n\n이건 포도주가 나빠서가 아니라, 좋은 것까지도 잠시 내려놓을 수 있어야 진짜 구별된 헌신이라는 걸 보여주는 거예요. 무언가를 특별히 하나님께 드리기로 했다면, 그 결단에는 대가가 따른다는 뜻이겠죠."}, {"title": "왜 성경은 똑같은 내용을 열두 번이나 적었을까", "body": "열두 지파가 사실상 똑같은 예물을 드렸는데, 성경은 '어차피 같으니 생략'하지 않고 매번 이름과 목록을 다 반복해서 적어요. 현대 독자에게는 지루하게 느껴질 수 있는 대목이죠.\n\n그런데 이 반복 자체가 메시지예요. 어느 지파의 예물도 '그 나물에 그 밥'으로 뭉뚱그려지지 않았다는 것, 각 지파가 하나님 앞에서 개별적으로 존중받았다는 뜻이니까요."}, {"title": "등잔불이 왜 하필 '앞으로' 비춰야 했을까", "body": "1-4절의 이 짧은 규정은 자칫 지나치기 쉬워요. 일곱 등잔이 등잔대 앞으로 비추게 하라는 것뿐이니까요.\n\n그런데 빛이 사방으로 흩어지지 않고 한 방향에 초점을 맞췄다는 것은, 예배의 초점이 흐트러지지 않아야 한다는 상징으로 읽을 수 있어요. 우리의 신앙생활도 여러 방향으로 흩어지는 관심보다, 하나의 분명한 초점이 필요할 때가 있죠."}, {"title": "구름이 하루만 머물 때도 있었다는 것", "body": "9:22절은 구름이 이틀이든, 한 달이든, 일 년이든 머무는 대로 이스라엘이 진을 치거나 행진했다고 말해요. 얼마나 머물지 전혀 예측할 수 없었다는 거죠.\n\n오늘 우리 삶의 기다림도 이와 비슷하지 않을까요. 언제 다음 단계로 넘어갈지 알 수 없는 채로, 그저 지금 머물러야 할 자리에 신실하게 머무는 것. 광야의 이스라엘이 매일 배운 훈련이었어요."}, {"title": "모세는 왜 하나님의 인도만으로 부족하다고 느꼈을까", "body": "구름이 이미 이스라엘을 인도하고 있는데(9장), 모세는 굳이 미디안 사람 호밥에게 길 안내를 부탁해요. 하나님의 인도를 못 믿어서였을까요?\n\n오히려 반대로 읽을 수 있어요. 하나님의 인도하심을 믿는다고 해서 인간의 지혜로운 준비를 포기할 필요는 없다는 거죠. 신뢰와 준비는 서로 배타적이지 않습니다."}, {"title": "모세가 차라리 죽여달라고 했다는 것", "body": "11:15절, 모세는 하나님께 \"내게 은혜를 베푸시려거든 이 고생을 내가 보지 않도록 죽여주소서\"라고 토로해요. 성경 인물 중 가장 솔직한 탈진의 고백 중 하나예요.\n\n하나님의 응답은 책망이 아니었어요. 모세를 나무라시는 대신, 그 무거운 짐을 나눌 칠십 명의 장로를 세워주셨죠. 번아웃 앞에서 하나님이 주시는 해법은 때로 '더 견디라'가 아니라 '나눠지라'인지도 몰라요."}, {"title": "아론과 미리암 둘 다 비방했는데 왜 미리암만 나병에 걸렸을까", "body": "본문은 정확한 이유를 말해주지 않아요. 하지만 문맥을 보면 미리암이 이 비방을 주도했을 가능성이 높다고 짐작할 수 있어요.\n\n흥미로운 건, 모세가 이 일로 상처받았을 그 순간에도 자신을 비방한 누이를 위해 즉시 간구했다는 거예요(13절). 억울한 일을 당하고도 보복이 아니라 중보로 반응하는 것, 그게 진짜 온유함이겠죠."}, {"title": "메뚜기 같았다는 그 말이 왜 그렇게 슬플까", "body": "\"우리는 스스로 보기에도 메뚜기 같았다\"(33절). 열 명의 정탐꾼이 두려워한 건 사실 거인들의 크기가 아니라, 자기 자신을 보는 그들의 시선이었어요.\n\n같은 거인들을 보고도 갈렙은 다르게 반응했죠. 그는 자신을 거인과 비교하지 않고, 하나님과 거인을 비교했으니까요. 무엇을 기준으로 크기를 재느냐가 결국 믿음과 두려움을 가르는 거예요."}, {"title": "용서받았는데 왜 여전히 대가를 치러야 했을까", "body": "하나님은 모세의 간구를 들으시고 \"내가 네 말대로 사하노라\"(20절)고 하셨어요. 그런데 바로 다음 절부터 사십 년 광야 방황이라는 무거운 심판이 이어집니다. 용서받았는데 왜 벌을 받죠?\n\n이건 용서와 결과가 다른 층위의 문제라는 걸 보여줘요. 관계는 회복될 수 있어도, 선택이 만든 현실적 결과까지 자동으로 사라지는 건 아니라는 거죠. 오늘 우리의 삶에도 낯설지 않은 원리입니다."}, {"title": "작은 나뭇가지 하나가 그렇게 큰 문제였을까", "body": "안식일에 나무하다 들킨 사람 하나 때문에 온 회중이 그를 처형해야 했다는 이 사건(32-36절)은 오늘날 읽기에 매우 가혹하게 느껴질 수 있어요.\n\n하지만 이 사건이 보여주려는 건 '나뭇가지의 크기'가 아니라 '순종의 무게'예요. 아무리 사소해 보이는 계명이라도, 하나님 앞에서는 결코 가벼운 문제가 아니라는 거죠. 오늘날 이 형벌을 문자적으로 적용하진 않지만, 그 원리는 여전히 곱씹을 가치가 있어요."}, {"title": "고라는 무슨 잘못을 했길래 땅이 갈라졌을까", "body": "고라의 주장은 사실 틀린 말이 아니었어요. \"회중이 다 각각 거룩하다\"(3절)는 건 성경적으로 맞는 말이니까요. 문제는 그 진리를 자기 야심을 정당화하는 도구로 썼다는 거예요.\n\n맞는 말이라도 잘못된 동기로 쓰이면 위험해질 수 있다는 걸, 이 극적인 사건이 보여줍니다. 진리와 그 진리를 사용하는 마음은 별개의 문제예요."}, {"title": "마른 지팡이에서 어떻게 하룻밤 만에 열매가 맺혔을까", "body": "죽은 나뭇가지가 싹 나고 꽃 피고 열매까지 맺는 데는 보통 여러 달이 걸려요. 그런데 아론의 지팡이는 단 하룻밤 사이에 그 모든 과정을 다 거쳤죠.\n\n이건 자연의 순리를 완전히 건너뛴 기적이에요. 시끄러운 반역 뒤에, 하나님은 논쟁이 아니라 조용하지만 압도적인 생명의 표징으로 답하셨습니다. 때로는 말보다 삶으로 보여주는 증거가 더 강력하죠."}, {"title": "제사장에게는 왜 땅 한 평 주지 않으셨을까", "body": "다른 열한 지파는 모두 약속의 땅에서 기업을 받았는데, 레위 지파와 제사장만은 예외였어요. 언뜻 불공평해 보일 수 있죠.\n\n그런데 하나님은 그들에게 땅 대신 훨씬 큰 것을 약속하셨어요. \"나는 네 기업이요 네 산업이다\"(20절). 어떤 부동산보다 크신 분이 직접 그들의 유산이 되어주셨다는 거죠."}, {"title": "정결하게 하는 재가 왜 오히려 사람을 부정하게 만들까", "body": "이 규례의 논리는 참 독특해요. 죽음으로 부정해진 사람을 정결하게 해주는 그 재가, 정작 그것을 다루는 사람은 저녁까지 부정하게 만들거든요.\n\n랍비들도 이 역설을 완전히 설명하지 못해 '이해할 수 없는 율례'로 분류했어요. 어쩌면 이게 핵심일지도 몰라요 — 거룩함의 논리가 언제나 우리의 이성으로 다 풀리는 건 아니라는 것을요."}, {"title": "물을 주셨는데 왜 모세는 벌을 받았을까", "body": "결과만 보면 백성은 물을 얻었고 모두가 만족했어요. 그런데 하나님은 모세와 아론이 그 땅에 들어가지 못하리라고 선언하십니다. 응답해주셨는데 왜 벌을 주시죠?\n\n문제는 '어떻게' 순종했는가였어요. 하나님은 반석에게 말하라 하셨는데 모세는 분노하여 두 번 내리쳤죠. 결과가 같아 보여도 과정의 신실함은 하나님께 다른 문제였다는 거예요."}, {"title": "죽이는 뱀의 형상을 보고 사는 게 말이 될까", "body": "불뱀에 물려 죽어가는 사람들에게 하나님은 놋으로 만든 뱀의 형상을 보라고 하세요. 자신을 죽인 바로 그 형상을 쳐다봄으로 살아난다는 게 얼핏 이상하게 들리죠.\n\n예수님은 훗날 이 사건을 자신의 십자가에 빗대셨어요(요 3:14-15). 우리를 죽음으로 이끈 죄의 형벌이 십자가에 달리신 그리스도를 바라봄으로 오히려 생명이 된다는 것, 놋뱀 사건은 그 낯선 은혜의 논리를 미리 보여준 셈이에요."}, {"title": "유명한 선견자가 왜 자기 앞의 천사도 못 봤을까", "body": "발람은 당대에 이름난 선견자였어요. 그런데 정작 자기 앞을 가로막은 하나님의 사자는 보지 못하고, 오히려 말 못하는 나귀가 먼저 그 위험을 알아챘죠.\n\n명성과 영적 분별력은 별개라는 걸 이 이야기가 보여줘요. 겉으로 아무리 그럴듯해 보여도, 정작 하나님이 보시는 것을 놓치고 있을 수 있다는 거죠."}, {"title": "발락이 아무리 부탁해도 왜 저주가 축복으로 바뀌었을까", "body": "발락은 발람을 이 언덕 저 언덕으로 끌고 다니며 몇 번이고 다시 저주를 시도해요. 그런데 매번 발람의 입에서는 축복만 흘러나오죠.\n\n\"하나님은 사람이 아니시니 거짓말하지 않으신다\"(19절)는 발람의 선언대로, 이미 선포된 하나님의 복은 인간의 어떤 반복된 시도로도 뒤집히지 않았어요. 이미 주어진 은혜는 그렇게 견고한 거예요."}, {"title": "이스라엘을 저주하러 온 사람이 왜 메시아를 예언했을까", "body": "발람은 애초에 발락의 돈을 받고 이스라엘을 저주하러 온 사람이었어요. 그런데 정작 그의 입에서 나온 건 \"한 별이 야곱에게서 나오리라\"는, 먼 훗날의 메시아를 가리키는 웅장한 예언이었죠.\n\n하나님의 계시는 특정 자격을 갖춘 사람에게만 국한되지 않는다는 걸 이 사건이 극적으로 보여줘요. 심지어 원수의 입을 통해서도, 하나님은 자신의 계획을 드러내실 수 있으셨던 거예요."}, {"title": "비느하스의 행동을 오늘 우리는 어떻게 봐야 할까", "body": "비느하스가 창을 들어 즉각 행동한 이 장면은 오늘날의 시선으로 보면 매우 격렬하게 느껴질 수 있어요.\n\n하지만 맥락이 중요해요. 그는 사적인 분노가 아니라, 이만 사천 명이 죽어가는 급박한 재앙의 한복판에서 제사장이라는 공적 직분을 가지고 행동했어요. 이 사건을 개인적 행동의 본보기로 그대로 옮기기보다, 그 절박했던 순간의 맥락과 함께 읽어야 할 이유입니다."}, {"title": "고라의 반역에 함께했는데 왜 그 자손은 살아남았을까", "body": "다단과 아비람은 가족과 함께 땅에 삼켜졌는데, \"고라의 자손은 죽지 아니하였더라\"(11절)는 짧은 구절이 등장해요.\n\n조상의 죄가 후손에게 기계적으로 대물림되지 않는다는 뜻이겠죠. 더 놀라운 건, 이 살아남은 고라 자손이 훗날 시편 42, 84편 같은 아름다운 찬양시를 남긴 성전 음악가 가문이 되었다는 사실이에요. 반역자의 후손이 예배 인도자가 된 거예요."}, {"title": "아들이 없다는 이유로 아버지의 이름이 사라져야 했을까", "body": "슬로브핫에게는 아들이 없었어요. 당시 관습대로라면 그의 기업은 그냥 사라지고 이름도 잊혀질 상황이었죠. 그런데 다섯 딸이 용기를 내어 모세 앞에 나아가요.\n\n놀라운 건 하나님의 반응이에요. \"딸들의 말이 옳다\"(7절)며 즉시 법을 새로 세우셨죠. 정당한 요청 앞에서 하나님은 기존의 틀에 얽매이지 않고 응답하셨던 거예요."}, {"title": "왜 이렇게 많은 제물을 매일, 매주, 매달 드려야 했을까", "body": "28장을 읽다 보면 숨이 찰 정도예요. 매일 아침저녁 제사에, 안식일마다 추가로, 매달 초하루마다 또 추가로. 예배가 끊이질 않아요.\n\n이건 이스라엘의 삶에서 예배가 특별한 이벤트가 아니라 기본 리듬이었다는 뜻이에요. 남는 시간에 드리는 게 아니라, 삶의 시간표 자체가 예배를 중심으로 짜여 있었던 거죠."}, {"title": "초막절 제물이 왜 매일 하나씩 줄어들었을까", "body": "13마리로 시작해서 마지막 날엔 7마리로, 초막절 제물은 날마다 정확히 하나씩 줄어들어요. 본문은 그 이유를 설명하지 않지만, 유대 전통은 이를 흥미롭게 해석했어요.\n\n총 70마리라는 숫자를 창세기 10장의 일흔 민족과 연결지어, 이스라엘이 자기 자신만이 아니라 온 세상 열방을 위해 중보하는 제사였다고 본 거죠. 화려하게 시작해서 겸손하게 마무리되는 그 리듬도 곱씹어볼 만해요."}, {"title": "침묵도 승인이 될 수 있다는 것", "body": "딸이나 아내가 서원했다는 걸 듣고도 아버지나 남편이 그날 아무 말 하지 않으면, 그 침묵 자체가 승인의 효력을 갖는다는 규정이에요(30:4, 7).\n\n오늘 우리 삶에도 비슷한 게 있지 않을까요. 반대하지 않고 가만히 있는 것도 사실은 하나의 선택이라는 것. 침묵이 언제나 중립은 아니라는 거죠."}, {"title": "축복을 선포했던 발람이 왜 이 전쟁에서 죽었을까", "body": "22-24장에서 발람은 발락의 압박에도 굴하지 않고 하나님의 말씀만 전한 신실한 선지자처럼 보였어요. 그런데 31:16절, 사실 그가 뒤로는 미디안에게 이스라엘을 유혹할 방법을 조언했다는 게 드러나죠.\n\n겉으로 신실해 보이는 말과 숨은 동기가 늘 일치하는 건 아니라는 걸, 발람의 최후가 씁쓸하게 보여줍니다."}, {"title": "형제들이 싸우러 갈 때 남아 있겠다는 요청, 무엇이 문제였을까", "body": "르우벤과 갓 지파의 요청 자체는 정당했어요. 가축이 많았고, 마침 목축에 좋은 땅을 발견했으니까요. 문제는 그 요청 뒤에 숨을 수 있는 태도였어요 — 내 몫만 챙기고 형제의 싸움은 외면하는 것.\n\n모세는 그 위험을 정확히 짚어냈고, 두 지파도 그 지적을 겸허히 받아들여 무장하고 앞장서겠다고 약속했죠. 정당한 필요와 공동체적 책임, 이 둘은 함께 갈 수 있는 거예요."}, {"title": "사십 년의 여정을 왜 굳이 다 기록했을까", "body": "라암셋에서 모압 평지까지, 사십여 개의 지명이 하나하나 나열돼요. 얼핏 지루하게 느껴질 수 있는 이 목록이 사실은 사십 년의 시간을 압축한 일기장이에요.\n\n돌아보면 그 여정에는 실패와 반역의 순간도 많았지만, 이스라엘은 결국 여기까지 왔어요. 지나온 길을 기록하고 되짚어보는 것 자체가, 하나님의 신실하심을 확인하는 예배의 한 형태였던 거죠."}, {"title": "이상적인 경계선이 왜 실제 역사에선 한 번도 완전히 이뤄지지 않았을까", "body": "34장이 그리는 약속의 땅 경계는 사실 이스라엘 역사상 단 한 번도 문자 그대로 완전히 실현된 적이 없어요. 다윗과 솔로몬의 최대 영토조차 이 경계와 정확히 일치하지 않죠.\n\n그렇다고 이 본문이 헛된 걸까요? 오히려 이건 하나님이 약속하신 '온전함'을 가리키는 청사진에 가까워요. 완전한 성취는 더 먼 미래를 향해 열려 있었던 거죠."}, {"title": "대제사장이 죽어야 도피자가 자유로워진다는 규정", "body": "부지중에 사람을 죽인 이는 도피성에 피해 살 수 있었지만, 그 자유는 대제사장이 자연사할 때까지 유예된 자유였어요(25, 28절). 누군가의 죽음이 다른 이의 해방을 여는 구조죠.\n\n많은 신학자들이 여기서 그리스도의 죽음을 떠올려요. 대제사장의 죽음으로 도피자가 온전히 자유를 얻듯, 그리스도의 죽음으로 우리도 죄의 형벌로부터 완전히 놓여난다는 거예요."}, {"title": "거대한 사건들로 가득한 책이 왜 소박한 결혼 이야기로 끝날까", "body": "민수기는 반역, 전쟁, 예언 같은 극적인 사건들로 가득해요. 그런데 정작 마지막 장은 다섯 자매의 결혼이라는 아주 소박한 이야기로 마무리되죠.\n\n이건 하나님의 관심이 요란한 사건에만 있지 않다는 걸 보여줘요. 한 가정의 작은 사정, 한 사람의 이름이 지켜지는 것까지 — 크고 작음을 가리지 않는 그 세심함이 민수기의 진짜 결론인지도 몰라요."}];
 
@@ -4348,5 +3680,8 @@ document.addEventListener('keydown', function(e){
   }
 });
 </script>
- <script src="/assets/back-home.js"></script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
 </body></html>

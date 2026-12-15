@@ -1,245 +1,246 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8">
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>사무엘하 — 은혜교회 성경공부 시리즈</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
 <style>
-:root{
-  --cream:#faf5ee;
-  --cream-deep:#f0e0c9;
-  --navy:#47141f;
-  --navy-soft:#6b2430;
-  --gold:#b8860b;
-  --gold-soft:#d4a52e;
-  --ink:#2c1015;
-  --ink-soft:#6b4a4f;
-  --line:#e8d3b8;
-  --white:#ffffff;
-}
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
 
-*{ box-sizing: border-box; }
-html, body{ margin:0; padding:0; }
-body{
-  background: var(--white);
-  color: var(--ink);
-  font-family:"Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
-  font-size: 15.5px;
-  line-height: 1.75;
-  -webkit-text-size-adjust: 100%;
-}
-b, strong{ font-weight:700; }
-img{ max-width:100%; }
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
 
-/* ===== COVER — 책마다 다른 톤의 그라데이션 + 펄 효과 ===== */
-.cover{
-  min-height: 50vh;
-  background:
-    radial-gradient(circle at 22% 18%, rgba(212,165,46,0.26), transparent 52%),
-    radial-gradient(circle at 84% 24%, rgba(184,134,11,0.20), transparent 50%),
-    radial-gradient(circle at 62% 88%, rgba(212,165,46,0.14), transparent 55%),
-    linear-gradient(150deg, #26090f 0%, #47141f 32%, #6b2430 60%, #1c0509 100%);
-  color: var(--white);
-  display:flex; flex-direction:column; justify-content:center; align-items:center;
-  text-align:center;
-  padding: 7vh 7vw;
-}
-.cover .eyebrow{
-  font-size: 12px; letter-spacing:0.28em; color: var(--gold-soft);
-  font-weight:700; text-transform:uppercase; margin-bottom:20px;
-}
-.cover h1{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size: 34px; font-weight:700; margin:0 0 12px; letter-spacing:-0.01em;
-}
-.cover .cover-sub{ font-size:14px; color:#d8c6ac; margin-bottom:20px; }
-.cover .cover-line{ width:48px; height:2px; background:var(--gold-soft); margin:0 auto 22px; }
-.cover .cover-range{
-  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  font-size:13px; color:var(--gold-soft); letter-spacing:0.05em;
-}
-.cover .cover-note{ margin-top:24px; font-size:12px; color:#a89a82; }
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
 
-/* ===== INTRO ===== */
-.intro-page{ padding: 10vw 6vw 6vw; max-width:640px; margin:0 auto; }
-.page-label{ font-size:11px; letter-spacing:0.2em; color:var(--gold); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
-.intro-page h1{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:26px; color:var(--navy); font-weight:700; margin:0 0 14px; }
-.intro-page .intro-lead{ font-size:15px; color:var(--ink-soft); margin-bottom:28px; line-height:1.7; }
-.intro-block{ margin-bottom:24px; }
-.intro-block h3{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:16px; color:var(--navy-soft); font-weight:700; margin:0 0 8px; padding-left:10px; border-left:3px solid var(--gold-soft); }
-.intro-block p{ margin:0 0 8px; text-align:left; word-break:keep-all; }
-.intro-block b{ color:var(--navy-soft); }
-.intro-outline{ display:flex; flex-direction:column; gap:10px; margin-top:8px; }
-.oi{ background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
-.oi-tag{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:12px; color:var(--gold); font-weight:700; margin-bottom:4px; }
-.oi-title{ font-weight:700; color:var(--navy); font-size:15px; margin-bottom:4px; }
-.oi-body{ font-size:13px; color:var(--ink-soft); line-height:1.6; }
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
 
-/* ===== TOC ===== */
-.toc-page{ padding: 8vw 6vw; max-width:640px; margin:0 auto; }
-.toc-page h1{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:24px; color:var(--navy); font-weight:700; margin:0 0 18px; }
-.toc-list{ display:flex; flex-direction:column; }
-.toc-item{
-  display:flex; align-items:baseline; gap:10px; text-decoration:none; color:var(--ink);
-  padding:12px 4px; border-bottom:1px solid var(--line); cursor:pointer;
-}
-.toc-num{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:14px; font-weight:700; color:var(--gold); width:24px; flex-shrink:0; }
-.toc-text{ display:flex; flex-direction:column; gap:2px; min-width:0; }
-.toc-title{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:15px; font-weight:600; color:var(--navy); }
-.toc-sub{ font-size:12px; color:var(--ink-soft); }
-
-/* ===== CHAPTER ===== */
-.chapter{ padding: 9vw 6vw 4vw; max-width:640px; margin:0 auto; }
-.chapter-head{ margin-bottom:22px; padding-bottom:16px; border-bottom:2px solid var(--navy); display:flex; align-items:flex-start; gap:12px; }
-.chapter-icon-badge{ flex-shrink:0; width:42px; height:42px; border-radius:50%; background:var(--navy); color:var(--gold-soft); display:flex; align-items:center; justify-content:center; }
-.chapter-icon-badge .chapter-icon{ width:58%; height:58%; }
-.chapter-head-text{ flex:1; min-width:0; }
-.chapter-eyebrow{ font-size:11px; letter-spacing:0.18em; color:var(--gold); font-weight:700; text-transform:uppercase; margin-bottom:6px; }
-.chapter-head h1{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:21px; font-weight:700; color:var(--navy); margin:0 0 6px; }
-.chapter-head .chapter-sub{ font-size:13px; color:var(--ink-soft); line-height:1.5; }
-.chapter-head .ref-strip{ display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
-.chapter-head .ref-item{ font-size:11px; color:var(--navy-soft); padding:3px 10px; background:var(--cream-deep); border-radius:10px; }
-
-section.sub{ margin-bottom:26px; }
-.sec-head{ display:flex; align-items:baseline; gap:8px; margin-bottom:8px; }
-.sec-num{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:12px; color:var(--gold); font-weight:700; }
-h2{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:17px; color:var(--navy); font-weight:700; margin:0; }
-.sec-desc{ color:var(--ink-soft); font-size:12.5px; margin:0 0 12px; }
-
-.flow{ display:flex; flex-direction:column; }
-.flow-item{ display:flex; flex-direction:column; gap:6px; padding:12px 0; border-top:1px solid var(--line); }
-.flow-item:last-child{ border-bottom:1px solid var(--line); }
-.flow-range{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:12px; color:var(--gold); font-weight:700; }
-.flow-title{ font-weight:700; color:var(--navy); font-size:15px; }
-.flow-body{ color:var(--ink); font-size:14px; line-height:1.75; text-align:left; word-break:keep-all; }
-.flow-body b{ color:var(--navy-soft); font-weight:600; }
-
-.teach-grid{ display:flex; flex-direction:column; gap:10px; }
-.teach-card{ background:var(--cream); border:1px solid var(--line); border-left:3px solid var(--gold-soft); border-radius:6px; padding:14px 15px; }
-.teach-title{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:14.5px; font-weight:700; color:var(--navy); margin-bottom:6px; }
-.teach-body{ font-size:13.5px; color:var(--ink); text-align:left; word-break:keep-all; line-height:1.7; }
-
-.speech-bubble{ display:flex; gap:12px; align-items:flex-start; background:var(--cream-deep); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:20px 0 8px; }
-.speech-bubble .sb-avatar{ width:32px; height:32px; min-width:32px; border-radius:50%; background:var(--navy); color:var(--gold-soft); display:flex; align-items:center; justify-content:center; font-size:15px; }
-.speech-bubble .sb-text{ font-size:13.5px; color:var(--navy-soft); line-height:1.7; }
-
-.deep-wrap{ background:var(--navy); border-radius:12px; padding:20px 18px; margin-top:10px; }
-.deep-wrap .sec-num{ color:var(--gold-soft); }
-.deep-wrap h2{ color:var(--white); }
-.deep-wrap .sec-desc{ color:#c4b7a2; }
-.deep-item{ padding:14px 0; border-top:1px solid rgba(255,255,255,0.14); }
-.deep-item:first-of-type{ margin-top:6px; }
-.deep-num{ display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border:1px solid var(--gold-soft); color:var(--gold-soft); border-radius:50%; font-size:12px; font-weight:700; margin-right:8px; flex-shrink:0; }
-.deep-title{ display:flex; align-items:center; font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:14.5px; font-weight:700; color:var(--white); margin-bottom:8px; }
-.deep-body{ font-size:13.5px; color:#e2d6c2; padding-left:30px; text-align:left; word-break:keep-all; line-height:1.75; }
-.deep-body b{ color:var(--gold-soft); font-weight:600; }
-
-/* ===== HIGHLIGHT SYSTEM ===== */
-.flow-body b.hl-term, .teach-body b.hl-term, .intro-block p b.hl-term, .sb-text b.hl-term{
-  background:#f1dfba; color:#7a5220; padding:1px 4px; border-radius:3px; font-weight:700;
-  text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1.5px;
-}
-.flow-body b.hl-quote, .teach-body b.hl-quote, .intro-block p b.hl-quote, .sb-text b.hl-quote{
-  background:#f2dcd3; color:#9a4632; padding:1px 4px; border-radius:3px; font-weight:700;
-  text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1.5px;
-}
-.flow-body b.hl-greek, .teach-body b.hl-greek, .intro-block p b.hl-greek, .sb-text b.hl-greek{
-  background:#d7ebe6; color:#235f56; padding:1px 4px; border-radius:3px; font-weight:700;
-  text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1.5px;
-}
-.deep-body b.hl-term, .hinge-note b.hl-term{ background:rgba(216,176,115,0.28); color:#f3dfb8; padding:1px 4px; border-radius:3px; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
-.deep-body b.hl-quote{ background:rgba(224,122,105,0.26); color:#f0b8a8; padding:1px 4px; border-radius:3px; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
-.deep-body b.hl-greek{ background:rgba(110,196,188,0.26); color:#a9e6dd; padding:1px 4px; border-radius:3px; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
-
-.flow-body b.hl-insight, .teach-body b.hl-insight, .intro-block p b.hl-insight, .sb-text b.hl-insight{
-  background:#d7ebf7; color:#1c5f85; padding:1px 4px; border-radius:3px; font-weight:700;
-  text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1.5px;
-}
-.deep-body b.hl-insight{ background:rgba(120,190,230,0.28); color:#bfe3f8; padding:1px 4px; border-radius:3px; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
-b.has-insight{ cursor:pointer; }
-b.has-insight:after{ content:"\25C6"; font-size:0.55em; margin-left:2px; vertical-align:super; opacity:0.85; }
-b.has-tip{ cursor:pointer; }
-b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-align:super; opacity:0.75; }
-
-/* ===== TERM TOOLTIP ===== */
-#termTip{
-  display:none; position:absolute; z-index:500; max-width:280px;
-  background:var(--white); color:var(--ink); font-size:13px; line-height:1.65;
-  padding:12px 15px; border-radius:10px; border-top:4px solid var(--gold);
-  box-shadow:0 6px 24px rgba(0,0,0,0.22);
-}
-#termTip .tip-close{ position:absolute; top:6px; right:9px; width:20px; height:20px; border-radius:50%; background:var(--cream-deep); display:flex; align-items:center; justify-content:center; color:var(--navy-soft); font-size:12px; cursor:pointer; }
-
-/* ===== INSIGHT POPUP ===== */
-#insightOverlay{ display:none; position:fixed; inset:0; z-index:800; background:rgba(20,16,10,0.6); align-items:center; justify-content:center; padding:20px; }
-#insightOverlay.open{ display:flex; }
-#insightCard{ background:var(--white); max-width:460px; width:100%; max-height:80vh; overflow-y:auto; border-radius:16px; padding:24px 22px 20px; box-shadow:0 20px 60px rgba(0,0,0,0.4); position:relative; border-top:5px solid #4fa3d1; }
-#insightCard .insight-close{ position:absolute; top:14px; right:16px; width:28px; height:28px; border-radius:50%; background:var(--cream-deep); display:flex; align-items:center; justify-content:center; color:var(--navy-soft); font-size:14px; cursor:pointer; }
-#insightCard .insight-eyebrow{ font-size:11px; letter-spacing:0.14em; color:#4fa3d1; font-weight:700; text-transform:uppercase; margin-bottom:8px; }
-#insightCard h3{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:16.5px; color:var(--navy); font-weight:700; margin:0 0 12px; line-height:1.5; }
-#insightCard .insight-body{ font-size:13.5px; color:var(--ink); line-height:1.8; white-space:pre-line; }
-
-/* ===== FLOATING NAV — 플로팅만, 하단 정적 버튼 없음 ===== */
-.floating-nav{
-  position:fixed; right:14px; bottom:16px; z-index:400;
-  display:flex; flex-direction:column; gap:8px; align-items:flex-end;
-}
-.floating-nav button{
-  display:flex; align-items:center; gap:6px; font-family:inherit;
-  background:var(--navy); color:var(--gold-soft); border:1px solid var(--gold-soft);
-  border-radius:24px; padding:10px 15px; font-size:12.5px; font-weight:600;
-  box-shadow:0 4px 16px rgba(0,0,0,0.3); cursor:pointer;
-}
-.floating-nav button:active{ transform:scale(0.96); }
-.floating-nav .fn-icon{ font-size:13px; }
-
-/* ===== FOOTER / BRANDING ===== */
-.book-footer{ max-width:640px; margin:0 auto; padding:8vw 6vw 16vw; text-align:center; }
-.book-footer .ff-line{ width:40px; height:2px; background:var(--gold-soft); margin:0 auto 16px; }
-.book-footer .ff-org{ font-size:12px; letter-spacing:0.12em; color:var(--ink-soft); }
-
-@media print{
-  .flow-body, .teach-body, .intro-block p, .sb-text, .deep-body{ text-align: justify; }
-  .floating-nav{ display:none; }
-}
-
-/* 개관 영상 */
-.video-intro{margin:0 0 12mm;padding-bottom:9mm;border-bottom:1px solid var(--line,#e2d9c6)}
-.video-intro .video-lead{color:var(--ink-soft,#6b6459);margin:0 0 5mm;line-height:1.7}
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.video-card{background:#fff;border:1px solid var(--line,#e2d9c6);border-radius:12px;overflow:hidden}
-.video-frame{position:relative;padding-top:56.25%;background:#000}
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-cap{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:700;color:var(--navy,#20304d)}
-.video-cap .vc-num{font-size:.85em;color:var(--gold,#b8863b);letter-spacing:.1em}
-.video-cap .vc-sub{font-weight:400;color:var(--ink-soft,#6b6459);font-size:.9em}
-.video-next{margin-top:5mm;color:var(--ink-soft,#6b6459);text-align:center;font-size:.95em}
-@media print{.video-intro{display:none}}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-</head><body>
+</head>
+<body>
 <div id="top"></div>
 <div id="termTip"></div>
-<div id="insightOverlay"><div id="insightCard"><div class="insight-close">&#10005;</div><div class="insight-eyebrow">&#128172; 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
 
-<div class="floating-nav">
-  <button onclick="goTo(event,'toc')"><span class="fn-icon">&#128214;</span>목차 가기</button>
-  <button onclick="goTo(event,'top')"><span class="fn-icon">&#8593;</span>처음으로</button>
-  <button onclick="goBackHomeSafe()"><span class="fn-icon">&#127968;</span>자료실로 가기</button>
-</div>
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
 
-<div class="cover">
-  <div class="eyebrow">은혜교회 성경공부 시리즈 · 2 SAMUEL</div>
-  <h1>사무엘하</h1>
-  <div class="cover-sub">통일 왕국의 영광, 그리고 그 영광에 드리운 그림자</div>
-  <div class="cover-line"></div>
-  <div><span class="cover-range">삼하 1:1 – 24:25</span>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<span class="cover-range">구조 · 교훈 · 심화 질문</span></div>
-  <div class="cover-note">전 24장 · 구조 · 신학적·목회적 교훈 · 심화 질문</div>
-</div>
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>사무엘하</h1>
+   <p class="hero-lead">통일 왕국의 영광, 그리고 그 영광에 드리운 그림자</p>
+   <div class="kpis">
+    <div class="kpi"><b>24</b><span>장</span></div>
+    <div class="kpi"><b>2</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">삼하 1:1 &ndash; 24:25</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><div class="pimg" style="background-image:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/JRSLM_300116_Tel_Dan_Stele_01.jpg?width=900&quot;)" role="img" aria-label="텔 단 비석"></div></div><figcaption>"다윗의 집"이 새겨진 텔 단 비석 · 위키미디어 공용</figcaption></figure>
+ </div>
+</header>
 
 <div class="intro-page">
   <div class="video-intro" id="videos">
-    <div class="page-label">Watch First</div>
     <h1>먼저 영상으로 사무엘하 한눈에 보기</h1>
     <p class="video-lead">사무엘하의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
     <div class="video-grid">
@@ -252,10 +253,7 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       <div class="video-cap"><span class="vc-num">02</span>성경에센스 <span class="vc-sub">사무엘하</span></div>
     </div>
     </div>
-    <div class="video-next">영상을 다 보셨다면, 아래 서론부터 차근차근 읽어 보세요 ↓</div>
   </div>
-
-  <div class="page-label">Introduction</div>
   <h1>사무엘하 전체 서론</h1>
   <p class="intro-lead">기름부음의 성취에서 왕좌의 그림자까지 — 다윗 왕조의 영광과 대가.</p>
 
@@ -272,6 +270,15 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <div class="intro-block">
     <h3>문체적 특징과 구조</h3>
     <p>사무엘하는 뚜렷하게 두 부분으로 나뉜다. 1~10장은 <b class="hl-term">다윗의 상승</b> — 왕국 통일, 예루살렘 정복, 언약궤 이송, 다윗 언약(7장)이라는 절정으로 이어지는 영광의 서사이며, 11~24장은 <b class="hl-term">다윗의 하강</b> — 밧세바 사건(11-12장)을 기점으로 암논과 다말, 압살롬의 반역, 왕국의 내분으로 이어지는 대가의 서사다. 이 극명한 전환이 책 전체의 문학적·신학적 구조를 이룬다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="사무엘하 전체 구조: 1–10장 영광으로 올라가는 다윗, 11–24장 무너지고 다시 일어서는 다윗">
+<g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle">
+<rect x="12.0" y="18" width="254.3" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/>
+<text x="139.2" y="53" font-size="15" font-weight="700" fill="#0b7f78">1–10장</text>
+<text x="139.2" y="104" font-size="14" font-weight="600" fill="#16181c">올라가는 다윗</text>
+<rect x="270.3" y="18" width="357.7" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/>
+<text x="449.2" y="53" font-size="15" font-weight="700" fill="#8a2f73">11–24장</text>
+<text x="449.2" y="104" font-size="14" font-weight="600" fill="#16181c">무너지고 다시 일어서는 다윗</text>
+</g></svg>
   </div>
 
   <div class="intro-block">
@@ -286,188 +293,112 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 </div>
 
 <div class="toc-page" id="toc">
-  <div class="page-label">Contents</div>
   <h1>목차</h1>
-  <div class="toc-list">
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 10장</span><b>영광으로 올라가는 다윗</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
       <span class="toc-num">01</span>
-      <span class="toc-text">
-        <span class="toc-title">사울과 요나단을 위한 애가</span>
-        <span class="toc-sub">아말렉 청년의 거짓 보고, 처형, "두 용사가 엎드러졌도다"</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-title">사울과 요나단을 위한 애가</span>
+      <span class="toc-sub">아말렉 청년의 거짓 보고, 처형, "두 용사가 엎드러졌도다"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
       <span class="toc-num">02</span>
-      <span class="toc-text">
-        <span class="toc-title">다윗이 유다의 왕이 되다</span>
-        <span class="toc-sub">헤브론에서의 즉위, 이스보셋의 대립 왕국, 내전의 시작</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-title">다윗이 유다의 왕이 되다</span>
+      <span class="toc-sub">헤브론에서의 즉위, 이스보셋의 대립 왕국, 내전의 시작</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
       <span class="toc-num">03</span>
-      <span class="toc-text">
-        <span class="toc-title">아브넬과 요압의 갈등</span>
-        <span class="toc-sub">아브넬의 귀순 시도, 요압의 암살, 다윗의 애도</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
+      <span class="toc-title">아브넬과 요압의 갈등</span>
+      <span class="toc-sub">아브넬의 귀순 시도, 요압의 암살, 다윗의 애도</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
       <span class="toc-num">04</span>
-      <span class="toc-text">
-        <span class="toc-title">이스보셋의 암살</span>
-        <span class="toc-sub">왕조의 붕괴, 배신자들의 최후, 므비보셋의 등장</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
+      <span class="toc-title">이스보셋의 암살</span>
+      <span class="toc-sub">왕조의 붕괴, 배신자들의 최후, 므비보셋의 등장</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
       <span class="toc-num">05</span>
-      <span class="toc-text">
-        <span class="toc-title">온 이스라엘의 왕이 되다</span>
-        <span class="toc-sub">이스라엘 장로들의 기름부음, 예루살렘 정복, 블레셋 격퇴</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
+      <span class="toc-title">온 이스라엘의 왕이 되다</span>
+      <span class="toc-sub">이스라엘 장로들의 기름부음, 예루살렘 정복, 블레셋 격퇴</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
       <span class="toc-num">06</span>
-      <span class="toc-text">
-        <span class="toc-title">언약궤를 예루살렘으로</span>
-        <span class="toc-sub">웃사의 죽음, 미갈의 경멸, 다윗의 춤</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
+      <span class="toc-title">언약궤를 예루살렘으로</span>
+      <span class="toc-sub">웃사의 죽음, 미갈의 경멸, 다윗의 춤</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
       <span class="toc-num">07</span>
-      <span class="toc-text">
-        <span class="toc-title">다윗 언약</span>
-        <span class="toc-sub">성전을 짓고자 하는 열망, 나단의 신탁, 영원한 왕조의 약속</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
+      <span class="toc-title">다윗 언약</span>
+      <span class="toc-sub">성전을 짓고자 하는 열망, 나단의 신탁, 영원한 왕조의 약속</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
       <span class="toc-num">08</span>
-      <span class="toc-text">
-        <span class="toc-title">다윗의 정복 전쟁들</span>
-        <span class="toc-sub">블레셋, 모압, 아람, 에돔의 정복, 공의와 정의의 통치</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
+      <span class="toc-title">다윗의 정복 전쟁들</span>
+      <span class="toc-sub">블레셋, 모압, 아람, 에돔의 정복, 공의와 정의의 통치</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
       <span class="toc-num">09</span>
-      <span class="toc-text">
-        <span class="toc-title">므비보셋에게 은총을 베풀다</span>
-        <span class="toc-sub">요나단과의 언약을 기억하다, 왕의 상에 앉은 다리 저는 자</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
+      <span class="toc-title">므비보셋에게 은총을 베풀다</span>
+      <span class="toc-sub">요나단과의 언약을 기억하다, 왕의 상에 앉은 다리 저는 자</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
       <span class="toc-num">10</span>
-      <span class="toc-text">
-        <span class="toc-title">암몬과 아람 전쟁</span>
-        <span class="toc-sub">모욕당한 사절단, 동맹군의 결집, 요압과 아비새의 형제 전략</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
+      <span class="toc-title">암몬과 아람 전쟁</span>
+      <span class="toc-sub">모욕당한 사절단, 동맹군의 결집, 요압과 아비새의 형제 전략</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>11 &ndash; 24장</span><b>무너지고 다시 일어서는 다윗</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
       <span class="toc-num">11</span>
-      <span class="toc-text">
-        <span class="toc-title">밧세바와 우리아</span>
-        <span class="toc-sub">다윗의 큰 죄, 은폐 시도, 우리아의 죽음</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
+      <span class="toc-title">밧세바와 우리아</span>
+      <span class="toc-sub">다윗의 큰 죄, 은폐 시도, 우리아의 죽음</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
       <span class="toc-num">12</span>
-      <span class="toc-text">
-        <span class="toc-title">나단의 책망과 회개</span>
-        <span class="toc-sub">"당신이 그 사람이라", 아이의 죽음, 솔로몬의 출생</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
+      <span class="toc-title">나단의 책망과 회개</span>
+      <span class="toc-sub">"당신이 그 사람이라", 아이의 죽음, 솔로몬의 출생</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
       <span class="toc-num">13</span>
-      <span class="toc-text">
-        <span class="toc-title">암논과 다말, 압살롬의 복수</span>
-        <span class="toc-sub">왕가 내부의 비극, 침묵 속의 분노, 계획된 살인</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')">
+      <span class="toc-title">암논과 다말, 압살롬의 복수</span>
+      <span class="toc-sub">왕가 내부의 비극, 침묵 속의 분노, 계획된 살인</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')">
       <span class="toc-num">14</span>
-      <span class="toc-text">
-        <span class="toc-title">압살롬의 귀환</span>
-        <span class="toc-sub">요압의 중재, 드고아 여인의 비유, 불완전한 화해</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')">
+      <span class="toc-title">압살롬의 귀환</span>
+      <span class="toc-sub">요압의 중재, 드고아 여인의 비유, 불완전한 화해</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')">
       <span class="toc-num">15</span>
-      <span class="toc-text">
-        <span class="toc-title">압살롬의 반역</span>
-        <span class="toc-sub">민심을 훔치다, 헤브론에서의 봉기, 다윗의 도피</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')">
+      <span class="toc-title">압살롬의 반역</span>
+      <span class="toc-sub">민심을 훔치다, 헤브론에서의 봉기, 다윗의 도피</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')">
       <span class="toc-num">16</span>
-      <span class="toc-text">
-        <span class="toc-title">다윗의 도피 중 시므이의 저주</span>
-        <span class="toc-sub">시바의 계략, 시므이의 돌팔매와 저주, 압살롬의 오판</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')">
+      <span class="toc-title">다윗의 도피 중 시므이의 저주</span>
+      <span class="toc-sub">시바의 계략, 시므이의 돌팔매와 저주, 압살롬의 오판</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')">
       <span class="toc-num">17</span>
-      <span class="toc-text">
-        <span class="toc-title">아히도벨과 후새의 모략 대결</span>
-        <span class="toc-sub">지혜의 충돌, 후새의 설득, 아히도벨의 자살</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')">
+      <span class="toc-title">아히도벨과 후새의 모략 대결</span>
+      <span class="toc-sub">지혜의 충돌, 후새의 설득, 아히도벨의 자살</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')">
       <span class="toc-num">18</span>
-      <span class="toc-text">
-        <span class="toc-title">압살롬의 죽음</span>
-        <span class="toc-sub">에브라임 수풀의 전투, 상수리나무에 걸린 머리카락, 다윗의 통곡</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')">
+      <span class="toc-title">압살롬의 죽음</span>
+      <span class="toc-sub">에브라임 수풀의 전투, 상수리나무에 걸린 머리카락, 다윗의 통곡</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')">
       <span class="toc-num">19</span>
-      <span class="toc-text">
-        <span class="toc-title">다윗의 왕권 회복</span>
-        <span class="toc-sub">요압의 직언, 슬픔을 딛고 일어서다, 예루살렘 귀환</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')">
+      <span class="toc-title">다윗의 왕권 회복</span>
+      <span class="toc-sub">요압의 직언, 슬픔을 딛고 일어서다, 예루살렘 귀환</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')">
       <span class="toc-num">20</span>
-      <span class="toc-text">
-        <span class="toc-title">세바의 반란</span>
-        <span class="toc-sub">"우리는 다윗과 나눌 분깃이 없도다", 지혜로운 여인의 중재</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')">
+      <span class="toc-title">세바의 반란</span>
+      <span class="toc-sub">"우리는 다윗과 나눌 분깃이 없도다", 지혜로운 여인의 중재</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')">
       <span class="toc-num">21</span>
-      <span class="toc-text">
-        <span class="toc-title">기브온의 보복과 다윗의 용사들</span>
-        <span class="toc-sub">삼 년 기근, 사울 자손들의 처형, 용사들의 무용담</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')">
+      <span class="toc-title">기브온의 보복과 다윗의 용사들</span>
+      <span class="toc-sub">삼 년 기근, 사울 자손들의 처형, 용사들의 무용담</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')">
       <span class="toc-num">22</span>
-      <span class="toc-text">
-        <span class="toc-title">다윗의 노래</span>
-        <span class="toc-sub">구원의 반석, 승리의 감사, 시편 18편과의 병행</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')">
+      <span class="toc-title">다윗의 노래</span>
+      <span class="toc-sub">구원의 반석, 승리의 감사, 시편 18편과의 병행</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')">
       <span class="toc-num">23</span>
-      <span class="toc-text">
-        <span class="toc-title">다윗의 마지막 말과 용사들</span>
-        <span class="toc-sub">고별시, 삼십칠 용사의 명단, 물 세 사람의 헌신</span>
-      </span>
-    </div>
-    <div class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')">
+      <span class="toc-title">다윗의 마지막 말과 용사들</span>
+      <span class="toc-sub">고별시, 삼십칠 용사의 명단, 물 세 사람의 헌신</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')">
       <span class="toc-num">24</span>
-      <span class="toc-text">
-        <span class="toc-title">인구조사와 아라우나의 타작마당</span>
-        <span class="toc-sub">다윗의 실책, 온역, 값을 치르고 드리는 예배</span>
-      </span>
-    </div>
-  </div>
+      <span class="toc-title">인구조사와 아라우나의 타작마당</span>
+      <span class="toc-sub">다윗의 실책, 온역, 값을 치르고 드리는 예배</span>
+    </a></div></div>
 </div>
 
-
-<section class="chapter" id="ch1">
+<section class="chapter part1" id="ch1">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 1</div>
       <h1>1장 · 사울과 요나단을 위한 애가</h1>
-      <div class="chapter-sub">아말렉 청년의 거짓 보고, 처형, "두 용사가 엎드러졌도다"</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 1:1-27</span><span class="ref-item">다윗의 애가</span>
       </div>
@@ -476,7 +407,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-16절</div>
@@ -497,7 +427,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 원수의 죽음 앞에서도 지켜지는 원칙</div>
@@ -530,7 +459,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>아말렉 청년의 증언은 사무엘상 31장의 기록과 어떻게 다른가?</div>
@@ -542,15 +470,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 다윗이 유다의 왕이 되다</a></nav>
 </section>
 
-<section class="chapter" id="ch2">
+<section class="chapter part1" id="ch2">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 2</div>
       <h1>2장 · 다윗이 유다의 왕이 되다</h1>
-      <div class="chapter-sub">헤브론에서의 즉위, 이스보셋의 대립 왕국, 내전의 시작</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 2:1-32</span><span class="ref-item">분열된 왕국의 시작</span>
       </div>
@@ -559,7 +486,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-7절</div>
@@ -587,7 +513,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 왕이 되고도 여전히 하나님께 묻는 겸손</div>
@@ -620,7 +545,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>"열두 명씩 대결"이라는 전투 방식은 어떤 의미가 있었을까?</div>
@@ -632,15 +556,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 사울과 요나단을 위한 애가</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 아브넬과 요압의 갈등</a></nav>
 </section>
 
-<section class="chapter" id="ch3">
+<section class="chapter part1" id="ch3">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 3</div>
       <h1>3장 · 아브넬과 요압의 갈등</h1>
-      <div class="chapter-sub">아브넬의 귀순 시도, 요압의 암살, 다윗의 애도</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 3:1-39</span><span class="ref-item">아브넬의 죽음</span>
       </div>
@@ -649,7 +572,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-21절</div>
@@ -677,7 +599,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 정치적 화해도 진실한 애도로 뒷받침될 수 있다</div>
@@ -710,7 +631,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>다윗은 왜 요압을 즉시 처벌하지 않았을까?</div>
@@ -722,15 +642,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 다윗이 유다의 왕이 되다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>다음 장</small>4장 · 이스보셋의 암살</a></nav>
 </section>
 
-<section class="chapter" id="ch4">
+<section class="chapter part1" id="ch4">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 4</div>
       <h1>4장 · 이스보셋의 암살</h1>
-      <div class="chapter-sub">왕조의 붕괴, 배신자들의 최후, 므비보셋의 등장</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 4:1-12</span><span class="ref-item">이스보셋의 죽음</span>
       </div>
@@ -739,7 +658,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-8절</div>
@@ -767,7 +685,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 왕의 자리를 향한 야망은 배신을 정당화하지 않는다</div>
@@ -800,7 +717,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>이스보셋 왕조의 붕괴는 어떤 신학적 의미를 지니는가?</div>
@@ -812,15 +728,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>이전 장</small>3장 · 아브넬과 요압의 갈등</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>다음 장</small>5장 · 온 이스라엘의 왕이 되다</a></nav>
 </section>
 
-<section class="chapter" id="ch5">
+<section class="chapter part1" id="ch5">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 5</div>
       <h1>5장 · 온 이스라엘의 왕이 되다</h1>
-      <div class="chapter-sub">이스라엘 장로들의 기름부음, 예루살렘 정복, 블레셋 격퇴</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 5:1-25</span><span class="ref-item">다윗의 통일 왕국</span>
       </div>
@@ -829,7 +744,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-5절</div>
@@ -857,7 +771,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 오랜 기다림 끝에 완성되는 부르심</div>
@@ -890,7 +803,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>"뽕나무 꼭대기에서 걷는 소리"라는 신호는 어떤 의미가 있었을까?</div>
@@ -902,15 +814,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>이전 장</small>4장 · 이스보셋의 암살</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>다음 장</small>6장 · 언약궤를 예루살렘으로</a></nav>
 </section>
 
-<section class="chapter" id="ch6">
+<section class="chapter part1" id="ch6">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 6</div>
       <h1>6장 · 언약궤를 예루살렘으로</h1>
-      <div class="chapter-sub">웃사의 죽음, 미갈의 경멸, 다윗의 춤</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 6:1-23</span><span class="ref-item">언약궤의 예루살렘 입성</span>
       </div>
@@ -919,7 +830,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-11절</div>
@@ -947,7 +857,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 좋은 의도가 잘못된 절차의 문제를 해결하지 못한다</div>
@@ -980,7 +889,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>웃사의 죽음은 정당한 심판이었는가, 지나치게 가혹했는가?</div>
@@ -992,15 +900,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>이전 장</small>5장 · 온 이스라엘의 왕이 되다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>다음 장</small>7장 · 다윗 언약</a></nav>
 </section>
 
-<section class="chapter" id="ch7">
+<section class="chapter part1" id="ch7">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 7</div>
       <h1>7장 · 다윗 언약</h1>
-      <div class="chapter-sub">성전을 짓고자 하는 열망, 나단의 신탁, 영원한 왕조의 약속</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 7:1-29</span><span class="ref-item">다윗 언약</span>
       </div>
@@ -1009,7 +916,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-3절</div>
@@ -1037,7 +943,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 선한 열망도 하나님의 때와 방법을 따라야 한다</div>
@@ -1070,7 +975,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>다윗 언약은 신약에서 어떻게 성취되는 것으로 이해되는가?</div>
@@ -1082,15 +986,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>이전 장</small>6장 · 언약궤를 예루살렘으로</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>다음 장</small>8장 · 다윗의 정복 전쟁들</a></nav>
 </section>
 
-<section class="chapter" id="ch8">
+<section class="chapter part1" id="ch8">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 8</div>
       <h1>8장 · 다윗의 정복 전쟁들</h1>
-      <div class="chapter-sub">블레셋, 모압, 아람, 에돔의 정복, 공의와 정의의 통치</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 8:1-18</span><span class="ref-item">다윗의 군사적 확장</span>
       </div>
@@ -1099,7 +1002,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-14절</div>
@@ -1120,7 +1022,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 승리의 궁극적 원천은 하나님이시다</div>
@@ -1153,7 +1054,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>다윗의 정복 전쟁은 어떻게 신학적으로 정당화되는가?</div>
@@ -1165,15 +1065,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>이전 장</small>7장 · 다윗 언약</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>다음 장</small>9장 · 므비보셋에게 은총을 베풀다</a></nav>
 </section>
 
-<section class="chapter" id="ch9">
+<section class="chapter part1" id="ch9">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 9</div>
       <h1>9장 · 므비보셋에게 은총을 베풀다</h1>
-      <div class="chapter-sub">요나단과의 언약을 기억하다, 왕의 상에 앉은 다리 저는 자</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 9:1-13</span><span class="ref-item">언약의 성취</span>
       </div>
@@ -1182,7 +1081,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-8절</div>
@@ -1203,7 +1101,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 언약은 세대를 넘어 신실하게 지켜져야 한다</div>
@@ -1236,7 +1133,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>므비보셋의 이야기는 왜 종종 복음의 예표로 해석되는가?</div>
@@ -1248,15 +1144,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>이전 장</small>8장 · 다윗의 정복 전쟁들</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>다음 장</small>10장 · 암몬과 아람 전쟁</a></nav>
 </section>
 
-<section class="chapter" id="ch10">
+<section class="chapter part1" id="ch10">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 10</div>
       <h1>10장 · 암몬과 아람 전쟁</h1>
-      <div class="chapter-sub">모욕당한 사절단, 동맹군의 결집, 요압과 아비새의 형제 전략</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 10:1-19</span><span class="ref-item">암몬-아람 전쟁</span>
       </div>
@@ -1265,7 +1160,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-5절</div>
@@ -1293,7 +1187,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 선의가 의심받을 때의 억울함</div>
@@ -1326,7 +1219,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>수염을 깎고 옷을 자른 모욕은 고대 근동에서 얼마나 심각한 것이었나?</div>
@@ -1338,15 +1230,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>이전 장</small>9장 · 므비보셋에게 은총을 베풀다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>다음 장</small>11장 · 밧세바와 우리아</a></nav>
 </section>
 
-<section class="chapter" id="ch11">
+<section class="chapter part2" id="ch11">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 11</div>
       <h1>11장 · 밧세바와 우리아</h1>
-      <div class="chapter-sub">다윗의 큰 죄, 은폐 시도, 우리아의 죽음</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 11:1-27</span><span class="ref-item">다윗의 타락</span>
       </div>
@@ -1355,7 +1246,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-5절</div>
@@ -1383,7 +1273,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 한가함과 안일함이 죄의 통로가 될 수 있다</div>
@@ -1416,7 +1305,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>밧세바는 이 사건에서 어느 정도의 주체성을 가졌던 것으로 이해해야 하는가?</div>
@@ -1428,15 +1316,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>이전 장</small>10장 · 암몬과 아람 전쟁</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>다음 장</small>12장 · 나단의 책망과 회개</a></nav>
 </section>
 
-<section class="chapter" id="ch12">
+<section class="chapter part2" id="ch12">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 12</div>
       <h1>12장 · 나단의 책망과 회개</h1>
-      <div class="chapter-sub">"당신이 그 사람이라", 아이의 죽음, 솔로몬의 출생</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 12:1-31</span><span class="ref-item">다윗의 회개</span>
       </div>
@@ -1445,7 +1332,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-14절</div>
@@ -1473,7 +1359,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 사랑은 때로 불편한 진실을 말하는 용기를 요구한다</div>
@@ -1506,7 +1391,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>시편 51편은 이 사건과 어떻게 연결되는가?</div>
@@ -1518,15 +1402,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>이전 장</small>11장 · 밧세바와 우리아</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>다음 장</small>13장 · 암논과 다말, 압살롬의 복수</a></nav>
 </section>
 
-<section class="chapter" id="ch13">
+<section class="chapter part2" id="ch13">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 13</div>
       <h1>13장 · 암논과 다말, 압살롬의 복수</h1>
-      <div class="chapter-sub">왕가 내부의 비극, 침묵 속의 분노, 계획된 살인</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 13:1-39</span><span class="ref-item">다윗 집안의 균열</span>
       </div>
@@ -1535,7 +1418,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-22절</div>
@@ -1563,7 +1445,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 처리되지 않은 상처는 반드시 대가를 요구한다</div>
@@ -1596,7 +1477,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>다윗은 왜 암논을 처벌하지 않았을까?</div>
@@ -1608,15 +1488,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>이전 장</small>12장 · 나단의 책망과 회개</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>다음 장</small>14장 · 압살롬의 귀환</a></nav>
 </section>
 
-<section class="chapter" id="ch14">
+<section class="chapter part2" id="ch14">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 14</div>
       <h1>14장 · 압살롬의 귀환</h1>
-      <div class="chapter-sub">요압의 중재, 드고아 여인의 비유, 불완전한 화해</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 14:1-33</span><span class="ref-item">압살롬의 예루살렘 귀환</span>
       </div>
@@ -1625,7 +1504,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-20절</div>
@@ -1653,7 +1531,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 지혜로운 중재는 완고한 마음을 움직일 수 있다</div>
@@ -1686,7 +1563,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>다윗이 압살롬을 완전히 용서하지 못한 근본적 이유는 무엇이었을까?</div>
@@ -1698,15 +1574,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>이전 장</small>13장 · 암논과 다말, 압살롬의 복수</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>다음 장</small>15장 · 압살롬의 반역</a></nav>
 </section>
 
-<section class="chapter" id="ch15">
+<section class="chapter part2" id="ch15">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 15</div>
       <h1>15장 · 압살롬의 반역</h1>
-      <div class="chapter-sub">민심을 훔치다, 헤브론에서의 봉기, 다윗의 도피</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 15:1-37</span><span class="ref-item">압살롬의 쿠데타</span>
       </div>
@@ -1715,7 +1590,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-12절</div>
@@ -1743,7 +1617,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 매력적인 언변이 반드시 진실한 마음을 뜻하지 않는다</div>
@@ -1776,7 +1649,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>압살롬의 반역은 얼마나 오랫동안 준비된 것이었나?</div>
@@ -1788,15 +1660,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>이전 장</small>14장 · 압살롬의 귀환</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>다음 장</small>16장 · 다윗의 도피 중 시므이의 저주</a></nav>
 </section>
 
-<section class="chapter" id="ch16">
+<section class="chapter part2" id="ch16">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 16</div>
       <h1>16장 · 다윗의 도피 중 시므이의 저주</h1>
-      <div class="chapter-sub">시바의 계략, 시므이의 돌팔매와 저주, 압살롬의 오판</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 16:1-23</span><span class="ref-item">도피 중의 굴욕</span>
       </div>
@@ -1805,7 +1676,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-4절</div>
@@ -1833,7 +1703,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 성급한 판단은 억울한 자를 만들 수 있다</div>
@@ -1866,7 +1735,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>다윗이 므비보셋에 대한 시바의 보고를 검증 없이 받아들인 것은 그의 판단력에 어떤 의미가 있는가?</div>
@@ -1878,15 +1746,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>이전 장</small>15장 · 압살롬의 반역</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>다음 장</small>17장 · 아히도벨과 후새의 모략 대결</a></nav>
 </section>
 
-<section class="chapter" id="ch17">
+<section class="chapter part2" id="ch17">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 17</div>
       <h1>17장 · 아히도벨과 후새의 모략 대결</h1>
-      <div class="chapter-sub">지혜의 충돌, 후새의 설득, 아히도벨의 자살</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 17:1-29</span><span class="ref-item">모략의 대결</span>
       </div>
@@ -1895,7 +1762,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-14절</div>
@@ -1923,7 +1789,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 인간의 뛰어난 지혜도 하나님의 주권 아래 있다</div>
@@ -1956,7 +1821,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>아히도벨이 밧세바의 할아버지였을 가능성은 그의 배신을 어떻게 설명해주는가?</div>
@@ -1968,15 +1832,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>이전 장</small>16장 · 다윗의 도피 중 시므이의 저주</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>다음 장</small>18장 · 압살롬의 죽음</a></nav>
 </section>
 
-<section class="chapter" id="ch18">
+<section class="chapter part2" id="ch18">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 18</div>
       <h1>18장 · 압살롬의 죽음</h1>
-      <div class="chapter-sub">에브라임 수풀의 전투, 상수리나무에 걸린 머리카락, 다윗의 통곡</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 18:1-33</span><span class="ref-item">압살롬의 최후</span>
       </div>
@@ -1985,7 +1848,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-8절</div>
@@ -2013,7 +1875,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 정의와 부성애 사이의 고통스러운 긴장</div>
@@ -2046,7 +1907,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>요압이 다윗의 명령을 어긴 것은 어떻게 평가되어야 하는가?</div>
@@ -2058,15 +1918,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>이전 장</small>17장 · 아히도벨과 후새의 모략 대결</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>다음 장</small>19장 · 다윗의 왕권 회복</a></nav>
 </section>
 
-<section class="chapter" id="ch19">
+<section class="chapter part2" id="ch19">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 19</div>
       <h1>19장 · 다윗의 왕권 회복</h1>
-      <div class="chapter-sub">요압의 직언, 슬픔을 딛고 일어서다, 예루살렘 귀환</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 19:1-43</span><span class="ref-item">다윗의 복귀</span>
       </div>
@@ -2075,7 +1934,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-8절</div>
@@ -2103,7 +1961,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 슬픔에도 때와 균형이 필요하다</div>
@@ -2136,7 +1993,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>다윗이 시므이를 다시 용서한 것은 16장의 관용과 어떻게 연결되는가?</div>
@@ -2148,15 +2004,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>이전 장</small>18장 · 압살롬의 죽음</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>다음 장</small>20장 · 세바의 반란</a></nav>
 </section>
 
-<section class="chapter" id="ch20">
+<section class="chapter part2" id="ch20">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 20</div>
       <h1>20장 · 세바의 반란</h1>
-      <div class="chapter-sub">"우리는 다윗과 나눌 분깃이 없도다", 지혜로운 여인의 중재</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 20:1-26</span><span class="ref-item">세바의 반란과 진압</span>
       </div>
@@ -2165,7 +2020,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-13절</div>
@@ -2193,7 +2047,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 해소되지 않은 갈등은 반복해서 터져 나온다</div>
@@ -2226,7 +2079,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>요압이 아마사를 죽인 것은 3장의 아브넬 암살과 어떻게 비교되는가?</div>
@@ -2238,15 +2090,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>이전 장</small>19장 · 다윗의 왕권 회복</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>다음 장</small>21장 · 기브온의 보복과 다윗의 용사들</a></nav>
 </section>
 
-<section class="chapter" id="ch21">
+<section class="chapter part2" id="ch21">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 21</div>
       <h1>21장 · 기브온의 보복과 다윗의 용사들</h1>
-      <div class="chapter-sub">삼 년 기근, 사울 자손들의 처형, 용사들의 무용담</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 21:1-22</span><span class="ref-item">부록의 시작</span>
       </div>
@@ -2255,7 +2106,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-14절</div>
@@ -2276,7 +2126,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 오래된 언약 위반도 결국 다뤄져야 한다</div>
@@ -2309,7 +2158,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>사울이 기브온 사람들을 죽인 사건은 어디에서도 직접 기록되지 않았는데, 이는 어떻게 이해해야 하는가?</div>
@@ -2321,15 +2169,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>이전 장</small>20장 · 세바의 반란</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>다음 장</small>22장 · 다윗의 노래</a></nav>
 </section>
 
-<section class="chapter" id="ch22">
+<section class="chapter part2" id="ch22">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 22</div>
       <h1>22장 · 다윗의 노래</h1>
-      <div class="chapter-sub">구원의 반석, 승리의 감사, 시편 18편과의 병행</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 22:1-51</span><span class="ref-item">다윗의 감사 시</span>
       </div>
@@ -2338,7 +2185,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-20절</div>
@@ -2366,7 +2212,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 지나온 삶 전체를 돌아보며 드리는 감사</div>
@@ -2399,7 +2244,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>사무엘하 22장과 시편 18편은 어떤 관계인가?</div>
@@ -2411,15 +2255,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>이전 장</small>21장 · 기브온의 보복과 다윗의 용사들</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>다음 장</small>23장 · 다윗의 마지막 말과 용사들</a></nav>
 </section>
 
-<section class="chapter" id="ch23">
+<section class="chapter part2" id="ch23">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 23</div>
       <h1>23장 · 다윗의 마지막 말과 용사들</h1>
-      <div class="chapter-sub">고별시, 삼십칠 용사의 명단, 물 세 사람의 헌신</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 23:1-39</span><span class="ref-item">다윗의 용사들</span>
       </div>
@@ -2428,7 +2271,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-7절</div>
@@ -2456,7 +2298,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 통치의 이상을 명확히 남기는 유언</div>
@@ -2489,7 +2330,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>다윗이 물을 마시지 않고 부어드린 행위는 어떤 제의적 의미를 지니는가?</div>
@@ -2501,15 +2341,14 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>이전 장</small>22장 · 다윗의 노래</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>다음 장</small>24장 · 인구조사와 아라우나의 타작마당</a></nav>
 </section>
 
-<section class="chapter" id="ch24">
+<section class="chapter part2" id="ch24">
   <div class="chapter-head">
     <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L12 15 L20 26 L24 10 L28 26 L36 15 L40 34 Z"/><path d="M8 34 L40 34"/></svg></div>
     <div class="chapter-head-text">
-      <div class="chapter-eyebrow">2 SAMUEL 24</div>
       <h1>24장 · 인구조사와 아라우나의 타작마당</h1>
-      <div class="chapter-sub">다윗의 실책, 온역, 값을 치르고 드리는 예배</div>
       <div class="ref-strip">
         <span class="ref-item">삼하 24:1-25</span><span class="ref-item">성전 부지의 기원</span>
       </div>
@@ -2518,7 +2357,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
-    <p class="sec-desc">본문의 흐름을 단락별로 정리합니다.</p>
     <div class="flow">
       <div class="flow-item">
         <div class="flow-range">1-9절</div>
@@ -2546,7 +2384,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
 
   <section class="sub">
     <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
-    <p class="sec-desc">본문에서 끌어낼 수 있는 다섯 가지 교훈.</p>
     <div class="teach-grid">
       <div class="teach-card">
         <div class="teach-title">① 위대한 왕도 마지막까지 실책에서 자유롭지 않다</div>
@@ -2579,7 +2416,6 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
   <section class="sub">
     <div class="deep-wrap">
       <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
       
       <div class="deep-item">
         <div class="deep-title"><span class="deep-num">1</span>인구조사가 왜 죄로 여겨졌는가?</div>
@@ -2591,14 +2427,8 @@ b.has-tip:after{ content:"\24D8"; font-size:0.65em; margin-left:2px; vertical-al
       </div>
     </div>
   </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>이전 장</small>23장 · 다윗의 마지막 말과 용사들</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
 </section>
-
-
-<div class="book-footer">
-  <div class="ff-line"></div>
-  <div class="ff-org">기독교한국침례회 은혜교회</div>
-</div>
-
 <script>
 var INSIGHTS_DATA = [{"title": "아브넬 — 사울 가문을 지탱한 군대장관", "body": "사울의 사촌이자 군대장관으로, 사울이 죽은 후 그의 아들 이스보셋을 왕으로 세워 사울 왕조를 이어가려 한다.\n\n아브넬은 상당 기간 이스라엘 지파들의 실질적 권력자로 군림하며 다윗의 유다 왕국과 대치하지만, 이후 이스보셋과의 갈등을 계기로 다윗에게 귀순을 시도한다(3장). 그러나 이 시도는 요압의 개인적 복수(자신의 동생 아사헬을 죽인 것에 대한)로 인해 비극적으로 끝난다.\n\n아브넬의 이야기는 정치적 권력 다툼 속에서 한 인물의 충성과 야망, 그리고 뒤늦은 화해의 시도가 얼마나 복잡하게 얽힐 수 있는지를 보여준다."}, {"title": "요압 — 다윗의 충직하고 위험한 군대장관", "body": "다윗의 누이 스루야의 아들로 다윗의 조카이며, 오랜 세월 다윗의 군대장관으로서 여러 전쟁에서 결정적 역할을 한다.\n\n요압은 다윗에게 군사적으로는 누구보다 충직했지만, 동시에 다윗의 통제를 벗어나 자신의 판단대로 잔혹한 행동(아브넬 암살, 압살롬 살해 등)을 서슴지 않는 위험한 인물이기도 했다.\n\n다윗은 임종 시 솔로몬에게 요압을 처리하라는 유언을 남길 만큼(왕상 2:5-6), 그를 평생 필요로 하면서도 완전히 신뢰하지는 못했다. 요압은 사무엘하 전체에서 권력의 실용성과 도덕적 정당성 사이의 긴장을 보여주는 대표적 인물이다."}, {"title": "웃사의 죽음 — 거룩한 것을 대하는 태도의 무게", "body": "다윗이 언약궤를 예루살렘으로 옮기던 중, 소들이 뛰므로 궤가 흔들리자 웃사가 손을 내밀어 궤를 붙들었는데, 그 즉시 여호와께서 그를 치셔서 그가 궤 곁에서 죽는다.\n\n이 사건은 표면적으로 가혹해 보이지만, 신명기 규정(민 4:15)에 따르면 언약궤는 레위 지파 고핫 자손이 채에 꿰어 어깨에 메어 운반해야 했고, 소가 끄는 수레에 실어서는 안 되는 것이었다. 즉 이 비극의 근본 원인은 웃사 개인의 잘못이라기보다, 처음부터 잘못된 방식(블레셋 식 수레 운반, 삼상 6장 참조)으로 궤를 옮기려 했던 절차 전체의 문제였다.\n\n이 사건 이후 다윗은 석 달 후 규례대로 레위인들이 궤를 메게 하여 다시 시도하는데(대상 15장), 이는 거룩한 것을 대하는 올바른 방식에 대한 성경 전체의 엄중한 메시지를 담고 있다."}, {"title": "다윗 언약 — \"네 집과 네 나라가 내 앞에 영원히 보전되고\"", "body": "다윗이 백향목 궁에 거하며 언약궤는 여전히 휘장 가운데 있음을 부끄러워하여 성전을 짓고자 하자, 하나님은 나단 선지자를 통해 뜻밖의 응답을 주신다.\n\n다윗이 하나님을 위해 집(성전)을 짓겠다고 하자, 하나님은 오히려 자신이 다윗을 위해 집(왕조)을 지어주겠다고 말씀을 뒤집으신다. '네 집과 네 나라가 내 앞에 영원히 보전되고 네 왕위가 영원히 견고하리라'는 이 약속은 성경 전체에서 '다윗 언약'이라 불리며, 이후 메시아 대망의 신학적 뿌리가 된다.\n\n흥미로운 건 이 언약이 다윗의 자손의 죄에도 불구하고 취소되지 않는 무조건적 은혜의 언약으로 제시된다는 점이다(7:14-15, '그가 만일 죄를 범하면... 그러나 내 은총을 그에게서 빼앗지 아니하리라'). 이는 이후 신약에서 예수 그리스도를 '다윗의 자손'으로 소개하는 신학적 기초가 된다."}, {"title": "므비보셋 — 다리를 저는, 그러나 왕의 상에 앉은 자", "body": "요나단의 아들로, 사울과 요나단이 전사했을 때 유모가 급히 안고 도망하다가 떨어뜨려 두 발을 다 절게 되었다.\n\n다윗은 요나단과 맺은 언약(삼상 20:14-15)을 기억하며 사울 가문에 은총을 베풀 자가 남아있는지 수소문하고, 마침내 로데발에서 숨어 살던 므비보셋을 찾아낸다. 왕조 교체기에 이전 왕조의 후손은 흔히 잠재적 위협으로 제거되던 고대 근동의 관습을 생각하면, 다윗의 이 행동은 매우 이례적이다.\n\n다윗은 그를 죽이거나 이용하지 않고 오히려 사울의 모든 토지를 돌려주고 왕의 상에서 늘 함께 먹게 하니, 이는 요나단과의 언약이 세대를 넘어 신실하게 지켜지는 아름다운 성취를 보여준다."}, {"title": "밧세바 — 다윗의 가장 큰 죄의 중심에 선 여인", "body": "우리아의 아내로, 다윗이 왕궁 옥상에서 목욕하는 그녀를 보고 사람을 보내 데려와 동침한다.\n\n본문은 밧세바의 내적 동기나 반응을 거의 서술하지 않아, 그녀가 이 사건에서 얼마나 자발적이었는지 혹은 피해자였는지에 대해 오랜 해석적 논쟁이 있다. 분명한 것은 왕이 신하의 아내를 부른 상황에서 그녀에게 실질적인 거부의 선택지가 있었을지는 매우 의문스럽다는 점이다.\n\n이후 그녀는 임신 사실을 알리고(11:5), 남편 우리아가 죽임당한 후 애곡하며(11:26-27), 다윗의 아내가 되어 훗날 솔로몬의 어머니가 된다. 밧세바는 이후 열왕기상 1장에서 나이 든 다윗에게 나아가 아들 솔로몬의 왕위 계승을 확실히 하는 데 결정적인 역할을 하는, 정치적으로도 중요한 인물로 다시 등장한다."}, {"title": "나단 — \"당신이 그 사람이라\"고 왕 앞에서 말한 선지자", "body": "다윗의 궁정 선지자로, 7장에서는 성전 건축에 대한 신탁을 전했던 인물이다. 이제 그는 훨씬 더 위험한 임무를 맡는다 — 왕의 치명적인 죄를 직접 대면하여 책망하는 것이다.\n\n나단은 직접적인 고발 대신 부자와 가난한 자의 비유를 사용하는 지혜로운 접근을 택한다. 가난한 자의 유일한 어린 양을 빼앗아 잡은 부자 이야기에 다윗이 크게 노하여 '그 사람은 마땅히 죽을 자라'고 판결하자, 나단은 짧고 강렬한 한마디로 응수한다: '당신이 그 사람이라.'\n\n이 대담한 직면은 나단이 왕의 진노로 목숨을 잃을 수도 있는 위험을 감수한 것이었다. 그러나 이 직면이 없었다면 다윗의 진정한 회개(시편 51편의 배경이 됨)도 없었을 것이라는 점에서, 나단은 사랑으로 진실을 말하는 예언자적 용기의 대표적 모범으로 다뤄진다."}, {"title": "압살롬 — 준수했던 왕자, 복수를 품은 형제", "body": "다윗의 셋째 아들로, 본문은 그를 '온 이스라엘 가운데 압살롬 같이 아름다움으로 크게 칭찬 받는 자가 없었으니 그는 발바닥부터 정수리까지 흠이 없음이라'고 묘사한다.\n\n여동생 다말이 이복형 암논에게 겁탈당하자, 압살롬은 처음엔 침묵하며 속으로 분노를 삭이다가 2년 후 치밀하게 계획된 복수로 암논을 살해한다. 이 사건은 압살롬이 이후 아버지 다윗에 대해 품게 되는 깊은 원망과 소외감의 근원이 되며, 결국 15장의 전면적인 반역으로 이어진다.\n\n압살롬의 이야기는 다윗 왕가 내부의 처리되지 않은 갈등과 침묵이 어떻게 훗날 국가적 위기로 확대되는지를 보여주는 비극적 서사의 중심축이다."}, {"title": "아히도벨 — 신탁처럼 여겨졌던 모사의 배신과 최후", "body": "다윗의 오랜 모사(謀士)로, 본문은 그의 조언이 '마치 하나님께 물어서 받은 말씀과 같이' 여겨졌다고 기록할 만큼 뛰어난 지략가였다.\n\n그런 그가 압살롬의 반역에 가담한 것은 다윗 진영에 심각한 타격이었다. 흥미롭게도 아히도벨은 밧세바의 할아버지로 추정되는데(삼하 11:3, 23:34 비교), 이 때문에 그의 배신이 다윗의 밧세바 사건에 대한 개인적 원한에서 비롯되었을 가능성이 오랫동안 제기되어 왔다.\n\n그의 조언이 후새의 반대 조언에 밀려 채택되지 않자, 아히도벨은 자신의 계획이 실패했음을 직감하고 고향으로 돌아가 스스로 목매어 죽는다. 이는 그가 자신의 지략에 대한 확신이 얼마나 컸는지, 그리고 그 실패를 감당할 수 없었던 인물이었는지를 동시에 보여준다."}, {"title": "아라우나 — 타작마당을 왕에게 값을 받고 내어준 여부스 사람", "body": "예루살렘의 원주민이었던 여부스 사람으로, 자신의 타작마당을 다윗에게 제단을 쌓을 자리로 요청받는다.\\n\\n아라우나는 처음에 타작마당과 소, 도구까지 모두 값없이 왕에게 드리려 하지만, 다윗은 \"내가 값을 주고 네게서 사리라 값 없이는 내 하나님 여호와께 번제를 드리지 아니하리라\"며 정당한 값(은 오십 세겔, 역대상 21:25에서는 금 육백 세겔로 더 큰 액수가 언급됨)을 지불하고 구입한다.\\n\\n이 자리는 이후 역대하 3:1에서 솔로몬 성전이 세워지는 바로 그 장소로 밝혀진다. 값을 치르지 않은 예배를 거부한 다윗의 원칙은 이후 성전이라는 이스라엘 신앙의 가장 중요한 장소의 기원이 되었다는 점에서 깊은 신학적 상징성을 지닌다."}];
 
@@ -2606,15 +2436,12 @@ function goTo(e, id){
   if(e) e.preventDefault();
   var el = document.getElementById(id);
   if(el){
-    var top = el.getBoundingClientRect().top + window.pageYOffset - 12;
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
     window.scrollTo({top: top, behavior:'smooth'});
   }
   return false;
-}
-function goBackHomeSafe(){
-  if(typeof goBackHome === 'function'){ goBackHome(); }
-  else if(typeof backToHome === 'function'){ backToHome(); }
-  else{ window.location.href = '/'; }
 }
 
 document.addEventListener('click', function(e){
@@ -2670,7 +2497,9 @@ document.addEventListener('keydown', function(e){
     if(ov) ov.classList.remove('open');
   }
 });
-
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
 </script>
 <script src="/assets/back-home.js"></script>
 </body></html>
