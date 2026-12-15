@@ -1129,11 +1129,22 @@ body.sub-mode details.doc-group.is-sub{background:transparent !important;border:
 body.sub-mode details.doc-group.is-sub > summary{display:none !important}
 
 /* 카드형 자료 목록 (처음 오신 분 안내 등) */
+/* 자료 목록 = 한 줄에 하나씩 보이는 리스트 */
+.room .doclist,details.doc-group .doclist,.doclist{display:block !important;gap:0 !important;padding:0 !important;margin:4px 0 12px !important;border-top:1px solid #DCE6F2 !important}
+.room .doclist li,details.doc-group .doclist li,.doclist li{border:0 !important;border-bottom:1px solid #DCE6F2 !important;margin:0 !important}
+.room .doclist a,details.doc-group .doclist a,details.doc-group .doc-group--nested .doclist a,.doclist a{display:flex !important;align-items:center !important;gap:12px !important;height:auto !important;padding:15px 8px !important;background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;transform:none !important;text-decoration:none}
+.room .doclist a::after,details.doc-group .doclist a::after,.doclist a::after{content:"";flex:none;margin-left:auto;width:7px;height:7px;border-right:2px solid #A9BDD3;border-top:2px solid #A9BDD3;transform:rotate(45deg)}
+.room .doclist a:hover,details.doc-group .doclist a:hover,details.doc-group .doc-group--nested .doclist a:hover,.doclist a:hover{background:#F2F7FC !important;transform:none !important;padding-left:8px !important}
+.doclist a:hover::after{border-color:#0360C2}
+.doclist .title{flex:1 1 auto;min-width:0}
+.doclist .meta{flex:none;font-size:12.5px !important}
+.doclist .meta:empty{display:none}
+.doclist a.is-returned{background:#E7F0F9 !important}
 .doclist.doclist--cards{display:block !important;border-top:1px solid #DCE6F2 !important;margin-top:6px !important}
 .doclist--cards li{border:0 !important;border-bottom:1px solid #DCE6F2 !important;margin:0 !important}
-.doclist--cards a.doc-card{display:grid !important;grid-template-columns:38px 1fr 14px;grid-template-areas:"ic t ar" "ic n ar";column-gap:14px !important;row-gap:2px;align-items:center !important;padding:16px 6px !important;background:none !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;text-decoration:none}
-.doclist--cards a.doc-card::after{content:"";grid-area:ar;width:8px;height:8px;border-right:2px solid #A9BDD3;border-top:2px solid #A9BDD3;transform:rotate(45deg)}
-.doclist--cards a.doc-card:hover{background:#F7FAFD !important;transform:none !important}
+html body .doclist.doclist--cards a.doc-card{display:grid !important;grid-template-columns:38px 1fr 14px;grid-template-areas:"ic t ar" "ic n ar";column-gap:14px !important;row-gap:2px;align-items:center !important;padding:16px 6px !important;background:none !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;text-decoration:none}
+.doclist--cards a.doc-card::after{content:"";margin:0;grid-area:ar;width:8px;height:8px;border-right:2px solid #A9BDD3;border-top:2px solid #A9BDD3;transform:rotate(45deg)}
+html body .doclist.doclist--cards a.doc-card:hover{background:#F7FAFD !important;transform:none !important}
 .doclist--cards a.doc-card:hover::after{border-color:#0360C2}
 .doc-card__ic{grid-area:ic;width:38px;height:38px;border-radius:11px;background:#EEF4FB;color:#0360C2;display:flex;align-items:center;justify-content:center;align-self:center}
 .doc-card__ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
