@@ -35,9 +35,10 @@ window.GRACE_EVENTS = [
   }
   function badge(e){
     var a=d(e.date),day=("0"+a.getDate()).slice(-2);
-    if(e.end){var b=d(e.end);if(b.getMonth()===a.getMonth())day=a.getDate()+"–"+b.getDate();}
-    if(a.getFullYear()-today().getFullYear()>=2)return '<span class="evd" style="background:#FCEBD0"><small style="color:#B8741A">'+MON[a.getMonth()]+'</small><b style="color:#8A5410">'+day+'</b></span>';
-    return '<span class="evd"><small>'+MON[a.getMonth()]+'</small><b>'+day+'</b></span>';
+    var cl="evd";
+    if(e.end){var b=d(e.end);if(b.getMonth()===a.getMonth()&&+b!==+a){day=a.getDate()+"–"+b.getDate();cl="evd rng";}}
+    if(a.getFullYear()-today().getFullYear()>=2)return '<span class="'+cl+'" style="background:#FCEBD0"><small style="color:#B8741A">'+MON[a.getMonth()]+'</small><b style="color:#8A5410">'+day+'</b></span>';
+    return '<span class="'+cl+'"><small>'+MON[a.getMonth()]+'</small><b>'+day+'</b></span>';
   }
   function soon(e){
     var t=today(),a=d(e.date),b=d(e.end||e.date);
