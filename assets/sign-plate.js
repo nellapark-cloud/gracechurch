@@ -1,6 +1,7 @@
 // 홈 첫 화면 문패(간판)
 // 한국 시간 기준으로 계산합니다(방문자 기기 시간대와 상관없음).
 // 1) 모임 시간에는 "진행 중" 안내를 보여 줍니다(LIVE).
+//    휴강하는 날(off)에는 그 시간에 휴강 안내를 보여 줍니다.
 // 2) 그 밖의 시간에는 주일 말씀(날짜 · 제목 · 본문 · 절기)을 보여 줍니다.
 //    월~목: 지난 주일 말씀 / 금·토: 다가오는 주일 말씀 / 주일: 그날 말씀
 //    다가오는 주일 말씀이 아직 없으면 지난 주일 말씀을 그대로 보여 줍니다.
@@ -9,7 +10,8 @@
   var D = 864e5;
   // day: 0=주일 1=월 2=화 3=수 4=목 5=금 6=토
   var LIVE = [
-    { day: 2, start: '19:30', end: '21:00', lines: ['화요말씀코이노니아가', '진행 중입니다'] },
+    { day: 2, start: '19:30', end: '21:00', lines: ['화요말씀코이노니아가', '진행 중입니다'],
+      off: { '2026-12-15': { lines: ['오늘 화요말씀코이노니아는', '쉬어 갑니다'], sub: '다음 주 12.22에 이어서 나눠요' } } },
     { day: 4, start: '22:00', end: '23:00', lines: ['구글 미트로', '목요말씀코이노니아가', '진행 중입니다'] },
     { day: 5, start: '21:00', end: '22:00', lines: ['금요기도회가', '진행 중입니다'] }
   ];
@@ -26,8 +28,11 @@
     var n = korea(ms);
     for (var i = 0; i < LIVE.length; i++) {
       var s = LIVE[i];
-      if (s.day === n.day && n.min >= toMin(s.start) && n.min < toMin(s.end))
+      if (s.day === n.day && n.min >= toMin(s.start) && n.min < toMin(s.end)) {
+        var o = s.off && s.off[iso(n.date)];
+        if (o) return { live: true, off: true, date: md(iso(n.date)), lines: o.lines, sub: o.sub || '' };
         return { live: true, date: md(iso(n.date)), lines: s.lines, sub: s.sub || '' };
+      }
     }
     var last = iso(n.date - n.day * D);              // 지난(또는 오늘) 주일
     var target = n.day >= 5 ? iso(n.date + (7 - n.day) * D) : last;
@@ -61,9 +66,9 @@
     var wrap = document.querySelector('.signwrap'), plate = wrap && wrap.querySelector('.plate');
     if (!plate || !p) return;
     plate.querySelectorAll('small,strong,span,em,br').forEach(function (x) { x.remove(); });
-    plate.classList.toggle('is-live', !!p.live);
+    plate.classList.toggle('is-live', !!p.live && !p.off);
     var sm = el('small', null, p.date);
-    if (p.live) sm.insertBefore(el('b', 'live-dot'), sm.firstChild);
+    if (p.live && !p.off) sm.insertBefore(el('b', 'live-dot'), sm.firstChild);
     plate.appendChild(sm);
     if (p.live) {
       var st = el('strong');
