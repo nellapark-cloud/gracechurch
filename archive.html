@@ -1126,6 +1126,15 @@ body.room-mode section.stage-room .room__desc{color:#5B6478 !important;margin:0 
 body.sub-mode details.doc-group.is-hidden{display:none !important}
 body.sub-mode details.doc-group.is-sub{background:transparent !important;border:0 !important;padding:0 !important;margin:0 !important}
 body.sub-mode details.doc-group.is-sub > summary{display:none !important}
+
+/* 카드형 자료 목록 (처음 오신 분 안내 등) */
+.doclist.doclist--cards{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr)) !important;gap:12px !important}
+.doclist--cards a.doc-card{display:flex !important;flex-direction:column;align-items:flex-start !important;gap:6px !important;padding:20px 20px 18px !important;border-radius:16px !important;background:#FFFFFF !important;border:1px solid #D3E1F1 !important;box-shadow:0 4px 14px rgba(2,50,101,.05) !important;height:100%}
+.doclist--cards a.doc-card:hover{border-color:#519CEC !important;transform:translateY(-2px) !important;box-shadow:0 12px 26px rgba(2,50,101,.09) !important}
+.doc-card__ic{width:42px;height:42px;border-radius:12px;background:#EEF4FB;color:#0360C2;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.doc-card__ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.doclist--cards .doc-card .title{font-size:16.5px !important;font-weight:700 !important;color:#023265 !important;line-height:1.45}
+.doc-card__note{font-size:13.5px;line-height:1.55;color:#5B6478;font-family:Pretendard,'Noto Sans KR',sans-serif}
 </style>
 </head>
 <body>
@@ -1772,6 +1781,15 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
     rooms.forEach(r => io.observe(r));
   }
 
+  // 카드로 보여 줄 자료와 짧은 설명 (제목: [설명, 아이콘])
+  const DOC_NOTES = {
+    newcomers: {
+      '함께 걷는 믿음의 첫걸음': ['교회가 처음인 분께 드리는 열 걸음 안내서', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-3.5 2.5-6 6.5-6 0 3.5-2.5 6-6.5 6z"/><path d="M12 13.5C12 10.5 9.8 8.5 6 8.5c0 3 2.2 5 6 5z"/></svg>'],
+      '새가족 핵심 가이드': ['꼭 알아야 할 열 가지를 한눈에', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>'],
+      '새가족 양육 교재': ['목자와 함께하는 8주 일대일 양육, 영어·일본어판 함께', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg>'],
+      '우리교회의 이상과 기도': ['은혜교회가 꿈꾸는 일곱 가지 기도', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8l7-5 7 5v8z"/><path d="M12 2.5v5M9.8 4.5h4.4"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></svg>']
+    }
+  };
   // 자료 목록(data/manifest.json)을 불러와 각 관에 렌더링
   fetch('./data/manifest.json?v=' + Date.now(), { cache: 'no-store' })
     .then((res) => res.json())
@@ -1786,7 +1804,18 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
           list.innerHTML = '<li class="doclist__empty">아직 등록된 자료가 없습니다.</li>';
           return;
         }
+        const notes = DOC_NOTES[key];
+        if (notes) list.classList.add('doclist--cards');
         list.innerHTML = items.map((it) => {
+          const note = notes ? notes[(it.title || '').normalize('NFC')] : null;
+          if (note) {
+            return `
+          <li><a class="doc-card" href="${it.file || '#'}">
+            <span class="doc-card__ic">${note[1]}</span>
+            <span class="title">${it.title || ''}</span>
+            <span class="doc-card__note">${note[0]}</span>
+          </a></li>`;
+          }
           const isExternal = /^https?:\/\//i.test(it.file || '');
           const isHtml = /\.html?$/i.test(it.file || '');
           const openAttrs = isExternal ? 'target="_blank" rel="noopener"' : '';

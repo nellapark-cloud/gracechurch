@@ -47,7 +47,7 @@ const categories = [
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
   { key: 'bible_history', dir: 'content/bible-by-book/bible-history' },
-  { key: 'newcomers', dir: 'content/newcomers', pin: ['함께 걷는 믿음의 첫걸음'] },
+  { key: 'newcomers', dir: 'content/newcomers', pin: ['함께 걷는 믿음의 첫걸음'], hide: ['새가족 양육 교재(english)', '新しい家族 養育教材(JA)'] },
   { key: 'baptism_training', dir: 'content/baptism-training' },
   { key: 'mokjang', dir: 'content/mokjang' },
   { key: 'baptist_history', dir: 'content/baptist-history' },
@@ -163,8 +163,13 @@ function addBookLabel(title) {
   return t.replace(/^(\d+(?:-\d+)?\.\s*)(\S+)\s+/, '$1$2 | ');
 }
 
-categories.forEach(({ key, dir, pin, desc, bookLabel }) => {
+categories.forEach(({ key, dir, pin, desc, bookLabel, hide }) => {
   manifest[key] = listDocs(dir, key === 'meeting_blessing', pin, desc);
+  if (hide && hide.length) {
+    // 다른 언어판처럼 본문 안에서 언어를 골라 들어가는 자료는 목록에서 빼고 한 장만 보여 줌
+    const h = hide.map((t) => t.normalize('NFC'));
+    manifest[key] = manifest[key].filter((it) => h.indexOf(it.title.normalize('NFC')) === -1);
+  }
   if (bookLabel) {
     manifest[key].forEach((it) => { it.title = addBookLabel(it.title); });
   }
