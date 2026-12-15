@@ -418,7 +418,25 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
     var buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(LOCK.i)},key,b64(LOCK.c));
     return JSON.parse(new TextDecoder().decode(buf));
   }
-  function open(data,pin){try{sessionStorage.setItem('smPin',pin);}catch(e){}document.getElementById('smLock').remove();document.getElementById('sermon-list').hidden=false;start(data);}
+  /* 주보 목록(bulletin.html)에 새로 올라온 주일 설교를 목록에 자동으로 더함 */
+  function addFromBulletin(data){
+    return fetch('bulletin.html',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).then(function(h){
+      if(!h)return data;
+      var doc=new DOMParser().parseFromString(h,'text/html'),have={};
+      data.forEach(function(r){have[r.d]=r;});
+      doc.querySelectorAll('#jbList a.jb-row').forEach(function(a){
+        var m=(a.getAttribute('href')||'').match(/jubo\/(\d{4})(\d{2})(\d{2})\.html/);if(!m)return;
+        var d=m[1]+'-'+m[2]+'-'+m[3],te=a.querySelector('.jb-title'),re=a.querySelector('.jb-ref');
+        if(have[d]){have[d].j=have[d].j||1;return;}
+        if(!te)return;var tc=te.cloneNode(true);tc.querySelectorAll('.jb-new').forEach(function(x){x.remove();});
+        var t=tc.textContent.trim(),p=re?re.textContent.trim():'';if(!t)return;
+        var b=(p.match(/^([가-힣]+)\s*\d/)||[])[1];
+        var row={d:d,t:t,p:p,j:1};if(b)row.b=b;data.push(row);have[d]=row;
+      });
+      return data;
+    }).catch(function(){return data;});
+  }
+  function open(data,pin){try{sessionStorage.setItem('smPin',pin);}catch(e){}addFromBulletin(data).then(function(d){document.getElementById('smLock').remove();document.getElementById('sermon-list').hidden=false;start(d);});}
   document.getElementById('smLockForm').addEventListener('submit',function(e){
     e.preventDefault();var pin=document.getElementById('smPin').value.trim(),err=document.getElementById('smPinErr');err.textContent='';
     unlock(pin).then(function(d){open(d,pin);}).catch(function(){err.textContent='비밀번호가 맞지 않아요.';document.getElementById('smPin').select();});
