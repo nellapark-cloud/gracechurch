@@ -227,7 +227,7 @@ fs.writeFileSync('index.html', home);
 
 // ---------- 교회 홈페이지 메뉴 페이지: 대표 주소(canonical)·og:url ----------
 // 같은 페이지가 여러 주소로 잡히지 않도록, 메뉴 페이지마다 대표 주소를 알려 줌
-const MAIN_PAGES = ['about.html', 'worship.html', 'visit.html', 'groups.html', 'education.html', 'dept.html', 'ministry.html', 'mission.html',
+const MAIN_PAGES = ['about.html', 'visit.html', 'groups.html', 'education.html', 'dept.html', 'ministry.html', 'mission.html',
   'partner.html', 'events.html', 'sermons.html', 'bulletin.html', 'questions.html', 'todak.html', 'give.html']
   .filter((f) => fs.existsSync(f));
 for (const f of MAIN_PAGES) {

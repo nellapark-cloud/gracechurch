@@ -230,7 +230,6 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <nav class="gnav" aria-label="주 메뉴">
 <a href="index.html" aria-current="page">홈</a>
 <a href="about.html">교회 소개</a>
-<a href="worship.html">예배</a>
 <a href="education.html">교육</a>
 <a href="dept.html">부서</a>
 <a href="mission.html">선교</a>
@@ -248,7 +247,6 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <div class="if-menuOpen">
 <nav class="mnav" aria-label="모바일 메뉴">
 <a href="about.html" data-close-menu>교회 소개<span aria-hidden="true">›</span></a>
-<a href="worship.html" data-close-menu>예배<span aria-hidden="true">›</span></a>
 <a href="education.html" data-close-menu>교육<span aria-hidden="true">›</span></a>
 <a href="dept.html" data-close-menu>부서<span aria-hidden="true">›</span></a>
 <a href="mission.html" data-close-menu>선교<span aria-hidden="true">›</span></a>
@@ -291,10 +289,10 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <div class="svc-box">
 <div class="svc-head"><b>예배 시간</b><a class="cy-chip" id="cyChip" href="content/history-philosophy/%EA%B5%90%ED%9A%8C%EC%9D%98%20%EC%A0%88%EA%B8%B0.html"><i aria-hidden="true"></i><small>교회력</small><span>절기 보기</span><em aria-hidden="true">›</em></a></div>
 <div class="svc-grid">
-<a class="svc-item" href="https://www.youtube.com/@sejonggrace/streams" target="_blank" rel="noopener"><span><img class="svc-ic" src="assets/ic/church.webp" alt="" aria-hidden="true">주일예배</span><b>오전 11시</b></a>
-<a class="svc-item" href="education.html#koinonia"><span><img class="svc-ic" src="assets/ic/open-book.webp" alt="" aria-hidden="true">화요말씀코이노니아</span><b>오후 7:30</b></a>
-<a class="svc-item" href="education.html#koinonia-thu"><span><img class="svc-ic" src="assets/ic/laptop.webp" alt="" aria-hidden="true">목요말씀코이노니아</span><b>밤 10시<small class="svc-sub">온라인</small></b></a>
-<div class="svc-item"><span><img class="svc-ic" src="assets/ic/folded-hands.webp" alt="" aria-hidden="true">금요기도</span><b>오후 9시</b></div>
+<a class="svc-item" data-svc="sun" href="https://www.youtube.com/@sejonggrace/streams" target="_blank" rel="noopener"><span><img class="svc-ic" src="assets/ic/church.webp" alt="" aria-hidden="true">주일예배</span><b>오전 11시</b></a>
+<a class="svc-item" data-svc="tue" href="education.html#koinonia"><span><img class="svc-ic" src="assets/ic/open-book.webp" alt="" aria-hidden="true">화요말씀코이노니아</span><b>오후 7:30</b></a>
+<a class="svc-item" data-svc="thu" href="education.html#koinonia-thu"><span><img class="svc-ic" src="assets/ic/laptop.webp" alt="" aria-hidden="true">목요말씀코이노니아</span><b>밤 10시<small class="svc-sub">온라인</small></b></a>
+<div class="svc-item" data-svc="fri"><span><img class="svc-ic" src="assets/ic/folded-hands.webp" alt="" aria-hidden="true">금요기도</span><b>오후 9시</b></div>
 <a class="svc-item" data-qt-today href="archive.html?room=room-1&amp;open=bible_qt"><span><img class="svc-ic" src="assets/ic/sunrise.webp" alt="" aria-hidden="true">말씀통독 · <span data-qt-day>365일 통독</span></span><b>오전 7시<small class="svc-sub">카카오톡 전송</small></b></a>
 </div>
 <a href="bulletin.html" class="svc-more"><b>주보 ›</b></a>
@@ -349,15 +347,8 @@ function f(){var y=window.pageYOffset||document.documentElement.scrollTop||docum
 window.addEventListener('scroll',f,{passive:true});document.body.addEventListener('scroll',f,{passive:true});f();})();
 </script>
 <script src="/assets/qt-today.js?v=4"></script>
-<style>.svc-sub{display:block;margin-top:1px;font-size:12.5px;font-weight:500;color:#5B6478}.svc-off{display:inline-block;margin-top:3px;font-size:12px;font-weight:500;color:#B3261E}</style>
-<script id="svc-off-js">
-/* 교육 페이지 일정에서 휴강(data-off) 날짜를 읽어, 오늘이 휴강이면 예배 시간 칸 아래 작게 표시 */
-(function(){var t=new Date(Date.now()+9*36e5).toISOString().slice(0,10),dow=new Date(t+'T00:00:00Z').getUTCDay();
-var sel=dow===2?'a.svc-item[href="education.html#koinonia"]':dow===4?'a.svc-item[href="education.html#koinonia-thu"]':null;if(!sel)return;
-var el=document.querySelector(sel);if(!el||!window.fetch)return;
-fetch('education.html',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(h){
-if(h.indexOf('data-date="'+t+'" data-off')<0)return;var s=document.createElement('small');s.className='svc-off';s.textContent='오늘은 휴강';el.appendChild(s);}).catch(function(){});})();
-</script>
+<style>.svc-sub{display:block;margin-top:1px;font-size:12.5px;font-weight:500;color:#5B6478}.svc-note{display:block;margin-top:3px;font-size:12.5px;font-weight:600;color:#B3261E;letter-spacing:-.01em}</style>
+<script src="assets/svc-notes.js"></script>
 <script src="assets/events-data.js"></script>
 <script>
 /* 첫 화면: 몇 초마다 옆으로 밀어내며 바뀌기 */
