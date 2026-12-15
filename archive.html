@@ -1062,6 +1062,67 @@ footer{margin-top:56px}
 .pastor-vault__t small{color:#6b7384;font-size:.8rem}
 .pastor-vault__go{font-size:1.4rem;color:#b8913a}
 </style>
+<style id="stage-design">
+/* ===== 자료실: 만남 · 기초 · 성숙 · 리더십 과정 + 담임목사실 ===== */
+.stage,.stage-room{--tint:#E7F0F9;--tone:#0360C2;--line:#CFE0F3}
+.stage--meet,.stage-room--meet{--tint:#FFF3E6;--tone:#B8611A;--line:#F5DDC2}
+.stage--base,.stage-room--base{--tint:#E9F6EE;--tone:#25804F;--line:#CBE8D6}
+.stage--grow,.stage-room--grow{--tint:#E7F0F9;--tone:#0360C2;--line:#CFE0F3}
+.stage--lead,.stage-room--lead{--tint:#F0ECFB;--tone:#5E46BE;--line:#DDD4F5}
+.stage-room--pastor{--tint:#F4F1EA;--tone:#7A5A2B;--line:#E6DFCF}
+/* 첫 부분: 밝게 */
+.lib-top{background:radial-gradient(60% 120% at 92% 0%,#CFE3F8 0%,rgba(207,227,248,0) 60%),linear-gradient(180deg,#E4EEF9 0%,#F1F5FA 100%) !important;color:#023265 !important;margin:0 0 28px !important}
+.hero h1{color:#023265 !important;font-family:Pretendard,'Noto Sans KR',sans-serif !important;font-weight:800 !important}
+.lib-search__box{box-shadow:0 10px 28px rgba(2,50,101,.10) !important;border:1px solid #D3E1F1}
+.lib-results{box-shadow:0 14px 34px rgba(2,50,101,.14) !important;border:1px solid #D3E1F1}
+.lib-stats{color:#5B6478 !important}.lib-stats b{color:#023265 !important}
+.lib-h2{font-family:Pretendard,'Noto Sans KR',sans-serif !important;font-weight:800 !important}
+/* 단계 카드 */
+.stages{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.stage-path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.stage{position:relative;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid var(--line);border-radius:20px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.stage:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(2,50,101,.08)}
+.stage:not(:last-child)::after{content:"";position:absolute;top:52px;right:-16px;width:9px;height:9px;border-top:2px solid #9CC4EE;border-right:2px solid #9CC4EE;transform:rotate(45deg);z-index:2}
+.stage__main{display:flex;flex-direction:column;gap:4px;padding:20px 20px 18px;background:var(--tint);border-radius:19px 19px 0 0;color:inherit;text-decoration:none}
+.stage__top{display:flex;justify-content:space-between;align-items:flex-start}
+.stage__step{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:#FFFFFF;color:var(--tone);font-size:12.5px;font-weight:800}
+.stage__ic{width:52px;height:52px;object-fit:contain}
+.stage__name{margin-top:6px;font-size:24px;font-weight:800;color:#023265;letter-spacing:-.02em;line-height:1.25}
+.stage__desc{font-size:13.5px;line-height:1.5;color:#5B6478}
+.stage__cnt{min-height:1.2em;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--tone)}
+.stage__subs{list-style:none;margin:0;padding:10px 10px 12px;display:flex;flex-direction:column;gap:1px;flex:1}
+.stage__subs a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;font-size:14px;font-weight:500;color:#23324A;text-decoration:none}
+.stage__subs a::after{content:"›";color:#A9BDD3;font-size:16px}
+.stage__subs a:hover{background:var(--tint);color:#023265}
+.pastor-card{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:16px 20px;background:#FFFFFF;border:1px solid #E6DFCF;border-radius:16px;color:inherit;text-decoration:none;transition:border-color .2s ease}
+.pastor-card:hover{border-color:#C9B48C}
+.pastor-card__ic{width:44px;height:44px;flex:none;object-fit:contain}
+.pastor-card__t{display:flex;flex-direction:column;flex:1;min-width:0}
+.pastor-card__t b{font-size:17px;font-weight:800;color:#023265}
+.pastor-card__t span{font-size:13px;color:#5B6478}
+.pastor-card .stage__cnt{--tone:#7A5A2B;margin:0}
+.pastor-card .stage__cnt::after{content:" ›";color:#A9BDD3}
+@media (max-width:1000px){.stage-path{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stage::after{display:none}}
+@media (max-width:600px){.stage-path{grid-template-columns:1fr}.stage__name{font-size:22px}}
+/* 단계 하위 페이지 */
+.stage-room .room__num::before{content:none !important}
+body.room-mode section.stage-room .room__head{display:flex !important;align-items:center;gap:20px;background:var(--tint) !important;border:1px solid var(--line) !important;border-radius:20px !important;padding:26px 28px !important;box-shadow:none !important}
+.stage-room .room__ic{order:2;margin-left:auto;width:64px;height:64px;flex:none;object-fit:contain}
+body.room-mode section.stage-room .room__num{display:inline-flex !important;align-items:center;height:26px;padding:0 11px !important;margin:0 0 8px !important;border-radius:999px;background:#FFFFFF !important;color:var(--tone) !important;font-size:12.5px !important;letter-spacing:0 !important}
+body.room-mode section.stage-room .room__title{color:#023265 !important;font-family:Pretendard,'Noto Sans KR',sans-serif !important;font-size:30px !important;font-weight:800 !important;margin:0 0 4px !important}
+body.room-mode section.stage-room .room__desc{color:#5B6478 !important;margin:0 !important}
+@media (max-width:600px){body.room-mode section.stage-room .room__head{padding:20px !important}.stage-room .room__ic{width:48px;height:48px}body.room-mode section.stage-room .room__title{font-size:24px !important}}
+.stage-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.stage-tabs a{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:#FFFFFF;border:1px solid #D3E1F1;color:#23324A;font-size:14px;font-weight:700;text-decoration:none}
+.stage-tabs a:hover{border-color:#519CEC}
+.stage-tabs a.on{background:#023265;border-color:#023265;color:#FFFFFF}
+.stage-tabs a.is-sep{margin-left:auto}
+@media (max-width:600px){.stage-tabs a{min-height:34px;padding:0 12px;font-size:13px}.stage-tabs a.is-sep{margin-left:0}}
+.sub-lead{display:inline-flex;margin:0 0 12px;font-size:14px;font-weight:700;color:#0360C2;text-decoration:none}
+.sub-lead:hover{text-decoration:underline}
+.stage-room .gw-link{margin:0 0 12px !important}
+.pastor-private{margin-top:18px}
+</style>
 </head>
 <body>
 <header class="lib-bar">
@@ -1136,20 +1197,12 @@ footer{margin-top:56px}
 </header>
 <a id="top"></a>
 
-<nav class="rail" aria-label="자료실 관 이동">
-  <a class="rail__mark rail__mark--feature" data-room="room-0b" href="content/meeting-blessing/%E1%84%92%E1%85%A2%E1%86%BC%E1%84%87%E1%85%A9%E1%86%A8%E1%84%8B%E1%85%B3%E1%86%AF%20%E1%84%86%E1%85%AE%E1%86%AE%E1%84%82%E1%85%B3%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%83%E1%85%A2%E1%84%8B%E1%85%A6%E1%84%80%E1%85%A6.html"><span class="badge-dot"></span><span>인생질문</span></a>
-  <a class="rail__mark rail__mark--feature" data-room="room-0" href="#room-0"><span class="badge-dot"></span><span>신앙철학</span></a>
-  <a class="rail__mark rail__mark--feature" data-room="room-0c" href="#room-0c"><span class="badge-dot"></span><span>흔한고민</span></a>
-  <a class="rail__mark" data-room="room-1" href="#room-1">I<span>성경공부</span></a>
-  <a class="rail__mark" data-room="room-2" href="#room-2">II<span>새가족</span></a>
-  <a class="rail__mark" data-room="room-3" href="#room-3">III<span>목장</span></a>
-  <a class="rail__mark" data-room="room-6" href="#room-6">IV<span>침례교회사</span></a>
-  <a class="rail__mark" data-room="room-7" href="#room-7">V<span>직분자교육</span></a>
-  <a class="rail__mark" data-room="room-8" href="#room-8">VI<span>묵상(QT)자료</span></a>
-  <a class="rail__mark" data-room="room-9" href="#room-9">VII<span>역사와철학</span></a>
-  <a class="rail__mark" data-room="room-11" href="#room-11">VIII<span>예배팀</span></a>
-  <a class="rail__mark" data-room="room-12" href="#room-12">IX<span>행사</span></a>
-  <a class="rail__mark" data-room="room-10" href="#room-10">X<span>담임목사</span></a>
+<nav class="rail" aria-label="자료실 이동">
+  <a class="rail__mark" data-room="room-meet" href="archive.html?room=room-meet">1<span>만남</span></a>
+  <a class="rail__mark" data-room="room-base" href="archive.html?room=room-base">2<span>기초</span></a>
+  <a class="rail__mark" data-room="room-grow" href="archive.html?room=room-grow">3<span>성숙</span></a>
+  <a class="rail__mark" data-room="room-lead" href="archive.html?room=room-lead">4<span>리더십 과정</span></a>
+  <a class="rail__mark" data-room="room-pastor" href="archive.html?room=room-pastor">·<span>담임목사실</span></a>
 </nav>
 
 <main>
@@ -1204,23 +1257,53 @@ footer{margin-top:56px}
     </div></div>
     <h2 class="lib-h2"><span>자료방</span></h2>
 
-    <div class="hero__index" id="toc">
-      <a href="content/meeting-blessing/%E1%84%92%E1%85%A2%E1%86%BC%E1%84%87%E1%85%A9%E1%86%A8%E1%84%8B%E1%85%B3%E1%86%AF%20%E1%84%86%E1%85%AE%E1%86%AE%E1%84%82%E1%85%B3%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%83%E1%85%A2%E1%84%8B%E1%85%A6%E1%84%80%E1%85%A6.html" class="featured featured-alt"><span class="badge badge-alt">인생 질문</span><span class="lbl">행복을 묻는 그대에게</span><span class="cnt">보기</span></a>
-      <a href="#room-0" class="featured"><span class="badge">먼저 읽기</span><span class="lbl">은혜교회의 신앙철학</span><span class="cnt">보기</span></a>
-      <a href="#room-0c" class="featured featured-teal"><span class="badge badge-teal">신앙 Q&amp;A</span><span class="lbl">기독교인의 흔한 고민</span><span class="cnt">보기</span></a>
-      <a href="#room-1"><span class="num">I</span><span class="lbl">성경공부</span><span class="cnt">보기</span></a>
-      <a href="#room-2"><span class="num">II</span><span class="lbl">새가족 자료</span><span class="cnt">보기</span></a>
-      <a href="#room-3"><span class="num">III</span><span class="lbl">목장 자료</span><span class="cnt">보기</span></a>
-      <a href="#room-6"><span class="num">IV</span><span class="lbl">침례교에 대하여</span><span class="cnt">보기</span></a>
-      <a href="#room-7"><span class="num">V</span><span class="lbl">직분자 교육 자료</span><span class="cnt">보기</span></a>
-      <a href="#room-8"><span class="num">VI</span><span class="lbl">묵상(QT)자료</span><span class="cnt">보기</span></a>
-      <a href="#room-9"><span class="num">VII</span><span class="lbl">역사와 철학</span><span class="cnt">보기</span></a>
-      <a href="#room-11"><span class="num">VIII</span><span class="lbl">예배팀 훈련 자료</span><span class="cnt">보기</span></a>
-      <a href="#room-12"><span class="num">IX</span><span class="lbl">행사</span><span class="cnt">보기</span></a>
-      <a href="#room-10"><span class="num">X</span><span class="lbl">담임목사자료실</span><span class="cnt">보기</span></a>
+    <div class="stages" id="toc">
+    <ol class="stage-path">
+      <li class="stage stage--meet" data-stage="room-meet">
+        <a class="stage__main" href="archive.html?room=room-meet">
+          <span class="stage__top"><span class="stage__step">1단계</span><img class="stage__ic" src="assets/ic/sunrise.webp" alt="" width="52" height="52"></span>
+          <b class="stage__name">만남</b>
+          <span class="stage__desc">처음 신앙을 묻는 분과 새가족을 위한 자료</span>
+          <span class="stage__cnt" data-cnt></span>
+        </a>
+        <ul class="stage__subs"><li><a href="archive.html?room=room-meet&amp;open=meeting_blessing">행복을 묻는 그대에게</a></li><li><a href="archive.html?room=room-meet&amp;open=newcomers">처음 오신 분 안내</a></li><li><a href="archive.html?room=room-meet&amp;open=bible_hidden_stories">성경의 숨은 재밌는 이야기</a></li></ul>
+      </li>
+      <li class="stage stage--base" data-stage="room-base">
+        <a class="stage__main" href="archive.html?room=room-base">
+          <span class="stage__top"><span class="stage__step">2단계</span><img class="stage__ic" src="assets/ic/seedling.webp" alt="" width="52" height="52"></span>
+          <b class="stage__name">기초</b>
+          <span class="stage__desc">믿음의 뿌리를 놓는 자료</span>
+          <span class="stage__cnt" data-cnt></span>
+        </a>
+        <ul class="stage__subs"><li><a href="archive.html?room=room-base&amp;open=faith_philosophy">은혜교회의 신앙철학</a></li><li><a href="archive.html?room=room-base&amp;open=common_questions">기독교인의 흔한 고민</a></li><li><a href="archive.html?room=room-base&amp;open=baptism_training">침례 교육</a></li><li><a href="archive.html?room=room-base&amp;open=bible_qt">365일 통독</a></li><li><a href="archive.html?room=room-base&amp;open=bible_history">성경의 역사</a></li><li><a href="archive.html?room=room-base&amp;open=baptist_history">침례교에 대하여</a></li></ul>
+      </li>
+      <li class="stage stage--grow" data-stage="room-grow">
+        <a class="stage__main" href="archive.html?room=room-grow">
+          <span class="stage__top"><span class="stage__step">3단계</span><img class="stage__ic" src="assets/ic/open-book.webp" alt="" width="52" height="52"></span>
+          <b class="stage__name">성숙</b>
+          <span class="stage__desc">말씀을 깊이 읽고 묵상하는 자료</span>
+          <span class="stage__cnt" data-cnt></span>
+        </a>
+        <ul class="stage__subs"><li><a href="archive.html?room=room-grow&amp;open=bible_by_book-old">구약 권별 공부</a></li><li><a href="archive.html?room=room-grow&amp;open=bible_by_book-new">신약 권별 공부</a></li><li><a href="archive.html?room=room-grow&amp;open=overview">개괄 강해</a></li><li><a href="archive.html?room=room-grow&amp;open=detailed">세부 강해</a></li><li><a href="archive.html?room=room-grow&amp;open=bible_by_person">인물별 성경공부</a></li><li><a href="archive.html?room=room-grow&amp;open=bible_study">묵상 방법</a></li><li><a href="archive.html?room=room-grow&amp;open=history_philosophy">역사와 철학</a></li></ul>
+      </li>
+      <li class="stage stage--lead" data-stage="room-lead">
+        <a class="stage__main" href="archive.html?room=room-lead">
+          <span class="stage__top"><span class="stage__step">4단계</span><img class="stage__ic" src="assets/ic/ewe.webp" alt="" width="52" height="52"></span>
+          <b class="stage__name">리더십 과정</b>
+          <span class="stage__desc">목자·직분자·예배팀을 세우는 자료</span>
+          <span class="stage__cnt" data-cnt></span>
+        </a>
+        <ul class="stage__subs"><li><a href="archive.html?room=room-lead&amp;open=mokjang">목장</a></li><li><a href="archive.html?room=room-lead&amp;open=officer_training">직분자 교육</a></li><li><a href="archive.html?room=room-lead&amp;open=worship_training">예배팀 훈련</a></li><li><a href="archive.html?room=room-lead&amp;open=events">행사 준비</a></li></ul>
+      </li>
+    </ol>
+    <a class="pastor-card" data-stage="room-pastor" href="archive.html?room=room-pastor">
+      <img class="pastor-card__ic" src="assets/ic/scroll.webp" alt="" width="44" height="44">
+      <span class="pastor-card__t"><b>담임목사실</b><span>목사님의 칼럼과 목회 자료</span></span>
+      <span class="stage__cnt" data-cnt></span>
+    </a>
     </div>
     <div class="lib-recent" id="lib-recent" hidden>
-      <h2 class="lib-h2"><span>새로 올라온 자료</span><small>RECENT</small></h2>
+      <h2 class="lib-h2"><span>새로 올라온 자료</span></h2>
       <ol class="lib-recent__list" id="lib-recent-list"></ol>
     </div>
     <p class="hero__caption">배경이미지는, 이런 공간 하나 있으면 얼마나 좋을까 하는 생각에 AI로 만들어 본 것입니다
@@ -1233,62 +1316,83 @@ footer{margin-top:56px}
     </p>
   </section>
 
-  <section class="room room--feature-alt" id="room-0b">
+  <section class="room stage-room stage-room--meet" id="room-meet">
     <div class="room__head">
-      <span class="badge-lg badge-lg-alt">인생 질문</span>
+      <img class="room__ic" src="assets/ic/sunrise.webp" alt="" width="64" height="64">
       <div>
-        <h2 class="room__title">행복을 묻는 그대에게</h2>
-        <p class="room__desc">우리는 인생에서 반드시 해야만 하는 존재와 길, 그리고 필연적으로 행복에 대한 진지한 질문에 맞서있는 우리들의 친구이자 나그네들을 위하여 이 자료를 준비했습니다. 이 글을 전합니다.</p>
-      </div>
-    </div>
-    <ul class="doclist" id="list-meeting_blessing"><li class="doclist__empty">불러오는 중...</li></ul>
-  </section>
-
-  <section class="room room--feature" id="room-0">
-    <div class="room__head">
-      <span class="badge-lg">먼저 읽기</span>
-      <div>
-        <h2 class="room__title">은혜교회의 신앙철학</h2>
-        <p class="room__desc">우리(공동체) 중심이 아니라 하나님과 예수 그리스도 중심으로, 성경 안에서 하나님의 뜻과 그리스도의 가르침을 바라보는 것이 은혜교회가 지키는 대원칙입니다.</p>
-      </div>
-    </div>
-    <details class="doc-group" open>
-      <summary>목록 보기<span class="count" id="count-faith_philosophy"></span></summary>
-      <ul class="doclist" id="list-faith_philosophy"><li class="doclist__empty">불러오는 중...</li></ul>
-    </details>
-  </section>
-
-  <section class="room room--feature-teal" id="room-0c">
-    <div class="room__head">
-      <span class="badge-lg badge-lg-teal">신앙 Q&amp;A</span>
-      <div>
-        <h2 class="room__title">기독교인의 흔한 고민</h2>
-        <p class="room__desc">신앙생활을 하며 누구나 한 번쯤 마주치는 질문과 고민들에 대한 답을 나눕니다.</p>
-      </div>
-    </div>
-    <details class="doc-group" open>
-      <summary>목록 보기<span class="count" id="count-common_questions"></span></summary>
-      <ul class="doclist" id="list-common_questions"><li class="doclist__empty">불러오는 중...</li></ul>
-    </details>
-  </section>
-
-  <section class="room" id="room-1">
-    <div class="room__head">
-      <span class="room__num">I</span>
-      <div>
-        <h2 class="room__title">성경공부</h2>
-        <p class="room__desc">책별로, 또 인물별로 성경을 함께 공부하는 자료입니다.</p>
+        <span class="room__num">1단계</span>
+        <h2 class="room__title">만남</h2>
+        <p class="room__desc">처음 신앙을 묻는 분과 새가족을 위한 자료</p>
       </div>
     </div>
     <details class="doc-group">
-      <summary>구약<span class="count" id="count-bible_by_book-old"></span></summary>
+      <summary>행복을 묻는 그대에게<span class="count" id="count-meeting_blessing"></span></summary>
+      <a class="sub-lead" href="content/meeting-blessing/%E1%84%92%E1%85%A2%E1%86%BC%E1%84%87%E1%85%A9%E1%86%A8%E1%84%8B%E1%85%B3%E1%86%AF%20%E1%84%86%E1%85%AE%E1%86%AE%E1%84%82%E1%85%B3%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%83%E1%85%A2%E1%84%8B%E1%85%A6%E1%84%80%E1%85%A6.html">한국어로 바로 읽기 ›</a>
+      <ul class="doclist" id="list-meeting_blessing"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+    <details class="doc-group">
+      <summary>처음 오신 분 안내<span class="count" id="count-newcomers"></span></summary>
+      <ul class="doclist" id="list-newcomers"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+    <details class="doc-group">
+      <summary>성경의 숨은 재밌는 이야기<span class="count" id="count-bible_hidden_stories"></span></summary>
+      <ul class="doclist" id="list-bible_hidden_stories"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+  </section>
+
+  <section class="room stage-room stage-room--base" id="room-base">
+    <div class="room__head">
+      <img class="room__ic" src="assets/ic/seedling.webp" alt="" width="64" height="64">
+      <div>
+        <span class="room__num">2단계</span>
+        <h2 class="room__title">기초</h2>
+        <p class="room__desc">믿음의 뿌리를 놓는 자료</p>
+      </div>
+    </div>
+    <details class="doc-group">
+      <summary>은혜교회의 신앙철학<span class="count" id="count-faith_philosophy"></span></summary>
+      <ul class="doclist" id="list-faith_philosophy"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+    <details class="doc-group">
+      <summary>기독교인의 흔한 고민<span class="count" id="count-common_questions"></span></summary>
+      <ul class="doclist" id="list-common_questions"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+    <details class="doc-group">
+      <summary>침례 교육<span class="count" id="count-baptism_training"></span></summary>
+      <ul class="doclist" id="list-baptism_training"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+    <details class="doc-group">
+      <summary>365일 통독<span class="count" id="count-bible_qt"></span></summary>
+      <ul class="doclist" id="list-bible_qt"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+    <details class="doc-group">
+      <summary>성경의 역사<span class="count" id="count-bible_history"></span></summary>
+      <ul class="doclist" id="list-bible_history"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+    <details class="doc-group">
+      <summary>침례교에 대하여<span class="count" id="count-baptist_history"></span></summary>
+      <ul class="doclist" id="list-baptist_history"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+  </section>
+
+  <section class="room stage-room stage-room--grow" id="room-grow">
+    <div class="room__head">
+      <img class="room__ic" src="assets/ic/open-book.webp" alt="" width="64" height="64">
+      <div>
+        <span class="room__num">3단계</span>
+        <h2 class="room__title">성숙</h2>
+        <p class="room__desc">말씀을 깊이 읽고 묵상하는 자료</p>
+      </div>
+    </div>
+    <details class="doc-group">
+      <summary>구약 권별 공부<span class="count" id="count-bible_by_book-old"></span></summary>
       <ul class="doclist" id="list-bible_by_book-old"><li class="doclist__empty">불러오는 중...</li></ul>
     </details>
     <details class="doc-group">
-      <summary>신약<span class="count" id="count-bible_by_book-new"></span></summary>
+      <summary>신약 권별 공부<span class="count" id="count-bible_by_book-new"></span></summary>
       <ul class="doclist" id="list-bible_by_book-new"><li class="doclist__empty">불러오는 중...</li></ul>
     </details>
-    <details class="doc-group" data-sum>
+    <details class="doc-group" data-sum id="grp-overview">
       <summary>개괄 강해<span class="count"></span></summary>
       <details class="doc-group doc-group--nested doc-group--accent">
         <summary>마가복음 개괄 강해<span class="count" id="count-mark_chapters"></span></summary>
@@ -1387,7 +1491,7 @@ footer{margin-top:56px}
         <ul class="doclist" id="list-revelation_chapters"><li class="doclist__empty">불러오는 중...</li></ul>
       </details>
     </details>
-    <details class="doc-group" data-sum>
+    <details class="doc-group" data-sum id="grp-detailed">
       <summary>세부 강해<span class="count"></span></summary>
       <details class="doc-group doc-group--nested doc-group--accent">
         <summary>사사기 세부 강해<span class="count" id="count-judges_detailed"></span></summary>
@@ -1415,124 +1519,39 @@ footer{margin-top:56px}
       </details>
     </details>
     <details class="doc-group">
-      <summary>인물별<span class="count" id="count-bible_by_person"></span></summary>
+      <summary>인물별 성경공부<span class="count" id="count-bible_by_person"></span></summary>
       <ul class="doclist" id="list-bible_by_person"><li class="doclist__empty">불러오는 중...</li></ul>
     </details>
     <details class="doc-group">
-      <summary>성경의 숨은 재밌는 이야기<span class="count" id="count-bible_hidden_stories"></span></summary>
-      <ul class="doclist" id="list-bible_hidden_stories"><li class="doclist__empty">불러오는 중...</li></ul>
-    </details>
-    <details class="doc-group">
-      <summary>성경의 역사<span class="count" id="count-bible_history"></span></summary>
-      <ul class="doclist" id="list-bible_history"><li class="doclist__empty">불러오는 중...</li></ul>
-    </details>
-    <details class="doc-group">
-      <summary>365일 통독자료실<span class="count" id="count-bible_qt"></span></summary>
-      <ul class="doclist" id="list-bible_qt"><li class="doclist__empty">불러오는 중...</li></ul>
-    </details>
-  </section>
-
-  <section class="room" id="room-2">
-    <div class="room__head">
-      <span class="room__num">II</span>
-      <div>
-        <h2 class="room__title">새가족 자료</h2>
-        <p class="room__desc">처음 오신 분들을 위한 안내와 새가족 정착을 돕는 자료입니다.</p>
-      </div>
-    </div>
-    <details class="doc-group">
-      <summary>새가족 안내<span class="count" id="count-newcomers"></span></summary>
-      <ul class="doclist" id="list-newcomers"><li class="doclist__empty">불러오는 중...</li></ul>
-    </details>
-    <details class="doc-group">
-      <summary>침례자 교육 자료<span class="count" id="count-baptism_training"></span></summary>
-      <ul class="doclist" id="list-baptism_training"><li class="doclist__empty">불러오는 중...</li></ul>
-    </details>
-  </section>
-
-  <section class="room" id="room-3">
-    <div class="room__head">
-      <span class="room__num">III</span>
-      <div>
-        <h2 class="room__title">목장 자료</h2>
-        <p class="room__desc">목장을 세우고 섬기는 데 필요한 운영 자료입니다.</p>
-      </div>
-    </div>
-    <details class="doc-group">
-      <summary>목록 보기<span class="count" id="count-mokjang"></span></summary>
-      <ul class="doclist" id="list-mokjang"><li class="doclist__empty">불러오는 중...</li></ul>
-    </details>
-  </section>
-
-  <section class="room" id="room-6">
-    <div class="room__head">
-      <span class="room__num">IV</span>
-      <div>
-        <h2 class="room__title">침례교에 대하여</h2>
-        <p class="room__desc">침례교회사를 소개하는 자료입니다.</p>
-      </div>
-    </div>
-    <details class="doc-group">
-      <summary>목록 보기<span class="count" id="count-baptist_history"></span></summary>
-      <ul class="doclist" id="list-baptist_history"><li class="doclist__empty">불러오는 중...</li></ul>
-    </details>
-  </section>
-
-  <section class="room" id="room-7">
-    <div class="room__head">
-      <span class="room__num">V</span>
-      <div>
-        <h2 class="room__title">직분자 교육 자료</h2>
-        <p class="room__desc">새 임직 후보자(집사·권사·장로)를 위한 교육 자료입니다.</p>
-      </div>
-    </div>
-    <details class="doc-group">
-      <summary>목록 보기<span class="count" id="count-officer_training"></span></summary>
-      <ul class="doclist" id="list-officer_training"><li class="doclist__empty">불러오는 중...</li></ul>
-    </details>
-  </section>
-
-  <section class="room" id="room-8">
-    <div class="room__head">
-      <span class="room__num">VI</span>
-      <div>
-        <h2 class="room__title">묵상(QT)자료</h2>
-        <p class="room__desc">성경 본문을 함께 읽고 나누기 위한 묵상·공부 자료입니다.</p>
-      </div>
-    </div>
-    <details class="doc-group">
-      <summary>목록 보기<span class="count" id="count-bible_study"></span></summary>
+      <summary>묵상 방법<span class="count" id="count-bible_study"></span></summary>
       <ul class="doclist" id="list-bible_study"><li class="doclist__empty">불러오는 중...</li></ul>
-      <details class="doc-group doc-group--nested">
-        <summary>극동방송 칼럼<span class="count" id="count-bible_study_meditation"></span></summary>
-        <ul class="doclist" id="list-bible_study_meditation"><li class="doclist__empty">불러오는 중...</li></ul>
-      </details>
     </details>
-  </section>
-
-  <section class="room" id="room-9">
-    <div class="room__head">
-      <span class="room__num">VII</span>
-      <div>
-        <h2 class="room__title">역사와 철학</h2>
-        <p class="room__desc">서양 철학사와 신학사가 같은 시대의 물음 앞에서 어떻게 나란히 흘러왔는지, 그리고 교회력처럼 교회가 이어 온 전통을 살펴보는 자료입니다.</p>
-      </div>
-    </div>
     <details class="doc-group">
-      <summary>목록 보기<span class="count" id="count-history_philosophy"></span></summary>
+      <summary>역사와 철학<span class="count" id="count-history_philosophy"></span></summary>
       <ul class="doclist" id="list-history_philosophy"><li class="doclist__empty">불러오는 중...</li></ul>
     </details>
   </section>
 
-  <section class="room" id="room-11">
+  <section class="room stage-room stage-room--lead" id="room-lead">
     <div class="room__head">
-      <span class="room__num">VIII</span>
+      <img class="room__ic" src="assets/ic/ewe.webp" alt="" width="64" height="64">
       <div>
-        <h2 class="room__title">예배팀 훈련 자료</h2>
-        <p class="room__desc">예배팀원이 함께 또는 혼자 공부할 수 있는 훈련 교재와 예배학 자료입니다.</p>
+        <span class="room__num">4단계</span>
+        <h2 class="room__title">리더십 과정</h2>
+        <p class="room__desc">목자·직분자·예배팀을 세우는 자료</p>
       </div>
     </div>
-    <a class="gw-link" href="https://nellapark-cloud.github.io/grace-worship/" target="_blank" rel="noopener">
+    <details class="doc-group">
+      <summary>목장<span class="count" id="count-mokjang"></span></summary>
+      <ul class="doclist" id="list-mokjang"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+    <details class="doc-group">
+      <summary>직분자 교육<span class="count" id="count-officer_training"></span></summary>
+      <ul class="doclist" id="list-officer_training"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+    <details class="doc-group">
+      <summary>예배팀 훈련<span class="count" id="count-worship_training"></span></summary>
+      <a class="gw-link" href="https://nellapark-cloud.github.io/grace-worship/" target="_blank" rel="noopener">
       <span class="gw-link__logo" aria-hidden="true">Grace Worship</span>
       <span class="gw-link__text">
         <span class="gw-link__title">그레이스워십 찬양팀 소개 페이지</span>
@@ -1540,34 +1559,27 @@ footer{margin-top:56px}
       </span>
       <span class="gw-link__arrow" aria-hidden="true">→</span>
     </a>
-    <details class="doc-group">
-      <summary>목록 보기<span class="count" id="count-worship_training"></span></summary>
       <ul class="doclist" id="list-worship_training"><li class="doclist__empty">불러오는 중...</li></ul>
     </details>
-  </section>
-
-  <section class="room" id="room-12">
-    <div class="room__head">
-      <span class="room__num">IX</span>
-      <div>
-        <h2 class="room__title">행사</h2>
-        <p class="room__desc">연합예배, 교제 모임 등 교회 행사의 순서와 준비 자료입니다.</p>
-      </div>
-    </div>
     <details class="doc-group">
-      <summary>목록 보기<span class="count" id="count-events"></span></summary>
+      <summary>행사 준비<span class="count" id="count-events"></span></summary>
       <ul class="doclist" id="list-events"><li class="doclist__empty">불러오는 중...</li></ul>
     </details>
   </section>
 
-  <section class="room" id="room-10">
+  <section class="room stage-room stage-room--pastor" id="room-pastor">
     <div class="room__head">
-      <span class="room__num">X</span>
+      <img class="room__ic" src="assets/ic/scroll.webp" alt="" width="64" height="64">
       <div>
-        <h2 class="room__title">담임목사자료실</h2>
-        <p class="room__desc">담임목사 전용 자료입니다. 관리자 전용 자료라 비밀번호가 필요해요.</p>
+        <h2 class="room__title">담임목사실</h2>
+        <p class="room__desc">목사님의 칼럼과 목회 자료</p>
       </div>
     </div>
+    <details class="doc-group">
+      <summary>극동방송 칼럼<span class="count" id="count-bible_study_meditation"></span></summary>
+      <ul class="doclist" id="list-bible_study_meditation"><li class="doclist__empty">불러오는 중...</li></ul>
+    </details>
+    <div class="pastor-private">
     <div id="admin-gate" class="admin-gate">
       <p class="admin-gate__label">비밀번호를 입력하시면 목록이 열립니다.</p>
       <div class="admin-gate__row">
@@ -1590,6 +1602,7 @@ footer{margin-top:56px}
         <summary>회의록 보관함<span class="count" id="count-admin_minutes"></span></summary>
         <ul class="doclist" id="list-admin_minutes"><li class="doclist__empty">불러오는 중...</li></ul>
       </details>
+    </div>
     </div>
   </section>
 
@@ -1640,10 +1653,14 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
   var params = new URLSearchParams(location.search);
   var current = params.get('room');
   if (!current && /^#room-/.test(location.hash)) current = location.hash.slice(1);  // 예전 주소(#room-1)도 지원
-  // 위 칸 버튼은 각 하위 페이지로 이동
-  document.querySelectorAll('.hero__index a[href^="#room-"]').forEach(function(a){
-    a.setAttribute('href', 'archive.html?room=' + a.getAttribute('href').slice(1));
-  });
+  // 예전 자료방 주소 → 새 단계(만남·기초·성숙·리더십·담임목사실)
+  var OLD = {'room-2':['room-meet','newcomers'],'room-0':['room-base','faith_philosophy'],'room-0c':['room-base','common_questions'],
+    'room-6':['room-base','baptist_history'],'room-1':['room-grow',''],'room-8':['room-grow','bible_study'],'room-9':['room-grow','history_philosophy'],
+    'room-3':['room-lead','mokjang'],'room-7':['room-lead','officer_training'],'room-11':['room-lead','worship_training'],'room-12':['room-lead','events'],
+    'room-10':['room-pastor','']};
+  window.__openKey = params.get('open') || '';
+  if (current && OLD[current]) { if (!window.__openKey) window.__openKey = OLD[current][1]; current = OLD[current][0]; }
+  if (window.__openKey) { var ol = document.getElementById('list-' + window.__openKey) || document.getElementById('grp-' + window.__openKey), or = ol && ol.closest('.room'); if (or) current = or.id; }
   window.__openRoom = function(id){
     rooms.forEach(function(r){ r.classList.toggle('is-open', r.id === id); });
   };
@@ -1658,6 +1675,15 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
     var back = document.createElement('a');
     back.href = 'archive.html'; back.className = 'room-back'; back.textContent = '← 전체 자료 목록';
     room.insertBefore(back, room.firstChild);
+    // 단계 사이를 오가는 줄
+    var tabs = document.createElement('nav'); tabs.className = 'stage-tabs'; tabs.setAttribute('aria-label', '단계 이동');
+    [['room-meet','만남'],['room-base','기초'],['room-grow','성숙'],['room-lead','리더십 과정'],['room-pastor','담임목사실']].forEach(function(t, i){
+      var a = document.createElement('a'); a.href = 'archive.html?room=' + t[0]; a.textContent = t[1];
+      if (i === 4) a.className = 'is-sep';
+      if (t[0] === current) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
+      tabs.appendChild(a);
+    });
+    room.insertBefore(tabs, back.nextSibling);
   }
 })();
 </script>
@@ -1826,8 +1852,8 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
     return title;
   }
   function allDocs(){
-    return Array.prototype.slice.call(document.querySelectorAll('.room:not(#room-10) .doclist a[href]'))
-      .filter(function(a){ var h = a.getAttribute('href'); return h && h !== '#'; });
+    return Array.prototype.slice.call(document.querySelectorAll('.room .doclist a[href]'))
+      .filter(function(a){ var h = a.getAttribute('href'); return h && h !== '#' && !a.closest('#admin-content'); });
   }
   function norm(s){ return (s || '').toLowerCase().replace(/\s+/g, ''); }
   // 본문 검색 색인(data/search.json): 처음 검색할 때 한 번만 불러옴
@@ -1901,17 +1927,15 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
 
   // 자료방별 개수와 전체 통계
   function counts(){
-    var total = 0, rooms = 0;
-    document.querySelectorAll('.hero__index a').forEach(function(link){
-      var m = (link.getAttribute('href') || '').match(/(?:#|room=)(room-[\w-]+)/); if (!m) return;
-      var id = m[1], room = document.getElementById(id), cnt = link.querySelector('.cnt');
+    var total = 0;
+    document.querySelectorAll('[data-stage]').forEach(function(el){
+      var room = document.getElementById(el.getAttribute('data-stage')), cnt = el.querySelector('[data-cnt]');
       if (!room || !cnt) return;
-      if (id === 'room-10') { cnt.textContent = '목사님 전용'; cnt.setAttribute('data-n', ''); return; }
-      var n = room.querySelectorAll('.doclist a[href]:not([href="#"])').length;
-      if (n) { cnt.textContent = n + '편'; cnt.setAttribute('data-n', n); total += n; rooms++; }
+      var n = Array.prototype.filter.call(room.querySelectorAll('.doclist a[href]:not([href="#"])'), function(a){ return !a.closest('#admin-content'); }).length;
+      if (n) { cnt.textContent = n.toLocaleString() + '편'; total += n; }
     });
     var st = document.getElementById('lib-stats');
-    if (st && total) st.innerHTML = '공개 자료 <b>' + total.toLocaleString() + '편</b> · 자료방 <b>' + rooms + '곳</b> · 로그인 없이 누구나';
+    if (st && total) st.innerHTML = '공개 자료 <b>' + total.toLocaleString() + '편</b> · 로그인 없이 누구나';
     return total;
   }
   var tries = 0; (function tick(){ if (!counts() && tries++ < 20) setTimeout(tick, 300); else setTimeout(counts, 1500); })();
@@ -1939,8 +1963,8 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
 <script>
 /* archive.html?room=room-1&open=bible_qt → 그 묶음을 펼치고 그 자리로 이동 */
 (function(){
-  var key = new URLSearchParams(location.search).get('open'); if (!key) return;
-  var list = document.getElementById('list-' + key); if (!list) return;
+  var key = window.__openKey || new URLSearchParams(location.search).get('open'); if (!key) return;
+  var list = document.getElementById('list-' + key) || document.getElementById('grp-' + key); if (!list) return;
   var d = list.closest('details'), first = null;
   while (d) { d.open = true; first = d; d = d.parentElement && d.parentElement.closest('details'); }
   var target = list.closest('details') || list;
