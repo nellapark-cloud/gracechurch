@@ -4,222 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>이런 교회가 되게 하소서</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy: #1B2A46;
-    --navy-deep: #101c33;
-    --cream: #F7F3EA;
-    --cream-soft: #F1ECDF;
-    --gold: #AE8A4E;
-    --gold-soft: #C9AD78;
-    --ink: #2B2A26;
-    --ink-muted: #6b6a63;
-    --rule: rgba(27, 42, 70, 0.14);
-  }
-
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'Noto Sans KR', sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .page {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 28px 100px;
-  }
-
-  /* ---------- Header ---------- */
-  header {
-    padding: 96px 0 64px;
-    text-align: center;
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: 72px;
-  }
-
-  .eyebrow {
-    font-family: Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.42em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin: 0 0 22px;
-  }
-
-  h1 {
-    font-family: Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-weight: 700;
-    color: var(--navy);
-    font-size: clamp(34px, 6vw, 52px);
-    line-height: 1.35;
-    margin: 0 0 20px;
-    letter-spacing: -0.01em;
-  }
-
-  .verse-mark {
-    width: 44px;
-    height: 1px;
-    background: var(--gold);
-    margin: 0 auto 20px;
-  }
-
-  .lede {
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 300;
-    font-size: 15.5px;
-    color: var(--ink-muted);
-    line-height: 1.9;
-    max-width: 480px;
-    margin: 0 auto;
-  }
-
-  /* ---------- Petitions ---------- */
-  .petition {
-    display: grid;
-    grid-template-columns: 88px 1fr;
-    gap: 4px 28px;
-    padding: 46px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .petition:last-of-type { border-bottom: none; }
-
-  .petition .num {
-    font-family: Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-weight: 600;
-    font-size: 46px;
-    line-height: 1;
-    color: var(--cream-soft);
-    -webkit-text-stroke: 1.4px var(--gold-soft);
-    text-shadow: none;
-    letter-spacing: -0.02em;
-  }
-
-  .petition .body-col {
-    padding-top: 6px;
-  }
-
-  .petition h2 {
-    font-family: Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-weight: 600;
-    font-size: 21px;
-    color: var(--navy);
-    margin: 0 0 12px;
-    letter-spacing: -0.01em;
-  }
-
-  .petition p {
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 400;
-    font-size: 15.5px;
-    line-height: 2.02;
-    color: var(--ink);
-    margin: 0;
-  }
-
-  /* ---------- Closing ---------- */
-  .closing {
-    margin-top: 80px;
-    padding: 44px 40px;
-    background: var(--navy);
-    border-radius: 3px;
-    text-align: center;
-    position: relative;
-  }
-
-  .closing::before {
-    content: "";
-    position: absolute;
-    top: 14px; left: 14px; right: 14px; bottom: 14px;
-    border: 1px solid rgba(201, 173, 120, 0.35);
-    pointer-events: none;
-  }
-
-  .closing p {
-    font-family: Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-weight: 500;
-    font-size: 16.5px;
-    line-height: 2;
-    color: var(--cream);
-    margin: 0;
-    letter-spacing: 0.01em;
-  }
-
-  .closing .amen {
-    display: inline-block;
-    margin-top: 18px;
-    font-family: Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.4em;
-    color: var(--gold-soft);
-  }
-
-  /* ---------- Footer ---------- */
-  footer {
-    margin-top: 56px;
-    text-align: center;
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 300;
-    font-size: 12.5px;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
-  }
-
-  footer .church {
-    font-family: Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-weight: 500;
-    font-size: 13.5px;
-    color: var(--navy);
-    letter-spacing: 0.02em;
-    margin-bottom: 6px;
-  }
-
-  /* ---------- Motion ---------- */
-  .petition, .closing {
-    opacity: 0;
-    transform: translateY(10px);
-    animation: rise 0.7s ease forwards;
-  }
-  header { animation: rise 0.7s ease forwards; }
-
-  @keyframes rise {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    header, .petition, .closing { animation: none; opacity: 1; transform: none; }
-  }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 560px) {
-    header { padding: 64px 0 44px; }
-    .petition {
-      grid-template-columns: 1fr;
-      gap: 10px;
-      padding: 34px 0;
-    }
-    .petition .num { font-size: 32px; }
-    .closing { padding: 34px 22px; }
-  }
-</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/newcomers.css">
 </head>
-<body>
-<div class="page">
-
-  <header>
-    <p class="eyebrow">GRACE CHURCH · PRAYER</p>
+<body class="nc nc-prayer">
+<header class="nc-hero">
+  <div class="nc-hero__inner">
     <h1>이런 교회가<br>되게 하소서</h1>
-    <div class="verse-mark"></div>
-    <p class="lede">은혜교회가 하나님 앞에 드리는 일곱 가지 기도제목입니다.<br>이 기도가 우리 공동체의 걸음이 되게 하소서.</p>
-  </header>
+    <p class="nc-hero__lede">은혜교회가 하나님 앞에 드리는 일곱 가지 기도제목입니다.<br>이 기도가 우리 공동체의 걸음이 되게 하소서.</p>
+  </div>
+  <div class="nc-hero__art"><svg viewBox="0 0 880 230" aria-hidden="true">
+  <g stroke="#CFE0F4" stroke-width="2" stroke-linecap="round">
+    <path d="M400 50H350M480 50H530M410 26l-34-18M470 26l34-18M440 22V4"/>
+  </g>
+  <path d="M0 196C170 170 300 184 440 186S720 168 880 178V230H0Z" fill="#E3EDF9"/>
+  <path d="M378 190V128L440 88l62 40v62Z" fill="#FFFFFF" stroke="#023265" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M440 40v40M426 54h28" stroke="#023265" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M428 190v-30a12 12 0 0 1 24 0v30" fill="#FCE9CF" stroke="#023265" stroke-width="2.5"/>
+  <path d="M396 138h18M466 138h18" stroke="#9DBFE6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M0 214C200 196 340 214 500 206S760 206 880 200V230H0Z" fill="#D2E3F5"/>
+  <g fill="#9DBFE6"><circle cx="250" cy="172" r="9"/><circle cx="272" cy="168" r="12"/><circle cx="620" cy="166" r="12"/><circle cx="644" cy="171" r="8"/></g>
+</svg></div>
+</header>
+<div class="page">
 
   <section class="petition">
     <div class="num">01</div>
@@ -279,15 +86,14 @@
 
   <div class="closing">
     <p>이 모든 말씀 예수 그리스도의 이름으로<br>간구하며 아룁니다.</p>
-    <span class="amen">A M E N</span>
+    <span class="amen">아멘</span>
   </div>
-
-  <footer>
-    <p class="church">기독교한국침례회 은혜교회</p>
-    <p>담임목사 박동준</p>
-  </footer>
-
 </div>
+
+<footer class="nc-foot">
+  <div class="church">기독교한국침례회 은혜교회</div>
+  <p>담임목사 박동준</p>
+</footer>
    <script src="/assets/back-home.js"></script>
 </body>
 </html>

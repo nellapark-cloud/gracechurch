@@ -4,331 +4,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>New Believer's Discipleship Guide | Grace Church</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --navy:#182848;
-    --navy-2:#24365f;
-    --navy-soft:#eef1f7;
-    --cream:#faf6ec;
-    --cream-2:#f2ead6;
-    --gold:#c9a961;
-    --gold-dark:#a3823f;
-    --ink:#2b2b2b;
-    --ink-soft:#5c5c5c;
-    --line:#e3dac2;
-    --radius:14px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    background:var(--cream);
-    color:var(--ink);
-    line-height:1.85;
-    -webkit-font-smoothing:antialiased;
-  }
-  .ui{font-family:'Noto Sans KR', sans-serif;}
-  section{max-width:760px;margin:0 auto;padding:70px 28px;}
-  h1,h2,h3{font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-weight:700; color:var(--navy);}
-
-  .cover{
-    min-height:100vh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;
-    background:
-      radial-gradient(circle at 30% 20%, rgba(201,169,97,0.18), transparent 55%),
-      linear-gradient(160deg, var(--navy) 0%, #0e1a33 100%);
-    color:var(--cream);
-    padding:60px 28px;
-    max-width:none;
-  }
-  .cover .eyebrow{
-    font-family:'Noto Sans KR',sans-serif;
-    letter-spacing:.35em;
-    font-size:12px;
-    color:var(--gold);
-    margin-bottom:22px;
-    text-transform:uppercase;
-  }
-  .cover h1{
-    color:#fff;
-    font-size:clamp(30px,6vw,48px);
-    margin:0 0 18px;
-    letter-spacing:-0.01em;
-  }
-  .cover .sub{
-    font-size:18px;
-    color:#dfe4f0;
-    margin-bottom:46px;
-    font-weight:400;
-  }
-  .cover .sub b{color:var(--gold);font-weight:600;}
-  .cover .badge{
-    font-family:'Noto Sans KR',sans-serif;
-    font-size:13px;
-    color:#b9c2d6;
-    border-top:1px solid rgba(255,255,255,0.18);
-    padding-top:22px;
-    margin-top:10px;
-  }
-  .cover .weeks-row{
-    display:flex;gap:8px;margin-top:38px;flex-wrap:wrap;justify-content:center;
-  }
-  .cover .weeks-row span{
-    font-family:'Noto Sans KR',sans-serif;
-    font-size:12px;color:var(--navy);
-    background:var(--gold);
-    padding:6px 12px;border-radius:20px;
-    font-weight:600;
-  }
-
-  .intro{background:var(--cream);}
-  .intro .card{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:32px 30px;
-    margin-bottom:20px;
-  }
-  .intro .card h3{
-    font-size:17px;margin:0 0 12px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .intro .card p{color:var(--ink-soft);font-size:15.5px;margin:0 0 8px;}
-  .intro .card p:last-child{margin-bottom:0;}
-  .intro .card.gold{border:1px solid var(--gold-dark);background:var(--cream-2);}
-  .intro .card.gold h3{color:var(--gold-dark);}
-
-  .toc{background:var(--navy-soft);}
-  .toc h2{text-align:center;font-size:26px;margin-bottom:36px;}
-  .toc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
-  .toc-list a{
-    display:flex;align-items:center;gap:16px;
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:16px 20px;
-    text-decoration:none;
-    color:var(--ink);
-    transition:.2s;
-  }
-  .toc-list a:hover{border-color:var(--gold);transform:translateX(4px);}
-  .toc-num{
-    font-family:'Noto Sans KR',sans-serif;
-    font-weight:700;color:var(--gold-dark);
-    font-size:13px;
-    background:var(--cream-2);
-    width:44px;height:44px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;
-  }
-  .toc-txt b{display:block;font-size:16.5px;color:var(--navy);}
-  .toc-txt span{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--ink-soft);}
-
-  .week{background:var(--cream);border-top:1px solid var(--line);}
-  .week-head{display:flex;align-items:center;gap:18px;margin-bottom:8px;}
-  .week-badge{
-    font-family:'Noto Sans KR',sans-serif;
-    background:var(--navy);color:var(--gold);
-    font-weight:700;font-size:14px;
-    padding:10px 16px;border-radius:10px;
-    letter-spacing:.05em;
-    flex-shrink:0;
-  }
-  .week h2{font-size:26px;margin:0;}
-  .week .week-sub{
-    font-family:'Noto Sans KR',sans-serif;
-    color:var(--ink-soft);font-size:14.5px;
-    margin:0 0 30px 78px;
-  }
-  .week p.lead{font-size:16.5px;color:var(--ink);}
-
-  .block-title{
-    font-family:'Noto Sans KR',sans-serif;
-    font-size:13px;font-weight:700;color:var(--navy);
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    margin:38px 0 14px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .block-title::before{content:"";width:18px;height:2px;background:var(--gold);display:inline-block;}
-
-  .verse-card{
-    background:#fff;
-    border:1px solid var(--line);
-    border-left:4px solid var(--gold);
-    border-radius:10px;
-    padding:20px 22px;
-    margin-bottom:14px;
-    font-size:16px;
-    font-style:italic;
-  }
-  .verse-card .ref{
-    font-family:'Noto Sans KR',sans-serif;
-    font-size:12.5px;color:var(--ink-soft);
-    margin-top:10px;
-    font-style:normal;
-  }
-  .blank{
-    display:inline-block;
-    min-width:64px;
-    text-align:center;
-    background:var(--cream-2);
-    border:1px dashed var(--gold-dark);
-    border-radius:6px;
-    padding:1px 8px;
-    color:transparent;
-    cursor:pointer;
-    font-weight:700;
-    transition:.15s;
-    user-select:none;
-    font-style:normal;
-  }
-  .blank.revealed{color:var(--navy);background:#fbf3de;border-style:solid;}
-  .blank:active{transform:scale(0.97);}
-  .blank-hint{font-family:'Noto Sans KR',sans-serif;font-size:12px;color:var(--gold-dark);}
-
-  .qa-box{background:var(--navy);color:var(--cream);border-radius:var(--radius);padding:26px 26px;margin-top:8px;}
-  .qa-box .block-title{color:var(--gold);margin-top:0;}
-  .qa-box .block-title::before{background:var(--gold);}
-  .qa-list{list-style:none;padding:0;margin:0;counter-reset:qa;}
-  .qa-list li{
-    counter-increment:qa;
-    display:flex;gap:12px;
-    padding:12px 0;
-    border-top:1px solid rgba(255,255,255,0.12);
-    font-size:15.5px;
-  }
-  .qa-list li:first-child{border-top:none;}
-  .qa-list li::before{
-    content:counter(qa);
-    font-family:'Noto Sans KR',sans-serif;
-    font-weight:700;color:var(--navy);
-    background:var(--gold);
-    width:24px;height:24px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:12.5px;flex-shrink:0;margin-top:2px;
-  }
-
-  .apply-box{margin-top:24px;background:var(--cream-2);border-radius:10px;padding:20px 22px;font-size:15px;color:var(--ink-soft);}
-  .apply-box b{color:var(--navy);}
-
-  .pray-box{margin-top:24px;background:var(--navy-soft);border:1px dashed var(--gold-dark);border-radius:var(--radius);padding:22px 24px;}
-  .pray-box .block-title{margin-top:0;}
-  .pray-box p{margin:0;color:var(--ink);font-size:15px;}
-
-  .video-section{background:var(--navy-soft);border-top:1px solid var(--line);}
-  .video-section h2{text-align:center;font-size:24px;margin-bottom:10px;}
-  .video-section .sub-note{text-align:center;color:var(--ink-soft);font-size:14.5px;font-family:'Noto Sans KR',sans-serif;margin-bottom:32px;}
-  .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-  .video-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
-  .video-item .frame-wrap{position:relative;padding-bottom:56.25%;height:0;}
-  .video-item .frame-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
-  .video-item .label{font-family:'Noto Sans KR',sans-serif;font-weight:600;font-size:14.5px;color:var(--navy);padding:12px 14px;}
-  @media(max-width:600px){.video-grid{grid-template-columns:1fr;}}
-
-  .closing{
-    background:linear-gradient(160deg, var(--navy) 0%, #0e1a33 100%);
-    color:var(--cream);
-    text-align:center;
-  }
-  .closing h2{color:#fff;font-size:26px;}
-  .closing p{color:#dfe4f0;font-size:15.5px;}
-  .closing .sig{
-    font-family:'Noto Sans KR',sans-serif;
-    color:#b9c2d6;font-size:13px;
-    margin-top:40px;
-    border-top:1px solid rgba(255,255,255,0.18);
-    padding-top:20px;
-  }
-
-  .float-nav{
-    position:fixed;right:18px;bottom:18px;
-    display:flex;flex-direction:column;gap:10px;
-    z-index:50;
-    opacity:0;pointer-events:none;
-    transition:.25s;
-  }
-  .float-nav.show{opacity:1;pointer-events:auto;}
-  .float-nav a{
-    font-family:'Noto Sans KR',sans-serif;
-    font-size:12.5px;font-weight:600;
-    background:var(--navy);color:var(--gold);
-    border:1px solid var(--gold-dark);
-    border-radius:24px;
-    padding:10px 16px;
-    text-decoration:none;
-    box-shadow:0 4px 14px rgba(0,0,0,0.25);
-  }
-
-  @media(max-width:600px){
-    section{padding:52px 20px;}
-    .week .week-sub{margin-left:0;margin-top:6px;}
-    .week-head{flex-wrap:wrap;}
-  }
-</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/newcomers.css">
 </head>
-<body>
+<body class="nc nc-book">
 
 <!-- Cover -->
-<section class="cover" id="top">
-  <div class="eyebrow ui">The Korea Baptist Convention · Grace Church</div>
-  <h1>New Believer's Discipleship Guide</h1>
-  <div class="sub">From a new life, into a <b>full life</b>, and a life of <b>joy</b></div>
-  <div class="weeks-row">
-    <span>8-Week Course</span><span>One-on-One Mentoring</span>
+<header class="nc-hero" id="top">
+  <div class="nc-hero__inner">
+    <h1>New Believer's Discipleship Guide</h1>
+    <p class="nc-hero__lede">From a new life, into a <b>full life</b>, and a life of <b>joy</b></p>
+    <div class="nc-chips"><span>8-Week Course</span><span>One-on-One Mentoring</span></div>
   </div>
-  <div class="badge ui">Grace Church New Believer's Discipleship Guide</div>
-</section>
+  <div class="nc-hero__art"><svg viewBox="0 0 880 230" aria-hidden="true">
+  <circle cx="712" cy="112" r="78" fill="#FFFFFF"/><circle cx="712" cy="112" r="50" fill="#FCE9CF"/>
+  <path d="M712 52v42M697 67h30" stroke="#C7772A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M0 176C150 132 268 152 404 166S640 136 880 146V230H0Z" fill="#E3EDF9"/>
+  <path d="M0 206C190 178 330 202 482 192S748 196 880 186V230H0Z" fill="#D2E3F5"/>
+  <path d="M60 196C150 184 222 176 318 172S440 160 494 148 610 124 660 116" fill="none" stroke="#0360C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 9"/>
+  <g><circle cx="60" cy="196" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="60" y="201" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">1</text></g><g><circle cx="146" cy="186" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="146" y="191" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">2</text></g><g><circle cx="232" cy="178" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="232" y="183" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">3</text></g><g><circle cx="318" cy="172" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="318" y="177" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">4</text></g><g><circle cx="404" cy="166" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="404" y="171" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">5</text></g><g><circle cx="490" cy="150" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="490" y="155" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">6</text></g><g><circle cx="576" cy="132" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="576" y="137" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">7</text></g><g><circle cx="660" cy="116" r="15" fill="#FFFFFF" stroke="#023265" stroke-width="2"/><text x="660" y="121" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">8</text></g>
+</svg></div>
+</header>
 
 <!-- Intro -->
 <section class="intro" id="intro">
-  <h2 style="text-align:center;margin-bottom:32px;">Before We Begin</h2>
+  <h2>Before We Begin</h2>
 
   <div class="card">
-    <h3>🤝 How This Works</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M14.5 14.3c.6-.2 1.3-.3 2-.3 2.3 0 4 1.5 4.5 4.5"/></svg></span>How This Works</h3>
     <p>This guide is meant to be used one-on-one — a new believer sitting down with a shepherd (mentor) once a week for eight weeks. Think of it less as a lecture and more as a time to open the Word together and simply talk.</p>
   </div>
 
   <div class="card">
-    <h3>✏️ About the Blanks</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/></svg></span>About the Blanks</h3>
     <p>Throughout the text you'll see faded blanks like <span class="blank">this</span>. Read the passage aloud together, pause at the blank, guess the word out loud, then tap it to reveal the answer. It isn't a test — it's just a way to slow down and let the words sink in.</p>
   </div>
 
   <div class="card">
-    <h3>💬 Sharing Together</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg></span>Sharing Together</h3>
     <p>Each week closes with "Let's Talk" questions. There are no right answers — if the mentor shares honestly first, it's usually much easier for the new believer to open up too.</p>
   </div>
 
   <div class="card">
-    <h3>🌱 The Shape of the 8 Weeks</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-3.5 2.5-6 6.5-6 0 3.5-2.5 6-6.5 6z"/><path d="M12 13.5C12 10.5 9.8 8.5 6 8.5c0 3 2.2 5 6 5z"/></svg></span>The Shape of the 8 Weeks</h3>
     <p>Week 1 begins with salvation, then moves through God the Father, Jesus Christ, and the Holy Spirit, before turning to humanity and sin, Scripture, and the church. Week 8 circles back to "life in Christ" — so when you finish, it's worth remembering Week 1 together again.</p>
   </div>
 </section>
 
 <!-- Why you matter -->
 <section class="intro" id="worth">
-  <h2 style="text-align:center;margin-bottom:32px;">One Thing Before We Start</h2>
+  <h2>One Thing Before We Start</h2>
   <p class="lead" style="margin-bottom:28px;">Before we dive into the eight weeks, there's one thing we want you to hear first: how deeply valuable you are.</p>
 
   <div class="card">
-    <h3>🧾 Crumpled or torn, the value never changes</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></span>Crumpled or torn, the value never changes</h3>
     <p>Imagine someone takes a hundred-dollar bill, crumples it in their fist, stomps on it, even tears it in half. Take it to a bank, and it's still worth a hundred dollars. No matter what shape the paper is in, the value printed on it never changes.</p>
     <p>There may have been seasons when your life felt crumpled, wounded, even torn apart. But none of that has diminished your worth by a single cent. You are, right now, exactly as valuable as the day you were made.</p>
   </div>
 
   <div class="card">
-    <h3>🌱 You were born against staggering odds</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-3.5 2.5-6 6.5-6 0 3.5-2.5 6-6.5 6z"/><path d="M12 13.5C12 10.5 9.8 8.5 6 8.5c0 3 2.2 5 6 5z"/></svg></span>You were born against staggering odds</h3>
     <p>Long before you ever drew a breath, a single life was conceived out of an almost unthinkable number of possibilities. The odds involved are usually estimated in the hundreds of millions to one — the kind of number that no one would even call a "fair contest." Most people would give up before trying, or never even hope to beat it.</p>
     <p>And yet you did. That wasn't chance. Out of countless possibilities, you were chosen.</p>
   </div>
 
   <div class="card gold">
-    <h3>✝️ But most of all — you are worth Jesus</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6.5 8.5h11"/></svg></span>But most of all — you are worth Jesus</h3>
     <p>The true value of anything is measured by what someone was willing to pay for it. To have you, God didn't pay with money or jewels — he gave his one and only Son, Jesus Christ.</p>
     <p>In other words, you are worth Jesus. There is no greater proof of your worth than that. Everything we'll talk about over the next eight weeks starts from this: God's heart toward someone this precious — you.</p>
   </div>
@@ -354,7 +95,6 @@
 <!-- ============ Week 1 ============ -->
 <section class="week" id="week1">
   <div class="week-head"><span class="week-badge ui">Week 1</span><h2>A New Beginning</h2></div>
-  <p class="week-sub ui">Assurance of salvation and new life</p>
 
   <p class="lead">Everyone reaches a point in life where they change direction. Coming to faith in Jesus is like that. It isn't simply "deciding to be a better person" — it's turning away from a life cut off from God by sin, and receiving an entirely new life through Jesus Christ. Today we'll look at why we need salvation in the first place, what this new beginning really is, and why it's called a "gift."</p>
 
@@ -392,7 +132,7 @@
     For it is with your heart that you believe and are justified, and it is with your mouth that you <span class="blank">profess</span> your faith and are saved.
     <div class="ref ui">Romans 10:10</div>
   </div>
-  <p class="blank-hint ui">👆 Tap each blank to reveal the answer</p>
+  <p class="blank-hint ui">Tap each blank to reveal the answer</p>
 
   <div class="block-title">Is Salvation an Event, or a Journey?</div>
   <p class="lead">Salvation begins in a moment, but it doesn't end there. Becoming "a new creation" isn't a finished state — it's the beginning of a life that keeps growing. Just as the moment of birth and the whole lifetime that follows belong to the same life, this new life that began today will keep growing over the next eight weeks, and long after.</p>
@@ -422,7 +162,6 @@
 <!-- ============ Week 2 ============ -->
 <section class="week" id="week2">
   <div class="week-head"><span class="week-badge ui">Week 2</span><h2>God the Father</h2></div>
-  <p class="week-sub ui">The One who made you and loves you</p>
 
   <p class="lead">The God we believe in isn't someone who made the world and then stepped back to watch from a distance. Scripture introduces God both as the Creator of everything that exists, and as a "Father" who knows and loves each one of us personally. Today we'll look at who God is, and what kind of relationship we have with him.</p>
 
@@ -524,7 +263,6 @@
 <!-- ============ Week 3 ============ -->
 <section class="week" id="week3">
   <div class="week-head"><span class="week-badge ui">Week 3</span><h2>Jesus Christ</h2></div>
-  <p class="week-sub ui">The One who came, died, and rose for you</p>
 
   <p class="lead">Jesus wasn't merely a great teacher or a good man — he was God who became human. On the cross, he paid the price for our sin in our place, and three days later he rose again, defeating death itself. Today we'll look at who Jesus is, and why the cross and the resurrection are the turning point of everything.</p>
 
@@ -588,7 +326,6 @@
 <!-- ============ Week 4 ============ -->
 <section class="week" id="week4">
   <div class="week-head"><span class="week-badge ui">Week 4</span><h2>The Holy Spirit</h2></div>
-  <p class="week-sub ui">The One walking with you now</p>
 
   <p class="lead">Believing in Jesus doesn't mean we're left on our own. God sent the Holy Spirit, who is with us — in us — right now, comforting us, guiding us, and growing his character within us. Today we'll look at who the Spirit is, and what it means to live in step with him.</p>
 
@@ -676,7 +413,6 @@
 <!-- ============ Week 5 ============ -->
 <section class="week" id="week5">
   <div class="week-head"><span class="week-badge ui">Week 5</span><h2>Humanity and Sin</h2></div>
-  <p class="week-sub ui">Who am I, and what is sin?</p>
 
   <p class="lead">Scripture holds two things together about people: an extraordinarily high view, and a brutally honest diagnosis. We're made in the image of God — noble, valuable — and yet we carry the problem of sin, our attempt to put ourselves at the center instead of God. Sin isn't just a list of bad behaviors; it's a broken relationship with God. Today, let's look at ourselves through Scripture's eyes.</p>
 
@@ -736,7 +472,6 @@
 <!-- ============ Week 6 ============ -->
 <section class="week" id="week6">
   <div class="week-head"><span class="week-badge ui">Week 6</span><h2>Scripture</h2></div>
-  <p class="week-sub ui">God's word, a lamp for life</p>
 
   <p class="lead">The Bible isn't a book people invented about God — it's God's own word, given through people he inspired. That's why reading it isn't like reading old stories; it's a lamp that lights up today's path. Today we'll look at what the Bible is, and how to begin reading it well.</p>
 
@@ -796,7 +531,6 @@
 <!-- ============ Week 7 ============ -->
 <section class="week" id="week7">
   <div class="week-head"><span class="week-badge ui">Week 7</span><h2>The Church</h2></div>
-  <p class="week-sub ui">Growing together in community</p>
 
   <p class="lead">Faith isn't a marathon you run alone. Scripture calls the church "the body of Christ" — just as a body only works when every part is connected, we only grow fully when we're connected to a community. At Grace Church, that community takes shape in something called a "mokjang" — a small home group. Today we'll look at what the church is, and why that kind of community matters.</p>
 
@@ -856,7 +590,6 @@
 <!-- ============ Week 8 ============ -->
 <section class="week" id="week8">
   <div class="week-head"><span class="week-badge ui">Week 8</span><h2>Life in Christ</h2></div>
-  <p class="week-sub ui">New life, full life, a life of joy</p>
 
   <p class="lead">In Week 1, we said a "new life" had begun. But that new life doesn't stop there. Jesus said he came to give us life "to the full" — and that fullness ultimately overflows into joy. Today, as we close this 8-week journey, let's look together at how this new life grows into a full life, and a life of joy.</p>
 
@@ -921,13 +654,7 @@
 <section class="closing">
   <h2>This Is Just the Beginning</h2>
   <p>You've walked through eight weeks together. But this isn't a finish line — it's a new beginning. The new life that started in Week 1 will keep growing now within your mokjang community. As you continue meeting with your shepherd, and keep growing through the Word, prayer, and fellowship, we pray you'll walk further into the full life, the life of joy.</p>
-  <div class="sig ui">The Korea Baptist Convention, Grace Church · New Believer's Discipleship Guide</div>
 </section>
-
-<div class="float-nav ui" id="floatNav">
-  <a href="#toc">📖 Contents</a>
-  <a href="#top">⬆ Top</a>
-</div>
 
 <script>
   document.querySelectorAll('.blank').forEach(el=>{
@@ -935,17 +662,8 @@
       el.classList.toggle('revealed');
     });
   });
-
-  const floatNav = document.getElementById('floatNav');
-  const introEl = document.getElementById('intro');
-  window.addEventListener('scroll', ()=>{
-    if(window.scrollY > introEl.offsetTop - 200){
-      floatNav.classList.add('show');
-    } else {
-      floatNav.classList.remove('show');
-    }
-  });
 </script>
 
+<script src="/assets/back-home.js"></script>
 </body>
 </html>

@@ -4,332 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>新しい家族 養育教材 | 恵み教会</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --navy:#182848;
-    --navy-2:#24365f;
-    --navy-soft:#eef1f7;
-    --cream:#faf6ec;
-    --cream-2:#f2ead6;
-    --gold:#c9a961;
-    --gold-dark:#a3823f;
-    --ink:#2b2b2b;
-    --ink-soft:#5c5c5c;
-    --line:#e3dac2;
-    --radius:14px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    font-family:Pretendard,'Noto Sans JP','Noto Sans KR',sans-serif;
-    background:var(--cream);
-    color:var(--ink);
-    line-height:1.9;
-    -webkit-font-smoothing:antialiased;
-  }
-  .ui{font-family:'Noto Sans JP', sans-serif;}
-  section{max-width:760px;margin:0 auto;padding:40px 28px;}
-  h1,h2,h3{font-family:Pretendard,'Noto Sans JP','Noto Sans KR',sans-serif; font-weight:700; color:var(--navy);}
-
-  .cover{
-    min-height:60vh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;
-    background:
-      radial-gradient(circle at 30% 20%, rgba(201,169,97,0.18), transparent 55%),
-      linear-gradient(160deg, var(--navy) 0%, #0e1a33 100%);
-    color:var(--cream);
-    padding:60px 28px;
-    max-width:none;
-  }
-  .cover .eyebrow{
-    font-family:'Noto Sans JP',sans-serif;
-    letter-spacing:.3em;
-    font-size:12px;
-    color:var(--gold);
-    margin-bottom:22px;
-    text-transform:uppercase;
-  }
-  .cover h1{
-    color:#fff;
-    font-size:clamp(28px,5.5vw,44px);
-    margin:0 0 18px;
-    letter-spacing:-0.01em;
-  }
-  .cover .sub{
-    font-size:17px;
-    color:#dfe4f0;
-    margin-bottom:46px;
-    font-weight:400;
-  }
-  .cover .sub b{color:var(--gold);font-weight:600;}
-  .cover .badge{
-    font-family:'Noto Sans JP',sans-serif;
-    font-size:13px;
-    color:#b9c2d6;
-    border-top:1px solid rgba(255,255,255,0.18);
-    padding-top:22px;
-    margin-top:10px;
-  }
-  .cover .weeks-row{
-    display:flex;gap:8px;margin-top:38px;flex-wrap:wrap;justify-content:center;
-  }
-  .cover .weeks-row span{
-    font-family:'Noto Sans JP',sans-serif;
-    font-size:12px;color:var(--navy);
-    background:var(--gold);
-    padding:6px 12px;border-radius:20px;
-    font-weight:600;
-  }
-
-  .intro{background:var(--cream);}
-  .intro .card{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:32px 30px;
-    margin-bottom:20px;
-  }
-  .intro .card h3{
-    font-size:17px;margin:0 0 12px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .intro .card p{color:var(--ink-soft);font-size:15.5px;margin:0 0 8px;}
-  .intro .card p:last-child{margin-bottom:0;}
-  .intro .card.gold{border:1px solid var(--gold-dark);background:var(--cream-2);}
-  .intro .card.gold h3{color:var(--gold-dark);}
-
-  .toc{background:var(--navy-soft);}
-  .toc h2{text-align:center;font-size:24px;margin-bottom:36px;}
-  .toc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
-  .toc-list a{
-    display:flex;align-items:center;gap:16px;
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:16px 20px;
-    text-decoration:none;
-    color:var(--ink);
-    transition:.2s;
-  }
-  .toc-list a:hover{border-color:var(--gold);transform:translateX(4px);}
-  .toc-num{
-    font-family:'Noto Sans JP',sans-serif;
-    font-weight:700;color:var(--gold-dark);
-    font-size:13px;
-    background:var(--cream-2);
-    width:44px;height:44px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;
-  }
-  .toc-txt b{display:block;font-size:16px;color:var(--navy);}
-  .toc-txt span{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--ink-soft);}
-
-  .week{background:var(--cream);border-top:1px solid var(--line);}
-  .week-head{
-    display:flex;align-items:center;gap:18px;margin-bottom:8px;
-  }
-  .week-badge{
-    font-family:'Noto Sans JP',sans-serif;
-    background:var(--navy);color:var(--gold);
-    font-weight:700;font-size:14px;
-    padding:10px 16px;border-radius:10px;
-    letter-spacing:.05em;
-    flex-shrink:0;
-  }
-  .week h2{font-size:25px;margin:0;}
-  .week .week-sub{
-    font-family:'Noto Sans JP',sans-serif;
-    color:var(--ink-soft);font-size:14px;
-    margin:0 0 30px 78px;
-  }
-  .week p.lead{font-size:16px;color:var(--ink);}
-
-  .block-title{
-    font-family:'Noto Sans JP',sans-serif;
-    font-size:13px;font-weight:700;color:var(--navy);
-    letter-spacing:.06em;
-    margin:38px 0 14px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .block-title::before{
-    content:"";width:18px;height:2px;background:var(--gold);display:inline-block;
-  }
-
-  .verse-card{
-    background:#fff;
-    border:1px solid var(--line);
-    border-left:4px solid var(--gold);
-    border-radius:10px;
-    padding:20px 22px;
-    margin-bottom:14px;
-    font-size:15.5px;
-  }
-  .verse-card .ref{
-    font-family:'Noto Sans JP',sans-serif;
-    font-size:12.5px;color:var(--ink-soft);
-    margin-top:10px;
-  }
-  .blank{
-    display:inline-block;
-    min-width:64px;
-    text-align:center;
-    background:var(--cream-2);
-    border:1px dashed var(--gold-dark);
-    border-radius:6px;
-    padding:1px 8px;
-    color:transparent;
-    cursor:pointer;
-    font-weight:700;
-    transition:.15s;
-    user-select:none;
-  }
-  .blank.revealed{
-    color:var(--navy);
-    background:#fbf3de;
-    border-style:solid;
-  }
-  .blank:active{transform:scale(0.97);}
-  .blank-hint{
-    font-family:'Noto Sans JP',sans-serif;
-    font-size:12px;color:var(--gold-dark);
-  }
-
-  .qa-box{
-    background:var(--navy);
-    color:var(--cream);
-    border-radius:var(--radius);
-    padding:26px 26px;
-    margin-top:8px;
-  }
-  .qa-box .block-title{color:var(--gold);margin-top:0;}
-  .qa-box .block-title::before{background:var(--gold);}
-  .qa-list{list-style:none;padding:0;margin:0;counter-reset:qa;}
-  .qa-list li{
-    counter-increment:qa;
-    display:flex;gap:12px;
-    padding:12px 0;
-    border-top:1px solid rgba(255,255,255,0.12);
-    font-size:15px;
-  }
-  .qa-list li:first-child{border-top:none;}
-  .qa-list li::before{
-    content:counter(qa);
-    font-family:'Noto Sans JP',sans-serif;
-    font-weight:700;color:var(--navy);
-    background:var(--gold);
-    width:24px;height:24px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:12.5px;flex-shrink:0;margin-top:2px;
-  }
-
-  .apply-box{
-    margin-top:24px;
-    background:var(--cream-2);
-    border-radius:10px;
-    padding:20px 22px;
-    font-size:14.5px;
-    color:var(--ink-soft);
-  }
-  .apply-box b{color:var(--navy);}
-
-  .pray-box{
-    margin-top:24px;
-    background:var(--navy-soft);
-    border:1px dashed var(--gold-dark);
-    border-radius:var(--radius);
-    padding:22px 24px;
-  }
-  .pray-box .block-title{margin-top:0;}
-  .pray-box p{margin:0;color:var(--ink);font-size:14.5px;}
-
-  .video-section{background:var(--navy-soft);border-top:1px solid var(--line);}
-  .video-section h2{text-align:center;font-size:22px;margin-bottom:10px;}
-  .video-section .sub-note{text-align:center;color:var(--ink-soft);font-size:14px;font-family:'Noto Sans JP',sans-serif;margin-bottom:32px;}
-  .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-  .video-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
-  .video-item .frame-wrap{position:relative;padding-bottom:56.25%;height:0;}
-  .video-item .frame-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
-  .video-item .label{font-family:'Noto Sans JP',sans-serif;font-weight:600;font-size:14px;color:var(--navy);padding:12px 14px;}
-  @media(max-width:600px){.video-grid{grid-template-columns:1fr;}}
-
-  .closing{
-    background:linear-gradient(160deg, var(--navy) 0%, #0e1a33 100%);
-    color:var(--cream);
-    text-align:center;
-  }
-  .closing h2{color:#fff;font-size:24px;}
-  .closing p{color:#dfe4f0;font-size:15px;}
-  .closing .sig{
-    font-family:'Noto Sans JP',sans-serif;
-    color:#b9c2d6;font-size:12.5px;
-    margin-top:40px;
-    border-top:1px solid rgba(255,255,255,0.18);
-    padding-top:20px;
-  }
-
-  .float-nav{
-    position:fixed;right:18px;bottom:18px;
-    display:flex;flex-direction:column;gap:10px;
-    z-index:50;
-    opacity:0;pointer-events:none;
-    transition:.25s;
-  }
-  .float-nav.show{opacity:1;pointer-events:auto;}
-  .float-nav a{
-    font-family:'Noto Sans JP',sans-serif;
-    font-size:12px;font-weight:600;
-    background:var(--navy);color:var(--gold);
-    border:1px solid var(--gold-dark);
-    border-radius:24px;
-    padding:10px 16px;
-    text-decoration:none;
-    box-shadow:0 4px 14px rgba(0,0,0,0.25);
-  }
-
-  @media(max-width:600px){
-    section{padding:30px 20px;}
-    .week .week-sub{margin-left:0;margin-top:6px;}
-    .week-head{flex-wrap:wrap;}
-  }
-</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/newcomers.css">
 </head>
-<body>
+<body class="nc nc-book">
 
-<section class="cover" id="top">
-  <div class="eyebrow ui">韓国バプテスト連盟 ・ 恵み教会</div>
-  <h1>新しい家族<br>養育教材</h1>
-  <div class="sub">新しいいのちから<b>豊かないのち</b>へ、そして<b>喜びのいのち</b>へ</div>
-  <div class="weeks-row">
-    <span>8週間コース</span><span>一対一の養育</span>
+<header class="nc-hero" id="top">
+  <div class="nc-hero__inner">
+    <h1>新しい家族<br>養育教材</h1>
+    <p class="nc-hero__lede">新しいいのちから<b>豊かないのち</b>へ、そして<b>喜びのいのち</b>へ</p>
+    <div class="nc-chips"><span>8週間コース</span><span>一対一の養育</span></div>
   </div>
-  <div class="badge ui">恵み教会 新しい家族 養育訓練書</div>
-</section>
+  <div class="nc-hero__art"><svg viewBox="0 0 880 230" aria-hidden="true">
+  <circle cx="712" cy="112" r="78" fill="#FFFFFF"/><circle cx="712" cy="112" r="50" fill="#FCE9CF"/>
+  <path d="M712 52v42M697 67h30" stroke="#C7772A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M0 176C150 132 268 152 404 166S640 136 880 146V230H0Z" fill="#E3EDF9"/>
+  <path d="M0 206C190 178 330 202 482 192S748 196 880 186V230H0Z" fill="#D2E3F5"/>
+  <path d="M60 196C150 184 222 176 318 172S440 160 494 148 610 124 660 116" fill="none" stroke="#0360C2" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 9"/>
+  <g><circle cx="60" cy="196" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="60" y="201" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">1</text></g><g><circle cx="146" cy="186" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="146" y="191" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">2</text></g><g><circle cx="232" cy="178" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="232" y="183" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">3</text></g><g><circle cx="318" cy="172" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="318" y="177" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">4</text></g><g><circle cx="404" cy="166" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="404" y="171" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">5</text></g><g><circle cx="490" cy="150" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="490" y="155" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">6</text></g><g><circle cx="576" cy="132" r="15" fill="#FFFFFF" stroke="#9DBFE6" stroke-width="2"/><text x="576" y="137" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">7</text></g><g><circle cx="660" cy="116" r="15" fill="#FFFFFF" stroke="#023265" stroke-width="2"/><text x="660" y="121" text-anchor="middle" font-size="14" font-weight="800" fill="#023265" font-family="Pretendard,sans-serif">8</text></g>
+</svg></div>
+</header>
 
 <section class="intro" id="intro">
-  <h2 style="text-align:center;margin-bottom:32px;">はじめに</h2>
+  <h2>はじめに</h2>
 
   <div class="card">
-    <h3>🤝 このように出会います</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M14.5 14.3c.6-.2 1.3-.3 2-.3 2.3 0 4 1.5 4.5 4.5"/></svg></span>このように出会います</h3>
     <p>この教材は、新しい家族お一人と、牧者(または養育者)が一対一で向き合い、8週間にわたって週に一度お会いして分かち合うためのものです。講義を聞く時間ではなく、共にみことばを開き、語り合う時間として用いていただければと思います。</p>
   </div>
 
   <div class="card">
-    <h3>✏️ 空欄の使い方</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/></svg></span>空欄の使い方</h3>
     <p>本文のところどころに、<span class="blank">ここ</span>のようにぼかされた空欄があります。声に出して一緒に読みながら、この部分で少し立ち止まり、答えを話し合ってから空欄をタップして確認してみてください。正解を当てる試験ではなく、みことばをゆっくり味わうための工夫です。</p>
   </div>
 
   <div class="card">
-    <h3>💬 心を分かち合う</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg></span>心を分かち合う</h3>
     <p>毎週の最後に「心を分かち合う」という質問があります。正解のある質問ではありませんので、養育者が先に自分の話を正直に分かち合ってくださると、新しい家族も心を開きやすくなります。</p>
   </div>
 
   <div class="card">
-    <h3>🌱 8週間の流れ</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-3.5 2.5-6 6.5-6 0 3.5-2.5 6-6.5 6z"/><path d="M12 13.5C12 10.5 9.8 8.5 6 8.5c0 3 2.2 5 6 5z"/></svg></span>8週間の流れ</h3>
     <p>1週目は「救い」から始まり、父なる神・イエス・キリスト・聖霊様を順に出会い、人間と罪、聖書、教会を経て、最後の8週目に再び「クリスチャンの生活」に戻ってきます。始まりと終わりがつながるように構成されていますので、8週間を終える時に1週目の内容を一緒に振り返ってみるのもよいでしょう。</p>
   </div>
 </section>
@@ -349,23 +64,23 @@
 </section>
 
 <section class="intro" id="worth">
-  <h2 style="text-align:center;margin-bottom:32px;">最初にお伝えしたいこと</h2>
+  <h2>最初にお伝えしたいこと</h2>
   <p class="lead" style="margin-bottom:28px;">8週間の旅を本格的に始める前に、まず一つだけお伝えしたいことがあります。それは、あなたがどれほど尊い存在であるかということです。</p>
 
   <div class="card">
-    <h3>🧾 しわになっても、破れても、価値は変わりません</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></span>しわになっても、破れても、価値は変わりません</h3>
     <p>誰かが一万円札を手でくしゃくしゃに丸め、足で踏みつけ、半分に破ってしまったとします。それでもその紙幣を銀行に持っていけば、やはり一万円として認められます。紙がどんな形になっても、そこに刻まれた価値は少しも減らないからです。</p>
     <p>これまでの人生で、心がしわになり、傷つき、時には破れるような時間があったかもしれません。しかし、そのようなことは、あなたという存在の価値を一円も減らしてはいません。あなたは今も、造られた時のその価値のままです。</p>
   </div>
 
   <div class="card">
-    <h3>🌱 激しい競争を勝ち抜いて生まれた存在です</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-3.5 2.5-6 6.5-6 0 3.5-2.5 6-6.5 6z"/><path d="M12 13.5C12 10.5 9.8 8.5 6 8.5c0 3 2.2 5 6 5z"/></svg></span>激しい競争を勝ち抜いて生まれた存在です</h3>
     <p>私たちが生まれるまでには、一つのいのちが宿るただ一度の瞬間がありました。その瞬間に関わる数は、一億から三億に及ぶと言われています。そのうちのただ一つだけがいのちへとつながります。一億分の一、三億分の一という数字は、実は誰も「挑戦する価値がある」とは思わないほどの確率です。始める前にあきらめるか、そもそも期待すらしないのが当然な確率だということです。</p>
     <p>それでもあなたは、その億単位の確率を勝ち抜いてこの地に生まれました。それは偶然に起こったことではなく、数えきれないほどの可能性の中から、あなたが選ばれたということです。</p>
   </div>
 
   <div class="card gold">
-    <h3>✝️ しかし何よりも、あなたは「イエス様ほどの価値」がある存在です</h3>
+    <h3><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6.5 8.5h11"/></svg></span>しかし何よりも、あなたは「イエス様ほどの価値」がある存在です</h3>
     <p>あるものの本当の価値は、それを得るために誰かが何を支払ったかによって分かります。神様は、あなたを得るために、お金や宝石ではなく、ご自分のひとり子であるイエス・キリストを与えてくださいました。</p>
     <p>つまり、あなたは「イエス様ほどの価値」がある存在なのです。これ以上に大きく確かな価値の証拠はありません。これから8週間分かち合うすべての話は、これほど尊いあなたに向けられた神様の御心から始まります。</p>
   </div>
@@ -376,7 +91,6 @@
 <!-- ============ 1週目 ============ -->
 <section class="week" id="week1">
   <div class="week-head"><span class="week-badge ui">1週目</span><h2>新しい始まり</h2></div>
-  <p class="week-sub ui">救いの確信と新しいいのち</p>
 
   <p class="lead">人は誰でも、人生のどこかの地点で方向を変えます。私たちがイエス様を信じるということも同じです。それは単に「良い人になろうと決心する」ことではなく、罪によって神様との関係が断たれていた人生から立ち返り、イエス・キリストによってまったく新しいいのちを受け取ることです。今日は、なぜ私たちに救いが必要なのか、その新しい始まりとは何か、そしてそれがなぜ「贈り物」と呼ばれるのかを共に見ていきます。</p>
 
@@ -414,7 +128,7 @@
     口でイエスを主と<span class="blank">告白する</span>なら、あなたは救われます。
     <div class="ref ui">ローマ人への手紙 10章10節(参照)</div>
   </div>
-  <p class="blank-hint ui">👆 空欄をタップして答えを確認してみましょう</p>
+  <p class="blank-hint ui">空欄をタップして答えを確認してみましょう</p>
 
   <div class="block-title">救いは出来事でしょうか、それとも旅路でしょうか</div>
   <p class="lead">救いはある一瞬に始まりますが、そこで終わるのではありません。「新しく造られた者になる」ということは、完成した状態に到達したという意味ではなく、新しいいのちが成長し始めたという意味です。赤ちゃんが生まれる瞬間と、その後の一生涯にわたる成長がどちらも一つのいのちに属しているように、今日始まったこの新しいいのちも、これからの8週間、そしてその後も成長し続けていきます。</p>
@@ -444,7 +158,6 @@
 <!-- ============ 2週目 ============ -->
 <section class="week" id="week2">
   <div class="week-head"><span class="week-badge ui">2週目</span><h2>父なる神</h2></div>
-  <p class="week-sub ui">あなたを造り、愛してくださる方</p>
 
   <p class="lead">私たちが信じる神様は、遠くで世界を造ってただ見守っているだけの方ではありません。聖書は神様を、全世界を造られた創造主でありながら、同時に私たち一人ひとりを人格的に知り、愛してくださる「父」として紹介しています。今日は、神様がどのような方であるか、そして私たちと神様の関係がどのような関係であるかを見ていきます。</p>
 
@@ -546,7 +259,6 @@
 <!-- ============ 3週目 ============ -->
 <section class="week" id="week3">
   <div class="week-head"><span class="week-badge ui">3週目</span><h2>イエス・キリスト</h2></div>
-  <p class="week-sub ui">あなたのために来られ、死なれ、生きておられる方</p>
 
   <p class="lead">イエス様は優れた教師や良い人というだけの存在ではなく、神様でありながら人となって来られた方です。十字架で私たちの罪の代価を代わりに払われ、三日目によみがえられて死に打ち勝たれました。今日は、イエス様がどなたであるか、そして十字架と復活がなぜ私たちにとって決定的な出来事なのかを見ていきます。</p>
 
@@ -610,7 +322,6 @@
 <!-- ============ 4週目 ============ -->
 <section class="week" id="week4">
   <div class="week-head"><span class="week-badge ui">4週目</span><h2>聖霊様</h2></div>
-  <p class="week-sub ui">今、あなたと共に歩まれる方</p>
 
   <p class="lead">イエス様を信じたからといって、私たちが一人残されるわけではありません。神様は聖霊様を送ってくださり、今この瞬間も私たちの内に、私たちと共におられます。聖霊様は私たちを慰め、導き、私たちの内に神様に似た性質を成長させてくださいます。今日は、聖霊様がどなたであるか、そしてその方と共に生きるとはどういうことかを見ていきます。</p>
 
@@ -697,7 +408,6 @@
 <!-- ============ 5週目 ============ -->
 <section class="week" id="week5">
   <div class="week-head"><span class="week-badge ui">5週目</span><h2>人間と罪</h2></div>
-  <p class="week-sub ui">私は誰であり、罪とは何か</p>
 
   <p class="lead">聖書は人間を非常に高く評価すると同時に、非常に正直に診断しています。人は神のかたちに造られた尊い存在ですが、同時に神様を離れ、自分自身を中心にしようとした罪の問題を抱えています。罪とは単なる「悪い行動のリスト」ではなく、神様との関係が断たれた状態を意味します。今日は、聖書の目を通して自分自身を改めて見つめます。</p>
 
@@ -757,7 +467,6 @@
 <!-- ============ 6週目 ============ -->
 <section class="week" id="week6">
   <div class="week-head"><span class="week-badge ui">6週目</span><h2>聖書</h2></div>
-  <p class="week-sub ui">神のことば、人生の灯火</p>
 
   <p class="lead">聖書は、人が神様について想像して書き記した本ではなく、神様が人を通してご自身を知らせてくださったことばです。ですから聖書は昔の物語集ではなく、今日の私たちの道を照らす灯火となります。今日は、聖書がどのような書物であるか、そしてどのように読んでいけばよいかを一緒に語り合います。</p>
 
@@ -817,7 +526,6 @@
 <!-- ============ 7週目 ============ -->
 <section class="week" id="week7">
   <div class="week-head"><span class="week-badge ui">7週目</span><h2>教会</h2></div>
-  <p class="week-sub ui">共に成長する牧場共同体</p>
 
   <p class="lead">信仰生活は一人で走り抜くマラソンではありません。聖書は教会を「キリストのからだ」と呼びます。それぞれの部分がつながってこそからだが正しく動くように、私たちも共同体の中でこそ本当に成長します。恵み教会では、この共同体が「牧場」と呼ばれる小さな集まりを通して具体的に形づくられています。今日は、教会とは何か、なぜ牧場が必要なのかを見ていきます。</p>
 
@@ -877,7 +585,6 @@
 <!-- ============ 8週目 ============ -->
 <section class="week" id="week8">
   <div class="week-head"><span class="week-badge ui">8週目</span><h2>クリスチャンの生活</h2></div>
-  <p class="week-sub ui">新しいいのち、豊かないのち、喜びのいのち</p>
 
   <p class="lead">1週目に、私たちは「新しいいのち」が始まったと語りました。しかしその新しいいのちはそこで止まりません。イエス様は、私たちにいのちを「もっと豊かに」与えるために来られたとおっしゃり、その豊かさは最終的に喜びへと流れていきます。今日は8週間の旅を締めくくりながら、この新しいいのちがどのように豊かないのち、喜びのいのちへとつながっていくのかを共に見ていきます。</p>
 
@@ -965,13 +672,7 @@
 <section class="closing">
   <h2>ここから、始まりです</h2>
   <p>8週間の旅を共に歩んでこられました。しかしこれは到着ではなく、新しい始まりです。1週目に始まった新しいいのちは、今日からは牧場共同体の中で成長し続けていきます。これからも牧者との出会いを続けながら、みことばと祈り、そして人々との交わりの中で、豊かないのち、喜びのいのちへと進んでいかれますようお祈りします。</p>
-  <div class="sig ui">韓国バプテスト連盟 恵み教会 ・ 新しい家族 養育教材</div>
 </section>
-
-<div class="float-nav ui" id="floatNav">
-  <a href="#toc">📖 目次</a>
-  <a href="#top">⬆ 上へ</a>
-</div>
 
 <script>
   document.querySelectorAll('.blank').forEach(el=>{
@@ -979,17 +680,8 @@
       el.classList.toggle('revealed');
     });
   });
-
-  const floatNav = document.getElementById('floatNav');
-  const introEl = document.getElementById('intro');
-  window.addEventListener('scroll', ()=>{
-    if(window.scrollY > introEl.offsetTop - 200){
-      floatNav.classList.add('show');
-    } else {
-      floatNav.classList.remove('show');
-    }
-  });
 </script>
 
+<script src="/assets/back-home.js"></script>
 </body>
 </html>

@@ -4,268 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#121A29">
+<meta name="theme-color" content="#F7FAFD">
 <title>함께 걷는 믿음의 첫걸음 | 은혜교회</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg: #121A29;
-    --bg-elevated: #1C2740;
-    --bg-elevated-2: #253352;
-    --bg-deep: #0B111C;
-    --text: #F3EEE1;
-    --text-soft: #B9C3D6;
-    --gold: #E0B36E;
-    --gold-soft: rgba(224,179,110,0.4);
-    --sage: #8FC189;
-    --sage-deep: #6FA36A;
-    --line: rgba(243,238,225,0.14);
-    --serif: Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    --sans: 'Noto Sans KR', sans-serif;
-    --fs-base: 15.5px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  html{ background:var(--bg) !important; }
-  body{
-    margin:0;
-    background:var(--bg) !important;
-    color:var(--text);
-    font-family:var(--sans);
-    line-height:1.8;
-    -webkit-font-smoothing:antialiased;
-    font-size:var(--fs-base);
-    word-break:keep-all;
-    overflow-wrap:break-word;
-    min-height:100vh;
-  }
-  @media (min-width:900px){
-    :root{ --fs-base: 17px; }
-    .chapter p, .qa .q, .qa .a, ul.tip-list li, .step .t, .dict-item, .callout{ font-size:16.5px; }
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
-  }
-
-  /* ---------- 상단 미니바 ---------- */
-  .topbar{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:14px 28px;
-    background:rgba(18,26,41,0.86);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .topbar .mark{display:flex; align-items:center; gap:8px; font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-weight:600; font-size:15px; letter-spacing:0.02em; color:var(--text);}
-  .topbar .mark svg{width:20px; height:20px;}
-  .topbar .toc-btn{
-    font-size:13px; color:var(--text-soft); text-decoration:none;
-    border:1px solid var(--line); padding:7px 14px; border-radius:100px;
-    font-family:var(--sans); background:transparent; cursor:pointer;
-    transition:all .2s ease;
-  }
-  .topbar .toc-btn:hover{border-color:var(--gold); color:var(--gold);}
-
-  /* ---------- 성장 레일 (시그니처 요소) ---------- */
-  .growth-rail{
-    position:fixed; left:34px; top:50%; transform:translateY(-50%);
-    height:56vh; width:2px; z-index:90;
-    display:flex; flex-direction:column; align-items:center;
-  }
-  .growth-rail .track{
-    position:relative; width:2px; height:100%; background:var(--line); border-radius:2px; overflow:visible;
-  }
-  .growth-rail .fill{
-    position:absolute; top:0; left:0; width:100%; height:0%;
-    background:linear-gradient(var(--sage), var(--sage-deep));
-    border-radius:2px; transition:height .15s linear;
-  }
-  .growth-rail .dot{
-    position:absolute; left:50%; width:9px; height:9px; border-radius:50%;
-    background:var(--bg-elevated); border:2px solid var(--gold-soft);
-    transform:translate(-50%,-50%); transition:all .3s ease;
-  }
-  .growth-rail .dot.active{ background:var(--sage); border-color:var(--sage-deep); box-shadow:0 0 0 4px rgba(110,143,107,0.18);}
-  .growth-rail .sprout{
-    position:absolute; bottom:-26px; left:50%; transform:translateX(-50%);
-    font-size:13px; color:var(--sage-deep); opacity:.85;
-  }
-  @media (max-width:1100px){ .growth-rail{display:none;} }
-
-  /* ---------- 히어로 ---------- */
-  .hero{
-    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:120px 24px 80px;
-    background:
-      radial-gradient(ellipse at 20% 15%, rgba(224,179,110,0.09), transparent 45%),
-      radial-gradient(ellipse at 85% 80%, rgba(143,193,137,0.10), transparent 50%),
-      var(--bg);
-    position:relative;
-  }
-  .hero .eyebrow{
-    font-size:13px; letter-spacing:0.28em; color:var(--sage); font-weight:600;
-    text-transform:uppercase; margin-bottom:22px;
-  }
-  .hero h1{
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-weight:700; color:var(--text);
-    font-size:clamp(34px,5.4vw,58px); line-height:1.32; margin:0 0 22px;
-    max-width:16ch;
-  }
-  .hero p.sub{
-    font-size:17px; color:var(--text-soft); max-width:36ch; margin:0 auto 40px;
-  }
-  .hero .badge{
-    display:inline-flex; align-items:center; gap:10px;
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:14px; color:var(--gold);
-    border:1px solid var(--gold-soft); padding:9px 20px; border-radius:100px;
-    background:rgba(255,255,255,0.04);
-  }
-  .hero .scrolldown{
-    margin-top:64px; font-size:12px; color:var(--text-soft); opacity:.7;
-    display:flex; flex-direction:column; align-items:center; gap:8px;
-  }
-  .hero .scrolldown .line{width:1px; height:34px; background:var(--text-soft); animation:pulse 2s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{opacity:.2;}50%{opacity:.8;}}
-
-  /* ---------- 공통 섹션 ---------- */
-  section{ padding:96px 24px; max-width:760px; margin:0 auto; scroll-margin-top:84px; }
-  .band-navy{
-    background:var(--bg-deep); color:var(--text); max-width:none;
-    padding:110px 24px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-  }
-  .band-navy .inner{ max-width:640px; margin:0 auto; text-align:center; }
-  .band-navy h2{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-weight:500; font-size:clamp(24px,3.4vw,32px); line-height:1.6; }
-  .band-navy p{ color:var(--gold-soft); font-size:15px; margin-top:20px; color:var(--text-soft); }
-
-  h2.greeting-title{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:22px; font-weight:600; margin-bottom:18px; color:var(--text);}
-
-  /* ---------- 목차 ---------- */
-  #toc{ max-width:900px; }
-  #toc .toc-head{ text-align:center; margin-bottom:56px; }
-  #toc .toc-head .eyebrow{ font-size:13px; letter-spacing:0.24em; color:var(--sage); font-weight:600; text-transform:uppercase; }
-  #toc .toc-head h2{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:clamp(26px,3.6vw,34px); margin:14px 0 0; color:var(--text); }
-  .toc-grid{
-    display:grid; grid-template-columns:1fr 1fr; gap:14px;
-  }
-  @media (max-width:680px){ .toc-grid{grid-template-columns:1fr;} }
-  .toc-card{
-    display:flex; gap:16px; align-items:flex-start;
-    background:var(--bg-elevated); border:1px solid var(--line); border-radius:14px;
-    padding:20px 22px; text-decoration:none; color:var(--text); cursor:pointer;
-    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-  }
-  .toc-card:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
-  .toc-card:hover{ transform:translateY(-3px); border-color:var(--gold-soft); box-shadow:0 10px 24px rgba(0,0,0,0.28); background:var(--bg-elevated-2); }
-  .toc-card .num{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:22px; color:var(--gold); font-weight:600; min-width:34px; }
-  .toc-card .txt strong{ display:block; font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:15.5px; margin-bottom:4px; }
-  .toc-card .txt span{ font-size:12.5px; color:var(--text-soft); }
-
-  /* ---------- 챕터 ---------- */
-  .chapter{ scroll-margin-top:90px; }
-  .chapter .eyebrow{
-    font-size:13px; letter-spacing:0.22em; color:var(--sage); font-weight:600; text-transform:uppercase;
-  }
-  .chapter h2{
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-weight:700; font-size:clamp(24px,3.6vw,32px);
-    margin:12px 0 8px; line-height:1.4; color:var(--text);
-  }
-  .chapter .lead{ color:var(--text-soft); font-size:15.5px; margin-bottom:44px; }
-  .chapter hr.rule{ border:none; border-top:1px solid var(--line); margin:0 0 44px; }
-  .chapter h3{
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:18px; font-weight:600; margin:44px 0 16px;
-    display:flex; align-items:center; gap:10px; color:var(--text);
-  }
-  .chapter h3::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--sage); display:inline-block; }
-  .chapter p{ font-size:15.5px; color:var(--text-soft); }
-
-  .qa{
-    border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:14px 0;
-    background:var(--bg-elevated);
-  }
-  .qa .q{ padding:14px 18px; font-weight:600; font-size:14.5px; background:var(--bg-elevated-2); display:flex; gap:10px; color:var(--text); }
-  .qa .q .tag{ color:var(--gold); font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; }
-  .qa .a{ padding:14px 18px; font-size:14.5px; color:var(--text-soft); display:flex; gap:10px; }
-  .qa .a .tag{ color:var(--sage); font-weight:700; }
-
-  ul.tip-list{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-  ul.tip-list li{
-    padding:12px 16px; border:1px solid var(--line); border-radius:10px; font-size:14.5px;
-    background:var(--bg-elevated); color:var(--text-soft);
-  }
-  ul.tip-list li b{ color:var(--sage); }
-
-  .step-grid{ display:grid; gap:12px; margin:18px 0; }
-  .step{
-    display:flex; gap:14px; padding:16px 18px; border-radius:12px; border:1px solid var(--line);
-    background:var(--bg-elevated);
-  }
-  .step .n{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-weight:700; color:var(--gold); font-size:16px; min-width:26px; }
-  .step .t{ font-size:14.5px; color:var(--text-soft); }
-  .step .t b{ display:block; font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:15px; margin-bottom:2px; color:var(--text); }
-
-  .stage-track{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:20px 0 8px; }
-  @media (max-width:560px){ .stage-track{ grid-template-columns:1fr 1fr; } }
-  .stage{
-    padding:18px 14px; border-radius:12px; text-align:center; background:var(--bg-elevated); border:1px solid var(--line);
-  }
-  .stage .icon{ font-size:20px; margin-bottom:8px; }
-  .stage b{ display:block; font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:14px; margin-bottom:6px; color:var(--text); }
-  .stage span{ font-size:12px; color:var(--text-soft); line-height:1.5; }
-
-  .callout{
-    border-left:3px solid var(--gold); background:var(--bg-elevated); border-radius:0 12px 12px 0;
-    padding:18px 22px; font-size:14.5px; color:var(--text-soft); margin:22px 0;
-  }
-  .callout b{ color:var(--text); }
-
-  .dict-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; margin:18px 0; }
-  @media (max-width:560px){ .dict-grid{ grid-template-columns:1fr; } }
-  .dict-item{ font-size:14.5px; padding:10px 0; border-bottom:1px dashed var(--line); color:var(--text-soft); }
-  .dict-item b{ color:var(--sage); font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; }
-
-  .contact-box{
-    display:flex; gap:24px; flex-wrap:wrap; background:var(--bg-elevated); color:var(--text);
-    border-radius:14px; padding:22px 26px; font-size:14px; margin-top:20px; border:1px solid var(--line);
-  }
-  .contact-box div b{ display:block; color:var(--gold); font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; margin-bottom:4px; }
-
-  /* ---------- 기도문 ---------- */
-  #prayer{ text-align:center; }
-  #prayer .quote-mark{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:56px; color:var(--gold-soft); line-height:1; }
-  #prayer .prayer-body{
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:18px; line-height:2; color:var(--text);
-    max-width:520px; margin:10px auto 0; font-style:italic;
-  }
-  #prayer .amen{ margin-top:26px; font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-weight:700; color:var(--gold); letter-spacing:0.1em; }
-
-  /* ---------- 푸터 ---------- */
-  footer{
-    text-align:center; padding:80px 24px 60px; background:var(--bg-deep); color:var(--text);
-    border-top:1px solid var(--line);
-  }
-  footer .logo-mark{ display:flex; justify-content:center; margin-bottom:18px; }
-  footer .logo-mark svg{ width:44px; height:44px; }
-  footer .name{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:13px; letter-spacing:0.06em; color:var(--gold); }
-  footer .church{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:22px; font-weight:700; margin-top:4px; }
-  footer .tagline{ margin-top:18px; font-size:13.5px; color:var(--text-soft); }
-
-  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
-  .reveal.in{ opacity:1; transform:translateY(0); }
-</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/newcomers.css">
 </head>
-<body style="background:#121A29;">
-
-<div class="topbar">
-  <div class="mark">
-    <svg viewBox="0 0 24 24" fill="none"><path d="M12 21c0-6 0-12 0-16" stroke="#6E8F6B" stroke-width="1.6" stroke-linecap="round"/><path d="M12 9c0-3 2-5 5-5-1 3-2 5-5 5Z" fill="#6E8F6B"/><path d="M12 9c0-3-2-5-5-5 1 3 2 5 5 5Z" fill="#B3873F"/></svg>
-    은혜교회 · 새가족 가이드
-  </div>
-  <button class="toc-btn" type="button" data-target="toc">목차 보기</button>
-</div>
+<body class="nc nc-first">
 
 <div class="growth-rail" aria-hidden="true">
   <div class="track">
@@ -281,18 +25,17 @@
     <div class="dot" style="top:77.7%"></div>
     <div class="dot" style="top:88.8%"></div>
     <div class="dot" style="top:100%"></div>
-    <div class="sprout">🌱</div>
   </div>
 </div>
 
 <!-- ================= HERO ================= -->
-<section class="hero" style="max-width:none;">
-  <div class="eyebrow">기독교한국침례회 · 은혜교회</div>
-  <h1>함께 걷는<br>믿음의 첫걸음</h1>
-  <p class="sub">은혜교회 새가족을 위한 따뜻한 안내서 — 낯선 것들이 익숙해지기까지, 저희가 곁에서 함께 걷겠습니다.</p>
-  <div class="badge">🌱 새싹에서 열매까지, 천천히 함께</div>
-  <div class="scrolldown"><span>아래로 스크롤</span><span class="line"></span></div>
-</section>
+<header class="nc-hero">
+  <div class="nc-hero__inner">
+    <h1>함께 걷는<br>믿음의 첫걸음</h1>
+    <p class="nc-hero__lede">은혜교회 새가족을 위한 따뜻한 안내서 — 낯선 것들이 익숙해지기까지, 저희가 곁에서 함께 걷겠습니다.</p>
+  </div>
+  <div class="nc-hero__art"><img src="/assets/home/ng-adult.jpg" alt="해 뜨는 산 위에 선 사람" loading="eager" style="max-width:760px;margin:0 auto"></div>
+</header>
 
 <!-- ================= 인사말 ================= -->
 <section class="reveal">
@@ -306,7 +49,6 @@
 <!-- ================= 목차 ================= -->
 <section id="toc" class="reveal">
   <div class="toc-head">
-    <div class="eyebrow">Contents</div>
     <h2>열 개의 걸음, 하나의 여정</h2>
   </div>
   <div class="toc-grid">
@@ -325,10 +67,8 @@
 
 <!-- ================= Chapter 1 ================= -->
 <section id="ch1" class="chapter reveal">
-  <div class="eyebrow">Chapter 01</div>
+  <span class="ch-num">01</span>
   <h2>“안녕하세요, 여기가 우리 집이에요”</h2>
-  <p class="lead">처음 교회에 오시는 분들께</p>
-  <hr class="rule">
   <p>“어머, 여기가 맞나?” 하면서 교회 앞에 서 계신 분이 혹시 계신가요? 네, 맞습니다! 바로 여기가 은혜교회예요.</p>
   <p>입구에서 활짝 웃으며 인사해드리는 분들, 너무 부담스러우시다고요? 괜찮아요. 저희는 그냥 반가워서 그런 거예요. 마치 오랜 친구가 집에 놀러 온 것 같아서 말이에요.</p>
 
@@ -357,10 +97,8 @@
 
 <!-- ================= Chapter 2 ================= -->
 <section id="ch2" class="chapter reveal">
-  <div class="eyebrow">Chapter 02</div>
+  <span class="ch-num">02</span>
   <h2>“기도가 뭔가요?”</h2>
-  <p class="lead">기도, 그게 뭐죠?</p>
-  <hr class="rule">
   <p>“기도해야 한다는데 뭘 어떻게 해야 하는지 모르겠어요.” 이런 말씀 하시는 분들 정말 많아요. 기도가 뭔지 어려운 말로 설명드릴 수도 있지만, 그냥 쉽게 말할게요.</p>
   <div class="callout"><b>기도 = 하나님과 수다 떨기.</b> 친한 친구에게 “야, 오늘 힘들었어” 하고 털어놓듯이, 하나님께 “하나님, 오늘 이런 일이 있었는데요…” 하고 이야기하는 거예요.</div>
 
@@ -385,10 +123,8 @@
 
 <!-- ================= Chapter 3 ================= -->
 <section id="ch3" class="chapter reveal">
-  <div class="eyebrow">Chapter 03</div>
+  <span class="ch-num">03</span>
   <h2>“성경책, 어떻게 읽어요?”</h2>
-  <p class="lead">두꺼운 책과 천천히 친해지는 법</p>
-  <hr class="rule">
   <p>“성경이 이렇게 두꺼울 줄 몰랐어요. 언제 다 읽죠?” 네, 정말 두꺼워요. 1,189장이나 되거든요. 하지만 걱정하지 마세요. 하루에 다 읽으려고 하지 마시고, 천천히 읽으면 돼요. 마치 좋은 소설책을 읽듯이요.</p>
 
   <h3>처음 읽을 때 추천하는 순서</h3>
@@ -416,10 +152,8 @@
 
 <!-- ================= Chapter 4 ================= -->
 <section id="ch4" class="chapter reveal">
-  <div class="eyebrow">Chapter 04</div>
+  <span class="ch-num">04</span>
   <h2>“예배시간이 낯설어요”</h2>
-  <p class="lead">순서를 알면 마음이 편해져요</p>
-  <hr class="rule">
 
   <h3>예배 시간 가이드</h3>
   <div class="qa"><div class="q"><span class="tag">Q</span> 언제 일어나야 하나요?</div><div class="a"><span class="tag">A</span> 다른 사람들 보고 따라 하세요. 못 따라가도 괜찮아요.</div></div>
@@ -443,10 +177,8 @@
 
 <!-- ================= Chapter 5 ================= -->
 <section id="ch5" class="chapter reveal">
-  <div class="eyebrow">Chapter 05</div>
+  <span class="ch-num">05</span>
   <h2>“사람들과 어떻게 지내죠?”</h2>
-  <p class="lead">교회 안에서 만나는 다양한 얼굴들</p>
-  <hr class="rule">
 
   <h3>교회 사람들 유형별 가이드</h3>
   <ul class="tip-list">
@@ -473,10 +205,8 @@
 
 <!-- ================= Chapter 6 ================= -->
 <section id="ch6" class="chapter reveal">
-  <div class="eyebrow">Chapter 06</div>
+  <span class="ch-num">06</span>
   <h2>“침례받는다는 게 뭐예요?”</h2>
-  <p class="lead">믿음의 공적인 고백</p>
-  <hr class="rule">
   <p>침례는 마치 결혼식 같은 거예요. 연애를 하다가 “이 사람과 평생 함께 살겠다”는 마음이 들면 결혼식을 올리잖아요? 침례도 그와 비슷해요. “예수님을 믿고 평생 함께 살겠다”는 마음이 들 때 받는 거예요.</p>
 
   <h3>침례 받기 전에 이런 마음이 들어요</h3>
@@ -500,17 +230,15 @@
 
 <!-- ================= Chapter 7 ================= -->
 <section id="ch7" class="chapter reveal">
-  <div class="eyebrow">Chapter 07</div>
+  <span class="ch-num">07</span>
   <h2>“믿음이 자라려면”</h2>
-  <p class="lead">신앙은 하루아침에 자라지 않아요</p>
-  <hr class="rule">
   <p>“다른 사람들은 믿음이 좋아 보이는데 저는 아직…” 괜찮아요. 다 그런 시간을 거쳐요. 식물도 씨앗 → 새싹 → 나무 → 열매 순서가 있잖아요. 믿음도 마찬가지예요.</p>
 
   <div class="stage-track">
-    <div class="stage"><div class="icon">🌰</div><b>새싹 단계</b><span>모르는 게 많고 어색하지만, 새로운 걸 시작했다는 설렘이 있어요</span></div>
-    <div class="stage"><div class="icon">🌱</div><b>성장 단계</b><span>기도하는 습관이 생기고 성경 읽기가 재미있어져요</span></div>
-    <div class="stage"><div class="icon">🌿</div><b>성숙 단계</b><span>힘들 때 자연스럽게 하나님을 찾게 돼요</span></div>
-    <div class="stage"><div class="icon">🌳</div><b>열매 단계</b><span>삶 전체가 믿음으로 변화되고, 좋은 영향을 끼치게 돼요</span></div>
+    <div class="stage"><div class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="5" ry="6"/><path d="M12 7.5V5M9.5 11c.8-.7 1.6-1 2.5-1"/></svg></div><b>새싹 단계</b><span>모르는 게 많고 어색하지만, 새로운 걸 시작했다는 설렘이 있어요</span></div>
+    <div class="stage"><div class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-3.5 2.5-6 6.5-6 0 3.5-2.5 6-6.5 6z"/><path d="M12 13.5C12 10.5 9.8 8.5 6 8.5c0 3 2.2 5 6 5z"/></svg></div><b>성장 단계</b><span>기도하는 습관이 생기고 성경 읽기가 재미있어져요</span></div>
+    <div class="stage"><div class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8"/><path d="M12 11c0-3.5 2.4-6 6-6 0 3.4-2.4 6-6 6z"/><path d="M12 15c0-3-2.2-5.5-5.5-5.5 0 3 2.2 5.5 5.5 5.5z"/><path d="M12 18.5c1-2 2.8-3 5-3"/></svg></div><b>성숙 단계</b><span>힘들 때 자연스럽게 하나님을 찾게 돼요</span></div>
+    <div class="stage"><div class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5A3.5 3.5 0 1 1 7 7M15.5 13.5A3.5 3.5 0 1 0 17 7"/><path d="M12 12.5V21M12 16l-2.5-2M12 15l2.5-2"/></svg></div><b>열매 단계</b><span>삶 전체가 믿음으로 변화되고, 좋은 영향을 끼치게 돼요</span></div>
   </div>
 
   <h3>신앙이 자라는 습관들</h3>
@@ -531,10 +259,8 @@
 
 <!-- ================= Chapter 8 ================= -->
 <section id="ch8" class="chapter reveal">
-  <div class="eyebrow">Chapter 08</div>
+  <span class="ch-num">08</span>
   <h2>“나도 뭔가 도울 수 있을까요?”</h2>
-  <p class="lead">마음이 재능보다 중요해요</p>
-  <hr class="rule">
 
   <h3>시간별로 선택하기</h3>
   <div class="step-grid">
@@ -557,10 +283,8 @@
 
 <!-- ================= Chapter 9 ================= -->
 <section id="ch9" class="chapter reveal">
-  <div class="eyebrow">Chapter 09</div>
+  <span class="ch-num">09</span>
   <h2>“가족들이 반대해요”</h2>
-  <p class="lead">지혜롭게 대처하는 방법</p>
-  <hr class="rule">
   <p>“너만 혼자 교회 다니냐?” 새가족분들이 가장 힘들어하시는 부분 중 하나예요. 가족들이 이해 못 하시는 거, 정말 속상하시죠?</p>
 
   <ul class="tip-list">
@@ -579,10 +303,8 @@
 
 <!-- ================= Chapter 10 ================= -->
 <section id="ch10" class="chapter reveal">
-  <div class="eyebrow">Chapter 10</div>
+  <span class="ch-num">10</span>
   <h2>“앞으로 어떻게 살아야 하나요?”</h2>
-  <p class="lead">신앙생활은 마라톤이에요</p>
-  <hr class="rule">
   <p>100미터 달리기가 아니라 마라톤이에요. 빨리 달리려 하지 마시고, 꾸준히 오래 달리는 게 중요해요.</p>
 
   <div class="step-grid">
@@ -604,7 +326,6 @@
 <!-- ================= 마무리 ================= -->
 <section class="band-navy reveal">
   <div class="inner">
-    <div class="eyebrow" style="color:var(--gold-soft);">함께 걸어가요</div>
     <h2>여기까지 읽어주신 여러분, 정말 고마워요. 이 가이드북을 읽는다고 갑자기 믿음의 거인이 되는 건 아니에요.<br><br>하지만 혼자가 아니라는 걸 기억해 주세요.</h2>
     <p>같은 고민을 했던 선배들, 함께 배워가는 동기들, 언제나 기다리는 목회자들, 그리고 무엇보다 우리를 사랑하시는 하나님이 함께 있어요. 천천히 가도 괜찮아요. 완벽하지 않아도 괜찮아요.</p>
   </div>
@@ -622,15 +343,8 @@
   <div class="amen">아멘</div>
 </section>
 
-<footer>
-  <div class="logo-mark">
-    <svg viewBox="0 0 44 44" fill="none">
-      <path d="M9 30c6 8 20 8 26 0" stroke="#6E8F6B" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M9 30V12M14 30V16M19 30V12M25 30V16M30 30V12M35 30V16" stroke="#B3873F" stroke-width="2.2" stroke-linecap="round"/>
-    </svg>
-  </div>
-  <div class="name">기독교한국침례회</div>
-  <div class="church">은혜교회</div>
+<footer class="nc-foot">
+  <div class="church">기독교한국침례회 은혜교회</div>
   <div class="tagline">은혜교회가 여러분을 사랑합니다 — 여러분의 신앙 여정에 동반자가 되겠습니다</div>
 </footer>
 
@@ -670,7 +384,7 @@
 
   // 목차/상단바 이동: a href 앵커를 쓰지 않고 data-target + JS 스크롤로 처리
   // (일부 앱 내장 브라우저가 href="#..." 클릭을 외부 링크로 오인해 확인창을 띄우는 문제 방지)
-  const HEADER_OFFSET = 76;
+  const HEADER_OFFSET = 24;
   function scrollToId(id){
     const target = document.getElementById(id);
     if(!target) return;
