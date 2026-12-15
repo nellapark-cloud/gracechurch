@@ -1270,7 +1270,7 @@ body.sub-mode details.doc-group.is-sub > summary{display:none !important}
           <span class="stage__desc">처음 신앙을 묻는 분과 새가족을 위한 자료</span>
           <span class="stage__cnt" data-cnt></span>
         </a>
-        <ul class="stage__subs"><li><a href="archive.html?room=room-meet&amp;open=meeting_blessing">행복을 묻는 그대에게</a></li><li><a href="archive.html?room=room-meet&amp;open=newcomers">처음 오신 분 안내</a></li><li><a href="archive.html?room=room-meet&amp;open=bible_hidden_stories">성경의 숨은 재밌는 이야기</a></li></ul>
+        <ul class="stage__subs"><li><a href="content/meeting-blessing/%E1%84%92%E1%85%A2%E1%86%BC%E1%84%87%E1%85%A9%E1%86%A8%E1%84%8B%E1%85%B3%E1%86%AF%20%E1%84%86%E1%85%AE%E1%86%AE%E1%84%82%E1%85%B3%E1%86%AB%20%E1%84%80%E1%85%B3%E1%84%83%E1%85%A2%E1%84%8B%E1%85%A6%E1%84%80%E1%85%A6.html">행복을 묻는 그대에게</a></li><li><a href="archive.html?room=room-meet&amp;open=newcomers">처음 오신 분 안내</a></li><li><a href="archive.html?room=room-meet&amp;open=bible_hidden_stories">성경의 숨은 재밌는 이야기</a></li></ul>
       </li>
       <li class="stage stage--base" data-stage="room-base">
         <a class="stage__main" href="archive.html?room=room-base">
@@ -1951,6 +1951,23 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
       var n = Array.prototype.filter.call(room.querySelectorAll('.doclist a[href]:not([href="#"])'), function(a){ return !a.closest('#admin-content'); }).length;
       if (n) { cnt.textContent = n.toLocaleString() + '편'; total += n; }
     });
+    // 자료가 하나뿐인 소분류는 목록을 거치지 않고 그 자료로 바로 엽니다.
+    function only(list){
+      if (!list || list.querySelector('.doclist__empty')) return null;
+      var box = list.closest('details') || list;
+      var links = box.querySelectorAll('.doclist a[href]:not([href="#"])');
+      return links.length === 1 && !links[0].hasAttribute('download') ? links[0].getAttribute('href') : null;
+    }
+    document.querySelectorAll('.stage__subs a[href*="open="]').forEach(function(a){
+      var k = (a.getAttribute('href').match(/open=([\w-]+)/) || [])[1];
+      var h = k && only(document.getElementById('list-' + k) || document.getElementById('grp-' + k));
+      if (h) a.setAttribute('href', h);
+    });
+    if (document.body.classList.contains('sub-mode') && total) {
+      var subBox = document.querySelector('.room.is-open details.is-sub');
+      var one = subBox && only(subBox.querySelector('.doclist'));
+      if (one && subBox.querySelectorAll('.doclist').length === 1) { location.replace(one); return total; }
+    }
     var st = document.getElementById('lib-stats');
     if (st && total) st.innerHTML = '공개 자료 <b>' + total.toLocaleString() + '편</b> · 로그인 없이 누구나';
     return total;
