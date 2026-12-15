@@ -155,7 +155,6 @@ for (const [key, items] of Object.entries(manifest)) {
       '<span class="meta">' + esc(it.meta || '') + '</span></a></li>';
   }).join('');
   index = index.replace(re, (m, a, b) => a + lis + b);
-  index = index.replace('<span class="count" id="count-' + key + '"></span>', '<span class="count" id="count-' + key + '">(' + items.length + '건)</span>');
   prerendered++;
 }
 
