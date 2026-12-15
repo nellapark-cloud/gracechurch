@@ -54,6 +54,22 @@ window.GRACE_EVENTS = [
     return window.GRACE_EVENTS.filter(function(e){return d(e.end||e.date)>=t;})
       .sort(function(x,y){return d(x.date)-d(y.date);});
   }
+  /* 홈(data-events-classic)은 예전 모양: 두 단, 상자에 월·일, 아래 줄에 날짜 */
+  function badgeOld(e){
+    var a=d(e.date),day=("0"+a.getDate()).slice(-2);
+    var cl="evd";
+    if(e.end){var b=d(e.end);if(b.getMonth()===a.getMonth()&&+b!==+a){day=a.getDate()+"–"+b.getDate();cl="evd rng";}}
+    if(a.getFullYear()-today().getFullYear()>=2)return '<span class="'+cl+'" style="background:#FCEBD0"><small style="color:#B8741A">'+MON[a.getMonth()]+'</small><b style="color:#8A5410">'+day+'</b></span>';
+    return '<span class="'+cl+'"><small>'+MON[a.getMonth()]+'</small><b>'+day+'</b></span>';
+  }
+  function itemOld(e){
+    var tag=e.href?'a href="'+esc(e.href)+'"':'div';
+    return '<'+tag+' class="ev-item">'+badgeOld(e)+
+      '<span class="ev-b"><span class="ev-t">'+esc(e.title)+soon(e)+'</span>'+
+      '<span class="ev-w">'+label(e)+(e.time?' · '+esc(e.time):'')+'</span>'+
+      (e.group?'<span class="ev-d">'+esc(e.group)+'</span>':'')+
+      '</span></'+(e.href?'a':'div')+'>';
+  }
   function item(e){
     var tag=e.href?'a href="'+esc(e.href)+'"':'div';
     return '<'+tag+' class="ev-item">'+badge(e)+
@@ -75,7 +91,8 @@ window.GRACE_EVENTS = [
   window.renderGraceEvents=function(el,limit,tag){
     if(!el)return;
     var list=upcoming();if(tag)list=list.filter(function(e){return e.tag===tag;});if(limit)list=list.slice(0,limit);
-    el.innerHTML=list.length?grouped(list,today(),item):'<p class="ev-empty">예정된 일정이 아직 없어요.</p>';
+    var old=el.hasAttribute("data-events-classic");
+    el.innerHTML=list.length?(old?list.map(itemOld).join(""):grouped(list,today(),item)):'<p class="ev-empty">예정된 일정이 아직 없어요.</p>';
   };
   /* 주별·월별·연별 보기 — data-events-views 가 있는 목록에만 붙음 */
   function css(){
@@ -90,6 +107,7 @@ window.GRACE_EVENTS = [
     ".ev-nav[hidden]{display:none}"+
     ".ev-nav button{width:30px;height:30px;border:1px solid #D3E1F1;border-radius:50%;background:#FFFFFF;color:#023265;font-size:16px;line-height:1;cursor:pointer}"+
     ".ev-nav button:hover{border-color:#519CEC}"+
+    ".ev-nav button:disabled{opacity:.35;cursor:default;border-color:#D3E1F1}"+
     ".ev-nav b{min-width:128px;text-align:center;font-size:14.5px;font-weight:700;color:#023265}"+
     ".ev-nav .ev-today{width:auto;padding:0 11px;border-radius:999px;font-size:12px;font-weight:600;color:#0360C2}"+
     ".ev-past{opacity:.5}"+
@@ -101,7 +119,9 @@ window.GRACE_EVENTS = [
     return window.GRACE_EVENTS.filter(function(e){return (!tag||e.tag===tag)&&overlaps(e,a,b);})
       .sort(function(x,y){return d(x.date)-d(y.date);});
   }
-  function pItem(e){var h=item(e),t=today();return d(e.end||e.date)<t?h.replace('class="ev-item"','class="ev-item ev-past"'):h;}
+  function past(h,e){return d(e.end||e.date)<today()?h.replace('class="ev-item"','class="ev-item ev-past"'):h;}
+  function pItem(e){return past(item(e),e);}
+  function pItemOld(e){return past(itemOld(e),e);}
   function attachViews(el,limit,tag){
     css();
     var bar=document.createElement("div");bar.className="ev-bar";
@@ -112,8 +132,38 @@ window.GRACE_EVENTS = [
       '<button type="button" data-m="1" aria-label="다음">›</button><button type="button" class="ev-today" data-m="0">오늘</button></div>';
     el.parentNode.insertBefore(bar,el);
     var view="up",off=0,nav=bar.querySelector(".ev-nav"),cap=nav.querySelector("b");
+    var cols=el.hasAttribute("data-events-cols"),track=null,months=[];
+    /* 일정 페이지 '다가오는': 달마다 한 열, 두 달씩 보이고 옆으로 넘겨 봄 */
+    function mName(m){return (m.getFullYear()!==today().getFullYear()?m.getFullYear()+"년 ":"")+(m.getMonth()+1)+"월";}
+    function drawCols(){
+      var list=upcoming(),t=today(),by={};months=[];
+      if(tag)list=list.filter(function(e){return e.tag===tag;});
+      if(limit)list=list.slice(0,limit);
+      if(!list.length){el.innerHTML='<p class="ev-empty">예정된 일정이 아직 없어요.</p>';cap.textContent="";return;}
+      list.forEach(function(e){var m=new Date(Math.max(d(e.date),t)),k=m.getFullYear()*12+m.getMonth();
+        if(!by[k]){by[k]=[];months.push(new Date(m.getFullYear(),m.getMonth(),1));}by[k].push(e);});
+      el.innerHTML='<div class="ev-track">'+months.map(function(m){
+        var k=m.getFullYear()*12+m.getMonth(),y=m.getFullYear()!==t.getFullYear();
+        return '<section class="ev-col"><h3 class="ev-col-h">'+(y?'<small>'+m.getFullYear()+'년</small>':'')+(m.getMonth()+1)+'월</h3>'+by[k].map(item).join("")+'</section>';
+      }).join("")+'</div>';
+      track=el.querySelector(".ev-track");
+      track.addEventListener("scroll",function(){clearTimeout(track._t);track._t=setTimeout(capCols,60);},{passive:true});
+      capCols();
+    }
+    function step(){var c=track&&track.querySelector(".ev-col");return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0):0;}
+    function capCols(){
+      if(!track)return;var w=step(),i=w?Math.round(track.scrollLeft/w):0;
+      var per=w?Math.max(1,Math.round(track.clientWidth/w)):1,j=Math.min(months.length-1,i+per-1);
+      cap.textContent=mName(months[i]||months[0])+(j>i?" · "+mName(months[j]):"");
+      nav.querySelector('[data-m="-1"]').disabled=i<=0;
+      nav.querySelector('[data-m="1"]').disabled=j>=months.length-1;
+    }
     function draw(){
       [].forEach.call(bar.querySelectorAll(".ev-tabs button"),function(b){var on=b.getAttribute("data-v")===view;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");});
+      var wide=cols&&view==="up";el.classList.toggle("is-cols",wide);bar.classList.toggle("is-wide",wide);
+      [].forEach.call(nav.querySelectorAll("button"),function(b){b.disabled=false;});
+      if(wide){nav.hidden=false;drawCols();return;}
+      track=null;
       if(view==="up"){nav.hidden=true;renderGraceEvents(el,limit,tag);return;}
       nav.hidden=false;
       var t=today(),a,b,txt,list;
@@ -123,11 +173,17 @@ window.GRACE_EVENTS = [
       else{a=new Date(t.getFullYear()+off,0,1);b=new Date(a.getFullYear(),11,31);txt=a.getFullYear()+"년";}
       cap.textContent=txt;list=inRange(a,b,tag);
       if(!list.length){el.innerHTML='<p class="ev-empty">이 기간에는 일정이 없어요.</p>';return;}
+      if(el.hasAttribute("data-events-classic")){
+        if(view==="year"){var h="",m=-1;list.forEach(function(e){var mm=new Date(Math.max(d(e.date),a)).getMonth();if(mm!==m){m=mm;h+='<div class="ev-mh ev-mh-old">'+(m+1)+'월</div>';}h+=pItemOld(e);});el.innerHTML=h;}
+        else el.innerHTML=list.map(pItemOld).join("");
+        return;
+      }
       el.innerHTML=view==="month"?list.map(pItem).join(""):grouped(list,a,pItem);
     }
     bar.addEventListener("click",function(ev){
       var x=ev.target.closest("button");if(!x)return;
       if(x.hasAttribute("data-v")){view=x.getAttribute("data-v");off=0;}
+      else if(view==="up"&&track){var mv=+x.getAttribute("data-m");track.scrollTo({left:mv?track.scrollLeft+mv*step():0,behavior:"smooth"});return;}
       else{var m=+x.getAttribute("data-m");off=m?off+m:0;}
       draw();
     });

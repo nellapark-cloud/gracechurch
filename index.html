@@ -175,31 +175,22 @@ footer{background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(10,104,204,.2
 .ft-links a:hover{background:rgba(149,200,255,.12);color:#FFFFFF}
 @media (max-width:700px){.ft.ft-simple{flex-direction:column;align-items:flex-start;padding:36px 20px 20px}}
 /* 일정 목록 (assets/events-data.js가 채움) */
-.ev-list{display:flex;flex-direction:column}
-.ev-mh{display:flex;align-items:center;gap:12px;padding:26px 2px 10px;font-size:14px;font-weight:700;letter-spacing:-.01em;color:#0360C2}
-.ev-mh::after{content:"";flex:1;height:1px;background:#DCE6F2}
-.ev-list>.ev-mh:first-child{padding-top:6px}
-.ev-item{display:flex;gap:16px;align-items:center;padding:14px 14px 14px 10px;margin:0 -10px;border-radius:14px;color:#023265;text-decoration:none;transition:background .2s}
-.ev-item+.ev-item{box-shadow:0 -1px 0 #EDF2F8}
-a.ev-item:hover{background:#F1F6FC}
+.ev-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;border-top:1px solid #D3E1F1}
+.ev-item{display:flex;gap:14px;align-items:center;padding:15px 4px;border-bottom:1px solid #D3E1F1;color:#023265;text-decoration:none}
 a.ev-item:hover .ev-t{color:#0360C2}
-a.ev-item::after{content:"›";margin-left:auto;padding-left:8px;font-size:20px;line-height:1;color:#B7C6D8;transition:transform .2s,color .2s}
-a.ev-item:hover::after{color:#0360C2;transform:translateX(2px)}
-.evd{flex:none;width:52px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;border-radius:12px;background:#FFFFFF;border:1px solid #DCE6F2}
-.evd b{font-family:Montserrat,sans-serif;font-size:19px;font-weight:600;color:#023265;white-space:nowrap;letter-spacing:-.02em}
-.evd small{font-size:11px;font-weight:600;color:#6B7A90}
-.evd.rng b{font-size:13px;letter-spacing:-.04em}
-.evd.far{background:#FFF6E8;border-color:#F3DDB8}.evd.far b{color:#8A5410}
-.ev-b{display:flex;flex-direction:column;gap:3px;min-width:0}
-.ev-t{font-size:15.5px;font-weight:600;line-height:1.45;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ev-w{font-size:13px;line-height:1.55;color:#5B6478}
-.ev-d{font-size:12.5px;color:#8792A6;line-height:1.6}
+.evd{flex:none;width:56px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;padding:6px 4px;border-radius:10px;background:#E7F0F9}
+.evd small{font-size:11px;font-weight:700;letter-spacing:0;color:#0360C2}
+.evd b{font-family:Montserrat,sans-serif;font-size:18px;font-weight:600;color:#023265;white-space:nowrap;letter-spacing:-.01em}
+.evd.rng b{font-size:13.5px;letter-spacing:-.03em}
+.ev-b{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ev-t{font-size:15px;font-weight:600;line-height:1.5;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ev-w{font-size:13px;line-height:1.6;color:#0360C2}
+.ev-d{font-size:12.5px;color:#5B6478;line-height:1.7}
 .ev-dday,.ev-now{font-family:Montserrat,sans-serif;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#0360C2;color:#FFFFFF}
 .ev-now{background:#2E9E6A}
-.ev-empty{margin:0;padding:18px 0;font-size:14px;color:#5B6478}
-#events .ev-bar,#events .ev-list,#upcoming .wrap{max-width:820px;margin-left:auto;margin-right:auto;width:100%}
-#events .ev-bar{margin-bottom:4px}
-@media (max-width:560px){.ev-item{gap:12px;padding:12px 10px 12px 8px;margin:0 -8px}.evd{width:48px;height:48px}.evd b{font-size:17px}.ev-t{font-size:15px}}
+.ev-empty{grid-column:1/-1;margin:0;padding:18px 0;font-size:14px;color:#5B6478}
+@media (max-width:760px){.ev-list{grid-template-columns:1fr}}
+.ev-mh-old{grid-column:1/-1;padding:16px 4px 6px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#0360C2;border-bottom:1px solid #D3E1F1}
 .ev-home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
 .ev-home-head h2{margin:4px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#023265}
 .ev-more{font-size:13.5px;font-weight:600;color:#0360C2;white-space:nowrap}
@@ -315,7 +306,7 @@ a.ev-item:hover::after{color:#0360C2;transform:translateX(2px)}
 <section id="upcoming" style="padding: 48px 0 84px">
 <div class="wrap">
 <div class="ev-home-head"><div><h2>다가오는 일정</h2></div><a class="ev-more" href="events.html">전체 일정 ›</a></div>
-<div class="ev-list" data-events="6" data-events-views></div>
+<div class="ev-list" data-events="6" data-events-views data-events-classic></div>
 </div>
 </section>
 
