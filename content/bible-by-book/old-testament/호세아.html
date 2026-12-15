@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>호세아 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>호세아</h1>
+   <p class="hero-lead">선지자의 결혼 생활이 그대로 설교가 되어, 배신당한 사랑으로 하나님의 마음을 보여 준 책</p>
+   <div class="kpis">
+    <div class="kpi"><b>14</b><span>장</span></div>
+    <div class="kpi"><b>2</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">호 1:1 – 14:9</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="호세아 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M9 11h6"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">호세아</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">떠난 아내를 다시 사 온 선지자</text><rect x="44" y="180" width="400" height="50" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="50" rx="4" fill="#0b7f78"/><text x="68" y="211" font-size="15" font-weight="700" fill="#0b7f78">1–3장</text><text x="160" y="211" font-size="16" font-weight="700" fill="#16181c">호세아의 결혼: 사랑의 비유</text><rect x="44" y="242" width="400" height="50" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="242" width="8" height="50" rx="4" fill="#8a2f73"/><text x="68" y="273" font-size="15" font-weight="700" fill="#8a2f73">4–14장</text><text x="160" y="273" font-size="16" font-weight="700" fill="#16181c">이스라엘의 배신과 하나님의 사랑</text></g></svg></div><figcaption>호세아의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 호세아 한눈에 보기</h1>
+    <p class="video-lead">호세아의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/M669lzWgN5k" title="바이블프로젝트 호세아" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">호세아</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>호세아 전체 서론</h1>
+  <p class="intro-lead">"에브라임이여 내가 어찌 너를 놓겠느냐", 끝까지 포기하지 않는 하나님의 사랑.</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>저자는 "브에리의 아들 호세아"(1:1)이며, 이름은 <b class="hl-term">"구원"</b>이라는 뜻이다. 여호수아, 예수와 같은 뿌리의 이름이다. 그는 <b class="hl-term">주전 8세기 중엽</b> 북이스라엘 <b class="hl-term">여로보암 2세</b> 때부터 활동하여, 유다 왕 히스기야 시대까지 사역했다. 북이스라엘 출신으로 북왕국에 말씀을 전한 거의 유일한 문서 선지자다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>역사적 배경</h3>
+    <p><b class="hl-term has-tip" data-tip="북이스라엘 왕(재위 주전 793–753년 무렵). 영토를 크게 넓혀 번영을 누렸지만 부패도 깊었다.">여로보암 2세</b> 시대는 겉으로는 번영했지만 바알 숭배와 부패가 깊었다. 그가 죽은 뒤 북이스라엘은 30년 사이 여섯 왕이 바뀌고 그중 넷이 암살당하는 혼란에 빠졌으며, 앗수르와 애굽 사이를 오가다 <b class="hl-term">주전 722년</b> 앗수르에게 멸망했다. 호세아는 그 무너짐의 한가운데서 외쳤다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>호세아의 중심 단어는 <b class="hl-term">"헤세드"(인애, 변함없는 사랑)</b>다. 하나님은 음란한 아내 고멜을 맞이하고 다시 사 오라고 명하시며, 이스라엘을 향한 자신의 사랑을 보여 주신다. "나는 인애를 원하고 제사를 원하지 아니하며"(6:6)는 예수님이 두 번이나 인용하신 말씀이다(마 9:13; 12:7).</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>호세아는 <b class="hl-term">선지자의 가정 이야기</b>(1–3장)와 <b class="hl-term">이스라엘을 향한 고발과 회복의 약속</b>(4–14장)으로 나뉜다. 뒷부분은 고발과 약속이 번갈아 나오다가 "이스라엘아 네 하나님 여호와께로 돌아오라"(14:1)로 마무리된다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="호세아 전체 구조: 1–3장 호세아의 결혼: 사랑의 비유, 4–14장 이스라엘의 배신과 하나님의 사랑"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="128.9" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="76.4" y="53" font-size="15" font-weight="700" fill="#0b7f78">1–3장</text><text x="76.4" y="104" font-size="14" font-weight="600" fill="#16181c">호세아의 가정</text><rect x="144.9" y="18" width="483.1" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="386.4" y="53" font-size="15" font-weight="700" fill="#8a2f73">4–14장</text><text x="386.4" y="104" font-size="14" font-weight="600" fill="#16181c">배신과 사랑</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1&ndash;3장</div>
+        <div class="oi-title">호세아의 결혼: 사랑의 비유</div>
+        <div class="oi-body">고멜과의 결혼, 세 자녀의 이름, 소망의 문, 은 열다섯 개로 다시 사 온 아내.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">4&ndash;14장</div>
+        <div class="oi-title">이스라엘의 배신과 하나님의 사랑</div>
+        <div class="oi-body">하나님을 아는 지식이 없는 백성, 아침 구름 같은 인애, 애굽에서 부른 아들, 끝내 놓지 못하시는 하나님.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/28.%20%ED%98%B8%EC%84%B8%EC%95%84%20%EB%96%A0%EB%82%9C%20%EC%95%84%EB%82%B4%EB%A5%BC%20%EB%8B%A4%EC%8B%9C%20%EC%82%AC%20%EC%98%A8%20%EC%84%A0%EC%A7%80%EC%9E%90.html">숨은 이야기 · 호세아 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 3장</span><b>호세아의 결혼: 사랑의 비유</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">고멜과 세 자녀의 이름</span>
+      <span class="toc-sub">가장 아픈 명령, 이스르엘·로루하마·로암미</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">아골 골짜기에 낸 소망의 문</span>
+      <span class="toc-sub">벌거벗기심, 광야로 이끄심, "내 남편"이라 부르리라</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-num">03</span>
+      <span class="toc-title">은 열다섯 개와 보리 한 호멜 반</span>
+      <span class="toc-sub">다시 사 오라는 명령, 많은 날 동안</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>4 &ndash; 14장</span><b>이스라엘의 배신과 하나님의 사랑</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
+      <span class="toc-num">04</span>
+      <span class="toc-title">하나님을 아는 지식이 없어서</span>
+      <span class="toc-sub">여호와의 논쟁, 지식이 없는 제사장, 고집 센 암소</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
+      <span class="toc-num">05</span>
+      <span class="toc-title">나팔을 불라, 내가 사자 같으니</span>
+      <span class="toc-sub">올무가 된 제사장들, 좀 같고 썩이는 것 같은 하나님</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
+      <span class="toc-num">06</span>
+      <span class="toc-title">아침 구름 같은 인애</span>
+      <span class="toc-sub">셋째 날에 일으키시리니, 제사보다 인애</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
+      <span class="toc-num">07</span>
+      <span class="toc-title">뒤집지 않은 전병, 어리석은 비둘기</span>
+      <span class="toc-sub">달아오른 화덕, 한쪽만 익은 떡, 오락가락하는 외교</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
+      <span class="toc-num">08</span>
+      <span class="toc-title">바람을 심고 광풍을 거두리라</span>
+      <span class="toc-sub">사람이 만든 왕과 송아지, 매춘부처럼 값을 주고 산 사랑</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
+      <span class="toc-num">09</span>
+      <span class="toc-title">포로 될 날, 사라지는 영광</span>
+      <span class="toc-sub">기쁨이 그친 타작마당, 광야의 포도, 바알브올</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
+      <span class="toc-num">10</span>
+      <span class="toc-title">묵은 땅을 기경하라</span>
+      <span class="toc-sub">무성한 포도나무, 벧아웬의 송아지, 공의를 심고 인애를 거두라</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
+      <span class="toc-num">11</span>
+      <span class="toc-title">"내가 어찌 너를 놓겠느냐"</span>
+      <span class="toc-sub">애굽에서 부른 아들, 사랑의 줄, 돌이키시는 하나님의 마음</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
+      <span class="toc-num">12</span>
+      <span class="toc-title">야곱의 이야기를 기억하라</span>
+      <span class="toc-sub">바람을 먹는 에브라임, 태에서 형의 발꿈치를 잡은 야곱</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
+      <span class="toc-num">13</span>
+      <span class="toc-title">"사망아 너의 재앙이 어디 있느냐"</span>
+      <span class="toc-sub">이슬 같은 백성, 새끼 잃은 곰, 스올에서 속량하심</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')">
+      <span class="toc-num">14</span>
+      <span class="toc-title">"이스라엘아 네 하나님 여호와께로 돌아오라"</span>
+      <span class="toc-sub">말씀을 가지고 돌아오라, 이슬 같은 하나님, 지혜 있는 자는</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 고멜과 세 자녀의 이름</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 1:1-11</span><span class="ref-item">롬 9:25-26</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">"가서 음란한 아내를 맞이하라"</div>
+          <div class="flow-body">하나님은 호세아에게 <b class="hl-quote">"너는 가서 음란한 여자를 맞이하여 음란한 자식들을 낳으라 이 나라가 여호와를 떠나 크게 음란함이니라"</b> 하신다. 호세아는 디블라임의 딸 <b class="hl-term">고멜</b>과 결혼한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-9절</div>
+        <div>
+          <div class="flow-title">세 자녀의 이름</div>
+          <div class="flow-body">첫째 아들 <b class="hl-term">이스르엘</b>(하나님이 흩으신다)은 예후 왕조의 피를 갚으실 것을, 딸 <b class="hl-term">로루하마</b>(긍휼히 여김을 받지 못한 자)는 하나님이 더 이상 긍휼히 여기지 않으실 것을, 아들 <b class="hl-term">로암미</b>(내 백성이 아니다)는 "너희는 내 백성이 아니요 나는 너희 하나님이 되지 아니하리라"를 뜻한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-11절</div>
+        <div>
+          <div class="flow-title">이름이 뒤집히는 약속</div>
+          <div class="flow-body">그러나 곧바로 약속이 따른다. "너희는 내 백성이 아니라 한 그곳에서 그들에게 이르기를 너희는 살아 계신 하나님의 아들들이라 할 것이라." 유다와 이스라엘이 함께 모이고 "이스르엘의 날"이 크게 될 것이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 상처 입은 사랑을 아신다</div>
+        <div class="teach-body">호세아가 겪은 배신은 하나님이 이스라엘에게 겪으신 아픔을 보여 준다. 우리의 죄는 법을 어긴 것 이전에 사랑을 배신한 것이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 이름은 상태를 말하고 은혜는 이름을 바꾼다</div>
+        <div class="teach-body">"내 백성이 아니다"라는 이름이 "살아 계신 하나님의 아들들"로 바뀐다. 바울과 베드로는 이 약속이 이방인 성도에게까지 이루어졌다고 말한다(롬 9:25-26; 벧전 2:10).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 심판 선언 직후에 약속이 온다</div>
+        <div class="teach-body">하나님의 심판은 끝이 아니라 회복을 향한 길이다. 호세아서는 이 패턴을 끝까지 반복한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">세 아이의 이름이 모두 아픈 말이에요. 그런데 하나님은 그 이름을 그대로 두지 않으시고 뒤집어 주세요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>하나님이 정말 선지자에게 음란한 여자와 결혼하라고 하셨을까?</div>
+        <div class="deep-body">여러 해석이 있다. 실제로 일어난 결혼으로 보는 견해가 가장 일반적이며, 고멜이 결혼 당시부터 음란했다는 견해와 결혼 뒤에 음란해졌는데 이를 미리 말씀하신 것이라는 견해로 나뉜다. 환상이나 비유로만 보는 견해도 있지만, 3장에서 값을 치르고 다시 사 오는 구체적 행동은 실제 사건으로 읽을 때 더 강한 메시지가 된다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 아골 골짜기에 낸 소망의 문</a></nav>
+</section>
+
+<section class="chapter part1" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · 아골 골짜기에 낸 소망의 문</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 2:1-23</span><span class="ref-item">수 7:24-26</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-13절</div>
+        <div>
+          <div class="flow-title">바알을 따라간 아내</div>
+          <div class="flow-body">이스라엘은 "나는 나를 사랑하는 자들을 따르리니 그들이 내 떡과 물과 양털과 삼과 기름과 술들을 내게 준 자들이라" 했다. 그러나 곡식과 포도주와 기름을 준 이는 하나님이셨다. 하나님은 가시로 길을 막으시고, 그 절기들을 그치게 하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-17절</div>
+        <div>
+          <div class="flow-title">"거친 들로 데리고 가서 말로 위로하고"</div>
+          <div class="flow-body"><b class="hl-quote">"그러므로 보라 내가 그를 타일러 거친 들로 데리고 가서 말로 위로하고"</b> 아골 골짜기로 <b class="hl-term">소망의 문</b>을 삼아 주신다. 그날에 그녀는 하나님을 <b class="hl-insight has-insight" data-insight="0">내 남편</b>이라 부르고 다시는 "내 주인"이라 부르지 않을 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">18-23절</div>
+        <div>
+          <div class="flow-title">"내가 네게 장가 들어 영원히 살되"</div>
+          <div class="flow-body">하나님은 들짐승과 언약을 맺고 활과 칼을 꺾으신다. <b class="hl-quote">"내가 네게 장가 들어 영원히 살되 공의와 정의와 은총과 긍휼히 여김으로 네게 장가 들며 진실함으로 네게 장가 들리니 네가 여호와를 알리라"</b>. 로루하마는 긍휼히 여김을 받고, 로암미는 "너는 내 백성이라"는 말을 듣는다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 모든 좋은 것의 근원을 잊지 말라</div>
+        <div class="teach-body">이스라엘은 곡식과 포도주를 바알이 준 줄 알았다. 우리가 누리는 모든 것이 하나님께로부터 왔음을 잊을 때 마음이 우상에게로 간다(약 1:17).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 광야는 다시 사랑을 시작하는 곳이다</div>
+        <div class="teach-body">하나님은 벌하시려고가 아니라 "말로 위로하려고" 광야로 데리고 가신다. 출애굽 후 광야에서 처음 사랑을 맺었듯, 다시 시작하는 자리다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 실패의 골짜기가 소망의 문이 된다</div>
+        <div class="teach-body">아골 골짜기는 아간의 죄로 패배한 수치의 장소였다(수 7장). 하나님은 그곳을 소망의 문으로 바꾸신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 하나님은 주인이 아니라 남편으로 불리기 원하신다</div>
+        <div class="teach-body">하나님이 원하시는 관계는 두려움의 섬김이 아니라 사랑의 언약이다. 신약은 이를 그리스도와 교회의 관계로 그린다(엡 5:25-32).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">아골 골짜기는 여호수아 7장에서 아간 때문에 패배한 곳이에요. 가장 부끄러운 자리를 하나님은 소망의 문으로 만들어 주세요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"장가 들어"라는 표현에 담긴 결혼 지참금</div>
+        <div class="deep-body">2:19-20에서 하나님은 공의, 정의, 은총(<b class="hl-term has-tip" data-tip="히브리어로 변함없는 사랑, 언약에 신실한 사랑. &quot;인애&quot;, &quot;인자&quot;로 옮긴다.">헤세드</b>), 긍휼, 진실함으로 "장가 든다"고 하신다. 고대 이스라엘에서 신랑은 신부의 집에 혼인 지참금을 냈다. 하나님이 이스라엘을 다시 아내로 맞으시며 내시는 지참금이 바로 이 다섯 가지 성품이다. 신부가 갚을 것이 없는 결혼, 오직 신랑이 모든 것을 내는 결혼이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 고멜과 세 자녀의 이름</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 은 열다섯 개와 보리 한 호멜 반</a></nav>
+</section>
+
+<section class="chapter part1" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>3장 · 은 열다섯 개와 보리 한 호멜 반</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 3:1-5</span><span class="ref-item">출 21:32</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1절</div>
+        <div>
+          <div class="flow-title">"너는 또 가서… 그 여자를 사랑하라"</div>
+          <div class="flow-body"><b class="hl-quote">"너는 또 가서 타인의 사랑을 받아 음녀가 된 그 여자를 사랑하라 이스라엘 자손이 다른 신을 섬기고 건포도 과자를 즐길지라도 여호와가 그들을 사랑하나니"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">2-3절</div>
+        <div>
+          <div class="flow-title">값을 치르고 데려오다</div>
+          <div class="flow-body">호세아는 <b class="hl-insight has-insight" data-insight="1">은 열다섯 개와 보리 한 호멜 반</b>로 고멜을 사 온다. 그리고 "너는 많은 날 동안 나와 함께 지내고 음행하지 말라" 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-5절</div>
+        <div>
+          <div class="flow-title">왕도 제사도 없는 많은 날 뒤에</div>
+          <div class="flow-body">이스라엘은 많은 날 동안 왕도 지도자도 제사도 없이 지낸다. <b class="hl-quote">"그 후에 이스라엘 자손이 돌아와서 그들의 하나님 여호와와 그들의 왕 다윗을 찾고 마지막 날에는 여호와를 경외하므로 여호와와 그의 은총으로 나아가리라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 사랑은 값을 치른다</div>
+        <div class="teach-body">호세아는 자기를 떠난 아내를 위해 값을 치렀다. 하나님은 우리를 은이나 금이 아니라 그리스도의 보배로운 피로 사셨다(벧전 1:18-19).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 은혜 뒤에는 회복의 시간이 있다</div>
+        <div class="teach-body">"많은 날 동안 나와 함께 지내라." 하나님은 돌아온 자를 즉시 모든 자리로 회복시키기보다, 함께 지내며 사랑을 다시 배우는 시간을 주신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 마지막 소망은 다윗의 왕이다</div>
+        <div class="teach-body">다윗은 이미 죽은 지 오래였다. "그들의 왕 다윗을 찾고"는 다윗의 자손으로 오실 메시아를 바라보는 약속이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">3장은 다섯 절밖에 안 되지만 복음 전체가 들어 있어요. 떠난 사람을 다시 사랑하고, 값을 치르고, 데려와서 함께 사는 이야기예요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"건포도 과자"는 왜 언급될까?</div>
+        <div class="deep-body">건포도 과자는 가나안의 풍요 제의와 관련된 제물로 보인다(렘 7:18의 "하늘 여왕을 위한 과자"와 비슷하다). 이스라엘이 다른 신을 섬기며 그 제의의 달콤함을 즐기는 모습을 가리킨다. 다윗이 언약궤를 옮길 때 백성에게 나눈 건포도 떡(삼하 6:19)처럼 본래 좋은 음식이지만, 여기서는 우상 숭배의 즐거움을 상징한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 아골 골짜기에 낸 소망의 문</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>다음 장</small>4장 · 하나님을 아는 지식이 없어서</a></nav>
+</section>
+
+<section class="chapter part2" id="ch4">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>4장 · 하나님을 아는 지식이 없어서</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 4:1-19</span><span class="ref-item">4:6</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">"진실도 없고 인애도 없고 하나님을 아는 지식도 없고"</div>
+          <div class="flow-body">여호와께서 이 땅 주민과 논쟁하신다. 저주와 속임과 살인과 도둑질과 간음이 가득하다. 그 결과 땅이 슬퍼하고 들짐승과 공중의 새와 바다의 물고기도 없어져 간다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-10절</div>
+        <div>
+          <div class="flow-title">"내 백성이 지식이 없으므로 망하는도다"</div>
+          <div class="flow-body"><b class="hl-quote">"내 백성이 지식이 없으므로 망하는도다 네가 지식을 버렸으니 나도 너를 버려 내 제사장이 되지 못하게 할 것이요"</b>. 제사장들은 백성의 죄를 먹고 살며 그 죄악에 마음을 두었다. "백성이나 제사장이나 동일함이라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-19절</div>
+        <div>
+          <div class="flow-title">음행의 영과 고집 센 암소</div>
+          <div class="flow-body">그들은 나무에게 묻고 막대기가 그들에게 고한다. 산 꼭대기에서 제사하고 상수리나무 아래서 분향한다. <b class="hl-quote">"이스라엘은 완강한 암소처럼 완강하니"</b> 에브라임은 우상과 연합하였으니 버려 두라고 하신다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님을 아는 지식이 생명이다</div>
+        <div class="teach-body">호세아가 말하는 "지식"은 정보가 아니라 관계 안에서 아는 앎이다. 하나님을 아는 것이 영생이다(요 17:3).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 말씀을 맡은 자의 책임이 크다</div>
+        <div class="teach-body">백성이 망한 원인으로 제사장들이 지식을 버린 것이 지목된다. 가르치는 자가 무너지면 공동체 전체가 흔들린다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 죄는 땅과 피조물까지 아프게 한다</div>
+        <div class="teach-body">4:3에서 사람의 죄 때문에 땅이 슬퍼하고 짐승과 물고기가 없어진다. 창조 세계 전체가 하나님의 회복을 기다린다(롬 8:19-22).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"여호와께서 논쟁하시나니"는 어떤 장면인가?</div>
+        <div class="deep-body">"논쟁(리브)"은 법정에서 쓰는 말이다. 하나님이 언약을 어긴 백성을 법정에 세우시고 고발하시는 장면이다. 미가 6:1-2와 이사야 1:2-3에도 같은 형식이 나온다. 하나님은 일방적으로 벌하시기보다 증거를 들어 백성의 잘못을 밝히시고 돌이킬 기회를 주신다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>이전 장</small>3장 · 은 열다섯 개와 보리 한 호멜 반</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>다음 장</small>5장 · 나팔을 불라, 내가 사자 같으니</a></nav>
+</section>
+
+<section class="chapter part2" id="ch5">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>5장 · 나팔을 불라, 내가 사자 같으니</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 5:1-15</span><span class="ref-item">기브아 · 라마 · 벧아웬</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">"제사장들아 이를 들으라"</div>
+          <div class="flow-body">제사장, 이스라엘 족속, 왕족이 미스바의 올무와 다볼 위의 그물이 되었다. 그들의 행위가 하나님께 돌아오지 못하게 하니 "음란한 마음이 그 속에 있어 여호와를 알지 못하는 까닭이라". 양 떼와 소 떼를 끌고 여호와를 찾으러 가도 만나지 못한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-14절</div>
+        <div>
+          <div class="flow-title">"기브아에서 뿔나팔을 불라"</div>
+          <div class="flow-body">전쟁의 경보가 울린다. 하나님은 에브라임에게 좀 같고, 유다에게 썩이는 것 같으시다. 에브라임은 자기 병을 깨닫고 앗수르로 가서 야렙 왕에게 사람을 보냈지만 그가 고치지 못한다. <b class="hl-quote">"내가 에브라임에게는 사자 같고 유다 족속에게는 젊은 사자 같으니"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15절</div>
+        <div>
+          <div class="flow-title">"그들이 고난을 받을 때에 나를 간절히 구하리라"</div>
+          <div class="flow-body">하나님은 그들이 죄를 뉘우치고 하나님의 얼굴을 구하기까지 자기 곳으로 돌아가 계시겠다고 하신다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 사람의 대책으로는 병이 낫지 않는다</div>
+        <div class="teach-body">에브라임은 상처를 하나님께 가져가지 않고 앗수르 왕에게 가져갔다. 하나님을 떠난 해결책은 병을 고치지 못한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님은 물러서 기다리기도 하신다</div>
+        <div class="teach-body">"내 곳으로 돌아가서" 그들이 스스로 구하기를 기다리시는 하나님. 침묵처럼 느껴지는 시간도 돌아오라는 사랑의 부름일 수 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 형식적인 제사로는 하나님을 만날 수 없다</div>
+        <div class="teach-body">양 떼와 소 떼를 끌고 가도 하나님을 만나지 못한다. 마음이 돌아서지 않은 예배는 하나님께 닿지 않는다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"야렙 왕"은 누구인가?</div>
+        <div class="deep-body">"야렙"은 "싸우는, 다투는"이라는 뜻으로, 실제 이름이라기보다 앗수르 왕을 비꼬아 부른 별명으로 보는 견해가 많다. 북이스라엘의 므나헴과 호세아 왕은 앗수르에 조공을 바쳤고(왕하 15:19-20; 17:3), 유다의 아하스도 앗수르를 의지했다(왕하 16:7-8). 그러나 앗수르는 결국 북이스라엘을 삼켰다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>이전 장</small>4장 · 하나님을 아는 지식이 없어서</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>다음 장</small>6장 · 아침 구름 같은 인애</a></nav>
+</section>
+
+<section class="chapter part2" id="ch6">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>6장 · 아침 구름 같은 인애</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 6:1-11</span><span class="ref-item">마 9:13 · 12:7</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">"오라 우리가 여호와께로 돌아가자"</div>
+          <div class="flow-body">백성이 노래한다. <b class="hl-quote">"여호와께서 우리를 찢으셨으나 도로 낫게 하실 것이요 우리를 치셨으나 싸매어 주실 것임이라 여호와께서 이틀 후에 우리를 살리시며 셋째 날에 우리를 일으키시리니"</b>. "우리가 여호와를 알자 힘써 여호와를 알자."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-6절</div>
+        <div>
+          <div class="flow-title">"너희의 인애가 아침 구름이나 쉬 없어지는 이슬 같도다"</div>
+          <div class="flow-body">하나님은 슬퍼하신다. "에브라임아 내가 네게 어떻게 하랴." 그들의 인애는 아침 구름과 이슬처럼 금세 사라진다. <b class="hl-quote">"나는 인애를 원하고 제사를 원하지 아니하며 번제보다 하나님을 아는 것을 원하노라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-11절</div>
+        <div>
+          <div class="flow-title">아담처럼 언약을 어기고</div>
+          <div class="flow-body">그들은 아담처럼 언약을 어기고 반역했다. 길르앗은 피 발자국으로 가득하고, 제사장 무리는 세겜 길에서 살인한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 회개는 감정이 아니라 꾸준함이다</div>
+        <div class="teach-body">아름다운 회개의 노래도 아침 이슬처럼 사라지면 소용없다. 하나님은 순간의 감동이 아니라 변함없는 인애를 원하신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님은 제사보다 인애를 원하신다</div>
+        <div class="teach-body">예수님은 바리새인들에게 이 말씀을 두 번 인용하셨다(마 9:13; 12:7). 종교 행위보다 사랑과 자비가 먼저다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ "힘써 여호와를 알자"</div>
+        <div class="teach-body">하나님을 아는 일은 한 번에 끝나지 않는다. 새벽빛처럼 확실히 오시고 늦은 비처럼 적시시는 하나님을 날마다 더 알아 가야 한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">6:2 "셋째 날에 우리를 일으키시리니"를 초대 교회는 예수님의 부활과 연결해 읽었어요. "성경대로 사흘 만에 다시 살아나사"(고전 15:4)라는 고백이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"셋째 날"과 예수님의 부활</div>
+        <div class="deep-body">6:2는 본래 이스라엘이 짧은 시간 안에 회복되리라는 기대를 노래한다. 그러나 초대 교부들은 이 구절을 그리스도의 셋째 날 부활과 연결해 읽었다. 바울이 "성경대로 사흘 만에"(고전 15:4)라고 할 때 염두에 둔 구절 가운데 하나로 자주 꼽힌다. 이스라엘이 이루지 못한 회복을 이스라엘의 대표이신 그리스도가 이루셨다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>이전 장</small>5장 · 나팔을 불라, 내가 사자 같으니</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>다음 장</small>7장 · 뒤집지 않은 전병, 어리석은 비둘기</a></nav>
+</section>
+
+<section class="chapter part2" id="ch7">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>7장 · 뒤집지 않은 전병, 어리석은 비둘기</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 7:1-16</span><span class="ref-item">왕하 15장</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">달아오른 화덕 같은 마음</div>
+          <div class="flow-body">하나님이 고치려 하실 때 에브라임의 죄가 드러난다. 그들은 모두 간음하는 자들이라 빵 굽는 자가 달군 화덕 같다. 왕의 날에 방백들은 술에 취하고, 그 마음은 화덕처럼 밤새 타다가 아침에 불꽃처럼 일어나 재판장들을 삼킨다. <b class="hl-quote">"그들의 왕들이 다 엎드러졌으며 그들 중에는 내게 부르짖는 자가 하나도 없도다"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-10절</div>
+        <div>
+          <div class="flow-title">뒤집지 않은 전병</div>
+          <div class="flow-body"><b class="hl-quote">"에브라임은 곧 뒤집지 않은 전병이로다"</b>. 한쪽은 타고 한쪽은 설익었다. 이방인이 그의 힘을 삼켰으나 알지 못하고, 백발이 났어도 알지 못한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-16절</div>
+        <div>
+          <div class="flow-title">어리석은 비둘기</div>
+          <div class="flow-body">"에브라임은 어리석은 비둘기 같이 지혜가 없어서 애굽을 향하여 부르짖으며 앗수르로 가는도다." 하나님이 그물을 치실 것이다. 그들은 침상에서 슬피 부르짖으나 마음으로 하나님께 부르짖지 않는다. 그들은 속이는 활과 같다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 반쯤 익은 신앙은 쓸모없다</div>
+        <div class="teach-body">한쪽만 익은 전병은 먹을 수 없다. 겉은 신앙인데 속은 세상인 삶, 주일과 평일이 다른 삶을 하나님은 이렇게 그리신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 힘이 빠지는 것을 모르는 것이 위험이다</div>
+        <div class="teach-body">"백발이 얼룩얼룩할지라도 알지 못하는도다." 영적으로 쇠약해지는 것을 알아차리지 못하는 것이 가장 위험하다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 침상에서 우는 것과 하나님께 부르짖는 것은 다르다</div>
+        <div class="teach-body">괴로워 우는 것만으로는 회개가 아니다. 그 마음이 하나님께로 향해야 한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">전병을 뒤집지 않아 한쪽만 타 버린 모습, 부엌에서 한 번쯤 본 장면이죠. 호세아는 이런 일상의 그림으로 신앙을 말해요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"그들의 왕들이 다 엎드러졌으며"의 역사적 배경</div>
+        <div class="deep-body">여로보암 2세가 죽은 뒤 북이스라엘은 스가랴(6개월, 암살), 살룸(1개월, 암살), 므나헴, 브가히야(암살), 베가(암살), 호세아 왕으로 이어졌다(왕하 15–17장). 쿠데타가 이어지는 혼란 속에서도 누구 하나 하나님께 부르짖지 않았다는 것이 호세아 7:7의 고발이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>이전 장</small>6장 · 아침 구름 같은 인애</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>다음 장</small>8장 · 바람을 심고 광풍을 거두리라</a></nav>
+</section>
+
+<section class="chapter part2" id="ch8">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>8장 · 바람을 심고 광풍을 거두리라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 8:1-14</span><span class="ref-item">사마리아의 송아지</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">"그들이 왕들을 세웠으나 내게서 난 것이 아니며"</div>
+          <div class="flow-body">나팔을 입에 대라. 독수리처럼 원수가 여호와의 집에 덮친다. 그들은 "우리 하나님이여 우리 이스라엘이 주를 아나이다" 외치지만 선을 버렸다. 왕들을 세웠으나 하나님께로부터 난 것이 아니고, 은과 금으로 우상을 만들었다. "사마리아의 송아지가 산산조각이 나리라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-10절</div>
+        <div>
+          <div class="flow-title">"바람을 심고 광풍을 거둘 것이라"</div>
+          <div class="flow-body"><b class="hl-quote">"그들이 바람을 심고 광풍을 거둘 것이라"</b>. 줄기에 이삭이 없으니 가루를 만들지 못한다. 에브라임은 홀로 떨어진 들나귀처럼 앗수르로 가서 값을 주고 사랑하는 자들을 얻었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-14절</div>
+        <div>
+          <div class="flow-title">많은 제단과 많은 율법</div>
+          <div class="flow-body">에브라임은 죄를 위해 제단을 많이 만들었지만 그 제단이 범죄하게 하는 것이 되었다. 하나님이 율법을 만 가지로 기록해 주어도 그들은 이상한 것으로 여겼다. 이스라엘은 지으신 이를 잊고 왕궁들을 세웠다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 심은 대로 거둔다</div>
+        <div class="teach-body">바람을 심으면 광풍을 거둔다. 헛된 것을 따라 산 삶은 더 큰 혼란으로 돌아온다(갈 6:7).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님 없이 세운 것은 오래가지 않는다</div>
+        <div class="teach-body">하나님께 묻지 않고 세운 왕과 스스로 만든 송아지는 결국 무너진다. 우리의 계획도 하나님께 묻고 세워야 한다(잠 16:9).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 많은 종교 활동이 경건의 증거는 아니다</div>
+        <div class="teach-body">제단을 많이 세운 것이 오히려 죄가 되었다. 하나님은 말씀을 이상하게 여기면서 늘어나는 행사를 기뻐하지 않으신다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"사마리아의 송아지"는 무엇인가?</div>
+        <div class="deep-body">북이스라엘의 첫 왕 여로보암 1세는 백성이 예루살렘 성전에 가지 못하게 하려고 <b class="hl-term has-tip" data-tip="&quot;하나님의 집&quot;. 야곱이 꿈을 꾼 곳이었지만 북이스라엘 때 금송아지를 세운 성소가 되었다.">벧엘</b>과 단에 금송아지를 세웠다(왕상 12:28-30). 이후 북이스라엘의 모든 왕은 이 "여로보암의 죄"를 떠나지 않았다. 호세아는 벧엘을 "벧아웬(죄악의 집)"이라고 비꼬아 부르기도 한다(4:15; 10:5).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>이전 장</small>7장 · 뒤집지 않은 전병, 어리석은 비둘기</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>다음 장</small>9장 · 포로 될 날, 사라지는 영광</a></nav>
+</section>
+
+<section class="chapter part2" id="ch9">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>9장 · 포로 될 날, 사라지는 영광</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 9:1-17</span><span class="ref-item">민 25:1-3</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">"이스라엘아 너는 이방 사람처럼 기뻐 뛰놀지 말라"</div>
+          <div class="flow-body">타작마당에서 음행의 값을 좋아하던 이스라엘은 여호와의 땅에 머물지 못하고 애굽과 앗수르로 끌려간다. 거기서는 절기를 지킬 수도, 여호와께 포도주를 부어 드릴 수도 없다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-9절</div>
+        <div>
+          <div class="flow-title">"선지자가 어리석었고"</div>
+          <div class="flow-body">형벌의 날이 이르렀다. 백성은 선지자를 어리석다, 신에 감동하는 자가 미쳤다 하며 조롱한다. 그들은 <b class="hl-insight has-insight" data-insight="2">기브아의 시대</b>처럼 심히 부패했다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-17절</div>
+        <div>
+          <div class="flow-title">광야의 포도에서 바알브올까지</div>
+          <div class="flow-body"><b class="hl-quote">"옛적에 내가 이스라엘을 만나기를 광야에서 포도를 만남 같이 하였으며"</b>. 그러나 그들은 바알브올에 가서 부끄러운 우상에게 몸을 바쳤다. 에브라임의 영광은 새처럼 날아가고, 그들은 열국 가운데 떠도는 자가 된다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 처음 만남을 기억하신다</div>
+        <div class="teach-body">광야에서 포도를 발견한 기쁨처럼 하나님은 이스라엘을 처음 만난 날을 기억하신다. 그 첫사랑을 잃어버린 것이 하나님을 가장 슬프게 한다(계 2:4).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 말씀을 전하는 자를 조롱하는 것은 위험의 표시다</div>
+        <div class="teach-body">백성이 선지자를 미쳤다 하는 것은 말씀이 들리지 않는 상태가 깊어졌다는 신호다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 영광은 붙잡아 둘 수 없다</div>
+        <div class="teach-body">하나님을 떠나면 영광은 새처럼 날아간다. 영광의 근원은 우리가 아니라 하나님이시다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>바알브올 사건은 무엇이었나?</div>
+        <div class="deep-body">민수기 25장에서 이스라엘은 약속의 땅 바로 앞 모압 평지에서 모압 여인들과 음행하고 바알브올에게 절했다. 그 결과 염병으로 이만 사천 명이 죽었다. 발람의 꾀로 일어난 이 일은(민 31:16) 신약에서도 경고로 인용된다(계 2:14). 호세아는 이스라엘의 우상 숭배가 그때부터 이어진 오래된 병이라고 말한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>이전 장</small>8장 · 바람을 심고 광풍을 거두리라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>다음 장</small>10장 · 묵은 땅을 기경하라</a></nav>
+</section>
+
+<section class="chapter part2" id="ch10">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>10장 · 묵은 땅을 기경하라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 10:1-15</span><span class="ref-item">렘 4:3</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">열매가 많을수록 제단도 많아졌다</div>
+          <div class="flow-body">"이스라엘은 열매 맺는 무성한 포도나무라." 그러나 열매가 많을수록 제단을 많게 하였고, 땅이 번영할수록 주상을 아름답게 하였다. 사마리아 왕은 물 위의 거품 같이 멸망하고, 벧아웬의 <b class="hl-term has-tip" data-tip="언덕 위에 만든 제단. 가나안의 우상 숭배와 섞이기 쉬워 선지자들이 거듭 책망했다.">산당</b>은 가시와 엉겅퀴로 덮인다. 그들은 산에게 "우리를 가리라" 할 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-11절</div>
+        <div>
+          <div class="flow-title">기브아의 날부터</div>
+          <div class="flow-body">이스라엘은 기브아의 시대부터 범죄하였다. 에브라임은 타작하기 좋아하는 길들인 암소였지만, 이제 하나님이 그 목에 멍에를 메우신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-15절</div>
+        <div>
+          <div class="flow-title">"공의를 심고 긍휼을 거두라"</div>
+          <div class="flow-body"><b class="hl-quote">"너희가 자기를 위하여 공의를 심고 긍휼을 거두라 너희 묵은 땅을 기경하라 지금이 곧 여호와를 찾을 때니 마침내 여호와께서 오사 공의를 비처럼 너희에게 내리시리라"</b>. 그러나 그들은 악을 밭 갈아 죄를 거두었다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 번영이 신앙을 키우지 않을 수 있다</div>
+        <div class="teach-body">열매가 많아질수록 우상 제단도 많아졌다. 형통할 때가 오히려 하나님을 잊기 쉬운 때다(신 8:11-14).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 굳은 마음을 갈아엎어야 한다</div>
+        <div class="teach-body">묵은 땅은 오래 갈지 않아 딱딱해진 밭이다. 말씀의 씨앗이 들어가려면 마음 밭을 먼저 갈아엎어야 한다(마 13:3-9).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ "지금이 곧 여호와를 찾을 때"</div>
+        <div class="teach-body">하나님을 찾을 때는 언젠가가 아니라 지금이다(고후 6:2).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"산에게 우리를 가리라"는 신약 어디에 나오는가?</div>
+        <div class="deep-body">호세아 10:8의 "산더러 우리를 가리라 할 것이요 작은 산더러 우리 위에 무너지라 할 것이니라"는 예수님이 십자가를 지고 가실 때 예루살렘 여자들에게 하신 말씀(눅 23:30)과, 요한계시록 6:16의 마지막 심판 장면에 인용된다. 심판의 날 두려움에 숨을 곳을 찾는 인간의 모습을 그린다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>이전 장</small>9장 · 포로 될 날, 사라지는 영광</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>다음 장</small>11장 · "내가 어찌 너를 놓겠느냐"</a></nav>
+</section>
+
+<section class="chapter part2" id="ch11">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>11장 · "내가 어찌 너를 놓겠느냐"</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 11:1-12</span><span class="ref-item">마 2:15</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">"내가 내 아들을 애굽에서 불러냈거늘"</div>
+          <div class="flow-body"><b class="hl-quote">"이스라엘이 어렸을 때에 내가 사랑하여 내 아들을 애굽에서 불러냈거늘"</b>. 하나님은 에브라임에게 걸음을 가르치시고 팔로 안으셨다. "내가 사람의 줄 곧 사랑의 줄로 그들을 이끌었고 그들에게 대하여 그 목에서 멍에를 벗기는 자 같이 되었으며 그들 앞에 먹을 것을 두었노라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-7절</div>
+        <div>
+          <div class="flow-title">돌아오기를 거부한 백성</div>
+          <div class="flow-body">그들은 돌아오기를 싫어하므로 애굽 땅으로 돌아가지 못하겠고 앗수르 사람이 그 임금이 될 것이다. 칼이 그들의 성읍을 칠 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-12절</div>
+        <div>
+          <div class="flow-title">하나님의 마음이 돌이키시다</div>
+          <div class="flow-body"><b class="hl-quote">"에브라임이여 내가 어찌 너를 놓겠느냐 이스라엘이여 내가 어찌 너를 버리겠느냐… 내 마음이 내 속에서 돌이키어 나의 긍휼이 온전히 불붙듯 하도다"</b>. "나는 하나님이요 사람이 아님이라." 백성은 사자처럼 소리 내시는 여호와를 따르고, 떨며 새처럼 애굽에서, 비둘기처럼 앗수르에서 돌아온다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 아버지처럼 걸음마를 가르치신다</div>
+        <div class="teach-body">아이를 안아 올리고 걸음을 가르치는 아버지의 모습이 하나님의 사랑이다. 우리가 기억하지 못하는 시절에도 하나님은 우리를 안고 계셨다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님의 사랑은 하나님 자신 안에서 씨름한다</div>
+        <div class="teach-body">공의로 심판하셔야 하는데 사랑 때문에 놓지 못하시는 하나님의 마음이 11:8에 드러난다. 이 씨름은 십자가에서 공의와 사랑이 함께 이루어지며 풀린다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ "나는 하나님이요 사람이 아님이라"</div>
+        <div class="teach-body">사람이라면 배신당하면 포기했을 것이다. 하나님이 우리를 포기하지 않으시는 것은 우리가 사랑스러워서가 아니라 하나님이 하나님이시기 때문이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">11장은 구약에서 가장 아름다운 장 가운데 하나예요. "내가 어찌 너를 놓겠느냐"는 말씀 앞에서 우리도 같은 자녀로 서 있어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>마태는 왜 호세아 11:1을 예수님께 적용했을까?</div>
+        <div class="deep-body">호세아 11:1은 본래 출애굽 사건을 회상한다. 마태는 아기 예수님이 애굽에 피했다가 돌아오신 일을 기록하며 이 구절을 인용한다(마 2:15). 마태는 예수님을 참 이스라엘, 곧 하나님의 아들로 본다. 이스라엘이 실패한 아들의 길을 예수님이 처음부터 다시 걸으시며 완성하신다는 것이다. 광야 시험(마 4장)도 같은 흐름에 있다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>아드마와 스보임은 어디인가?</div>
+        <div class="deep-body">11:8의 아드마와 스보임은 소돔과 고모라와 함께 멸망한 성읍이다(신 29:23). 하나님은 이스라엘을 그 성들처럼 완전히 멸하실 수 없다고 하신다. 공의대로라면 그렇게 되어야 하지만, 하나님의 긍휼이 불붙듯 일어난다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>이전 장</small>10장 · 묵은 땅을 기경하라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>다음 장</small>12장 · 야곱의 이야기를 기억하라</a></nav>
+</section>
+
+<section class="chapter part2" id="ch12">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>12장 · 야곱의 이야기를 기억하라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 11:12-12:14</span><span class="ref-item">창 25:26 · 32:24-30</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">11:12-12:2</div>
+        <div>
+          <div class="flow-title">바람을 먹고 동풍을 따라가다</div>
+          <div class="flow-body">에브라임은 거짓으로, 이스라엘 족속은 속임수로 하나님을 에워쌌다. "에브라임은 바람을 먹으며 동풍을 따라가서." 앗수르와 언약을 맺고 애굽에 기름을 보낸다. 하나님이 유다와도 논쟁하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">3-6절</div>
+        <div>
+          <div class="flow-title">조상 야곱의 이야기</div>
+          <div class="flow-body"><b class="hl-quote">"야곱은 모태에서 그의 형의 발뒤꿈치를 잡았고 또 힘으로는 하나님과 겨루되 천사와 겨루어 이기고 울며 그에게 간구하였으며"</b> 벧엘에서 하나님을 만났다. "그런즉 너의 하나님께로 돌아와서 인애와 정의를 지키며 항상 너의 하나님을 바랄지니라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-14절</div>
+        <div>
+          <div class="flow-title">속이는 저울을 든 상인</div>
+          <div class="flow-body">에브라임은 손에 거짓 저울을 가진 상인처럼 속이기를 좋아한다. "나는 실로 부자라 내가 재물을 얻었는데 내가 수고한 모든 것 중에서 죄라 할 만한 불의를 내게서 찾아낼 자 없으리라" 한다. 그러나 하나님은 선지자들을 통해 말씀하셨고, 선지자로 이스라엘을 애굽에서 인도하셨다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 조상의 이야기는 오늘의 거울이다</div>
+        <div class="teach-body">야곱은 속이는 자였지만 하나님과 씨름하며 울며 간구하는 자가 되었다. 이스라엘도 같은 길로 돌아오라는 초대다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 부자가 되었다고 의롭게 된 것은 아니다</div>
+        <div class="teach-body">"내 재물에서 죄를 찾아낼 자 없다"는 자기 의는 하나님 앞에서 무너진다. 정직하지 않은 저울은 하나님께 가증하다(잠 11:1).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 돌아옴은 인애와 정의와 기다림이다</div>
+        <div class="teach-body">"인애와 정의를 지키며 항상 너의 하나님을 바랄지니라"(12:6). 회개는 한 번의 감정이 아니라 삶의 방향이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>한글 성경과 히브리어 성경의 장절 차이</div>
+        <div class="deep-body">호세아 11:12는 히브리어 성경에서 12:1이다. 그래서 히브리어 성경의 12장은 우리 성경보다 한 절씩 밀려 있다. 이 장을 11:12부터 읽는 것은 그 흐름을 살리기 위해서다. 또 우리 성경 13:16은 히브리어 성경 14:1이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>이전 장</small>11장 · "내가 어찌 너를 놓겠느냐"</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>다음 장</small>13장 · "사망아 너의 재앙이 어디 있느냐"</a></nav>
+</section>
+
+<section class="chapter part2" id="ch13">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>13장 · "사망아 너의 재앙이 어디 있느냐"</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 13:1-16</span><span class="ref-item">고전 15:55</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">아침 구름 같고 이슬 같으며</div>
+          <div class="flow-body">에브라임이 말을 하면 사람들이 떨었지만 바알로 범죄하여 망하였다. 그들은 은으로 우상을 만들고 "송아지와 입을 맞출 것이라" 한다. 그러므로 아침 구름, 쉬 사라지는 이슬, 타작마당에서 날리는 쭉정이, 굴뚝에서 나가는 연기 같을 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-8절</div>
+        <div>
+          <div class="flow-title">광야에서 알았던 하나님</div>
+          <div class="flow-body">"나는 애굽 땅에서부터 네 하나님 여호와라 나 밖에 네가 다른 신을 알지 말 것이라." 하나님은 광야에서 그들을 아셨다. 그러나 배부르자 마음이 교만해져 하나님을 잊었다. 이제 하나님은 새끼 잃은 곰처럼 그들을 만나신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-16절</div>
+        <div>
+          <div class="flow-title">"사망아 너의 재앙이 어디 있느냐"</div>
+          <div class="flow-body">왕이 어디 있어 구원하겠느냐. 그러나 한가운데 놀라운 말씀이 있다. <b class="hl-quote">"내가 그들을 스올의 권세에서 속량하며 사망에서 구속하리니 사망아 너의 재앙이 어디 있느냐 스올아 너의 멸망이 어디 있느냐"</b>. 사마리아는 하나님을 배반하였으므로 칼에 엎드러질 것이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 배부름이 망각을 낳는다</div>
+        <div class="teach-body">"그들이 먹여 준 대로 배가 불렀고 배가 부르니 그들의 마음이 교만하여 이로 말미암아 나를 잊었느니라"(13:6). 풍요의 때에 하나님을 기억해야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님 외에 구원자가 없다</div>
+        <div class="teach-body">"나 밖에 구원자가 없느니라"(13:4). 왕도 동맹도 구원하지 못한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 죽음도 마지막 말이 아니다</div>
+        <div class="teach-body">심판의 장 한가운데 사망을 꾸짖는 말씀이 있다. 바울은 이 말씀으로 부활의 승리를 노래했다(고전 15:55).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">13장은 가장 어두운 장인데 그 한가운데 "사망아 너의 재앙이 어디 있느냐"가 있어요. 장례 예배 때 자주 읽는 고린도전서 15장이 바로 이 말씀을 인용해요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>호세아 13:14는 심판의 말씀인가, 구원의 말씀인가?</div>
+        <div class="deep-body">히브리어 문장은 두 가지로 읽힌다. 하나님이 사망과 <b class="hl-term has-tip" data-tip="구약에서 죽은 사람이 가는 곳을 가리키는 말. &quot;음부&quot;, &quot;무덤&quot;으로도 옮긴다.">스올</b>을 불러 "네 재앙을 가져오라"고 하시는 심판의 말씀으로 보는 견해와, 개역개정처럼 사망을 이기시는 구원의 선언으로 보는 견해다. 바울은 <b class="hl-term has-tip" data-tip="주전 3–2세기에 알렉산드리아에서 히브리어 구약을 헬라어로 옮긴 번역. 신약 저자들이 자주 인용했다.">칠십인역</b>을 따라 이 구절을 그리스도의 부활로 이루어진 승리의 노래로 인용했다(고전 15:54-57). 심판의 맥락 속에서도 하나님의 최종 목적은 생명임을 보여 준다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>이전 장</small>12장 · 야곱의 이야기를 기억하라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>다음 장</small>14장 · "이스라엘아 네 하나님 여호와께로 돌아오라"</a></nav>
+</section>
+
+<section class="chapter part2" id="ch14">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>14장 · "이스라엘아 네 하나님 여호와께로 돌아오라"</h1>
+      <div class="ref-strip">
+        <span class="ref-item">호 14:1-9</span><span class="ref-item">14:4</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">"너는 말씀을 가지고 여호와께로 돌아와서"</div>
+          <div class="flow-body"><b class="hl-quote">"이스라엘아 네 하나님 여호와께로 돌아오라 네가 불의함으로 말미암아 엎드러졌느니라"</b>. 하나님은 돌아올 때 할 말까지 가르쳐 주신다. "모든 불의를 제거하시고 선한 바를 받으소서 우리가 수송아지를 대신하여 입술의 열매를 주께 드리리이다. 앗수르가 우리를 구원하지 못하리니… 고아가 주께로 말미암아 긍휼을 얻음이니이다."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-8절</div>
+        <div>
+          <div class="flow-title">"내가 그들의 반역을 고치고 기쁘게 그들을 사랑하리니"</div>
+          <div class="flow-body"><b class="hl-quote">"내가 그들의 반역을 고치고 기쁘게 그들을 사랑하리니 나의 진노가 그에게서 떠났음이니라"</b>. 하나님이 이스라엘에게 이슬과 같으시니, 그가 백합화 같이 피고 레바논 백향목 같이 뿌리가 박힐 것이다. "나는 푸른 잣나무 같으니 네가 나로 말미암아 열매를 얻으리라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9절</div>
+        <div>
+          <div class="flow-title">지혜 있는 자는 깨달으리라</div>
+          <div class="flow-body"><b class="hl-quote">"누가 지혜가 있어 이런 일을 깨달으며 누가 총명이 있어 이런 일을 알겠느냐 여호와의 도는 정직하니 의인은 그 길로 다니거니와 그러나 죄인은 그 길에 걸려 넘어지리라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 돌아올 말까지 주신다</div>
+        <div class="teach-body">무엇을 말해야 할지 몰라도 괜찮다. 하나님이 회개의 말을 먼저 가르쳐 주신다. 탕자의 아버지처럼 하나님은 돌아오는 자를 기다리신다(눅 15:20).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 입술의 열매가 제물이 된다</div>
+        <div class="teach-body">수송아지 대신 입술의 열매를 드린다. 히브리서는 이를 "찬송의 제사"라고 부른다(히 13:15).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 사라지는 이슬 같던 백성에게 하나님이 이슬이 되신다</div>
+        <div class="teach-body">6:4와 13:3에서 이스라엘의 인애와 백성 자신이 쉬 사라지는 이슬이었다. 14:5에서는 하나님이 그들에게 이슬이 되어 생명을 주신다. 우리의 변덕을 하나님의 신실하심이 덮는다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 기쁘게 사랑하시는 하나님</div>
+        <div class="teach-body">하나님은 마지못해 용서하지 않으시고 "기쁘게" 사랑하신다. 고멜을 다시 사 온 사랑이 끝내 이렇게 완성된다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">호세아서는 아픈 결혼 이야기로 시작해서 "기쁘게 그들을 사랑하리니"로 끝나요. 그 사이의 모든 배신을 하나님의 사랑이 다 덮었어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"이슬"이 호세아서에서 세 번 나오는 의미</div>
+        <div class="deep-body">호세아는 이슬을 세 번 쓴다. 6:4에서는 이스라엘의 인애가 쉬 없어지는 이슬 같다고 하고, 13:3에서는 백성 자신이 이슬처럼 사라진다고 한다. 그리고 14:5에서 "내가 이스라엘에게 이슬과 같으리니"라고 하신다. 비가 적은 이스라엘 땅에서 여름 이슬은 식물을 살리는 생명줄이었다. 덧없음의 상징이던 이슬이 마지막에는 하나님의 생명 주시는 은혜의 상징이 된다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>이전 장</small>13장 · "사망아 너의 재앙이 어디 있느냐"</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [{"title": "\"이쉬\"와 \"바알리\"", "body": "히브리어로 \"내 남편\"은 \"이쉬\", \"내 주인\"은 \"바알리\"이다. \"바알\"은 가나안의 신 이름이면서 동시에 \"주인, 남편\"을 뜻하는 일반 단어였다.\n\n하나님은 이스라엘이 다시는 자신을 \"바알리\"라고 부르지 않고 \"이쉬\"라고 부르게 하겠다고 하신다. 주인과 종의 관계가 아니라 사랑하는 남편과 아내의 관계로 회복하시겠다는 뜻이다."}, {"title": "종 한 사람의 몸값", "body": "출애굽기 21:32에서 종의 몸값은 은 삼십 세겔이었다. 은 열다섯 세겔에 보리 한 호멜 반(은 열다섯 세겔쯤의 값)을 더하면 대략 종 한 명의 값이 된다.\n\n은 한 세겔은 약 11.4g이고 당시 일꾼의 넉 달 품삯쯤이었다. 은 삼십 세겔이면 오늘날 일꾼 열 달 치 품삯, 대략 2천만~3천만 원 정도로 볼 수 있다. 호세아는 돈과 곡식을 다 끌어모아 그 값을 치렀을 것이다."}, {"title": "사사기 19–21장의 기억", "body": "기브아는 사사기 19–21장에서 레위인의 첩이 끔찍하게 죽임을 당하고, 그 일로 베냐민 지파가 거의 멸절된 사건이 일어난 곳이다.\n\n호세아는 이스라엘의 부패가 사사 시대 가장 어두웠던 그때와 같다고 말한다(9:9; 10:9). 사사기의 후렴구 \"그때에 이스라엘에 왕이 없으므로 사람이 각기 자기의 소견에 옳은 대로 행하였더라\"가 다시 떠오르는 장면이다."}];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>
