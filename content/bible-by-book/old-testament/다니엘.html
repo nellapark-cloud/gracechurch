@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>다니엘 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>다니엘</h1>
+   <p class="hero-lead">짐승 같은 제국들이 세상을 쥐고 흔드는 것처럼 보일 때, 진짜 왕이 누구인지 보여 주는 책</p>
+   <div class="kpis">
+    <div class="kpi"><b>12</b><span>장</span></div>
+    <div class="kpi"><b>4</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">단 1:1 – 12:13</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="다니엘 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">다니엘</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">포로 소년이 제국보다 오래 산 책</text><rect x="44" y="180" width="400" height="43" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="43" rx="4" fill="#0b7f78"/><text x="68" y="208" font-size="15" font-weight="700" fill="#0b7f78">1–3장</text><text x="160" y="208" font-size="16" font-weight="700" fill="#16181c">바벨론 궁정의 네 소년</text><rect x="44" y="235" width="400" height="43" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="235" width="8" height="43" rx="4" fill="#8a2f73"/><text x="68" y="262" font-size="15" font-weight="700" fill="#8a2f73">4–6장</text><text x="160" y="262" font-size="16" font-weight="700" fill="#16181c">왕들을 낮추시는 하나님</text><rect x="44" y="290" width="400" height="43" rx="14" fill="#fff" stroke="#b8862b" stroke-width="1.5"/><rect x="44" y="290" width="8" height="43" rx="4" fill="#b8862b"/><text x="68" y="318" font-size="15" font-weight="700" fill="#b8862b">7–9장</text><text x="160" y="318" font-size="16" font-weight="700" fill="#16181c">네 짐승과 인자, 일흔 이레</text><rect x="44" y="345" width="400" height="43" rx="14" fill="#fff" stroke="#2f5fa8" stroke-width="1.5"/><rect x="44" y="345" width="8" height="43" rx="4" fill="#2f5fa8"/><text x="68" y="372" font-size="15" font-weight="700" fill="#2f5fa8">10–12장</text><text x="160" y="372" font-size="16" font-weight="700" fill="#16181c">마지막 환상과 부활</text></g></svg></div><figcaption>다니엘의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 다니엘 한눈에 보기</h1>
+    <p class="video-lead">다니엘의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/clI5OYY4lVo" title="바이블프로젝트 다니엘" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">다니엘</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>다니엘 전체 서론</h1>
+  <p class="intro-lead">"지극히 높으신 이가 사람의 나라를 다스리시며 자기의 뜻대로 그것을 누구에게든지 주시는 줄을 알게 하려 함이라"</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>다니엘은 <b class="hl-term">여호야김 3년(주전 605년)</b> {<b class="hl-term has-tip" data-tip="신바빌로니아의 왕(재위 주전 605–562년). 예루살렘을 무너뜨리고 백성을 포로로 끌고 갔다.">느부갓네살</b>}의 첫 원정 때 유다 귀족 소년들과 함께 바벨론으로 끌려갔다(1:1-6). 열다섯 살 남짓한 소년이었다. 그 뒤 느부갓네살, <b class="hl-term has-tip" data-tip="바벨론 마지막 왕 나보니두스의 아들로, 아버지 대신 바벨론을 다스렸다.">벨사살</b>, 메대 사람 {<b class="hl-term has-tip" data-tip="페르시아 왕 다리오 1세(재위 주전 522–486년). 그의 때에 성전이 완공되었다.">다리오</b>}, 페르시아 왕 {<b class="hl-term has-tip" data-tip="페르시아 제국을 세운 왕. 주전 539년 바벨론을 정복하고 이듬해 포로 귀환을 허락했다.">고레스</b>} 시대까지 <b class="hl-term">약 70년</b> 동안 왕궁에서 일했다(1:21; 10:1). 교회의 전통은 다니엘 자신의 기록으로 받아 왔고, 주전 2세기에 최종 정리되었다고 보는 견해도 있다. 에스겔은 노아, 욥과 함께 다니엘을 의인으로 꼽는다(겔 14:14).</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>책의 구조</h3>
+    <p>1–6장은 바벨론과 페르시아 궁정에서 일어난 <b class="hl-term">이야기</b>이고, 7–12장은 장차 일어날 제국들과 하나님 나라에 대한 <b class="hl-term">환상</b>이다. 또 다니엘서는 <b class="hl-term">두 언어</b>로 쓰였다. 1:1–2:4 앞부분과 8–12장은 히브리어, 2:4 뒷부분부터 7장 끝까지는 제국의 공용어인 <b class="hl-term">아람어</b>다. 아람어 부분(2–7장)은 거울처럼 짝을 이룬다. 2장과 7장은 네 나라, 3장과 6장은 죽음에서 건지심, 4장과 5장은 교만한 두 왕이다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>다니엘서는 한 가지를 묻는다. <b class="hl-term">누가 진짜 왕인가?</b> 대답도 하나다. <b class="hl-term">"지극히 높으신 이가 사람의 나라를 다스리신다"</b>(4:17, 25, 32). 세상 제국은 금 신상처럼 화려해 보이지만 하늘에서 보면 짐승이다. 그 짐승들 뒤에 <b class="hl-term">"인자 같은 이"</b>가 하늘 구름을 타고 와서 영원한 나라를 받는다(7:13-14). 예수님은 자신을 가장 즐겨 <b class="hl-term">"인자"</b>라 부르셨다. 다니엘서 12:2는 구약에서 <b class="hl-term">몸의 부활</b>을 가장 분명하게 말하는 구절이다. 히브리어 성경에서는 성문서에 들어 있지만, 예수님은 그를 <b class="hl-term">"선지자 다니엘"</b>이라고 부르셨다(마 24:15).</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>다니엘서는 <b class="hl-term">바벨론 궁정의 네 소년</b>(1–3장), <b class="hl-term">왕들을 낮추시는 하나님</b>(4–6장), <b class="hl-term">네 짐승과 인자, 일흔 이레</b>(7–9장), <b class="hl-term">마지막 환상과 부활</b>(10–12장)으로 나뉜다. 앞의 이야기와 뒤의 환상은 같은 질문을 붙들고 있다. 이야기는 제국 한복판에서 하나님의 사람으로 사는 법을, 환상은 그 제국들이 결국 어디로 가는지를 보여 준다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="다니엘 전체 구조: 1–3장 바벨론 궁정의 네 소년, 4–6장 왕들을 낮추시는 하나님, 7–9장 네 짐승과 인자, 일흔 이레, 10–12장 마지막 환상과 부활"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="151.0" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="87.5" y="53" font-size="15" font-weight="700" fill="#0b7f78">1–3장</text><text x="87.5" y="104" font-size="14" font-weight="600" fill="#16181c">네 소년</text><rect x="167.0" y="18" width="151.0" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="242.5" y="53" font-size="15" font-weight="700" fill="#8a2f73">4–6장</text><text x="242.5" y="104" font-size="14" font-weight="600" fill="#16181c">왕들을 낮추심</text><rect x="322.0" y="18" width="151.0" height="58" rx="12" fill="#f8f0e0" stroke="#b8862b" stroke-width="1.5"/><text x="397.5" y="53" font-size="15" font-weight="700" fill="#b8862b">7–9장</text><text x="397.5" y="104" font-size="14" font-weight="600" fill="#16181c">네 짐승과 인자</text><rect x="477.0" y="18" width="151.0" height="58" rx="12" fill="#e7eef9" stroke="#2f5fa8" stroke-width="1.5"/><text x="552.5" y="53" font-size="15" font-weight="700" fill="#2f5fa8">10–12장</text><text x="552.5" y="104" font-size="14" font-weight="600" fill="#16181c">마지막 환상</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1&ndash;3장</div>
+        <div class="oi-title">바벨론 궁정의 네 소년</div>
+        <div class="oi-body">이름이 바뀐 소년들, 신상과 손대지 않은 돌, 풀무불 속 넷째 사람.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">4&ndash;6장</div>
+        <div class="oi-title">왕들을 낮추시는 하나님</div>
+        <div class="oi-body">풀을 먹은 왕, 벽의 글씨, 열린 창문과 사자 굴.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">7&ndash;9장</div>
+        <div class="oi-title">네 짐승과 인자, 일흔 이레</div>
+        <div class="oi-body">바다에서 올라온 네 짐승, 구름 타고 오는 인자, 숫양과 숫염소, 다니엘의 회개 기도.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">10&ndash;12장</div>
+        <div class="oi-title">마지막 환상과 부활</div>
+        <div class="oi-body">세마포 입은 사람, 남방 왕과 북방 왕, 티끌에서 깨어날 사람들.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/27.%20%EB%8B%A4%EB%8B%88%EC%97%98%20%ED%8F%AC%EB%A1%9C%20%EC%86%8C%EB%85%84%EC%9D%B4%20%EC%A0%9C%EA%B5%AD%EB%B3%B4%EB%8B%A4%20%EC%98%A4%EB%9E%98%20%EC%82%B0%20%EC%B1%85.html">숨은 이야기 · 다니엘 ›</a><a href="../hidden-stories/27-1.%20%EB%8B%A4%EB%8B%88%EC%97%98%20%EC%A7%90%EC%8A%B9%EB%93%A4%EC%9D%98%20%EC%8B%9C%EB%8C%80%EC%97%90%20%EC%98%A4%EC%8B%9C%EB%8A%94%20%EC%9D%B8%EC%9E%90.html">숨은 이야기 · 짐승들의 시대에 오시는 인자 ›</a><a href="%EC%97%90%EC%8A%A4%EA%B2%94.html">권별 공부 · 에스겔 ›</a><a href="%EC%97%90%EC%8A%A4%EB%9D%BC.html">권별 공부 · 에스라 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 3장</span><b>바벨론 궁정의 네 소년</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">뜻을 정한 소년들</span>
+      <span class="toc-sub">바벨론으로 끌려간 소년들, 바뀐 이름, 열흘 동안의 채식</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">손대지 않은 돌</span>
+      <span class="toc-sub">느부갓네살의 꿈, 함께한 기도 모임, 큰 신상과 영원한 나라</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-num">03</span>
+      <span class="toc-title">그렇게 하지 아니하실지라도</span>
+      <span class="toc-sub">두라 평지의 금 신상, 풀무불 속을 거닐던 넷째 사람</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>4 &ndash; 6장</span><b>왕들을 낮추시는 하나님</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
+      <span class="toc-num">04</span>
+      <span class="toc-title">풀을 먹은 왕</span>
+      <span class="toc-sub">느부갓네살의 고백, 큰 나무의 꿈, 이 큰 바벨론은 내가</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
+      <span class="toc-num">05</span>
+      <span class="toc-title">벽의 글씨</span>
+      <span class="toc-sub">벨사살의 잔치, 메네 메네 데겔 우바르신, 그 밤에</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
+      <span class="toc-num">06</span>
+      <span class="toc-title">전에 하던 대로</span>
+      <span class="toc-sub">세 총리, 삼십 일 금지령, 예루살렘 쪽으로 열린 창문, 사자 굴</span>
+    </a></div></div>
+<div class="toc-part p3"><div class="toc-part-h"><span>7 &ndash; 9장</span><b>네 짐승과 인자, 일흔 이레</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
+      <span class="toc-num">07</span>
+      <span class="toc-title">구름 타고 오시는 인자</span>
+      <span class="toc-sub">바다에서 올라온 네 짐승, 옛적부터 항상 계신 이, 인자 같은 이</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
+      <span class="toc-num">08</span>
+      <span class="toc-title">숫양과 숫염소</span>
+      <span class="toc-sub">을래 강변의 환상, 두 뿔 가진 숫양, 큰 뿔 하나의 숫염소, 작은 뿔</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
+      <span class="toc-num">09</span>
+      <span class="toc-title">일흔 이레</span>
+      <span class="toc-sub">예레미야의 칠십 년, "우리가 범죄하여", 가브리엘의 응답</span>
+    </a></div></div>
+<div class="toc-part p4"><div class="toc-part-h"><span>10 &ndash; 12장</span><b>마지막 환상과 부활</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
+      <span class="toc-num">10</span>
+      <span class="toc-title">힛데겔 강가의 사람</span>
+      <span class="toc-sub">세 이레 금식, 세마포 입은 사람, 바사 군주와 미가엘</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
+      <span class="toc-num">11</span>
+      <span class="toc-title">남방 왕과 북방 왕</span>
+      <span class="toc-sub">바사와 헬라, 나뉜 제국, 자기 하나님을 아는 백성</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
+      <span class="toc-num">12</span>
+      <span class="toc-title">티끌에서 깨어날 사람들</span>
+      <span class="toc-sub">미가엘, 환난의 때, 부활, 별과 같이 빛나리라</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 뜻을 정한 소년들</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 1:1-21</span><span class="ref-item">1:8 · 1:17</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">바벨론으로 끌려가다</div>
+          <div class="flow-body">유다 왕 여호야김 3년에 바벨론 왕 느부갓네살이 예루살렘을 에워쌌다. 주께서 여호야김과 성전 그릇 얼마를 그의 손에 넘기셨다. 왕은 흠이 없고 지혜로운 이스라엘 소년들을 데려다 <b class="hl-term has-tip" data-tip="바벨론 남부의 민족 이름. 신바빌로니아 제국을 세운 사람들이라 바벨론을 가리키는 말로 쓰인다.">갈대아</b> 사람의 학문과 언어를 삼 년 동안 가르치게 했다. 그 가운데 다니엘, 하나냐, 미사엘, 아사랴가 있었다. 환관장은 그들에게 <b class="hl-term">벨드사살, 사드락, 메삭, 아벳느고</b>라는 새 이름을 주었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-16절</div>
+        <div>
+          <div class="flow-title">뜻을 정하여</div>
+          <div class="flow-body"><b class="hl-quote">"다니엘은 뜻을 정하여 왕의 음식과 그가 마시는 포도주로 자기를 더럽히지 아니하리라 하고"</b>. 하나님이 다니엘로 환관장에게 은혜와 긍휼을 얻게 하셨다. 다니엘은 감독관에게 열흘 동안 채식과 물만 주어 시험해 보라고 청한다. 열흘 뒤 그들의 얼굴이 왕의 음식을 먹은 소년들보다 더욱 아름답고 살이 윤택하여 보였다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">17-21절</div>
+        <div>
+          <div class="flow-title">열 배나 나은 지혜</div>
+          <div class="flow-body"><b class="hl-quote">"하나님이 이 네 소년에게 학문을 주시고 모든 서적을 깨닫게 하시고 지혜를 주셨으니 다니엘은 또 모든 환상과 꿈을 깨달아 알더라"</b>. 왕이 물어보니 그들의 지혜와 총명이 온 나라 박수와 술객보다 열 배나 나았다. 다니엘은 고레스 왕 원년까지 있었다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 어디에 선을 긋는가</div>
+        <div class="teach-body">다니엘은 새 이름도 바벨론 학문도 받아들였지만 왕의 음식에서는 선을 그었다. 모든 것을 거부하지도 다 받아들이지도 않는 지혜다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 정중하게 지키는 믿음</div>
+        <div class="teach-body">다니엘은 소리치며 거부하지 않고 감독관에게 시험해 보자고 제안했다. 믿음을 지키는 방식에도 지혜와 예의가 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 먼저 마음에 정하라</div>
+        <div class="teach-body">"뜻을 정하여." 시험이 오기 전에 마음에 정한 사람이 흔들리지 않는다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">이름은 바뀌어도 마음의 주인은 바뀌지 않았어요. 성경은 끝까지 그를 "다니엘"이라고 불러요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="0">바뀐 이름</b>은 무슨 뜻일까?</div>
+        <div class="deep-body">몸과 언어와 이름까지 바벨론 사람으로 만들려는 계획이었다. 그런데 성경은 끝까지 그를 원래 이름 "다니엘"로 부른다. 하나님은 세상이 바꾼 이름이 아니라 그분이 주신 이름으로 우리를 부르신다(사 43:1).</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>왜 왕의 음식을 거절했을까?</div>
+        <div class="deep-body">왕의 음식에는 율법이 금한 고기가 있었을 수 있고, 바벨론 신들에게 먼저 바친 음식이었을 수도 있다. 또 왕의 식탁에서 먹는다는 것은 왕에게 모든 것을 기대고 매인다는 뜻이기도 했다. 다니엘은 자기 몸과 삶의 주인이 바벨론 왕이 아니라 하나님이심을 지키려 했다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 손대지 않은 돌</a></nav>
+</section>
+
+<section class="chapter part1" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · 손대지 않은 돌</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 2:1-49</span><span class="ref-item">2:20-22 · 2:44</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-13절</div>
+        <div>
+          <div class="flow-title">꿈까지 말하라</div>
+          <div class="flow-body">느부갓네살이 꿈을 꾸고 번민하여 술사들을 부른다. 왕은 해석뿐 아니라 꿈의 내용까지 맞히라고 한다. 술사들이 아람 말로 대답한다. <b class="hl-quote">"세상에는 왕의 그 일을 보일 자가 한 사람도 없으므로"</b>. 왕은 노하여 바벨론의 지혜자들을 다 죽이라 명한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-23절</div>
+        <div>
+          <div class="flow-title">함께 드린 기도</div>
+          <div class="flow-body">다니엘은 집으로 돌아가 세 친구에게 알리고 하늘의 하나님께 긍휼을 구하게 한다. 밤에 환상으로 은밀한 것이 다니엘에게 나타났다. 다니엘이 찬송한다. <b class="hl-quote">"그는 때와 계절을 바꾸시며 왕들을 폐하시고 왕들을 세우시며… 그는 깊고 은밀한 일을 나타내시고 어두운 데에 있는 것을 아시며 또 빛이 그와 함께 있도다"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">24-45절</div>
+        <div>
+          <div class="flow-title">신상과 돌</div>
+          <div class="flow-body">왕이 본 것은 큰 신상이었다. 머리는 순금, 가슴과 팔들은 은, 배와 넓적다리는 놋, 종아리는 쇠, 발은 쇠와 진흙이었다. 그때 <b class="hl-quote">"손대지 아니한 돌이 나와서 신상의 쇠와 진흙의 발을 쳐서 부서뜨리매"</b> 신상 전체가 여름 타작마당의 겨 같이 바람에 날려 갔다. 그 돌은 태산을 이루어 온 세계에 가득하였다. <b class="hl-quote">"하늘의 하나님이 한 나라를 세우시리니 이것은 영원히 망하지도 아니할 것이요"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">46-49절</div>
+        <div>
+          <div class="flow-title">왕의 고백</div>
+          <div class="flow-body">왕이 엎드려 다니엘에게 절하고 말한다. 너희 하나님은 참으로 모든 신들의 신이시요 모든 왕의 주재시로다. 왕은 다니엘을 높여 바벨론 온 지방을 다스리게 했다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 먼저 기도 모임</div>
+        <div class="teach-body">죽음의 명령 앞에서 다니엘이 처음 한 일은 친구들과 함께 기도한 것이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 답을 받은 뒤의 찬송</div>
+        <div class="teach-body">다니엘은 왕에게 달려가기 전에 먼저 하나님을 찬송했다. 응답 받은 기도 뒤에는 감사가 있어야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 사람 손으로 만들지 않은 나라</div>
+        <div class="teach-body">세상 나라들은 화려한 금속 신상 같지만 결국 겨처럼 날아간다. 하나님 나라는 작은 돌처럼 시작해 온 세상을 채운다(마 13:31-32).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">꿈 내용까지 맞혀 보라니, 왕의 요구가 억지 같지만 실은 진짜 신의 지혜가 있는지 시험한 거예요. 다니엘은 먼저 친구들과 기도했어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="1">아람어</b>로 바뀌는 순간</div>
+        <div class="deep-body">네 나라를 어떤 제국으로 볼지는 해석이 갈린다. 바벨론, 메대·바사, 헬라, 로마로 보는 것이 오래된 전통이다. 메대와 바사를 나누어 넷째를 헬라로 보는 해석도 있다. 어느 쪽이든 핵심은 같다. 사람의 나라는 지나가고 하나님의 나라는 영원하다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 뜻을 정한 소년들</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 그렇게 하지 아니하실지라도</a></nav>
+</section>
+
+<section class="chapter part1" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>3장 · 그렇게 하지 아니하실지라도</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 3:1-30</span><span class="ref-item">3:17-18 · 3:25</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">금 신상에 절하라</div>
+          <div class="flow-body">느부갓네살이 두라 평지에 높이 육십 <b class="hl-term has-tip" data-tip="팔꿈치에서 가운뎃손가락 끝까지의 길이. 약 45cm.">규빗</b>, 너비 여섯 규빗(약 27미터)의 금 신상을 세운다. 나팔과 피리와 수금과 삼현금과 양금과 생황과 모든 악기 소리를 들을 때 엎드려 절하라, 그렇지 않으면 맹렬히 타는 풀무불에 던지리라. 갈대아 사람들이 사드락, 메삭, 아벳느고가 절하지 않는다고 고발한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-23절</div>
+        <div>
+          <div class="flow-title">그렇게 하지 아니하실지라도</div>
+          <div class="flow-body">왕이 다시 기회를 주자 세 사람이 대답한다. <b class="hl-quote">"왕이여 우리가 섬기는 하나님이 계시다면 우리를 맹렬히 타는 풀무불 가운데에서 능히 건져내시겠고 왕의 손에서도 건져내시리이다 그렇게 하지 아니하실지라도 왕이여 우리가 왕의 신들을 섬기지도 아니하고 왕이 세운 금 신상에게 절하지도 아니할 줄을 아옵소서"</b>. 풀무불은 평소보다 일곱 배나 뜨겁게 달구어져 그들을 던져 넣던 사람들이 타 죽었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">24-30절</div>
+        <div>
+          <div class="flow-title">넷째 사람</div>
+          <div class="flow-body">왕이 놀라 일어나 말한다. <b class="hl-quote">"내가 보니 결박되지 아니한 네 사람이 불 가운데로 다니는데 상하지도 아니하였고 그 넷째의 모양은 신들의 아들과 같도다"</b>. 그들이 나왔을 때 머리털도 그을리지 않았고 불탄 냄새도 없었다. 왕은 그들의 하나님을 찬송한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 결과보다 하나님</div>
+        <div class="teach-body">세 사람은 건지실 것을 믿었지만, 건지지 않으셔도 하나님만 섬기겠다고 했다. 믿음은 원하는 결과가 아니라 하나님 자신을 붙드는 것이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 불 속에 함께 계시는 분</div>
+        <div class="teach-body">하나님은 불을 꺼 주시지 않고 불 속에 함께 계셨다. "네가 불 가운데로 지날 때에 타지도 아니할 것이요"(사 43:2).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 모두가 절할 때</div>
+        <div class="teach-body">온 나라가 엎드릴 때 서 있는 것은 쉽지 않다. 다수가 아니라 하나님 앞에 서는 용기가 필요하다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">"그렇게 하지 아니하실지라도." 기적이 없어도 하나님만 섬기겠다는 믿음이에요. 그리고 불 속에 넷째 사람이 계셨어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="2">악기</b>의 목록</div>
+        <div class="deep-body">이 장의 악기 목록은 네 번(3:5, 7, 10, 15)이나 똑같이 되풀이된다. 왕의 신하 목록(3:2, 3)도 그렇다. 지루할 만큼 되풀이되는 목록은 제국의 거대한 체제와 압박을 느끼게 한다. 그 거대한 체제 앞에 세 사람이 조용히 서 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 손대지 않은 돌</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>다음 장</small>4장 · 풀을 먹은 왕</a></nav>
+</section>
+
+<section class="chapter part2" id="ch4">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>4장 · 풀을 먹은 왕</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 4:1-37</span><span class="ref-item">4:30 · 4:34-37</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-18절</div>
+        <div>
+          <div class="flow-title">왕이 쓴 고백문</div>
+          <div class="flow-body">4장은 느부갓네살 자신이 온 세상에 보내는 조서로 시작한다. 지극히 높으신 하나님이 내게 행하신 이적을 알게 하기를 즐겨 하노라. 왕은 땅 한가운데 하늘에 닿은 큰 나무를 꿈에 본다. 한 순찰자가 하늘에서 내려와 그 나무를 베고 그루터기만 남기라 한다. <b class="hl-quote">"지극히 높으신 이가 사람의 나라를 다스리시며 자기의 뜻대로 그것을 누구에게든지 주시며"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">19-27절</div>
+        <div>
+          <div class="flow-title">다니엘의 해석과 권면</div>
+          <div class="flow-body">다니엘은 한동안 놀라 번민하다가 말한다. 그 나무는 왕이시라. 왕이 사람에게서 쫓겨나 들짐승과 함께 살며 일곱 때를 지낼 것이다. <b class="hl-quote">"왕은 공의를 행함으로 죄를 사하고 가난한 자를 긍휼히 여김으로 죄악을 사하소서"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">28-33절</div>
+        <div>
+          <div class="flow-title">이 큰 바벨론은</div>
+          <div class="flow-body">열두 달 뒤 왕이 왕궁 지붕을 거닐며 말한다. <b class="hl-quote">"이 큰 바벨론은 내가 능력과 권세로 건설하여 나의 도성으로 삼고 이것으로 내 위엄의 영광을 나타낸 것이 아니냐"</b>. 말이 끝나기도 전에 하늘에서 소리가 들렸다. 그는 사람에게서 쫓겨나 소처럼 풀을 먹으며 몸이 하늘 이슬에 젖고 머리털이 독수리 털과 같이 자랐고 손톱은 새 발톱과 같이 되었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">34-37절</div>
+        <div>
+          <div class="flow-title">하늘을 우러러보다</div>
+          <div class="flow-body"><b class="hl-quote">"그 기한이 차매 나 느부갓네살이 하늘을 우러러보았더니 내 총명이 다시 내게로 돌아온지라 이에 내가 지극히 높으신 이에게 감사하며"</b>. <b class="hl-quote">"그의 모든 일이 진실하고 그의 행하심이 의로우시므로 교만하게 행하는 자를 그가 능히 낮추심이라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 교만은 "내가"로 시작한다</div>
+        <div class="teach-body">"내가 능력과 권세로 건설하여." 교만은 하나님이 주신 것을 내 것으로 여기는 데서 시작한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하늘을 볼 때 회복된다</div>
+        <div class="teach-body">짐승처럼 땅만 보던 왕이 하늘을 우러러볼 때 총명이 돌아왔다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 원수까지 돌이키시는 하나님</div>
+        <div class="teach-body">예루살렘을 무너뜨린 왕이 하나님을 찬송하는 고백문을 남겼다. 하나님의 은혜는 누구에게도 닫혀 있지 않다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">벽돌마다 자기 이름을 새긴 왕이 마지막엔 "교만하게 행하는 자를 그가 능히 낮추신다"고 고백했어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>벽돌마다 새긴 이름</div>
+        <div class="deep-body">고고학자들이 바벨론 유적을 발굴했을 때 수많은 벽돌에 "바벨론 왕 느부갓네살"이라는 글자가 찍혀 있었다. 그는 도시의 벽돌 하나하나에 자기 이름을 새겼다. 오늘날 베를린 페르가몬 박물관에 있는 푸른 "이슈타르 문"도 그가 세운 것이다. 그런 왕이 마지막에 높인 이름은 지극히 높으신 하나님의 이름이었다. 느부갓네살이 실제로 일곱 때 동안 정신을 잃었다는 기록은 바벨론 문서에서 확인되지 않는다. 쿰란에서 나온 "나보니두스의 기도"에는 비슷한 이야기가 나보니두스 왕에 대해 전해져, 학자들 사이에 여러 해석이 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>이전 장</small>3장 · 그렇게 하지 아니하실지라도</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>다음 장</small>5장 · 벽의 글씨</a></nav>
+</section>
+
+<section class="chapter part2" id="ch5">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>5장 · 벽의 글씨</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 5:1-31</span><span class="ref-item">5:25-28</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">성전 그릇으로 마신 술</div>
+          <div class="flow-body">벨사살 왕이 귀족 천 명을 위하여 큰 잔치를 베풀고 술에 취해 예루살렘 성전에서 가져온 금 그릇과 은 그릇을 가져오게 한다. 그들이 그 그릇으로 술을 마시고 금, 은, 놋, 쇠, 나무, 돌로 만든 신들을 찬양했다. 그때 사람의 손가락들이 나타나 왕궁 촛대 맞은편 석회벽에 글자를 썼다. 왕의 얼굴빛이 변하고 넓적다리 마디가 녹는 듯하고 무릎이 서로 부딪쳤다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-24절</div>
+        <div>
+          <div class="flow-title">다니엘을 부르다</div>
+          <div class="flow-body">왕비가 들어와 거룩한 신들의 영이 있는 사람 다니엘을 말한다. 다니엘은 왕이 주겠다는 예물을 사양하며, 느부갓네살이 어떻게 낮아졌는지 일깨운다. <b class="hl-quote">"벨사살이여 왕은 그의 아들이 되어서 이것을 다 알고도 아직 마음을 낮추지 아니하고"</b> 하늘의 주재를 거역하여 성전 그릇으로 술을 마셨나이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">25-31절</div>
+        <div>
+          <div class="flow-title">세어 보고, 달아 보고, 나누다</div>
+          <div class="flow-body">기록된 글자는 이것이다. <b class="hl-quote">"메네 메네 데겔 우바르신"</b>. 메네는 하나님이 이미 왕의 나라의 시대를 세어서 그것을 끝나게 하셨다 함이요, 데겔은 왕을 저울에 달아 보니 부족함이 보였다 함이요, 베레스는 왕의 나라가 나뉘어서 메대와 바사 사람에게 준 바 되었다 함이니이다. 벨사살은 다니엘을 나라의 셋째 통치자로 삼았다. <b class="hl-quote">"그 날 밤에 갈대아 왕 벨사살이 죽임을 당하였고"</b> 메대 사람 다리오가 나라를 얻었다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 거룩한 것을 함부로 다루지 않기</div>
+        <div class="teach-body">하나님께 드려진 그릇을 술잔으로 쓴 것이 벨사살의 마지막 죄였다. 하나님께 속한 것을 가볍게 여기면 안 된다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 알고도 낮추지 않은 마음</div>
+        <div class="teach-body">벨사살은 느부갓네살의 일을 다 알았다. 아는 것만으로는 부족하다. 알고도 낮아지지 않는 것이 더 큰 죄다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님의 저울</div>
+        <div class="teach-body">하나님은 사람을 저울에 다신다. 오늘 내 삶을 하나님의 저울에 달면 무엇이 부족할까.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">벨사살이 줄 수 있는 최고 자리가 "셋째"였던 건, 아버지 나보니두스가 왕이고 자신은 둘째였기 때문이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="3">메네</b>는 무슨 뜻일까?</div>
+        <div class="deep-body">한때 학자들은 바벨론의 마지막 왕은 나보니두스였다며 벨사살의 존재를 의심했다. 그런데 1854년 발견된 나보니두스 원통 비문에 그의 맏아들 "벨사살"의 이름이 나왔다. 아버지 나보니두스는 10년 가까이 아라비아 사막의 데마에 머물렀고, 벨사살이 둘째 자리에서 나라를 다스렸다. 그래서 벨사살이 줄 수 있는 가장 높은 자리가 "셋째 통치자"였다(5:29). 헤로도토스는 페르시아 군대가 강줄기를 돌려 강바닥으로 성에 들어왔을 때 바벨론 사람들이 축제 중이었다고 기록한다. 바벨론 쪽 기록(나보니두스 연대기)과 일부 다른 점도 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>이전 장</small>4장 · 풀을 먹은 왕</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>다음 장</small>6장 · 전에 하던 대로</a></nav>
+</section>
+
+<section class="chapter part2" id="ch6">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>6장 · 전에 하던 대로</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 6:1-28</span><span class="ref-item">6:10 · 6:22</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">허물을 찾지 못하니</div>
+          <div class="flow-body">다리오가 고관 백이십 명을 세우고 그 위에 총리 셋을 두었는데 다니엘이 그 하나였다. 다니엘이 마음이 민첩하여 다른 총리들과 고관들보다 뛰어나므로 왕이 그를 세워 전국을 다스리게 하고자 했다. 시기한 이들이 다니엘의 허물을 찾았으나 <b class="hl-quote">"아무 근거, 아무 허물도 찾지 못하였으니 이는 그가 충성되어 아무 그릇됨도 없고 아무 허물도 없음이었더라"</b>. 그들은 삼십 일 동안 왕 외에 어떤 신에게나 사람에게 구하면 사자 굴에 던진다는 금령을 꾸며 왕의 도장을 받는다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-17절</div>
+        <div>
+          <div class="flow-title">창문을 열고</div>
+          <div class="flow-body"><b class="hl-quote">"다니엘이 이 조서에 왕의 도장이 찍힌 것을 알고도 자기 집에 돌아가서는 윗방에 올라가 예루살렘으로 향한 창문을 열고 전에 하던 대로 하루 세 번씩 무릎을 꿇고 기도하며 그의 하나님께 감사하였더라"</b>. 메대와 바사의 고치지 못하는 규례에 따라 왕은 어쩔 수 없이 다니엘을 사자 굴에 던진다. 왕이 말한다. 네가 항상 섬기는 너의 하나님이 너를 구원하시리라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">18-28절</div>
+        <div>
+          <div class="flow-title">사자들의 입을 봉하시다</div>
+          <div class="flow-body">왕은 밤새 금식하며 잠을 이루지 못했다. 새벽에 굴로 달려가 부르자 다니엘이 대답한다. <b class="hl-quote">"나의 하나님이 이미 그의 천사를 보내어 사자들의 입을 봉하셨으므로 사자들이 나를 상해하지 못하였사오니"</b>. 다리오는 온 나라에 조서를 내려 다니엘의 하나님 앞에서 떨며 두려워하라 한다. 다니엘은 고레스 왕 때까지 형통하였다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 허물 없는 일터</div>
+        <div class="teach-body">원수들도 다니엘의 일에서 흠을 찾지 못했다. 일터의 성실이 가장 강한 증거다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 평소의 기도 습관</div>
+        <div class="teach-body">"전에 하던 대로." 다니엘의 믿음은 위기 때 갑자기 생긴 것이 아니라 날마다의 습관이었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 감사로 드린 기도</div>
+        <div class="teach-body">죽음의 명령 앞에서도 다니엘은 "감사하였다". 감사는 형편이 아니라 하나님을 보고 드리는 것이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">그날 밤 정작 사자 굴의 다니엘은 평안했고, 궁에 있던 왕이 잠을 못 잤어요. 날마다 열어 둔 창문이 그 평안의 비밀이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>예루살렘 쪽 창문</div>
+        <div class="deep-body">다니엘이 예루살렘 쪽 창문을 연 것은 솔로몬의 성전 봉헌 기도에서 왔다. 포로로 잡혀간 땅에서라도 "주께서 택하신 성읍과 내가 주의 이름을 위하여 건축한 성전 있는 쪽을 향하여" 기도하면 들어 달라고 했다(왕상 8:48). 그때 예루살렘 성전은 이미 무너져 있었다. 다니엘은 보이지 않는 약속을 향해 창문을 열었다. 히브리서는 믿음의 사람들이 "사자들의 입을 막기도 하며"라고 기억한다(히 11:33).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>이전 장</small>5장 · 벽의 글씨</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>다음 장</small>7장 · 구름 타고 오시는 인자</a></nav>
+</section>
+
+<section class="chapter part3" id="ch7">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>7장 · 구름 타고 오시는 인자</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 7:1-28</span><span class="ref-item">7:13-14</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">네 짐승</div>
+          <div class="flow-body">벨사살 원년에 다니엘이 꿈과 환상을 본다. 하늘의 네 바람이 큰 바다로 몰려 불더니 큰 짐승 넷이 바다에서 나왔다. 독수리 날개를 가진 사자 같은 짐승, 곰과 같은 짐승, 날개 넷과 머리 넷을 가진 표범 같은 짐승, 그리고 쇠로 된 큰 이와 열 뿔을 가진 무섭고 놀라운 넷째 짐승이다. 그 뿔들 사이에서 작은 뿔이 나와 사람의 눈과 큰 말을 하는 입이 있었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-14절</div>
+        <div>
+          <div class="flow-title">옛적부터 항상 계신 이와 인자</div>
+          <div class="flow-body"><b class="hl-quote">"내가 보니 왕좌가 놓이고 옛적부터 항상 계신 이가 좌정하셨는데"</b> 그의 옷은 희기가 눈 같고 머리털은 깨끗한 양의 털 같고 그의 보좌는 불꽃이었다. 심판이 열리고 책들이 펴졌다. <b class="hl-quote">"내가 또 밤 환상 중에 보니 인자 같은 이가 하늘 구름을 타고 와서 옛적부터 항상 계신 이에게 나아가… 그에게 권세와 영광과 나라를 주고 모든 백성과 나라들과 다른 언어를 말하는 모든 자들이 그를 섬기게 하였으니 그의 권세는 소멸되지 아니하는 영원한 권세요 그의 나라는 멸망하지 아니할 것이니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-28절</div>
+        <div>
+          <div class="flow-title">지극히 높으신 이의 성도들</div>
+          <div class="flow-body">다니엘이 곁에 선 자에게 물으니 그가 해석한다. 네 짐승은 세상에 일어날 네 왕이라. 작은 뿔은 지극히 높으신 이를 대적하여 말하며 성도들을 괴롭게 하고 한 때와 두 때와 반 때를 지낼 것이다. 그러나 심판이 시작되면 그의 권세를 빼앗고 <b class="hl-quote">"나라와 권세와 온 천하 나라들의 위세가 지극히 높으신 이의 거룩한 백성에게 붙인 바 되리니"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하늘에서 보면 짐승</div>
+        <div class="teach-body">2장에서 왕이 본 제국은 번쩍이는 금속 신상이었지만, 7장에서 하나님이 보여 주신 같은 제국은 서로 물어뜯는 짐승이었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 보좌는 비어 있지 않다</div>
+        <div class="teach-body">짐승들이 날뛸 때 하늘의 보좌에는 옛적부터 항상 계신 이가 앉아 계신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 인자에게 주어진 나라</div>
+        <div class="teach-body">짐승 같은 제국들 다음에 "사람 같은" 분이 영원한 나라를 받는다. 그 나라는 성도들과 함께 나누는 나라다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">짐승 같은 제국들 다음에 "사람 같은" 분이 오셔서 영원한 나라를 받아요. 예수님이 즐겨 쓰신 "인자"라는 이름이 여기서 와요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="4">인자</b>는 누구일까?</div>
+        <div class="deep-body">7장은 아람어 부분의 마지막 장이다. 2장의 네 나라와 7장의 네 짐승이 거울처럼 짝을 이루며 아람어 부분을 감싼다. 요한계시록 13장의 짐승은 다니엘 7장의 네 짐승을 한 몸에 합친 모습이고, 계시록 1:13-14의 "인자 같은 이"는 "옛적부터 항상 계신 이"의 흰 머리털을 함께 가지고 계신다. 아버지와 아들이 하나이심을 보여 주는 장면이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>이전 장</small>6장 · 전에 하던 대로</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>다음 장</small>8장 · 숫양과 숫염소</a></nav>
+</section>
+
+<section class="chapter part3" id="ch8">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>8장 · 숫양과 숫염소</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 8:1-27</span><span class="ref-item">8:20-21</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">숫양과 숫염소</div>
+          <div class="flow-body">벨사살 3년에 다니엘이 엘람 지방 <b class="hl-term has-tip" data-tip="페르시아 왕의 겨울 궁궐이 있던 도시. 오늘날 이란 서남부 슈시.">수산</b>성 을래 강변에서 환상을 본다. 두 뿔을 가진 숫양이 서쪽과 북쪽과 남쪽을 향하여 받아도 그 앞에 설 짐승이 없었다. 그때 두 눈 사이에 현저한 뿔이 있는 숫염소가 서쪽에서 와서 땅에 닿지 않고 온 지면에 두루 다니며 숫양을 쳐서 두 뿔을 꺾었다. 숫염소가 강성할 때 큰 뿔이 꺾이고 그 자리에 현저한 뿔 넷이 하늘 사방을 향하여 났다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-14절</div>
+        <div>
+          <div class="flow-title">작은 뿔</div>
+          <div class="flow-body">그 중 한 뿔에서 또 작은 뿔 하나가 나서 남쪽과 동쪽과 영화로운 땅을 향하여 심히 커졌다. 그것이 매일 드리는 제사를 없애 버렸고 그의 성소를 헐었다. 거룩한 이가 묻는다. 이 환상이 어느 때까지 이를까. <b class="hl-quote">"이천삼백 주야까지니 그 때에 성소가 정결하게 되리라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-27절</div>
+        <div>
+          <div class="flow-title">가브리엘의 해석</div>
+          <div class="flow-body">사람의 목소리가 을래 강 두 언덕 사이에서 불러 말한다. <b class="hl-quote">"가브리엘아 이 환상을 이 사람에게 깨닫게 하라"</b>. <b class="hl-quote">"네가 본 바 두 뿔 가진 숫양은 곧 메대와 바사 왕들이요 털이 많은 숫염소는 곧 헬라 왕이요"</b> 그 큰 뿔은 첫째 왕이다. 다니엘은 지쳐서 여러 날 앓다가 일어나 왕의 일을 보았다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 이름까지 밝혀 주신 환상</div>
+        <div class="teach-body">8장은 숫양을 메대와 바사, 숫염소를 헬라라고 직접 밝힌다. 역사는 하나님의 손 안에서 움직인다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 성소는 다시 정결해진다</div>
+        <div class="teach-body">작은 뿔이 성소를 짓밟아도 하나님이 정하신 때에 성소는 다시 정결해진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 환상을 보고도 일하는 사람</div>
+        <div class="teach-body">다니엘은 놀라운 환상을 보고 앓은 뒤에도 일어나 맡은 일을 했다. 하늘을 보는 사람이 땅의 일에도 성실하다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="5">작은 뿔</b>은 누구일까?</div>
+        <div class="deep-body">8장은 다시 히브리어로 쓰였다. "가브리엘"이라는 천사의 이름이 성경에서 처음 나오는 곳도 8:16이다. 가브리엘은 9장에서 다시 다니엘을 찾아오고, 수백 년 뒤 사가랴와 마리아에게 메시아의 오심을 알린다(눅 1:19, 26). 다니엘에게 "마지막 때"를 알려 준 천사가 마침내 그 때가 왔다고 알리러 온 셈이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>이전 장</small>7장 · 구름 타고 오시는 인자</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>다음 장</small>9장 · 일흔 이레</a></nav>
+</section>
+
+<section class="chapter part3" id="ch9">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>9장 · 일흔 이레</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 9:1-27</span><span class="ref-item">9:18-19 · 9:24</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">책에서 깨닫다</div>
+          <div class="flow-body">메대 족속 <b class="hl-term has-tip" data-tip="페르시아 왕 크세르크세스 1세(재위 주전 486–465년). 에스더의 남편.">아하수에로</b>의 아들 다리오 원년에 나 다니엘이 책을 통해 여호와께서 예레미야에게 하신 말씀을 깨달았다. 예루살렘의 황폐함이 칠십 년 만에 그치리라(렘 25:11-12; 29:10). 다니엘은 금식하며 베옷을 입고 재를 덮어쓰고 기도한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-19절</div>
+        <div>
+          <div class="flow-title">우리가 범죄하여</div>
+          <div class="flow-body"><b class="hl-quote">"주여 크시고 두려워할 하나님, 주를 사랑하고 주의 계명을 지키는 자를 위하여 언약을 지키시고 그에게 인자를 베푸시는 이시여 우리는 이미 범죄하여 패역하며 행악하며 반역하여"</b>. 다니엘은 "그들"이 아니라 "우리"라고 고백한다. <b class="hl-quote">"우리가 주 앞에 간구하옵는 것은 우리의 공의를 의지하여 하는 것이 아니요 주의 큰 긍휼을 의지하여 함이니이다 주여 들으소서 주여 용서하소서"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-27절</div>
+        <div>
+          <div class="flow-title">기도할 때 날아온 가브리엘</div>
+          <div class="flow-body">저녁 제사를 드릴 때쯤 가브리엘이 빨리 날아와 말한다. <b class="hl-quote">"네가 기도를 시작할 즈음에 명령이 내렸으므로 이제 네게 알리러 왔느니라 너는 크게 은총을 입은 자라"</b>. 네 백성과 거룩한 성을 위하여 일흔 이레를 기한으로 정하였나니, 허물이 그치며 죄가 끝나며 죄악이 용서되며 영원한 의가 드러나며 지극히 거룩한 이가 기름 부음을 받으리라. 예순두 이레 후에 기름 부음을 받은 자가 끊어져 없어질 것이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 말씀을 읽는 사람이 기도한다</div>
+        <div class="teach-body">다니엘은 예레미야서를 읽다가 기도를 시작했다. 말씀이 기도의 연료다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② "우리"의 회개</div>
+        <div class="teach-body">다니엘은 의로운 사람이었지만 백성의 죄를 "우리 죄"라고 고백했다. 공동체를 위해 무릎 꿇는 사람이 있어야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 기도를 시작할 때 이미</div>
+        <div class="teach-body">하나님은 다니엘이 기도를 시작할 즈음에 이미 응답을 보내셨다. 우리 기도도 하나님이 먼저 들으신다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">다니엘은 예레미야서를 읽다가 무릎을 꿇었어요. 말씀을 읽는 사람이 기도하게 돼요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="6">일흔 이레</b>의 계산</div>
+        <div class="deep-body">다니엘의 기도(9:4-19)는 느헤미야 1장, 에스라 9장의 기도와 함께 포로기 회개 기도의 본이다. 세 사람 모두 자기는 죄가 없다고 빠지지 않고 "우리"의 죄를 고백했다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>이전 장</small>8장 · 숫양과 숫염소</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>다음 장</small>10장 · 힛데겔 강가의 사람</a></nav>
+</section>
+
+<section class="chapter part4" id="ch10">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>10장 · 힛데겔 강가의 사람</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 10:1-21</span><span class="ref-item">10:12 · 10:19</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">세마포 입은 사람</div>
+          <div class="flow-body">바사 왕 고레스 3년에 한 일이 다니엘에게 나타났다. 다니엘은 세 이레 동안 슬퍼하며 좋은 떡을 먹지 않고 고기와 포도주를 입에 대지 않았다. 첫째 달 이십사일에 힛데겔이라는 큰 강가에서 눈을 들어 보니 한 사람이 세마포 옷을 입었고 허리에는 우바스 순금 띠를 띠었다. 그 몸은 황옥 같고 얼굴은 번갯빛 같고 눈은 횃불 같았다. 다니엘은 힘이 빠지고 얼굴을 땅에 대고 깊이 잠들었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-14절</div>
+        <div>
+          <div class="flow-title">첫날부터 들으셨다</div>
+          <div class="flow-body">한 손이 나를 어루만지며 말한다. <b class="hl-quote">"다니엘아 두려워하지 말라 네가 깨달으려 하여 네 하나님 앞에 스스로 겸비하게 하기로 결심하던 첫날부터 네 말이 응답 받았으므로 내가 네 말로 말미암아 왔느니라"</b>. 그런데 바사 왕국의 군주가 이십일 일 동안 나를 막았으므로 가장 높은 군주 중 하나인 미가엘이 와서 나를 도왔다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-21절</div>
+        <div>
+          <div class="flow-title">강건하라</div>
+          <div class="flow-body">다니엘이 말을 하지 못하자 사람 모양 같은 이가 입술을 만지고 힘을 주었다. <b class="hl-quote">"큰 은총을 받은 사람아 두려워하지 말라 평안하라 강건하라 강건하라"</b>. 이제 나는 돌아가서 바사 군주와 싸울 것이요, 그 다음에는 헬라 군주가 올 것이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 응답이 더딘 것 같을 때</div>
+        <div class="teach-body">다니엘의 기도는 첫날 응답되었지만 그 응답이 오기까지 스무하루가 걸렸다. 보이지 않는 곳에서 하나님은 일하고 계신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 보이지 않는 싸움</div>
+        <div class="teach-body">나라들 뒤에 영적인 싸움이 있다. "우리의 씨름은 혈과 육에 대한 것이 아니요"(엡 6:12).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 두려워하는 자에게 주시는 힘</div>
+        <div class="teach-body">"강건하라 강건하라." 하나님은 떨고 있는 다니엘을 만지시고 힘을 주셨다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>세마포 입은 사람과 계시록 1장</div>
+        <div class="deep-body">10:5-6의 세마포 옷, 금 띠, 번갯빛 얼굴, 횃불 같은 눈, 놋 같은 발, 무리의 소리 같은 음성은 요한계시록 1:13-15에서 요한이 본 부활하신 예수님의 모습과 아주 닮았다. 다니엘과 요한 모두 그 앞에서 죽은 자 같이 엎드렸고, 그분은 둘 다에게 "두려워하지 말라"고 하셨다(단 10:12; 계 1:17). 다니엘이 본 이를 천사로 볼지, 성육신 이전의 그리스도로 볼지는 해석이 갈린다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span><b class="hl-insight has-insight" data-insight="7">미가엘</b>은 누구일까?</div>
+        <div class="deep-body">성경에 이름이 나오는 천사는 가브리엘과 미가엘 둘뿐이다. 둘 다 다니엘서에서 처음 이름이 나온다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>이전 장</small>9장 · 일흔 이레</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>다음 장</small>11장 · 남방 왕과 북방 왕</a></nav>
+</section>
+
+<section class="chapter part4" id="ch11">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>11장 · 남방 왕과 북방 왕</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 11:1-45</span><span class="ref-item">11:32</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">바사와 헬라</div>
+          <div class="flow-body">바사에서 또 세 왕이 일어나고 넷째는 그들보다 심히 부요할 것이다. 장차 한 능력 있는 왕이 일어나서 큰 권세로 다스리며 자기 마음대로 행하리라. 그러나 그 나라가 갈라져 천하 사방으로 나뉠 것이요 그의 자손에게로 돌아가지도 아니할 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-35절</div>
+        <div>
+          <div class="flow-title">남방 왕과 북방 왕</div>
+          <div class="flow-body">남방 왕과 북방 왕이 서로 혼인으로 동맹하고, 전쟁하고, 영화로운 땅을 짓밟는다. 마침내 한 비천한 사람이 일어나 속임수로 나라를 얻고, 거룩한 언약을 대적하며, 성소를 더럽히고 매일 드리는 제사를 폐하며 <b class="hl-quote">"멸망하게 하는 가증한 것을 세울 것이며"</b>. 그러나 <b class="hl-quote">"오직 자기의 하나님을 아는 백성은 강하여 용맹을 떨치리라"</b>. 지혜로운 자 중 몇 사람은 몰락하여 연단을 받아 정결하게 되며 희게 될 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">36-45절</div>
+        <div>
+          <div class="flow-title">스스로 높이는 왕</div>
+          <div class="flow-body">그 왕은 자기 뜻대로 행하며 스스로 높여 모든 신보다 크다 하며 신들의 신을 대적하여 놀라운 말을 할 것이다. 그러나 그의 종말이 이르리니 도와 줄 자가 없으리라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 역사의 세부까지 아신다</div>
+        <div class="teach-body">11장은 수백 년의 역사를 놀라울 만큼 자세히 말한다. 하나님은 왕들의 혼인과 전쟁까지 다 아신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님을 아는 백성</div>
+        <div class="teach-body">핍박의 때에 강한 사람은 힘센 사람이 아니라 자기 하나님을 아는 사람이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 연단을 통한 정결</div>
+        <div class="teach-body">어려움은 성도를 무너뜨리는 것이 아니라 희게 하고 정결하게 한다(벧전 1:6-7).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="8">남방 왕</b>은 누구일까?</div>
+        <div class="deep-body">"멸망하게 하는 가증한 것"(11:31; 9:27; 12:11)은 안티오코스 4세가 성전에 세운 제단에서 처음 이루어졌다. 그런데 예수님은 그 뒤에 이 말씀을 다시 인용하시며 앞으로 올 일로 말씀하셨다(마 24:15). 그래서 11:36 이후를 마지막 때의 적그리스도에 대한 말씀으로 함께 읽는 해석이 많다. 한 예언이 가까운 역사에서 한 번, 마지막 때에 다시 이루어진다고 보는 것이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>이전 장</small>10장 · 힛데겔 강가의 사람</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>다음 장</small>12장 · 티끌에서 깨어날 사람들</a></nav>
+</section>
+
+<section class="chapter part4" id="ch12">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>12장 · 티끌에서 깨어날 사람들</h1>
+      <div class="ref-strip">
+        <span class="ref-item">단 12:1-13</span><span class="ref-item">12:2-3 · 12:13</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">깨어날 사람들</div>
+          <div class="flow-body">그 때에 네 민족을 호위하는 큰 군주 미가엘이 일어날 것이요 또 환난이 있으리니 개국 이래로 그 때까지 없던 환난이다. 그러나 책에 기록된 모든 자는 구원을 받을 것이다. <b class="hl-quote">"땅의 티끌 가운데에서 자는 자 중에 많은 사람이 깨어나 영생을 받는 자도 있겠고 수치를 당하여서 영원히 부끄러움을 당할 자도 있을 것이며 지혜 있는 자는 궁창의 빛과 같이 빛날 것이요 많은 사람을 옳은 데로 돌아오게 한 자는 별과 같이 영원토록 빛나리라"</b>. 다니엘아 마지막 때까지 이 말을 간수하고 이 글을 봉함하라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-10절</div>
+        <div>
+          <div class="flow-title">어느 때까지입니까</div>
+          <div class="flow-body">강 이쪽과 저쪽에 선 두 사람 가운데 하나가 세마포 옷 입은 자에게 묻는다. 이 놀라운 일의 끝이 어느 때까지냐. 그가 한 때 두 때 반 때를 지나서 성도의 권세가 다 깨지기까지라 한다. 다니엘이 다시 묻자 그가 답한다. <b class="hl-quote">"다니엘아 갈지어다 이 말은 마지막 때까지 간수하고 봉함할 것임이니라"</b>. 많은 사람이 연단을 받아 스스로 정결하게 하며 희게 할 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-13절</div>
+        <div>
+          <div class="flow-title">너는 가서 마지막을 기다리라</div>
+          <div class="flow-body">매일 드리는 제사를 폐하며 멸망하게 할 가증한 것을 세울 때부터 천이백구십 일을 지낼 것이요, 천삼백삼십오 일까지 기다리는 그 사람은 복이 있으리라. <b class="hl-quote">"너는 가서 마지막을 기다리라 이는 네가 평안히 쉬다가 끝날에는 네 몫을 누릴 것임이라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 죽음이 끝이 아니다</div>
+        <div class="teach-body">12:2는 구약에서 몸의 부활을 가장 분명하게 말한다. 예수님은 이 소망을 이루셨다(요 5:28-29; 고전 15:20).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 별처럼 빛나는 사람</div>
+        <div class="teach-body">많은 사람을 옳은 데로 돌아오게 하는 사람이 별처럼 빛난다. 전도와 양육은 영원히 빛나는 일이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 다 몰라도 맡기기</div>
+        <div class="teach-body">다니엘은 끝까지 다 이해하지 못했다. 하나님은 "너는 가서 마지막을 기다리라" 하셨다. 다 알지 못해도 맡기고 기다리는 것이 믿음이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">열다섯 살에 끌려간 소년이 노인이 되어 받은 마지막 말씀이에요. "끝날에는 네 몫을 누릴 것임이라."</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="9">봉함하라</b>하라는 명령</div>
+        <div class="deep-body">다니엘서의 마지막 말은 다니엘 개인에게 주신 약속이다. "너는 가서 마지막을 기다리라… 끝날에는 네 몫을 누릴 것이니라." 열다섯 살에 끌려가 제국들의 흥망을 지켜본 노인에게 하나님은 쉼과 부활의 몫을 약속하셨다. 제국은 지나갔지만 포로 소년의 몫은 영원히 남는다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>이전 장</small>11장 · 남방 왕과 북방 왕</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [{"title": "바뀐 이름들의 뜻", "body": "다니엘은 \"하나님은 나의 재판장\", 하나냐는 \"여호와는 은혜로우시다\", 미사엘은 \"누가 하나님과 같으랴\", 아사랴는 \"여호와께서 도우셨다\"는 뜻이다. 네 이름 모두에 이스라엘의 하나님이 들어 있었다. 바벨론이 준 이름은 벨드사살(벨이여 그의 생명을 지키소서), 사드락, 메삭, 아벳느고(느고, 곧 나부 신의 종)였다. 하나님의 이름을 지우고 바벨론 신들의 이름을 붙인 것이다. 바벨론식 이름의 정확한 뜻은 학자마다 조금씩 다르게 푼다."}, {"title": "다니엘서의 두 언어", "body": "2:4에서 \"갈대아 술사들이 아람 말로 왕에게 말하되\" 하는 순간, 본문 자체가 히브리어에서 아람어로 바뀐다. 아람어는 바벨론과 페르시아 제국의 공용어였다. 아람어 부분은 7장 끝까지 이어지고 8장부터 다시 히브리어다. 많은 학자는 2–7장이 온 세상 나라들을 향한 메시지라서 세계 공용어로 쓰였다고 본다. 에스라 4:8–6:18과 7:12-26도 아람어로 쓰였다."}, {"title": "국제적인 바벨론 악단", "body": "3:5의 악기 목록 가운데 수금, 양금, 생황 같은 몇 가지는 아람어 본문에서 그리스 말을 빌려 쓴 이름이다. 그리스 상인과 용병은 바벨론 시대에도 근동 곳곳에 있었다. 온 세상을 다스린다는 제국답게 악단도 국제적이었던 셈이다."}, {"title": "메네 데겔 베레스의 말놀이", "body": "이 단어들은 원래 무게와 돈의 단위다. \"므나(약 500그램)\", \"세겔(약 11그램)\", \"반 므나(베레스)\"다. 은으로 치면 오늘 시세로 한 므나는 약 135만 원, 한 세겔은 약 3만 원쯤이다(시대와 지역마다 무게가 달라 대략적인 값이다). 다니엘은 같은 글자를 동사로 읽는다. \"세다\", \"달다\", \"나누다\". 게다가 \"베레스\"는 \"바사(페르시아)\"와 소리까지 비슷하다."}, {"title": "\"인자 같은 이\"와 예수님", "body": "아람어 \"바르 에나쉬\"는 \"사람의 아들\", 곧 사람 같은 이라는 뜻이다. 짐승들과 대조되는 분이다. 예수님은 복음서에서 자신을 가장 자주 \"인자\"라고 부르셨다. 재판정에서 대제사장이 \"네가 하나님의 아들 그리스도인지\" 묻자 예수님은 이렇게 대답하셨다. \"이 후에 인자가 권능의 우편에 앉아 있는 것과 하늘 구름을 타고 오는 것을 너희가 보리라\"(마 26:64). 대제사장은 그 자리에서 옷을 찢었다. 다니엘 7장을 인용하신 것을 알아들었기 때문이다."}, {"title": "안티오코스 4세와 수전절", "body": "숫염소의 큰 뿔은 알렉산더 대왕, 네 뿔은 그가 죽은 뒤 제국을 나눈 네 장군의 나라로 본다. 그 가운데 셀레우코스 왕조에서 나온 \"작은 뿔\"은 안티오코스 4세 에피파네스로 본다. 그는 주전 167년 예루살렘 성전에 제우스 제단을 세우고 제사를 금지했다. 유다 마카비가 일어나 성전을 되찾고 주전 164년에 다시 봉헌했다. 이 일을 기념하는 절기가 \"하누카\"이며, 요한복음 10:22의 \"수전절\"이 바로 이것이다. 예수님도 그 절기에 성전에 계셨다."}, {"title": "일흔 이레는 무엇일까", "body": "\"이레\"는 일곱을 묶은 단위다. 일흔 이레는 칠십의 일곱, 곧 490을 가리키며 보통 490년으로 읽는다. 예레미야의 \"칠십 년\"에 대한 하나님의 응답이 \"칠십의 일곱 배\"로 온 것이다. 9:25-27의 시작점과 끝점을 어떻게 볼지는 해석이 여럿이다. 많은 그리스도인은 \"기름 부음을 받은 자가 끊어져 없어질 것\"(9:26)을 예수 그리스도의 십자가로 읽어 왔다. 안티오코스 4세 때의 사건으로 보는 해석, 마지막 이레를 종말로 보는 해석도 있다. 날짜를 맞히는 것보다 죄가 끝나고 영원한 의가 드러나는 하나님의 계획에 초점을 맞추는 것이 좋다."}, {"title": "미가엘은 누구일까", "body": "\"미가엘\"은 \"누가 하나님과 같으랴\"라는 뜻이다. 다니엘의 친구 미사엘과 비슷한 뜻이다. 다니엘서에서 미가엘은 이스라엘 백성을 지키는 \"큰 군주\"로 나온다(10:13, 21; 12:1). 유다서 9절은 그를 \"천사장 미가엘\"이라 부르고, 계시록 12:7에서는 용과 싸운다."}, {"title": "남방 왕과 북방 왕은 누구일까", "body": "알렉산더의 제국이 나뉜 뒤, 남쪽 이집트에는 프톨레마이오스 왕조가, 북쪽 시리아에는 셀레우코스 왕조가 섰다. 그 사이에 낀 이스라엘 땅은 두 왕조가 번갈아 차지했다. 11:5-35는 이 두 왕조의 혼인 동맹과 전쟁을 아주 자세히 그린다. 11:21의 \"비천한 사람\"은 8장의 작은 뿔과 같은 안티오코스 4세로 본다."}, {"title": "봉함과 열림", "body": "다니엘은 이 말씀을 \"마지막 때까지 봉함하라\"는 명령을 받았다(12:4, 9). 그런데 요한계시록 22:10에서 천사는 요한에게 반대로 말한다. \"이 책의 예언의 말씀을 인봉하지 말라 때가 가까우니라.\" 다니엘이 닫아 둔 책을 어린 양이신 예수님이 여신다(계 5:5). 다니엘서와 계시록은 이렇게 짝을 이룬다."}];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>
