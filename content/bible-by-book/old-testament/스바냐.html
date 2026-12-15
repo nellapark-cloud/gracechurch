@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스바냐 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>스바냐</h1>
+   <p class="hero-lead">온 땅을 쓸어버리는 여호와의 날로 시작해, 백성을 위해 노래하시는 하나님으로 끝나다</p>
+   <div class="kpis">
+    <div class="kpi"><b>3</b><span>장</span></div>
+    <div class="kpi"><b>2</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">습 1:1 – 3:20</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="스바냐 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c2-3 4-3 6 0s4 3 6 0 4-3 4-3"/><path d="M12 4v6"/><path d="M9 7h6"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">스바냐</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">하나님이 노래하며 기뻐하시는 책</text><rect x="44" y="180" width="400" height="50" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="50" rx="4" fill="#0b7f78"/><text x="68" y="211" font-size="15" font-weight="700" fill="#0b7f78">1–2장</text><text x="160" y="211" font-size="16" font-weight="700" fill="#16181c">유다와 열방</text><rect x="44" y="242" width="400" height="50" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="242" width="8" height="50" rx="4" fill="#8a2f73"/><text x="68" y="273" font-size="15" font-weight="700" fill="#8a2f73">3장</text><text x="160" y="273" font-size="16" font-weight="700" fill="#16181c">예루살렘의 죄와 회복</text></g></svg></div><figcaption>스바냐의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 스바냐 한눈에 보기</h1>
+    <p class="video-lead">스바냐의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/WWIQaLlsCjo" title="바이블프로젝트 스바냐" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">스바냐</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>스바냐 전체 서론</h1>
+  <p class="intro-lead">창조를 거꾸로 되돌리는 심판의 날, 그 뒤에 남은 겸손한 백성과 기뻐 노래하시는 하나님.</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>스바냐는 "히스기야의 현손"(1:1)으로, 왕족 출신일 가능성이 높다. 이름은 <b class="hl-term">"여호와께서 숨기셨다"</b>는 뜻이다. 그는 <b class="hl-term">요시야 왕 시대(주전 640–609년)</b>에 활동했다. 바알 숭배가 아직 남아 있다고 말하는 것으로 보아(1:4), 요시야의 개혁이 본격화되기 전이나 그 초기로 본다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>역사적 배경</h3>
+    <p>므낫세와 아몬의 오랜 우상 숭배로 유다는 바알과 하늘의 별, 밀곰을 섬기고 있었다. 스바냐는 이런 유다와 주변 나라들, 그리고 당시 최강국 앗수르의 수도 니느웨의 멸망까지 선포한다. 니느웨는 실제로 <b class="hl-term">주전 612년</b>에 무너졌다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>스바냐의 열쇠말은 <b class="hl-term">여호와의 날</b>이다. 1:2-3의 심판은 사람, 짐승, 새, 물고기 순서로 창세기 1장의 창조를 <b class="hl-term">거꾸로 되돌리는</b> 그림이다. 그러나 그 끝에는 겸손한 <b class="hl-term">남은 자</b>(3:12)가 있고, 하나님이 그들을 기뻐하여 노래하신다(3:17).</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>스바냐는 <b class="hl-term">유다를 향한 여호와의 날</b>(1장), <b class="hl-term">열방을 향한 심판</b>(2장), <b class="hl-term">예루살렘의 죄와 회복</b>(3장)으로 흘러간다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="스바냐 전체 구조: 1–2장 여호와의 날: 유다와 열방의 심판, 3–3장 예루살렘의 죄와 회복"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="409.3" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="216.7" y="53" font-size="15" font-weight="700" fill="#0b7f78">1–2장</text><text x="216.7" y="104" font-size="14" font-weight="600" fill="#16181c">유다와 열방</text><rect x="425.3" y="18" width="202.7" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="526.7" y="53" font-size="15" font-weight="700" fill="#8a2f73">3장</text><text x="526.7" y="104" font-size="14" font-weight="600" fill="#16181c">죄와 회복</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1&ndash;2장</div>
+        <div class="oi-title">여호와의 날: 유다와 열방의 심판</div>
+        <div class="oi-body">온 땅을 쓸어버리는 그날과 "겸손을 구하라"는 부름, 사방 나라들에 대한 심판.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">3장</div>
+        <div class="oi-title">예루살렘의 죄와 회복</div>
+        <div class="oi-body">패역한 성을 고발한 뒤, 입술을 깨끗하게 하시고 남은 자를 모으시며 노래하시는 하나님.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/36.%20%EC%8A%A4%EB%B0%94%EB%83%90%20%ED%95%98%EB%82%98%EB%8B%98%EC%9D%B4%20%EB%85%B8%EB%9E%98%ED%95%98%EB%A9%B0%20%EA%B8%B0%EB%BB%90%ED%95%98%EC%8B%9C%EB%8A%94%20%EC%B1%85.html">숨은 이야기 · 스바냐 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 2장</span><b>여호와의 날: 유다와 열방의 심판</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">크고 두려운 여호와의 날</span>
+      <span class="toc-sub">창조를 거꾸로 되돌리는 심판, 찌끼 같이 가라앉은 자들</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">"겸손을 구하라"</span>
+      <span class="toc-sub">심판 전의 부름, 사방 나라들의 심판</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>3장</span><b>예루살렘의 죄와 회복</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-num">03</span>
+      <span class="toc-title">노래하며 기뻐하시는 하나님</span>
+      <span class="toc-sub">패역한 성, 깨끗한 입술, 남은 자, 잠잠히 사랑하시는 하나님</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 크고 두려운 여호와의 날</h1>
+      <div class="ref-strip">
+        <span class="ref-item">습 1:1-18</span><span class="ref-item">요시야 시대</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">"내가 땅 위에서 모든 것을 진멸하리라"</div>
+          <div class="flow-body">하나님은 <b class="hl-quote">"사람과 짐승을 진멸하고 공중의 새와 바다의 고기와…"</b> 진멸하시리라고 하신다. <b class="hl-insight has-insight" data-insight="0">창조의 역전</b>의 그림이다. 바알의 남은 것, 지붕에서 하늘의 별에 절하는 자, 여호와와 밀곰을 함께 섬기는 자가 심판받는다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-13절</div>
+        <div>
+          <div class="flow-title">"여호와의 희생의 날"</div>
+          <div class="flow-body">하나님이 희생을 준비하시고 손님을 청하셨는데, 제물은 유다 자신이다. 방백들과 이방 옷을 입은 자들, 문턱을 뛰어넘는 자들이 벌을 받는다. <b class="hl-quote">"찌끼 같이 가라앉아서 마음속에 스스로 이르기를 여호와께서는 복도 내리지 아니하시며 화도 내리지 아니하시리라"</b> 하는 자들을 하나님은 등불로 두루 찾아 벌하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-18절</div>
+        <div>
+          <div class="flow-title">"그날은 분노의 날이요"</div>
+          <div class="flow-body">여호와의 큰 날이 가깝고 심히 빠르다. <b class="hl-quote">"그날은 분노의 날이요 환난과 고통의 날이요 황폐와 패망의 날이요 캄캄하고 어두운 날이요"</b>. 은과 금도 그들을 건지지 못한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 혼합된 신앙을 받지 않으신다</div>
+        <div class="teach-body">여호와와 밀곰을 함께 섬기는 것은 신앙이 아니라 우상 숭배였다. 하나님은 마음의 일부가 아니라 전부를 원하신다(마 6:24).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 무관심이 가장 위험한 불신앙이다</div>
+        <div class="teach-body">"여호와께서는 복도 화도 내리지 아니하시리라"는 생각은 하나님을 무능한 분으로 여기는 것이다. 포도주 찌끼처럼 가라앉은 마음을 하나님은 등불로 찾으신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 돈은 그날에 구원하지 못한다</div>
+        <div class="teach-body">"그들의 은과 금이 여호와의 분노의 날에 능히 그들을 건지지 못할 것이며"(1:18). 사람이 의지하는 안전장치가 하나님의 날에는 소용없다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">"찌끼 같이 가라앉은" 신앙이라는 표현이 마음에 남아요. 하나님이 아무것도 안 하신다고 생각할 때 신앙은 그렇게 가라앉아요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"Dies Irae(진노의 날)"와 스바냐 1장</div>
+        <div class="deep-body">스바냐 1:15의 "그날은 분노의 날이요"는 라틴어 번역에서 "Dies irae, dies illa"로 옮겨졌다. 중세 교회는 이 구절을 바탕으로 마지막 심판을 노래하는 유명한 성가를 만들었고, 모차르트와 베르디의 레퀴엠에도 쓰였다. 스바냐의 말씀이 오랜 세월 교회의 예배와 음악 속에서 심판의 날을 기억하게 했다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · "겸손을 구하라"</a></nav>
+</section>
+
+<section class="chapter part1" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · "겸손을 구하라"</h1>
+      <div class="ref-strip">
+        <span class="ref-item">습 2:1-15</span><span class="ref-item">블레셋 · 모압 · 암몬 · 구스 · 앗수르</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">"혹시 여호와의 분노의 날에 숨김을 얻으리라"</div>
+          <div class="flow-body">"수치를 모르는 백성아 모일지어다." 심판의 명령이 내리기 전에 <b class="hl-quote">"여호와의 규례를 지키는 세상의 모든 겸손한 자들아 너희는 여호와를 찾으며 공의와 겸손을 구하라"</b>. 그러면 "혹시" 숨김을 얻을 것이다. 선지자의 이름 "여호와께서 숨기셨다"가 이 약속과 맞닿는다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-15절</div>
+        <div>
+          <div class="flow-title">사방의 나라들</div>
+          <div class="flow-body">서쪽의 <b class="hl-term">블레셋</b>(4-7절), 동쪽의 <b class="hl-term">모압과 암몬</b>(8-11절), 남쪽의 <b class="hl-term">구스</b>(12절), 북쪽의 <b class="hl-term">앗수르</b>(13-15절)가 차례로 심판받는다. 교만하여 "오직 나만 있고 나 외에는 다른 이가 없다" 하던 니느웨는 짐승의 처소가 된다. 블레셋 땅은 유다 남은 자의 목장이 된다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 심판 앞에서도 문은 열려 있다</div>
+        <div class="teach-body">"혹시"라는 말 속에 하나님의 자비가 있다. 하나님은 심판을 선포하시면서도 겸손히 돌아오는 자에게 피할 길을 주신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 겸손은 하나님을 찾는 자세다</div>
+        <div class="teach-body">스바냐가 요구한 것은 큰 업적이 아니라 공의와 겸손이었다. 미가 6:8의 "정의를 행하며 인자를 사랑하며 겸손히 네 하나님과 함께 행하는 것"과 같은 길이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ "나만 있다"는 교만은 무너진다</div>
+        <div class="teach-body">니느웨의 말 "오직 나만 있고"는 하나님만 하실 수 있는 말이다(사 45:5). 스스로 신처럼 말하는 교만은 반드시 낮아진다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>하나님의 심판은 왜 사방의 나라들로 향하는가?</div>
+        <div class="deep-body">스바냐 2장은 유다를 중심으로 서, 동, 남, 북의 나라를 차례로 다룬다. 하나님이 이스라엘만의 신이 아니라 온 땅의 주인이심을 보여 주는 구성이다. 아모스 1–2장도 주변 나라에서 시작해 이스라엘로 좁혀 오는 방식을 쓴다. 심판의 범위가 온 땅이기에 회복의 범위도 온 땅이 된다(3:9).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 크고 두려운 여호와의 날</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 노래하며 기뻐하시는 하나님</a></nav>
+</section>
+
+<section class="chapter part2" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>3장 · 노래하며 기뻐하시는 하나님</h1>
+      <div class="ref-strip">
+        <span class="ref-item">습 3:1-20</span><span class="ref-item">3:17</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">"패역하고 더러운 곳, 포학한 그 성읍"</div>
+          <div class="flow-body">예루살렘은 명령을 듣지 않고, 여호와를 의뢰하지 않으며, 하나님께 가까이 나아가지 않았다. 방백은 부르짖는 사자, 재판장은 저녁 이리, 선지자는 경솔한 자, 제사장은 율법을 범했다. 그 가운데 계신 여호와는 의로우셔서 아침마다 빛처럼 공의를 비추신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-13절</div>
+        <div>
+          <div class="flow-title">깨끗한 입술과 남은 자</div>
+          <div class="flow-body"><b class="hl-quote">"그 때에 내가 여러 백성의 입술을 깨끗하게 하여 그들이 다 여호와의 이름을 부르며 한 가지로 나를 섬기게 하리니"</b>. 바벨탑에서 흩어진 언어가 다시 하나의 예배로 모인다. 하나님은 <b class="hl-quote">"곤고하고 가난한 백성을 남겨 두리니"</b> 그들이 여호와의 이름을 의탁하여 보호를 받을 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-20절</div>
+        <div>
+          <div class="flow-title">"너로 말미암아 기쁨을 이기지 못하시며"</div>
+          <div class="flow-body">"시온의 딸아 노래할지어다." 그리고 놀라운 고백이 이어진다. <b class="hl-quote">"너의 하나님 여호와가 너의 가운데에 계시니 그는 구원을 베푸실 전능자이시라 그가 너로 말미암아 기쁨을 이기지 못하시며 너를 잠잠히 사랑하시며 너로 말미암아 즐거이 부르며 기뻐하시리라"</b>. 하나님은 저는 자를 구원하시고 쫓겨난 자를 모으시며, 수욕을 칭찬과 명성으로 바꾸신다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 가까이 나아가지 않는 것을 슬퍼하신다</div>
+        <div class="teach-body">예루살렘의 죄 목록 가운데 "하나님에게 가까이 나아가지 아니하였도다"(3:2)가 있다. 하나님께 가까이 나아가는 것이 레위기부터 이어지는 신앙의 중심이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 예배는 흩어진 언어를 다시 모은다</div>
+        <div class="teach-body">깨끗한 입술로 함께 여호와를 부르는 장면은 바벨의 흩어짐이 회복되는 그림이며, 오순절에 여러 언어로 하나님의 큰일을 말한 장면과 이어진다(행 2:11).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 남은 자는 강한 자가 아니라 겸손한 자다</div>
+        <div class="teach-body">하나님이 남기시는 백성은 "곤고하고 가난한" 자들이다. 자기 힘이 아니라 여호와의 이름을 의지하는 사람들이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 하나님이 우리 때문에 노래하신다</div>
+        <div class="teach-body">우리가 하나님을 찬양하는 것은 익숙하지만, 하나님이 우리로 인해 기뻐 노래하신다는 말씀은 놀랍다. 심판으로 시작한 책이 하나님의 노래로 끝난다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">3:17 "너를 잠잠히 사랑하시며"는 엄마가 아이를 품에 안고 조용히 바라보는 모습 같아요. 그리고 곧 노래를 부르세요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"잠잠히 사랑하시며"는 어떤 뜻인가?</div>
+        <div class="deep-body">히브리어 원문은 "그의 사랑 안에서 잠잠하시며"로 읽을 수 있다. 하나님이 더 이상 책망하지 않으시고 사랑 안에서 쉬신다는 뜻으로 보는 견해, 말로 다 할 수 없을 만큼 깊은 사랑을 표현한 것으로 보는 견해가 있다. 고대 헬라어 번역(칠십인역)은 "그의 사랑 안에서 너를 새롭게 하시며"로 옮겼다. 어느 쪽이든, 바로 뒤에 "즐거이 부르며 기뻐하시리라"가 이어져 침묵과 노래가 함께 하나님의 사랑을 그린다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · "겸손을 구하라"</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [{"title": "창세기 1장을 거꾸로 읽다", "body": "창세기 1장은 물고기와 새(다섯째 날), 짐승과 사람(여섯째 날) 순서로 창조를 그린다. 스바냐 1:3은 사람, 짐승, 새, 물고기 순서로 정확히 거꾸로 거두어 가신다.\n\n죄가 하나님의 선한 창조 질서를 거꾸로 되돌린다는 것을 보여 주는 장면이다. 노아 홍수(창 6:7)도 비슷한 표현을 쓴다."}];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>

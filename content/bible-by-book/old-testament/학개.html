@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학개 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>학개</h1>
+   <p class="hero-lead">16년 동안 멈춘 성전 공사, 넉 달 동안 전한 네 번의 말씀으로 다시 일어서다</p>
+   <div class="kpis">
+    <div class="kpi"><b>2</b><span>장</span></div>
+    <div class="kpi"><b>2</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">학 1:1 – 2:23</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="학개 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">학개</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">멈춘 성전 공사를 다시 일으킨 네 편의 설교</text><rect x="44" y="180" width="400" height="50" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="50" rx="4" fill="#0b7f78"/><text x="68" y="211" font-size="15" font-weight="700" fill="#0b7f78">1장</text><text x="160" y="211" font-size="16" font-weight="700" fill="#16181c">첫 번째 설교와 백성의 순종</text><rect x="44" y="242" width="400" height="50" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="242" width="8" height="50" rx="4" fill="#8a2f73"/><text x="68" y="273" font-size="15" font-weight="700" fill="#8a2f73">2장</text><text x="160" y="273" font-size="16" font-weight="700" fill="#16181c">설교 2–4 · 소망</text></g></svg></div><figcaption>학개의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 학개 한눈에 보기</h1>
+    <p class="video-lead">학개의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/j-S26FNz_XY" title="바이블프로젝트 학개" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">학개</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>학개 전체 서론</h1>
+  <p class="intro-lead">"너희의 행위를 살필지니라" — 판벽한 집에 사는 백성에게 하나님의 집을 먼저 세우라 부르신 책.</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>선지자 <b class="hl-term">학개</b>가 <b class="hl-term">주전 520년</b>, 페르시아 왕 <b class="hl-term has-tip" data-tip="페르시아 왕 다리오 1세(재위 주전 522–486년)의 통치 둘째 해. 학개서의 모든 날짜는 이 해를 기준으로 한다.">다리오 2년</b>에 전한 네 편의 메시지를 모은 책이다. 날짜가 날과 달까지 정확히 적혀 있어, 넉 달 남짓한 기간(여섯째 달 초하루부터 아홉째 달 스무나흗날까지)에 주어진 말씀임을 알 수 있다. 학개는 스가랴와 같은 시기에 활동했다(스 5:1; 6:14).</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>역사적 배경</h3>
+    <p>주전 538년 <b class="hl-term">고레스의 칙령</b>으로 돌아온 백성은 성전 기초를 놓았지만(스 3장), 주변 사람들의 방해로 공사가 멈췄다(스 4:24). 그렇게 16년 가까이 지나는 동안 백성은 자기 집을 꾸미며 "아직 때가 아니다"라고 말했다. 학개의 말씀으로 공사가 다시 시작되었고, 성전은 4년 뒤인 <b class="hl-term">주전 516년</b> 무렵 완공된다(스 6:15).</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>학개서의 중심에는 <b class="hl-term">우선순위</b>와 <b class="hl-term">함께하심</b>이 있다. "너희의 행위를 살필지니라"는 반복된 부름은 삶의 중심을 다시 하나님께 두라는 요청이고, "내가 너희와 함께 하노라"는 약속은 초라해 보이는 순종을 붙드시는 하나님의 은혜다. 책은 다윗 왕가의 후손 스룹바벨을 "인장 반지"로 삼으시는 약속으로 끝나며, 이 약속은 메시아의 족보로 이어진다(마 1:12).</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>학개서는 날짜가 붙은 <b class="hl-term">네 편의 설교</b>로 되어 있다. 첫 설교가 1장, 나머지 세 편이 2장이다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="학개 전체 구조: 1–1장 첫 번째 설교와 백성의 순종, 2–2장 세 편의 설교: 영광, 거룩, 약속"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="306.0" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="165.0" y="53" font-size="15" font-weight="700" fill="#0b7f78">1장</text><text x="165.0" y="104" font-size="14" font-weight="600" fill="#16181c">설교 1 · 순종</text><rect x="322.0" y="18" width="306.0" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="475.0" y="53" font-size="15" font-weight="700" fill="#8a2f73">2장</text><text x="475.0" y="104" font-size="14" font-weight="600" fill="#16181c">설교 2–4 · 소망</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1장</div>
+        <div class="oi-title">첫 번째 설교와 백성의 순종</div>
+        <div class="oi-body">여섯째 달 초하루. "너희의 행위를 살필지니라" 하시는 책망에 백성이 23일 만에 공사를 다시 시작한다.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">2장</div>
+        <div class="oi-title">세 편의 설교: 영광, 거룩, 약속</div>
+        <div class="oi-body">나중 영광의 약속(2:1-9), 부정과 거룩의 질문(2:10-19), 스룹바벨을 향한 인장 반지의 약속(2:20-23).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/37.%20%ED%95%99%EA%B0%9C%20%ED%8C%90%EB%B2%BD%ED%95%9C%20%EC%A7%91%EC%97%90%20%EC%82%AC%EB%8A%94%20%EB%B0%B1%EC%84%B1%EC%97%90%EA%B2%8C%20%EB%B3%B4%EB%82%B8%20%EB%8F%85%EC%B4%89%EC%9E%A5.html">숨은 이야기 · 학개 ›</a><a href="haggai-detailed/1%EC%9E%A5.html">학개 세부 강해 1장 ›</a><a href="haggai-detailed/2%EC%9E%A5.html">학개 세부 강해 2장 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1장</span><b>첫 번째 설교와 백성의 순종</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">판벽한 집과 황폐한 성전</span>
+      <span class="toc-sub">"너희의 행위를 살필지니라", 23일 만에 다시 든 연장</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>2장</span><b>세 편의 설교: 영광, 거룩, 약속</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">나중 영광과 인장 반지</span>
+      <span class="toc-sub">모든 나라의 보배, 거룩과 부정의 질문, 스룹바벨을 향한 약속</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 판벽한 집과 황폐한 성전</h1>
+      <div class="ref-strip">
+        <span class="ref-item">학 1:1-15</span><span class="ref-item">주전 520년 여섯째 달</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">"아직 때가 아니다"라는 핑계</div>
+          <div class="flow-body">다리오 왕 2년 여섯째 달 초하루, 학개가 총독 <b class="hl-insight has-insight" data-insight="0">스룹바벨</b>과 대제사장 <b class="hl-term">여호수아</b>에게 말씀을 전한다. 백성은 "여호와의 전을 건축할 시기가 이르지 아니하였다" 하면서도, 자신들은 <b class="hl-term has-tip" data-tip="벽과 천장에 나무판을 댄 집. 당시로는 꽤 공들인 고급 주택을 뜻한다.">판벽한 집</b>에 살고 있었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-11절</div>
+        <div>
+          <div class="flow-title">"구멍 뚫어진 전대"</div>
+          <div class="flow-body">"너희의 행위를 살필지니라." 많이 뿌려도 적게 거두고, 먹어도 배부르지 않고, 품삯을 받아도 <b class="hl-term has-tip" data-tip="돈을 넣는 주머니. 넣는 대로 새어 나가는 주머니처럼 아무리 벌어도 남지 않는 형편을 그린 표현이다.">구멍 뚫어진 전대</b>에 넣음과 같았다. 하나님은 그 이유를 "내 집은 황폐하였으되 너희는 각각 자기의 집에 빨랐음이라"고 밝히시고, 가뭄도 그 때문이라고 말씀하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-15절</div>
+        <div>
+          <div class="flow-title">"내가 너희와 함께 하노라"</div>
+          <div class="flow-body">스룹바벨과 여호수아와 남은 백성이 말씀에 순종하고 여호와를 경외한다. 학개는 단 두 마디의 예언 <b class="hl-quote">"내가 너희와 함께 하노라"</b>를 전하고, 하나님이 그들의 마음을 감동시키시자 여섯째 달 스무나흗날, 곧 <b class="hl-term">23일 만에</b> 공사가 다시 시작된다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 바쁨은 우선순위를 드러낸다</div>
+        <div class="teach-body">백성은 시간이 없어서가 아니라 마음이 다른 곳에 있어서 성전을 미뤘다. "아직 때가 아니다"는 말은 지금도 신앙을 미루는 가장 흔한 핑계다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 결과만 보지 말고 행위를 살피라</div>
+        <div class="teach-body">하나님은 "더 열심히 일하라"가 아니라 "너희의 행위를 살피라"고 하신다. 열매 없는 수고의 원인은 노력의 양보다 방향에 있을 때가 많다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 순종에는 즉각적인 응답이 있다</div>
+        <div class="teach-body">구약에서 선지자의 말에 백성이 곧바로 순종한 드문 장면이다. 그리고 순종한 백성에게 처음 주신 말씀은 책망이 아니라 "함께하겠다"는 약속이었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 하나님이 마음을 감동시키신다</div>
+        <div class="teach-body">14절은 순종의 시작조차 하나님이 지도자와 백성의 마음을 "감동시키셨기" 때문이라고 말한다. 다시 시작할 힘도 은혜로 주어진다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">"구멍 뚫어진 전대"라는 말이 참 현실적이에요. 열심히 사는데 늘 빠듯하다면, 한 번쯤 "내 삶의 중심에 무엇이 있나" 하고 살펴보라는 초대로 들어 보면 좋겠어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>물질의 어려움을 곧바로 하나님의 징계로 해석해도 될까?</div>
+        <div class="deep-body">학개는 그 시대의 가뭄을 성전을 버려둔 것과 분명히 연결한다(1:10-11). 이는 언약의 복과 저주를 약속한 신명기 28장의 틀 안에서 선지자가 받은 특정한 말씀이다. 그러나 욥기와 전도서가 보여 주듯, 모든 고난을 같은 공식으로 풀 수는 없다. 학개의 메시지는 "가난하면 벌 받은 것"이라는 판단이 아니라, 삶의 순서를 돌아보라는 부름으로 읽는 것이 균형 잡힌 적용이다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>왜 성전이 그렇게 중요했을까?</div>
+        <div class="deep-body">성전은 하나님이 백성 가운데 거하신다는 표지였다. 포로에서 돌아온 공동체가 성전 없이 사는 것은 자기 정체성의 중심을 비워 둔 것과 같았다. 신약에 와서 성전은 예수님의 몸(요 2:21)과 교회(고전 3:16)로 이어지기에, 오늘 학개의 부름은 공동체로서 하나님을 중심에 모시는 삶에 대한 요청으로 이어진다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 나중 영광과 인장 반지</a></nav>
+</section>
+
+<section class="chapter part2" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · 나중 영광과 인장 반지</h1>
+      <div class="ref-strip">
+        <span class="ref-item">학 2:1-23</span><span class="ref-item">초막절 · 아홉째 달 24일</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">"이 성전의 나중 영광이 이전 영광보다 크리라"</div>
+          <div class="flow-body">공사가 다시 시작된 지 한 달쯤 뒤, 초막절 마지막 날에 두 번째 말씀이 임한다. 솔로몬 성전을 기억하는 노인들에게 새 성전은 "보잘것없어" 보였다. 하나님은 "굳세게 할지어다… 일할지어다 내가 너희와 함께 하노라" 하시며, 하늘과 땅과 모든 나라를 <b class="hl-insight has-insight" data-insight="1">진동시키시고</b> 모든 나라의 보배가 이르게 하겠다고 약속하신다. "이 성전의 나중 영광이 이전 영광보다 크리라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-19절</div>
+        <div>
+          <div class="flow-title">거룩은 옮아가지 않고 부정은 옮아간다</div>
+          <div class="flow-body">아홉째 달 스무나흗날, 학개는 제사장들에게 율법을 묻는다. 거룩한 고기를 싼 옷자락이 다른 음식에 닿으면 그 음식이 거룩해지는가? "아니라." 시체를 만진 부정한 사람이 그것을 만지면 부정해지는가? "부정하리라." 순종 없이 드린 제물이 백성을 거룩하게 하지 못했음을 깨우치시고, 성전 기초를 다시 놓은 <b class="hl-term">"오늘부터는 내가 복을 주리라"</b> 약속하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-23절</div>
+        <div>
+          <div class="flow-title">"너를 인장 반지로 삼으리라"</div>
+          <div class="flow-body">같은 날 마지막 말씀은 총독 스룹바벨 한 사람에게 주어진다. 하나님이 열국의 보좌를 엎으실 때, "내 종 스룹바벨아 내가 너를 택하였은즉 너를 <b class="hl-term has-tip" data-tip="왕이 문서에 도장을 찍을 때 쓰던 반지. 왕의 권위와 신뢰를 상징한다.">인장 반지</b>로 삼으리라."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 작은 시작을 멸시하지 말라</div>
+        <div class="teach-body">옛 성전과 비교하며 낙심한 사람들에게 하나님은 "굳세게 하라, 일하라"고 하신다. 영광은 건물의 크기가 아니라 그곳에 계시는 하나님에게서 나온다(슥 4:10 참고).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 은과 금도 하나님의 것이다</div>
+        <div class="teach-body">"은도 내 것이요 금도 내 것이니라"(2:8). 가난한 귀환 공동체에게 이 말씀은 자원이 부족해도 하나님의 일이 멈추지 않는다는 위로였다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 거룩은 전염되지 않지만 죄는 전염된다</div>
+        <div class="teach-body">종교적 행위만으로는 삶이 거룩해지지 않는다. 그러나 예수님은 나병 환자를 만지셔서 부정이 아니라 깨끗함이 옮아가게 하셨다(마 8:3). 복음은 학개의 질문을 뒤집는다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 하나님은 끊어진 약속을 다시 잇는다</div>
+        <div class="teach-body">여호야긴에게서 빼어 버리겠다 하신 인장 반지를(렘 22:24) 그 손자 스룹바벨에게 다시 끼워 주신다. 심판도 하나님의 약속을 끝내 지우지 못한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">헤롯이 크게 늘려 지은 이 성전에 예수님이 들어오셨어요. "나중 영광"은 화려한 돌이 아니라 그 안에 오신 분 때문에 더 컸던 거예요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>스룹바벨 성전은 솔로몬 성전보다 초라했는데, 어떻게 "나중 영광"이 더 크다고 할 수 있을까?</div>
+        <div class="deep-body">스룹바벨 성전에는 언약궤도 없었고 쉐키나 영광이 임했다는 기록도 없다. 그러나 이 성전은 훗날 헤롯이 크게 확장하여(주전 20년 무렵 시작) 예수님 시대까지 이어졌고, 바로 그곳에 성육신하신 하나님이 들어오셨다(요 2:19-21; 마 12:6). 많은 해석자는 "나중 영광"의 성취를 여기서 본다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>스룹바벨은 왕이 되지 못했는데, 2:20-23의 약속은 실패한 예언인가?</div>
+        <div class="deep-body">스룹바벨은 끝내 왕위에 오르지 않았고 성경에서도 조용히 사라진다. 그러나 이 약속은 스룹바벨 개인의 정치적 성공보다, 그를 통해 다윗의 계보가 끊어지지 않고 이어진다는 데 초점이 있다. 마태복음 1:12-13은 예수님의 족보에 그의 이름을 올림으로써, 이 약속이 다윗의 자손 메시아 안에서 이루어졌음을 보여 준다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 판벽한 집과 황폐한 성전</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [{"title": "스룹바벨 — 다윗 왕가의 후손 총독", "body": "여호야긴 왕의 손자이며 스알디엘(또는 브다야)의 아들이다(대상 3:17-19). 페르시아가 세운 유다 총독으로 귀환 공동체를 이끌었다.\n\n예레미야 22:24에서 하나님은 여호야긴을 향해 \"인장 반지라도 내가 빼어 버리리라\" 하셨는데, 학개 2:23에서 그 손자 스룹바벨을 \"인장 반지로 삼으리라\" 하신다. 끊어진 것 같던 다윗의 줄기가 다시 이어지는 장면이며, 마태복음 1:12의 예수님 족보에도 그의 이름이 나온다."}, {"title": "\"모든 나라의 보배\" — 무엇을 가리키는가?", "body": "개역개정은 \"모든 나라의 보배가 이르리니\"(2:7)로, 옛 번역과 일부 전통은 \"모든 나라가 사모하는 이\"로 옮겼다. 히브리어 \"헴다트\"는 \"보배, 귀한 것\"이라는 뜻이고 동사가 복수형이라 많은 학자는 열방의 재물이 성전으로 모이는 그림으로 읽는다.\n\n교회 전통은 이를 메시아 예언으로 읽어 왔고, 히브리서 12:26-28은 이 \"진동\"을 인용하며 흔들리지 않는 나라를 말한다. 두 읽기는 서로를 배제하기보다, 성전의 참된 영광이 결국 그리스도 안에서 완성된다는 흐름으로 함께 읽을 수 있다."}];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>

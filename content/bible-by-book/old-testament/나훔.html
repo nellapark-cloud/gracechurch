@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나훔 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>나훔</h1>
+   <p class="hero-lead">한때 회개했던 도시가 다시 잔인해졌을 때, "위로"라는 이름의 선지자가 그 끝을 선포하다</p>
+   <div class="kpis">
+    <div class="kpi"><b>3</b><span>장</span></div>
+    <div class="kpi"><b>2</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">나 1:1 – 3:19</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="나훔 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M6 18V9h3v9M11 18V6h3v12M16 18v-8h2v8"/><path d="M3 21l18-2"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">나훔</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">요나서의 속편, 니느웨에 내려진 마지막 판결</text><rect x="44" y="180" width="400" height="50" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="50" rx="4" fill="#0b7f78"/><text x="68" y="211" font-size="15" font-weight="700" fill="#0b7f78">1장</text><text x="160" y="211" font-size="16" font-weight="700" fill="#16181c">심판하시는 하나님의 성품</text><rect x="44" y="242" width="400" height="50" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="242" width="8" height="50" rx="4" fill="#8a2f73"/><text x="68" y="273" font-size="15" font-weight="700" fill="#8a2f73">2–3장</text><text x="160" y="273" font-size="16" font-weight="700" fill="#16181c">니느웨의 멸망</text></g></svg></div><figcaption>나훔의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 나훔 한눈에 보기</h1>
+    <p class="video-lead">나훔의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/qhJQqrm2pUw" title="바이블프로젝트 나훔" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">나훔</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>나훔 전체 서론</h1>
+  <p class="intro-lead">노하기를 더디 하시지만 벌을 면제하지 않으시는 하나님, 그리고 억눌린 이들에게 전해진 좋은 소식.</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>저자는 "엘고스 사람 나훔"(1:1)이다. 나훔이라는 이름은 <b class="hl-term">"위로"</b>라는 뜻이다. 3:8에서 애굽의 <b class="hl-term">노아몬(테베)</b>이 이미 무너진 일로 언급되므로 주전 663년 이후이고, 니느웨가 멸망한 <b class="hl-term">주전 612년</b> 이전에 기록되었다. 엘고스가 어디인지는 확실하지 않다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>역사적 배경</h3>
+    <p>요나의 설교로 니느웨가 회개한 지 백여 년이 지났다. 그 사이 앗수르는 북이스라엘을 멸망시키고(주전 722년) 유다까지 괴롭히며 잔인함으로 이름을 떨쳤다. 나훔은 그 니느웨를 향해 하나님의 심판을 선포한다. 그래서 나훔서는 흔히 <b class="hl-term">요나서의 속편</b>이라고 불린다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>나훔 1:3은 출애굽기 34:6-7의 하나님 성품 고백 가운데 "노하기를 더디 하시며"와 "벌을 면제하지 아니하시나니"를 함께 붙잡는다. 요나 4:2가 그 고백의 앞부분(자비)을 붙잡았다면, 나훔은 뒷부분(공의)을 붙잡는다. 같은 하나님이 회개하는 니느웨에게는 자비를, 다시 악해진 니느웨에게는 심판을 보이신다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>1장은 하나님이 누구신지를 노래하고, 2장은 니느웨가 무너지는 장면을, 3장은 그 이유와 결말을 보여 준다. 책은 질문으로 끝난다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="나훔 전체 구조: 1–1장 심판하시는 하나님의 성품, 2–3장 니느웨의 멸망"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="202.7" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="113.3" y="53" font-size="15" font-weight="700" fill="#0b7f78">1장</text><text x="113.3" y="104" font-size="14" font-weight="600" fill="#16181c">하나님의 성품</text><rect x="218.7" y="18" width="409.3" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="423.3" y="53" font-size="15" font-weight="700" fill="#8a2f73">2–3장</text><text x="423.3" y="104" font-size="14" font-weight="600" fill="#16181c">니느웨의 멸망</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1장</div>
+        <div class="oi-title">심판하시는 하나님의 성품</div>
+        <div class="oi-body">질투하시며 보복하시는 하나님, 그러나 환난 날에 산성이 되시는 하나님. 유다에게는 좋은 소식이 전해진다.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">2&ndash;3장</div>
+        <div class="oi-title">니느웨의 멸망</div>
+        <div class="oi-body">성이 함락되는 생생한 장면(2장)과 "피의 성"에 대한 고발, 그리고 모든 사람이 손뼉 치는 결말(3장).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/34.%20%EB%82%98%ED%9B%94%EC%84%9C%20%EC%9A%94%EB%82%98%EC%84%9C%EC%9D%98%20%EC%86%8D%ED%8E%B8.html">숨은 이야기 · 나훔 ›</a><a href="%EC%9A%94%EB%82%98.html">권별 공부 · 요나 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1장</span><b>심판하시는 하나님의 성품</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">노하기를 더디 하시나 벌을 면제하지 않으시는 하나님</span>
+      <span class="toc-sub">시편 같은 첫 장, 산성이 되시는 하나님, 좋은 소식을 전하는 자의 발</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>2 &ndash; 3장</span><b>니느웨의 멸망</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">무너지는 니느웨</span>
+      <span class="toc-sub">붉은 방패, 열린 강 문, 사자 굴의 끝</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-num">03</span>
+      <span class="toc-title">피의 성에 내려진 판결</span>
+      <span class="toc-sub">거짓과 탈취로 가득한 성, 노아몬의 교훈, 손뼉 치는 열방</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 노하기를 더디 하시나 벌을 면제하지 않으시는 하나님</h1>
+      <div class="ref-strip">
+        <span class="ref-item">나 1:1-15</span><span class="ref-item">출 34:6-7 · 욘 4:2</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">질투하시며 보복하시는 하나님</div>
+          <div class="flow-body">"여호와는 질투하시며 보복하시는 하나님이시니라." 그러나 동시에 <b class="hl-quote">"여호와는 노하기를 더디 하시며 권능이 크시며 벌 받을 자를 결코 내버려 두지 아니하시느니라"</b>. 회오리바람과 광풍 가운데 오시는 하나님 앞에 산들이 진동한다. 이 단락은 <b class="hl-insight has-insight" data-insight="0">히브리어 알파벳 순서</b>를 따라 쓴 시의 흔적을 보인다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-8절</div>
+        <div>
+          <div class="flow-title">"환난 날에 산성이시라"</div>
+          <div class="flow-body">같은 하나님이 <b class="hl-quote">"선하시며 환난 날에 산성이시라 그는 자기에게 피하는 자들을 아시느니라"</b>. 원수에게 두려운 하나님이 피하는 자에게는 피난처가 되신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-15절</div>
+        <div>
+          <div class="flow-title">유다를 향한 좋은 소식</div>
+          <div class="flow-body">앗수르의 멍에는 꺾이고 결박은 끊어진다. <b class="hl-quote">"볼지어다 아름다운 소식을 알리고 화평을 전하는 자의 발이 산 위에 있도다"</b>. 유다는 다시 절기를 지킬 것이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 자비와 공의는 같은 하나님의 성품이다</div>
+        <div class="teach-body">요나는 하나님의 자비를, 나훔은 하나님의 공의를 말한다. 두 책을 함께 읽어야 하나님을 온전히 알 수 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 더디 하심을 무관심으로 착각하지 말라</div>
+        <div class="teach-body">하나님이 노하기를 더디 하시는 것은 회개할 시간을 주시는 것이다(벧후 3:9). 그 시간을 악을 더 키우는 데 쓴 니느웨는 결국 심판을 받았다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님은 피하는 자를 아신다</div>
+        <div class="teach-body">심판의 노래 한가운데 "자기에게 피하는 자들을 아시느니라"가 들어 있다. 두려움 속에 있는 이들에게 이 말씀은 위로가 된다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 좋은 소식은 억눌린 이에게 먼저 간다</div>
+        <div class="teach-body">1:15는 이사야 52:7과 로마서 10:15로 이어진다. 복음은 억압이 끝났다는 소식, 하나님이 다스리신다는 소식이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">나훔이라는 이름이 "위로"라는 게 인상적이에요. 니느웨에게는 심판이지만, 오래 짓눌려 온 유다에게는 위로의 말씀이었어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>요나 4:2와 나훔 1:3은 어떻게 연결되는가?</div>
+        <div class="deep-body">두 구절 모두 출애굽기 34:6-7의 하나님 성품 고백을 가져온다. 요나는 "은혜로우시며 자비로우시며 노하기를 더디 하시며 인애가 크시사"를 인용하며 하나님이 니느웨를 용서하실 것을 알았다고 불평했다. 나훔은 같은 고백에서 "노하기를 더디 하시며… 벌 받을 자를 결코 내버려 두지 아니하시느니라"를 가져온다. 같은 도시, 같은 하나님의 성품이 두 번의 다른 결과로 드러난 것이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 무너지는 니느웨</a></nav>
+</section>
+
+<section class="chapter part2" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · 무너지는 니느웨</h1>
+      <div class="ref-strip">
+        <span class="ref-item">나 2:1-13</span><span class="ref-item">니느웨 함락 주전 612년</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">"파괴하는 자가 너를 치러 올라왔나니"</div>
+          <div class="flow-body">붉은 방패와 붉은 옷을 입은 용사들, 횃불 같은 병거들이 거리를 질주한다. <b class="hl-quote">"강들의 수문이 열리고 왕궁이 소멸되며"</b> 왕후는 끌려가고 시녀들은 비둘기처럼 슬피 운다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-10절</div>
+        <div>
+          <div class="flow-title">"서라 서라 하나 돌아보는 자가 없도다"</div>
+          <div class="flow-body">니느웨는 물이 모인 못 같았지만 이제 물이 빠져나가듯 사람들이 도망한다. 은과 금을 노략하라는 외침 속에 성은 공허하고 황폐하다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-13절</div>
+        <div>
+          <div class="flow-title">사자 굴은 어디 있느냐</div>
+          <div class="flow-body">앗수르는 스스로를 사자로 여겼다. 수사자가 새끼를 위해 먹이를 찢던 굴이 이제 어디 있느냐고 하나님이 물으신다. "내가 네 대적이 되어"라는 말씀이 결정적이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 가장 강한 성도 하나님이 대적하시면 무너진다</div>
+        <div class="teach-body">니느웨는 두꺼운 성벽과 강으로 둘러싸인 도시였다. 그러나 "내가 네 대적이 되어"라는 한마디 앞에 모든 방어가 무너졌다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 폭력은 결국 자기에게 돌아온다</div>
+        <div class="teach-body">다른 나라를 사자처럼 찢던 앗수르가 이제 사냥당한다. 남을 짓밟아 세운 힘은 오래가지 못한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님은 역사의 주인이시다</div>
+        <div class="teach-body">바벨론과 메대 연합군이 니느웨를 무너뜨렸지만, 나훔은 그 일을 하나님이 하신 일로 본다. 세계사의 흐름 뒤에 하나님의 손이 있다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"강들의 수문이 열리고"는 실제 역사와 관계가 있을까?</div>
+        <div class="deep-body">고대 그리스 역사가 디오도로스는 니느웨 함락 때 큰비로 강물이 불어나 성벽 일부가 무너졌다는 전승을 기록했다. 니느웨는 티그리스 강과 그 지류에 접해 있었고 수로와 수문이 많았다. 이 전승의 정확성은 논란이 있지만, 나훔 2:6, 8과 잘 어울리는 이야기로 자주 소개된다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 노하기를 더디 하시나 벌을 면제하지 않으시는 하나님</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 피의 성에 내려진 판결</a></nav>
+</section>
+
+<section class="chapter part2" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>3장 · 피의 성에 내려진 판결</h1>
+      <div class="ref-strip">
+        <span class="ref-item">나 3:1-19</span><span class="ref-item">노아몬(테베) 함락 주전 663년</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">"화 있을진저 피의 성이여"</div>
+          <div class="flow-body">니느웨는 거짓과 포악이 가득한 성, 노략이 떠나지 않는 성이었다. 채찍 소리, 병거 바퀴 소리, 시체 더미가 그 끝을 그린다. 니느웨는 열방을 홀린 음녀처럼 부끄러움을 당한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-13절</div>
+        <div>
+          <div class="flow-title">"네가 어찌 노아몬보다 낫겠느냐"</div>
+          <div class="flow-body">애굽의 큰 도시 <b class="hl-term">노아몬(테베)</b>은 나일 강에 둘러싸여 있었지만 앗수르에게 무너졌다. 그 일을 한 니느웨도 다르지 않을 것이다. 요새는 흔들면 떨어지는 무화과처럼 무너진다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-19절</div>
+        <div>
+          <div class="flow-title">상처는 고칠 수 없다</div>
+          <div class="flow-body">물을 길어 포위를 대비하고 성을 보수해도 소용없다. 메뚜기처럼 많던 상인과 방백들은 날아가 버린다. <b class="hl-quote">"네 소식을 듣는 자가 다 너를 보고 손뼉을 치나니 이는 네 악행이 항상 그들에게 미치지 아니한 자가 누구냐"</b>로 책이 끝난다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 남의 몰락에서 배우지 못하면 같은 길을 간다</div>
+        <div class="teach-body">니느웨는 자신이 무너뜨린 노아몬을 보고도 교만했다. 역사의 교훈을 무시하는 것은 같은 심판을 부르는 길이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 악의 끝에는 아무도 슬퍼하지 않는다</div>
+        <div class="teach-body">니느웨의 멸망에 모든 나라가 손뼉을 쳤다. 사람을 짓밟는 권력은 끝날 때 애도받지 못한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 질문으로 끝나는 책</div>
+        <div class="teach-body">요나서는 하나님의 질문("내가 어찌 아끼지 아니하겠느냐")으로 끝나고, 나훔서는 "누구냐"라는 질문으로 끝난다. 두 질문 모두 독자에게 하나님 앞에서 자신을 돌아보게 한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">요나서와 나훔서가 둘 다 질문으로 끝나요. 하나님의 자비와 공의 사이에서 우리 자신은 어떤 자리에 서 있는지 묻게 돼요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>하나님이 한 도시의 멸망을 선포하시는 것을 어떻게 받아들여야 할까?</div>
+        <div class="deep-body">나훔의 심판은 개인적 복수가 아니라, 오랜 세월 수많은 민족을 학살하고 끌고 간 제국의 폭력에 대한 하나님의 판결이다. 앗수르 왕들의 비문에는 정복한 백성을 잔혹하게 다룬 일이 자랑처럼 새겨져 있다. 억눌린 이들에게 하나님의 심판은 공의가 살아 있다는 소식이었다. 동시에 요나서는 그 같은 도시에도 회개의 기회가 있었음을 보여 준다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 무너지는 니느웨</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [{"title": "일부만 남은 알파벳 시", "body": "1장 앞부분은 각 행의 첫 글자가 히브리어 알파벳 순서(알레프, 베트…)를 따르는 이합체 시의 흔적을 보인다. 다만 알파벳의 절반쯤까지만 이어지고 순서도 완전하지 않다.\n\n선지자가 익숙한 찬양 형식을 일부러 가져와, 하나님의 성품을 노래한 뒤 그것을 니느웨에 적용한 것으로 볼 수 있다. 예레미야애가도 알파벳 시로 쓰였다."}];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>

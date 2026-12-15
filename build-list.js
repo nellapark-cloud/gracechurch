@@ -11,7 +11,10 @@ const categories = [
   { key: 'history_philosophy', dir: 'content/history-philosophy' },
   { key: 'common_questions', dir: 'content/common-questions' },
   { key: 'meeting_blessing', dir: 'content/meeting-blessing' },
-  { key: 'bible_by_book-old', dir: 'content/bible-by-book/old-testament' },
+  { key: 'bible_by_book-old', dir: 'content/bible-by-book/old-testament', pin: [
+    // 구약 성경 순서대로 보이게 함
+    '창세기 1부(원역사)', '창세기 2부(아브라함)', '창세기 3부(이삭과 야곱)', '창세기 4부(요셉)', '출애굽기', '레위기', '민수기', '신명기', '여호수아', '사사기', '룻기', '사무엘상', '사무엘하', '열왕기상', '열왕기하', '역대상', '역대하', '에스라', '느헤미야', '에스더', '욥기', '시편', '잠언', '전도서', '아가', '이사야', '예레미야', '예레미야애가', '에스겔', '다니엘', '호세아', '요엘', '아모스', '오바댜', '요나', '미가', '나훔', '하박국', '스바냐', '학개', '스가랴', '말라기',
+  ] },
   { key: 'judges_detailed', dir: 'content/bible-by-book/old-testament/judges-detailed' },
   { key: 'haggai_detailed', dir: 'content/bible-by-book/old-testament/haggai-detailed' },
   { key: 'bible_by_book-new', dir: 'content/bible-by-book/new-testament' },
