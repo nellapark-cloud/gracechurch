@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에스더 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>에스더</h1>
+   <p class="hero-lead">하나님의 이름은 한 번도 나오지 않지만, 모든 장면 뒤에서 일하시는 하나님을 보여 주는 이야기</p>
+   <div class="kpis">
+    <div class="kpi"><b>10</b><span>장</span></div>
+    <div class="kpi"><b>2</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">에 1:1 – 10:3</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="에스더 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18h14"/><path d="M5 18l-1-9 4 3 4-6 4 6 4-3-1 9"/><circle cx="12" cy="4" r="1"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">에스더</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">하나님의 이름이 한 번도 나오지 않는 책</text><rect x="44" y="180" width="400" height="50" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="50" rx="4" fill="#0b7f78"/><text x="68" y="211" font-size="15" font-weight="700" fill="#0b7f78">1–4장</text><text x="160" y="211" font-size="16" font-weight="700" fill="#16181c">유대인에게 닥친 위기</text><rect x="44" y="242" width="400" height="50" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="242" width="8" height="50" rx="4" fill="#8a2f73"/><text x="68" y="273" font-size="15" font-weight="700" fill="#8a2f73">5–10장</text><text x="160" y="273" font-size="16" font-weight="700" fill="#16181c">뒤집힌 날과 부림절</text></g></svg></div><figcaption>에스더의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 에스더 한눈에 보기</h1>
+    <p class="video-lead">에스더의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/e4rGAPgtBbc" title="바이블프로젝트 에스더" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">에스더</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>에스더 전체 서론</h1>
+  <p class="intro-lead">"네가 왕후의 자리를 얻은 것이 이 때를 위함이 아닌지 누가 알겠느냐"</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>저자는 알 수 없다. 바사 궁정의 풍습과 관직, 지명을 자세히 알고 있어, 바사 시대를 잘 아는 유대인이 <b class="hl-term">주전 5–4세기</b>에 기록한 것으로 본다. <b class="hl-term has-tip" data-tip="에스더 때 유다인이 멸절의 위기에서 구원받은 것을 기념하는 절기. 아달월 14–15일.">부림절</b>의 유래를 설명하는 책이다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>역사적 배경</h3>
+    <p>이야기는 바사 왕 <b class="hl-term">아하수에로</b>, 곧 크세르크세스 1세(재위 주전 486–465년) 때 수도 <b class="hl-term">수산</b>에서 일어난다. 성전이 완공된 뒤(주전 516년)이고 에스라가 돌아오기 전(주전 458년)이다. 예루살렘으로 돌아가지 않고 바사 제국에 남아 살던 유대인들의 이야기다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>에스더에는 <b class="hl-term">하나님의 이름이 한 번도 나오지 않는다.</b> 기도, 성전, 율법도 직접 나오지 않는다. 그러나 잠 못 이룬 왕의 밤, 우연히 읽힌 기록, 높이 세운 장대 같은 "우연"이 겹쳐 하나님의 백성이 구원받는다. 하나님은 보이지 않을 때에도 <b class="hl-term">섭리</b>로 일하신다. 그리고 그 섭리 안에서 사람은 <b class="hl-term">"이 때를 위하여"</b> 용기 있게 결단해야 한다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>에스더는 <b class="hl-term">위기</b>(1–4장)와 <b class="hl-term">뒤집힘</b>(5–10장) 두 부분으로 나뉜다. 4장의 결단 "죽으면 죽으리이다"가 전환점이고, 6장의 잠 못 이룬 밤에서 모든 것이 뒤집히기 시작한다. 잔치로 시작해 잔치로 끝나며, 높아지려던 하만과 낮은 자리의 모르드개가 자리를 바꾼다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="에스더 전체 구조: 1–4장 유대인에게 닥친 위기, 5–10장 뒤집힌 날과 부림절"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="244.0" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="134.0" y="53" font-size="15" font-weight="700" fill="#0b7f78">1–4장</text><text x="134.0" y="104" font-size="14" font-weight="600" fill="#16181c">위기</text><rect x="260.0" y="18" width="368.0" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="444.0" y="53" font-size="15" font-weight="700" fill="#8a2f73">5–10장</text><text x="444.0" y="104" font-size="14" font-weight="600" fill="#16181c">뒤집힘</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1&ndash;4장</div>
+        <div class="oi-title">유대인에게 닥친 위기</div>
+        <div class="oi-body">폐위된 왕후, 왕후가 된 에스더, 하만의 음모와 조서, "죽으면 죽으리이다".</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">5&ndash;10장</div>
+        <div class="oi-title">뒤집힌 날과 부림절</div>
+        <div class="oi-body">에스더의 잔치, 잠 못 이룬 왕, 하만의 몰락, 두 번째 조서, 슬픔이 기쁨으로 바뀐 부림절.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/17.%20%EC%97%90%EC%8A%A4%EB%8D%94%20%ED%95%98%EB%82%98%EB%8B%98%EC%9D%98%20%EC%9D%B4%EB%A6%84%EC%9D%B4%20%ED%95%9C%20%EB%B2%88%EB%8F%84%20%EB%82%98%EC%98%A4%EC%A7%80%20%EC%95%8A%EB%8A%94%20%EC%B1%85.html">숨은 이야기 · 에스더 ›</a><a href="%EC%97%90%EC%8A%A4%EB%9D%BC.html">권별 공부 · 에스라 ›</a><a href="%EB%8A%90%ED%97%A4%EB%AF%B8%EC%95%BC.html">권별 공부 · 느헤미야 ›</a><a href="%EB%8B%A4%EB%8B%88%EC%97%98.html">권별 공부 · 다니엘 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 4장</span><b>유대인에게 닥친 위기</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">왕의 잔치와 왕후 와스디</span>
+      <span class="toc-sub">백팔십 일의 잔치, 왕의 명령을 거절한 왕후</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">왕후가 된 에스더</span>
+      <span class="toc-sub">열두 달의 단장, 모르드개가 알린 음모</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-num">03</span>
+      <span class="toc-title">하만의 음모</span>
+      <span class="toc-sub">무릎 꿇지 않은 모르드개, 제비를 뽑아 정한 날</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
+      <span class="toc-num">04</span>
+      <span class="toc-title">"이 때를 위함이 아닌지"</span>
+      <span class="toc-sub">재를 뒤집어쓴 모르드개, "죽으면 죽으리이다"</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>5 &ndash; 10장</span><b>뒤집힌 날과 부림절</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
+      <span class="toc-num">05</span>
+      <span class="toc-title">에스더의 첫 잔치</span>
+      <span class="toc-sub">금 규가 내밀어지다, 하만의 장대</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
+      <span class="toc-num">06</span>
+      <span class="toc-title">잠 못 이룬 왕</span>
+      <span class="toc-sub">궁중 일기가 읽힌 밤, "왕이 존귀하게 하기를 원하시는 사람"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
+      <span class="toc-num">07</span>
+      <span class="toc-title">자기가 세운 장대에</span>
+      <span class="toc-sub">에스더의 고발, "그 대적과 원수는 이 악한 하만이니이다"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
+      <span class="toc-num">08</span>
+      <span class="toc-title">두 번째 조서</span>
+      <span class="toc-sub">왕의 반지가 모르드개에게, 스스로 지킬 수 있는 권리</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
+      <span class="toc-num">09</span>
+      <span class="toc-title">뒤집힌 날과 부림절</span>
+      <span class="toc-sub">"오히려 유다인이 자기들을 미워하는 자들을 제어하게 된"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
+      <span class="toc-num">10</span>
+      <span class="toc-title">높아진 모르드개</span>
+      <span class="toc-sub">"그의 백성의 이익을 도모하며"</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 왕의 잔치와 왕후 와스디</h1>
+      <div class="ref-strip">
+        <span class="ref-item">에 1:1-22</span><span class="ref-item">아하수에로 3년 · 주전 483년경</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">제국의 영광을 자랑한 잔치</div>
+          <div class="flow-body"><b class="hl-term has-tip" data-tip="페르시아 왕 크세르크세스 1세(재위 주전 486–465년). 에스더의 남편.">아하수에로</b>는 인도에서 구스까지 백이십칠 지방을 다스렸다. 왕위 삼년에 모든 지방관을 불러 <b class="hl-quote">"백팔십 일 동안 그의 영화로운 나라의 부함과 위엄의 혁혁함을 나타내니라"</b>. 그 뒤 <b class="hl-term has-tip" data-tip="페르시아 왕의 겨울 궁궐이 있던 도시. 오늘날 이란 서남부 슈시.">수산</b> 궁의 모든 백성에게 칠 일 동안 잔치를 베푼다. 왕후 와스디도 여인들을 위해 잔치를 연다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-12절</div>
+        <div>
+          <div class="flow-title">와스디의 거절</div>
+          <div class="flow-body">일곱째 날 왕이 술로 마음이 즐거워지자, 왕후의 아름다움을 백성과 지방관들에게 보이려고 왕후의 관을 쓰고 나오게 한다. 그러나 왕후 와스디는 오기를 싫어한다. 왕이 진노한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-22절</div>
+        <div>
+          <div class="flow-title">왕후를 폐하다</div>
+          <div class="flow-body">왕은 법률을 아는 지혜자들에게 묻는다. 므무간은 왕후의 행동이 온 나라 여인들에게 본이 될 것이라며 왕후를 폐하라고 한다. 왕은 각 지방에 조서를 내려 남편이 집을 주관하라고 한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 세상 권력의 화려함은 덧없다</div>
+        <div class="teach-body">백팔십 일 동안 자랑한 영광도 한 사람의 거절 앞에서 흔들렸다. 사람의 영광은 풀의 꽃과 같다(벧전 1:24).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 술에 취한 결정</div>
+        <div class="teach-body">왕은 술이 취한 상태에서 명령하고, 분노 속에서 결정했다. 감정에 휘둘린 결정은 큰 일을 그르친다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 보이지 않는 준비</div>
+        <div class="teach-body">와스디의 폐위는 우연처럼 보이지만, 에스더가 왕후가 될 자리를 만들었다. 하나님은 아무도 모르게 길을 준비하신다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">에스더에는 하나님의 이름이 한 번도 나오지 않아요. 그래서 이 책은 "어디에 하나님이 계신가" 찾으며 읽는 재미가 있어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>아하수에로는 누구인가?</div>
+        <div class="deep-body">아하수에로는 그리스 역사가들이 크세르크세스라고 부른 바사 왕 크세르크세스 1세다. 헤로도토스에 따르면 그는 그리스 원정을 앞두고 수산에서 큰 회의를 열었는데, 이것이 1장의 백팔십 일 잔치(주전 483년경)와 시기가 맞는다. 원정에서 살라미스 해전(주전 480년)에 패하고 돌아온 뒤 에스더가 왕후로 뽑혔다(2:16, 왕위 칠년).</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>백이십칠 지방</div>
+        <div class="deep-body">다니엘 6:1에는 <b class="hl-term has-tip" data-tip="페르시아 왕 다리오 1세(재위 주전 522–486년). 그의 때에 성전이 완공되었다.">다리오</b>가 백이십 명의 고관을 세웠다고 한다. "지방"은 큰 행정 구역(사트라피) 아래의 작은 구역들을 가리키는 것으로 본다. 인도(인더스 강 유역)에서 구스(지금의 수단 지역)까지, 당시 세계에서 가장 큰 제국이었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 왕후가 된 에스더</a></nav>
+</section>
+
+<section class="chapter part1" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · 왕후가 된 에스더</h1>
+      <div class="ref-strip">
+        <span class="ref-item">에 2:1-23</span><span class="ref-item">2:17</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">모르드개와 에스더</div>
+          <div class="flow-body">왕후를 새로 뽑기 위해 나라 안의 아리따운 처녀들을 수산 궁에 모은다. 수산에 베냐민 지파 사람 <b class="hl-term">모르드개</b>가 있었는데, 삼촌의 딸 <b class="hl-term">하닷사</b>, 곧 <b class="hl-term">에스더</b>를 부모가 죽은 뒤 자기 딸 같이 키웠다. 에스더도 궁에 들어가고, 모르드개의 당부대로 민족과 출신을 밝히지 않는다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-18절</div>
+        <div>
+          <div class="flow-title">왕의 사랑을 받다</div>
+          <div class="flow-body">처녀들은 열두 달 동안 단장한 뒤 차례로 왕에게 나아갔다. 에스더는 내시 헤개가 정해 준 것 외에는 아무것도 구하지 않았고, <b class="hl-quote">"모든 보는 자에게 사랑을 받더라"</b>. 왕은 에스더를 모든 여자보다 더 사랑하여 왕후의 관을 씌운다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">19-23절</div>
+        <div>
+          <div class="flow-title">기록된 공로</div>
+          <div class="flow-body">모르드개는 대궐 문에 앉아 있다가 두 내시가 왕을 죽이려는 음모를 알고 에스더에게 알린다. 에스더가 모르드개의 이름으로 왕에게 전하고, 두 사람은 처형된다. 이 일은 <b class="hl-quote">"궁중 일기에 기록되니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 낮은 사람을 높이신다</div>
+        <div class="teach-body">부모 없는 포로의 딸이 제국의 왕후가 되었다. 하나님은 고아를 돌보시는 분이다(시 68:5).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 겸손이 은혜를 얻는다</div>
+        <div class="teach-body">에스더는 더 많이 구하지 않았다. 욕심 없는 겸손이 모든 사람의 사랑을 받게 했다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 잊힌 듯한 선행도 기록된다</div>
+        <div class="teach-body">모르드개의 공로는 상을 받지 못하고 기록만 되었다. 그러나 그 기록이 6장에서 모든 것을 뒤집는다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>에스더라는 이름</div>
+        <div class="deep-body">에스더의 히브리어 이름은 하닷사로 "화석류(도금양)"라는 뜻이다. 에스더는 바사어로 "별"이라는 뜻으로 보거나, 바벨론 여신 이슈타르와 관련된 이름으로 본다. 히브리어로 "에스테르"는 "내가 숨기리라"라는 말과 소리가 비슷하다. 그래서 유대 전통은 신명기 31:18의 "내가 반드시 내 얼굴을 숨기리라(아스티르)"와 연결하여, 하나님이 얼굴을 숨기신 듯한 시대를 보여 주는 이름으로 읽는다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 왕의 잔치와 왕후 와스디</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 하만의 음모</a></nav>
+</section>
+
+<section class="chapter part1" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>3장 · 하만의 음모</h1>
+      <div class="ref-strip">
+        <span class="ref-item">에 3:1-15</span><span class="ref-item">3:6</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">무릎 꿇지 않은 사람</div>
+          <div class="flow-body">왕이 아각 사람 <b class="hl-term">하만</b>을 높여 모든 대신 위에 둔다. 대궐 문에 있는 신하들이 모두 하만에게 꿇어 절했지만 <b class="hl-quote">"모르드개는 꿇지도 아니하고 절하지도 아니하니"</b>. 그가 유다인이라는 것을 안 하만은 모르드개 한 사람만이 아니라 온 나라의 유다인을 다 멸하려 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-11절</div>
+        <div>
+          <div class="flow-title">부르(제비)를 뽑다</div>
+          <div class="flow-body">하만은 왕 앞에서 <b class="hl-term">부르</b>, 곧 제비를 뽑아 날을 정하니 열두째 달 아달월이었다. 그는 왕에게 말한다. 법을 지키지 않는 한 민족이 있으니 그들을 진멸하면 <b class="hl-quote">"내가 은 일만 달란트를 왕의 일을 맡은 자의 손에 맡겨 왕의 금고에 드리리이다"</b>. 왕은 반지를 빼어 하만에게 준다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-15절</div>
+        <div>
+          <div class="flow-title">조서가 나가다</div>
+          <div class="flow-body">아달월 십삼일 하루 동안 모든 유다인을 노소, 남녀 할 것 없이 죽이고 재산을 빼앗으라는 조서가 각 지방 언어로 쓰여 보발꾼에게 들려 나간다. <b class="hl-quote">"왕은 하만과 함께 앉아 마시되 수산 성은 어지럽더라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님께만 절하는 믿음</div>
+        <div class="teach-body">모르드개가 절하지 않은 이유는 직접 나오지 않지만, 하나님의 백성으로서 지킬 선이 있었던 것으로 본다. 다니엘의 세 친구도 그랬다(단 3장).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 교만은 작은 상처를 크게 만든다</div>
+        <div class="teach-body">한 사람이 절하지 않은 것 때문에 하만은 한 민족 전체를 죽이려 했다. 교만한 마음은 작은 무시도 견디지 못한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 사람은 제비를 뽑지만</div>
+        <div class="teach-body">하만은 제비로 날을 정했지만, "제비는 사람이 뽑으나 모든 일을 작정하기는 여호와께 있느니라"(잠 16:33). 제비가 정한 날은 열한 달 뒤였고, 그 시간이 구원의 시간이 되었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>은 일만 달란트는 얼마나 될까?</div>
+        <div class="deep-body">한 달란트를 약 34kg으로 보면 일만 달란트는 은 약 340톤이다. 헤로도토스는 바사 제국 전체의 한 해 세입을 은 약 14,500달란트로 기록했으니, 하만은 제국 1년 세입의 3분의 2에 이르는 돈을 내겠다고 한 셈이다. 오늘날 은값으로만 따져도 수천억 원이고, 당시 제국의 경제 규모로 보면 1조 원이 넘는 제안이었다. 유다인의 재산을 빼앗아 충당하려 했을 것이다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>아각 사람과 베냐민 사람</div>
+        <div class="deep-body">하만은 "아각 사람", 모르드개는 사울과 같은 베냐민 지파 기스의 자손이다(2:5). 사무엘상 15장에서 사울은 아말렉 왕 아각을 살려 두어 하나님께 버림받았다. 에스더는 수백 년 뒤 사울의 집안 사람과 아각의 후손이 다시 맞서는 장면을 보여 준다. 9장에서 유다인들이 탈취물에 손대지 않은 것(9:10, 15, 16)도 사울의 실패와 대조된다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 왕후가 된 에스더</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>다음 장</small>4장 · "이 때를 위함이 아닌지"</a></nav>
+</section>
+
+<section class="chapter part1" id="ch4">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>4장 · "이 때를 위함이 아닌지"</h1>
+      <div class="ref-strip">
+        <span class="ref-item">에 4:1-17</span><span class="ref-item">4:14 · 4:16</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">굵은 베와 재</div>
+          <div class="flow-body">모르드개는 옷을 찢고 굵은 베를 입고 재를 뒤집어쓰고 성 가운데서 대성통곡한다. 각 지방의 유다인들도 금식하며 울고 부르짖는다. 에스더는 사람을 보내 이유를 알아보고, 모르드개는 조서 사본을 보내며 왕에게 나아가 민족을 위해 간청하라고 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-12절</div>
+        <div>
+          <div class="flow-title">나아갈 수 없는 법</div>
+          <div class="flow-body">에스더가 답한다. 부르심 없이 왕에게 나아가는 자는 왕이 금 규를 내밀지 않으면 죽는다. 자신은 왕의 부르심을 받지 못한 지 삼십 일이 되었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-17절</div>
+        <div>
+          <div class="flow-title">"이 때를 위함이 아닌지"</div>
+          <div class="flow-body">모르드개가 답한다. <b class="hl-quote">"이 때에 네가 만일 잠잠하여 말이 없으면 유다인은 다른 데로 말미암아 놓임과 구원을 얻으려니와 너와 네 아버지 집은 멸망하리라 네가 왕후의 자리를 얻은 것이 이 때를 위함이 아닌지 누가 알겠느냐"</b>. 에스더가 답한다. 수산의 유다인을 다 모아 나를 위해 사흘 밤낮 금식하라, 나도 금식하리라. <b class="hl-quote">"규례를 어기고 왕에게 나아가리니 죽으면 죽으리이다"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 지금 있는 자리는 우연이 아니다</div>
+        <div class="teach-body">에스더가 왕후가 된 것은 바로 이 순간을 위해서였을 수 있다. 우리가 있는 자리도 하나님이 쓰시려고 두신 자리다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님의 일은 나 없이도 이루어진다</div>
+        <div class="teach-body">"다른 데로 말미암아 구원을 얻으려니와." 하나님은 나를 꼭 필요로 하지 않으시지만, 나를 쓰시는 영광에 초대하신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 결단 전에 함께 금식하다</div>
+        <div class="teach-body">에스더는 혼자 나아가지 않고 공동체에 금식을 부탁했다. 큰 결단은 기도하는 공동체와 함께한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 목숨을 건 믿음</div>
+        <div class="teach-body">"죽으면 죽으리이다." 결과는 하나님께 맡기고 해야 할 일을 하는 것이 믿음이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">"이 때를 위함이 아닌지 누가 알겠느냐." 지금 내가 있는 자리, 내가 가진 것이 바로 오늘을 위해 주어진 것일 수 있어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>금식은 있는데 기도는 없다?</div>
+        <div class="deep-body">4:16에서 에스더는 금식을 부탁하지만 "기도"라는 말은 나오지 않는다. 에스더 전체에 하나님의 이름이 나오지 않는 것과 같은 맥락이다. 그러나 구약에서 금식은 늘 하나님 앞에서 부르짖는 기도와 함께였다(삼하 12:16; 스 8:23; 느 1:4; 욜 2:12). 하나님의 이름은 숨겨져 있지만, 그들이 누구를 향해 금식했는지는 분명하다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>"놓임과 구원"이 다른 데서 오리라</div>
+        <div class="deep-body">4:14의 "다른 데"(히브리어 "다른 곳")를 하나님을 간접적으로 가리키는 말로 보는 해석이 있다. 유대 문헌에서 "그 곳(하마콤)"은 하나님을 부르는 이름으로도 쓰였다. 모르드개는 에스더가 아니어도 하나님은 다른 길로 구원하시리라는 믿음을 말한 것이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>이전 장</small>3장 · 하만의 음모</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>다음 장</small>5장 · 에스더의 첫 잔치</a></nav>
+</section>
+
+<section class="chapter part2" id="ch5">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>5장 · 에스더의 첫 잔치</h1>
+      <div class="ref-strip">
+        <span class="ref-item">에 5:1-14</span><span class="ref-item">5:2</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">금 규를 내밀다</div>
+          <div class="flow-body">제삼일에 에스더가 왕후의 예복을 입고 왕궁 안뜰에 선다. 왕이 에스더를 보고 <b class="hl-quote">"매우 사랑스러우므로 손에 잡았던 금 규를 그에게 내미니"</b> 에스더가 가까이 가서 규 끝을 만진다. 왕이 "나라의 절반이라도 주겠다" 하자, 에스더는 왕과 하만을 잔치에 청한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-8절</div>
+        <div>
+          <div class="flow-title">다음 날 다시 잔치</div>
+          <div class="flow-body">잔치에서 왕이 다시 소원을 묻자, 에스더는 내일 한 번 더 잔치에 오시면 그때 말하겠다고 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-14절</div>
+        <div>
+          <div class="flow-title">오십 <b class="hl-term has-tip" data-tip="팔꿈치에서 가운뎃손가락 끝까지의 길이. 약 45cm.">규빗</b> 장대</div>
+          <div class="flow-body">하만은 기뻐하며 나오다가 대궐 문에서 일어나지도 않는 모르드개를 보고 분노한다. 집에 가서 자기 재산과 지위를 자랑하다가 <b class="hl-quote">"유다 사람 모르드개가 대궐 문에 앉은 것을 보는 동안에는 이 모든 일이 만족하지 아니하도다"</b> 한다. 아내 세레스의 말대로 오십 규빗 높이의 장대를 세운다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 담대한 순종의 길을 여신다</div>
+        <div class="teach-body">죽을 각오로 나아간 에스더 앞에 금 규가 내밀어졌다. 사흘의 금식 뒤에 문이 열렸다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 지혜로운 기다림</div>
+        <div class="teach-body">에스더는 바로 말하지 않고 잔치를 한 번 더 미뤘다. 이유는 나오지 않지만, 그 하룻밤 사이에 하나님이 일하셨다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 모든 것을 가져도 만족하지 못하는 마음</div>
+        <div class="teach-body">하만은 부와 영예를 다 가졌지만 한 사람 때문에 만족하지 못했다. 교만과 미움은 가진 것을 누리지 못하게 한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>오십 규빗 장대</div>
+        <div class="deep-body">오십 규빗은 약 23m, 아파트 7–8층 높이다. 사람을 매달아 온 성읍 사람이 보게 하려는 것이었다. 바사의 처형 방식은 사람을 장대에 꿰거나 매달아 공개하는 것이었다. 하만은 이 장대를 자기 집에 세웠는데(5:14), 결국 그 장대에 자신이 매달린다(7:10).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>이전 장</small>4장 · "이 때를 위함이 아닌지"</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>다음 장</small>6장 · 잠 못 이룬 왕</a></nav>
+</section>
+
+<section class="chapter part2" id="ch6">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>6장 · 잠 못 이룬 왕</h1>
+      <div class="ref-strip">
+        <span class="ref-item">에 6:1-14</span><span class="ref-item">6:1</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">그 밤에 왕이 잠이 오지 아니하므로</div>
+          <div class="flow-body"><b class="hl-quote">"그 날 밤에 왕이 잠이 오지 아니하므로 명령하여 역대 일기를 가져다가 자기 앞에서 읽히더니"</b> 모르드개가 왕을 죽이려던 두 내시의 음모를 고발한 기록이 나온다. 왕이 "이 일에 대하여 무슨 존귀와 관작을 모르드개에게 베풀었느냐" 묻자, 아무것도 하지 않았다고 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-11절</div>
+        <div>
+          <div class="flow-title">하만의 착각</div>
+          <div class="flow-body">바로 그때 하만이 모르드개를 장대에 매달자고 청하려고 들어온다. 왕이 "왕이 존귀하게 하기를 원하시는 사람에게 어떻게 하여야 하겠느냐" 묻자, 하만은 자기 이야기인 줄 알고 왕복과 왕의 말과 왕관을 말한다. 왕은 <b class="hl-quote">"네 말대로 속히 왕복과 말을 가져다가… 유다 사람 모르드개에게 행하되"</b> 한다. 하만은 모르드개를 말에 태우고 성 거리를 다니며 외친다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-14절</div>
+        <div>
+          <div class="flow-title">"당신이 그 앞에 굴욕을 당하기 시작하였으니"</div>
+          <div class="flow-body">하만은 번뇌하여 머리를 싸고 집으로 돌아간다. 지혜자들과 아내가 말한다. 모르드개가 유다 사람의 후손이면 <b class="hl-quote">"당신이 이기지 못하고 분명히 그 앞에 엎드러지리이다"</b>. 그때 왕의 내시들이 와서 하만을 잔치로 데려간다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 왕의 잠도 다스리신다</div>
+        <div class="teach-body">하필 그날 밤 왕이 잠들지 못했고, 하필 그 기록이 읽혔고, 하필 그때 하만이 들어왔다. 이 모든 "하필"이 하나님의 손이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 늦은 상은 가장 좋은 때에 온다</div>
+        <div class="teach-body">모르드개의 공로는 다섯 해 동안 잊혀 있었다. 그러나 가장 필요한 날 밤에 기억되었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 교만은 넘어짐의 앞잡이</div>
+        <div class="teach-body">자기를 높이려던 하만은 원수를 높이는 일을 하게 되었다(잠 16:18). 자기를 높이는 자는 낮아진다(눅 14:11).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">에스더의 한가운데에 있는 장면이에요. 왕이 잠 못 이룬 그 밤, 아무도 하나님의 이름을 부르지 않았지만 하나님은 깨어 계셨어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>에스더의 한가운데, 6:1</div>
+        <div class="deep-body">에스더의 구조를 보면 6장 1절, 왕이 잠 못 이룬 밤이 이야기의 한가운데에 있다. 그 앞은 하만이 올라가는 이야기, 그 뒤는 하만이 떨어지는 이야기다. 잔치(1장–9장), 조서(3장–8장), 높아짐과 낮아짐이 서로 거울처럼 마주 본다. 유대 학자들은 이 밤을 시편 121:4 "이스라엘을 지키시는 이는 졸지도 아니하시고 주무시지도 아니하시리로다"와 연결하여, 왕이 잠들지 못한 것은 하나님이 잠들지 않으시기 때문이라고 말했다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>이전 장</small>5장 · 에스더의 첫 잔치</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>다음 장</small>7장 · 자기가 세운 장대에</a></nav>
+</section>
+
+<section class="chapter part2" id="ch7">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>7장 · 자기가 세운 장대에</h1>
+      <div class="ref-strip">
+        <span class="ref-item">에 7:1-10</span><span class="ref-item">7:10</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">"내 생명을 내게 주시고"</div>
+          <div class="flow-body">둘째 날 잔치에서 왕이 다시 묻자 에스더가 말한다. <b class="hl-quote">"왕이여 내가 만일 왕의 목전에서 은혜를 입었으며… 내 소청대로 내 생명을 내게 주시고 내 요구대로 내 민족을 내게 주소서"</b>. 나와 내 민족이 팔려서 죽임을 당하게 되었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-8절</div>
+        <div>
+          <div class="flow-title">"이 악한 하만이니이다"</div>
+          <div class="flow-body">왕이 "감히 이런 일을 마음에 품은 자가 누구냐" 묻자 에스더는 <b class="hl-quote">"대적과 원수는 이 악한 하만이니이다"</b> 한다. 왕은 진노하여 일어나 왕궁 후원으로 나가고, 하만은 에스더의 걸상 위에 엎드려 생명을 구한다. 돌아온 왕은 그 모습을 보고 더 진노한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-10절</div>
+        <div>
+          <div class="flow-title">하만이 매달리다</div>
+          <div class="flow-body">내시 하르보나가 하만이 모르드개를 매달려고 세운 오십 규빗 장대가 있다고 말한다. <b class="hl-quote">"하만을 모르드개를 매달려고 한 나무에 매다니 왕의 노가 그치니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 진실을 말할 때가 있다</div>
+        <div class="teach-body">에스더는 기다렸다가 가장 알맞은 때에 분명하게 말했다. 침묵할 때와 말할 때가 있다(전 3:7).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 자기를 위해 판 함정</div>
+        <div class="teach-body">하만은 남을 위해 세운 장대에 자신이 매달렸다. "웅덩이를 파는 자는 거기에 빠질 것이요"(잠 26:27; 시 7:15-16).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 민족을 위한 간청</div>
+        <div class="teach-body">에스더는 자기 생명과 함께 민족의 생명을 구했다. 그녀는 이제 숨기던 정체를 드러내고 자기 백성과 하나가 되었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>하만은 왜 "걸상 위에 엎드렸을까"?</div>
+        <div class="deep-body">바사 궁정에서 연회 때는 비스듬히 기대어 눕는 긴 의자를 썼다. 하만이 목숨을 구하려고 왕후가 기대어 있는 의자 쪽으로 엎드린 것이다. 바사 궁정에서는 남자가 왕후에게 일정 거리 이상 가까이 가는 것 자체가 금지되어 있었기 때문에, 왕은 이것을 왕후를 범하려는 것으로 보았다(7:8).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>이전 장</small>6장 · 잠 못 이룬 왕</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>다음 장</small>8장 · 두 번째 조서</a></nav>
+</section>
+
+<section class="chapter part2" id="ch8">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>8장 · 두 번째 조서</h1>
+      <div class="ref-strip">
+        <span class="ref-item">에 8:1-17</span><span class="ref-item">8:11 · 8:17</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">에스더의 두 번째 간청</div>
+          <div class="flow-body">왕은 하만의 집을 에스더에게 주고, 하만에게서 거둔 반지를 모르드개에게 준다. 에스더는 다시 왕 앞에 엎드려 울며 하만의 조서를 거두어 달라고 간청한다. <b class="hl-quote">"내가 어찌 내 민족이 화 당함을 차마 보며 내 친척의 멸망함을 차마 보리이까"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-14절</div>
+        <div>
+          <div class="flow-title">바꿀 수 없는 조서, 새로운 조서</div>
+          <div class="flow-body">바사의 법은 왕의 반지로 인친 조서를 취소할 수 없었다. 그래서 왕은 새 조서를 쓰게 한다. 아달월 십삼일에 유다인들이 함께 모여 자기 생명을 보호하고, 자기들을 치려는 자들을 막을 수 있도록 허락하는 조서였다. 왕의 말을 탄 보발꾼들이 급히 달려 나간다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-17절</div>
+        <div>
+          <div class="flow-title">슬픔이 기쁨으로</div>
+          <div class="flow-body">모르드개가 왕복을 입고 큰 금관을 쓰고 나오자 수산 성이 즐거워한다. <b class="hl-quote">"유다인에게는 영광과 즐거움과 기쁨과 존귀함이 있는지라"</b>. 각 지방에서 유다인들이 잔치를 하고, 본토 백성 가운데 유다인이 되는 자가 많았다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 구원은 끝까지 간청하는 데서</div>
+        <div class="teach-body">하만이 죽었지만 조서는 남아 있었다. 에스더는 멈추지 않고 다시 간청했다. 위기가 완전히 끝날 때까지 기도를 멈추지 말아야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 취소되지 않는 법, 더 큰 법</div>
+        <div class="teach-body">첫 조서를 취소할 수는 없었지만, 그것을 이기는 새 조서가 나왔다. 죄와 사망의 법을 이기는 생명의 성령의 법을 떠올리게 한다(롬 8:2).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 구원이 다른 사람들을 이끈다</div>
+        <div class="teach-body">많은 사람이 유다인이 되었다. 하나님이 자기 백성을 구원하시는 모습이 다른 민족을 하나님께로 이끌었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>바사의 법은 왜 바꿀 수 없었을까?</div>
+        <div class="deep-body">다니엘 6:8, 15에도 "메대와 바사의 고치지 아니하는 규례"가 나온다. 왕이 실수하지 않는다는 생각 때문에 한 번 인친 조서는 왕 자신도 취소할 수 없었다. 시켈로스의 디오도로스도 다리오 3세가 무죄한 사람을 사형시킨 뒤 후회했지만 되돌릴 수 없었다는 이야기를 전한다. 그래서 첫 조서를 그대로 둔 채, 유다인이 자신을 지킬 수 있는 두 번째 조서를 낸 것이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>이전 장</small>7장 · 자기가 세운 장대에</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>다음 장</small>9장 · 뒤집힌 날과 부림절</a></nav>
+</section>
+
+<section class="chapter part2" id="ch9">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>9장 · 뒤집힌 날과 부림절</h1>
+      <div class="ref-strip">
+        <span class="ref-item">에 9:1-32</span><span class="ref-item">9:1 · 9:22</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-16절</div>
+        <div>
+          <div class="flow-title">뒤집힌 날</div>
+          <div class="flow-body">아달월 십삼일, 대적들이 유다인을 제압하기를 바랐던 바로 그날 <b class="hl-quote">"오히려 유다인이 자기들을 미워하는 자들을 제어하게 된 그 날에"</b> 유다인들이 모여 자신을 지킨다. 각 지방의 관리들도 모르드개를 두려워하여 유다인을 돕는다. 그들은 대적을 이겼지만 <b class="hl-quote">"재산에는 손을 대지 아니하였더라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">17-28절</div>
+        <div>
+          <div class="flow-title">슬픔이 기쁨으로 변한 날</div>
+          <div class="flow-body">유다인들은 십사일과 십오일에 쉬며 잔치하고 즐거워한다. 모르드개는 해마다 이 두 날을 지키라고 편지를 보낸다. <b class="hl-quote">"이 달에 슬픔이 변하여 기쁨이 되고 애통이 변하여 길한 날이 되었으니"</b> 잔치를 베풀고 서로 음식을 나누며 가난한 자에게 선물을 주라고 한다. 하만이 부르(제비)를 뽑았으므로 이 날을 <b class="hl-term">부림</b>이라 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">29-32절</div>
+        <div>
+          <div class="flow-title">에스더의 편지</div>
+          <div class="flow-body">왕후 에스더도 모르드개와 함께 부림절을 확정하는 둘째 편지를 쓰고, 이 일이 책에 기록된다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 상황을 뒤집으신다</div>
+        <div class="teach-body">죽음의 날로 정해진 날이 구원의 날이 되었다. "너희는 나를 해하려 하였으나 하나님은 그것을 선으로 바꾸사"(창 50:20).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 탈취물에 손대지 않은 이유</div>
+        <div class="teach-body">조서는 재산을 빼앗을 권리도 주었지만(8:11), 그들은 손대지 않았다. 복수와 이익이 아니라 생명을 지키는 것이 목적이었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 기쁨은 나눌 때 완성된다</div>
+        <div class="teach-body">부림절은 서로 음식을 나누고 가난한 자를 돕는 날이었다. 구원받은 기쁨은 나눔으로 이어진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 기억하는 절기</div>
+        <div class="teach-body">하나님이 하신 일을 잊지 않도록 해마다 지키게 했다. 우리도 성찬과 절기로 하나님의 구원을 기억한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>부림절은 지금도 지킨다</div>
+        <div class="deep-body">유대인들은 지금도 아달월 14일(2–3월 무렵)에 부림절을 지킨다. 회당에서 에스더서를 소리 내어 읽는데, 하만의 이름이 나올 때마다 소리 나는 장난감(그로거)을 돌리고 발을 굴러 그 이름을 지운다. 서로 음식 선물(미쉴로아흐 마놋)을 보내고 가난한 사람에게 선물(마타놋 라에브요님)을 주며, 아이들은 변장을 하기도 한다. 9:22에 기록된 그대로다. 성벽이 있는 성읍인 예루살렘에서는 하루 늦은 15일에 지킨다(9:18-19).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>이전 장</small>8장 · 두 번째 조서</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>다음 장</small>10장 · 높아진 모르드개</a></nav>
+</section>
+
+<section class="chapter part2" id="ch10">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>10장 · 높아진 모르드개</h1>
+      <div class="ref-strip">
+        <span class="ref-item">에 10:1-3</span><span class="ref-item">10:3</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-2절</div>
+        <div>
+          <div class="flow-title">왕의 위대함과 모르드개</div>
+          <div class="flow-body">아하수에로 왕은 본토와 바다 섬들로 조공을 바치게 했다. 그의 능력 있는 행적과 모르드개를 높인 일이 메대와 바사 왕들의 일기에 기록되었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">3절</div>
+        <div>
+          <div class="flow-title">백성을 위한 사람</div>
+          <div class="flow-body"><b class="hl-quote">"유다인 모르드개가 아하수에로 왕의 다음이 되고 유다인 중에 크게 존경받고 그의 허다한 형제에게 사랑을 받고 그의 백성의 이익을 도모하며 그의 모든 종족에게 안위하는 말을 하였더라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 높아짐의 목적은 섬김이다</div>
+        <div class="teach-body">모르드개는 높은 자리에서 자기 백성의 이익을 도모하고 위로의 말을 했다. 권력은 섬기라고 주신 것이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 사랑받는 지도자</div>
+        <div class="teach-body">그는 존경받고 사랑받았다. 하만은 두려움으로 다스리려 했지만, 모르드개는 섬김으로 신뢰를 얻었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 보이지 않게 일하시는 하나님</div>
+        <div class="teach-body">책은 끝까지 하나님의 이름을 말하지 않는다. 그러나 읽는 사람은 누가 이 모든 일을 하셨는지 안다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">에스더는 끝까지 하나님의 이름을 말하지 않아요. 그런데 다 읽고 나면 누가 이 모든 일을 하셨는지 모두가 알아요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>헬라어 에스더에는 기도가 있다</div>
+        <div class="deep-body">주전 2세기 무렵 헬라어로 번역된 에스더(<b class="hl-term has-tip" data-tip="주전 3–2세기에 알렉산드리아에서 히브리어 구약을 헬라어로 옮긴 번역. 신약 저자들이 자주 인용했다.">칠십인역</b>)에는 107절이 더 들어 있다. 모르드개의 꿈, 모르드개와 에스더의 기도, 하나님의 이름이 여러 번 나온다. 개신교 성경은 히브리어 원문을 따르므로 이 부분을 포함하지 않는다(가톨릭 성경에는 "에스테르기"의 일부로 들어 있다). 후대 사람들은 하나님의 이름이 없는 것이 불편했지만, 원문은 일부러 이름을 숨긴 채 하나님의 일하심을 보여 준다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>이전 장</small>9장 · 뒤집힌 날과 부림절</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>

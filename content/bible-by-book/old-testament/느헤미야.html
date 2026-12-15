@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>느헤미야 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>느헤미야</h1>
+   <p class="hero-lead">무너진 성벽 소식에 울던 한 사람이 기도와 행동으로 52일 만에 성벽을 세우고, 백성을 말씀 앞에 다시 세운 이야기</p>
+   <div class="kpis">
+    <div class="kpi"><b>13</b><span>장</span></div>
+    <div class="kpi"><b>2</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">느 1:1 – 13:31</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="느헤미야 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 20V9h4v3h3V9h2v3h3V9h4v11"/><path d="M10 20v-4h4v4"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">느헤미야</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">왕의 술잔을 들던 사람이 성벽을 쌓은 책</text><rect x="44" y="180" width="400" height="50" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="50" rx="4" fill="#0b7f78"/><text x="68" y="211" font-size="15" font-weight="700" fill="#0b7f78">1–7장</text><text x="160" y="211" font-size="16" font-weight="700" fill="#16181c">성벽을 다시 세우다</text><rect x="44" y="242" width="400" height="50" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="242" width="8" height="50" rx="4" fill="#8a2f73"/><text x="68" y="273" font-size="15" font-weight="700" fill="#8a2f73">8–13장</text><text x="160" y="273" font-size="16" font-weight="700" fill="#16181c">말씀과 언약</text></g></svg></div><figcaption>느헤미야의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 느헤미야 한눈에 보기</h1>
+    <p class="video-lead">느헤미야의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/IxHJN4cOl-c" title="바이블프로젝트 에스라-느헤미야" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">에스라-느헤미야</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>느헤미야 전체 서론</h1>
+  <p class="intro-lead">"여호와로 인하여 기뻐하는 것이 너희의 힘이니라"</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>책의 많은 부분이 느헤미야가 "나"라고 말하는 회고록으로 되어 있다. 히브리어 성경에서는 에스라와 한 권으로 묶여 있었다. 느헤미야가 총독으로 일한 <b class="hl-term">주전 445–433년</b>과 그 뒤 두 번째 방문 이후에 기록되었다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>역사적 배경</h3>
+    <p>느헤미야는 바사 왕 <b class="hl-term">아닥사스다 1세</b>의 술 맡은 관원이었다. <b class="hl-term has-tip" data-tip="페르시아 왕 아닥사스다 1세(재위 주전 465–424년). 에스라와 느헤미야를 예루살렘에 보냈다.">아닥사스다</b> 20년 기슬르월(<b class="hl-term">주전 445년</b> 11–12월)에 예루살렘 성벽이 무너진 소식을 듣고, 넉 달 동안 기도한 뒤 왕의 허락을 받아 총독으로 간다. 에스라가 돌아온 지(주전 458년) 약 13년 뒤이며, 8장에서 두 사람이 함께 등장한다. 말라기 선지자가 비슷한 시기에 활동했다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>느헤미야는 <b class="hl-term">기도와 행동이 함께 가는 신앙</b>을 보여 준다. 반대와 조롱과 내부 갈등 속에서도 <b class="hl-term">하나님의 선한 손</b>이 일을 이루신다. 성벽이 완성된 뒤 백성은 <b class="hl-term">말씀 앞에 모여</b> 울고 기뻐하며 언약을 새롭게 한다. 그러나 마지막 장은 개혁이 다시 무너지는 모습을 보여 주며, 사람의 개혁을 넘어서는 하나님의 일을 기다리게 한다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>느헤미야는 <b class="hl-term">성벽 재건</b>(1–7장)과 <b class="hl-term">말씀과 언약으로 백성을 다시 세움</b>(8–13장) 두 부분으로 나뉜다. 앞부분은 돌로 된 성벽을, 뒷부분은 사람으로 된 공동체를 세운다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="느헤미야 전체 구조: 1–7장 성벽을 다시 세우다, 8–13장 말씀과 언약으로 백성을 다시 세우다"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="329.8" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="176.9" y="53" font-size="15" font-weight="700" fill="#0b7f78">1–7장</text><text x="176.9" y="104" font-size="14" font-weight="600" fill="#16181c">성벽 재건</text><rect x="345.8" y="18" width="282.2" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="486.9" y="53" font-size="15" font-weight="700" fill="#8a2f73">8–13장</text><text x="486.9" y="104" font-size="14" font-weight="600" fill="#16181c">말씀과 언약</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1&ndash;7장</div>
+        <div class="oi-title">성벽을 다시 세우다</div>
+        <div class="oi-body">소식에 울며 드린 기도, 왕 앞의 화살 기도, 밤 순찰, 조롱과 위협을 이기고 52일 만에 완공.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">8&ndash;13장</div>
+        <div class="oi-title">말씀과 언약으로 백성을 다시 세우다</div>
+        <div class="oi-body">수문 앞 광장의 말씀 낭독, 회개의 기도, 언약 서명, 성벽 봉헌, 그리고 다시 무너진 개혁.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/16.%20%EB%8A%90%ED%97%A4%EB%AF%B8%EC%95%BC%20%EC%99%95%EC%9D%98%20%EC%88%A0%EC%9E%94%EC%9D%84%20%EB%93%A4%EB%8D%98%20%EC%82%AC%EB%9E%8C%EC%9D%B4%20%EC%84%B1%EB%B2%BD%EC%9D%84%20%EC%8C%93%EC%9D%80%20%EC%B1%85.html">숨은 이야기 · 느헤미야 ›</a><a href="%EC%97%90%EC%8A%A4%EB%9D%BC.html">권별 공부 · 에스라 ›</a><a href="%EC%97%90%EC%8A%A4%EB%8D%94.html">권별 공부 · 에스더 ›</a><a href="%EB%A7%90%EB%9D%BC%EA%B8%B0.html">권별 공부 · 말라기 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 7장</span><b>성벽을 다시 세우다</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">무너진 성벽 소식과 기도</span>
+      <span class="toc-sub">수일 동안 슬퍼하며 금식하고 기도하다</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">왕 앞에서 드린 화살 기도</span>
+      <span class="toc-sub">"하늘의 하나님께 묵도하고", 밤에 성벽을 둘러보다</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-num">03</span>
+      <span class="toc-title">함께 쌓은 성벽</span>
+      <span class="toc-sub">양문에서 시작해 양문으로, 각자 자기 집 앞을</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
+      <span class="toc-num">04</span>
+      <span class="toc-title">조롱과 위협 속에서</span>
+      <span class="toc-sub">"미련한 유다 사람들이", 한 손으로 일하고 한 손에 병기를</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
+      <span class="toc-num">05</span>
+      <span class="toc-title">안에서 터진 원성</span>
+      <span class="toc-sub">빚과 이자에 팔려 간 자녀들, 녹을 받지 않은 총독</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
+      <span class="toc-num">06</span>
+      <span class="toc-title">52일 만에 완공된 성벽</span>
+      <span class="toc-sub">오노 평지의 초대, 거짓 선지자의 덫</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
+      <span class="toc-num">07</span>
+      <span class="toc-title">성을 지킬 사람과 명단</span>
+      <span class="toc-sub">문을 세우고, 성실한 사람에게 맡기고</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>8 &ndash; 13장</span><b>말씀과 언약으로 백성을 다시 세우다</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
+      <span class="toc-num">08</span>
+      <span class="toc-title">수문 앞 광장의 말씀</span>
+      <span class="toc-sub">새벽부터 정오까지, 말씀을 듣고 울다</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
+      <span class="toc-num">09</span>
+      <span class="toc-title">레위인들의 긴 기도</span>
+      <span class="toc-sub">창조부터 포로까지, "주는 의로우시니이다"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
+      <span class="toc-num">10</span>
+      <span class="toc-title">언약에 서명하다</span>
+      <span class="toc-sub">인봉한 이름들, 지키기로 한 약속</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
+      <span class="toc-num">11</span>
+      <span class="toc-title">예루살렘에 살기로 자원한 사람들</span>
+      <span class="toc-sub">제비 뽑아 열에 하나, 스스로 즐거이</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
+      <span class="toc-num">12</span>
+      <span class="toc-title">성벽 봉헌식</span>
+      <span class="toc-sub">두 찬양대가 성벽 위를 돌다, 멀리 들린 즐거움</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
+      <span class="toc-num">13</span>
+      <span class="toc-title">다시 무너진 개혁</span>
+      <span class="toc-sub">성전 방에 들어앉은 도비야, "내 하나님이여 나를 기억하사"</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 무너진 성벽 소식과 기도</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 1:1-11</span><span class="ref-item">아닥사스다 20년 기슬르월 · 주전 445년</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title"><b class="hl-term has-tip" data-tip="페르시아 왕의 겨울 궁궐이 있던 도시. 오늘날 이란 서남부 슈시.">수산</b> 궁에서 들은 소식</div>
+          <div class="flow-body">아닥사스다 왕 이십년 기슬르월에 느헤미야가 <b class="hl-term">수산</b> 궁에 있을 때, 형제 하나니가 유다에서 온다. "사로잡힘을 면하고 남아 있는 자들이 그 지방에서 큰 환난을 당하고 능욕을 받으며 예루살렘 성은 허물어지고 성문들은 불탔다."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4절</div>
+        <div>
+          <div class="flow-title">앉아서 울고 금식하며</div>
+          <div class="flow-body"><b class="hl-quote">"내가 이 말을 듣고 앉아서 울고 수일 동안 슬퍼하며 하늘의 하나님 앞에서 금식하며 기도하여"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-11절</div>
+        <div>
+          <div class="flow-title">느헤미야의 기도</div>
+          <div class="flow-body">그는 크고 두려우신 하나님, 언약을 지키시는 하나님을 부르고, 자신과 아버지 집이 범죄했다고 고백한다. 모세에게 하신 말씀, 흩어진 자들이라도 돌아오면 모으시겠다는 약속을 붙든다. 그리고 <b class="hl-quote">"오늘 종이 형통하여 이 사람 앞에서 은혜를 입게 하옵소서"</b> 기도한다. 그때 그는 왕의 술 맡은 관원이었다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 먼저 마음이 아파야 한다</div>
+        <div class="teach-body">느헤미야는 편안한 왕궁에 있었지만 예루살렘 소식에 울었다. 하나님의 일은 하나님의 마음으로 아파하는 데서 시작된다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 기도는 고백에서 시작한다</div>
+        <div class="teach-body">그는 다른 사람을 탓하지 않고 "우리가 범죄하였다"고 고백했다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 약속을 붙드는 기도</div>
+        <div class="teach-body">느헤미야는 신명기 30:1-4의 약속을 근거로 기도했다. 하나님의 말씀을 붙든 기도는 힘이 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 내가 있는 자리를 하나님이 쓰신다</div>
+        <div class="teach-body">"이 사람"은 왕이었다. 술 맡은 관원이라는 자리가 하나님의 일을 위한 통로가 되었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">느헤미야는 성벽 소식을 듣고 먼저 앉아서 울었어요. 일을 시작하기 전에 마음이 먼저 아팠던 거예요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>술 맡은 관원은 어떤 자리였을까?</div>
+        <div class="deep-body">술 맡은 관원은 왕이 마실 술을 먼저 맛보아 독이 없는지 확인하는 사람이었다. 왕의 목숨을 맡길 만큼 신뢰받는 측근이었고, 왕과 자주 이야기를 나누며 영향력을 가질 수 있는 자리였다. 포로 출신 유대인이 이 자리에 있었다는 것 자체가 하나님의 섭리였다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 왕 앞에서 드린 화살 기도</a></nav>
+</section>
+
+<section class="chapter part1" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · 왕 앞에서 드린 화살 기도</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 2:1-20</span><span class="ref-item">2:4-5</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">"네가 무엇을 원하느냐"</div>
+          <div class="flow-body">넉 달 뒤 니산월에 느헤미야가 왕에게 술을 드릴 때 얼굴에 수심이 있었다. 왕이 이유를 묻자 그는 크게 두려워하며 조상의 묘실이 있는 성읍이 황폐하다고 말한다. 왕이 "그러면 네가 무엇을 원하느냐" 묻자 <b class="hl-quote">"내가 곧 하늘의 하나님께 묵도하고"</b> 성을 건축하게 보내 달라고 구한다. 왕은 조서와 목재까지 준다. "내 하나님의 선한 손이 나를 도우시므로."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-10절</div>
+        <div>
+          <div class="flow-title">반대자의 등장</div>
+          <div class="flow-body">호론 사람 <b class="hl-term">산발랏</b>과 종이 된 암몬 사람 <b class="hl-term">도비야</b>는 이스라엘을 잘되게 하려는 사람이 왔다는 말을 듣고 심히 근심한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-20절</div>
+        <div>
+          <div class="flow-title">밤 순찰과 "일어나 건축하자"</div>
+          <div class="flow-body">느헤미야는 예루살렘에 온 지 사흘 만에 밤에 몇 사람과 함께 나가 무너진 성벽을 살핀다. 그리고 지도자들에게 말한다. "우리가 예루살렘 성을 건축하여 다시 수치를 당하지 말자." 그들은 <b class="hl-quote">"일어나 건축하자"</b> 하고 힘을 내어 선한 일을 하려 한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 기도는 준비된 순간에 터져 나온다</div>
+        <div class="teach-body">넉 달의 긴 기도가 있었기에 왕 앞에서 짧은 화살 기도를 드릴 수 있었다. 깊은 기도 생활이 위기의 순간에 짧은 기도를 낳는다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 기도한 사람은 구체적으로 구한다</div>
+        <div class="teach-body">느헤미야는 기간, 조서, 목재까지 구체적으로 구했다. 그는 기도하면서 계획도 세웠다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 먼저 살피고 그다음에 말한다</div>
+        <div class="teach-body">그는 밤에 조용히 상황을 살핀 뒤에야 사람들 앞에 섰다. 좋은 지도자는 사실을 알고 말한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 하나님의 선한 손</div>
+        <div class="teach-body">느헤미야는 성공을 자기 능력이 아니라 "하나님의 선한 손"에 돌렸다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">"무엇을 원하느냐"는 왕의 질문과 대답 사이, 짧은 순간에 느헤미야는 하늘을 향해 기도했어요. 넉 달 기도한 사람이라 가능한 기도였어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>넉 달은 왜 걸렸을까?</div>
+        <div class="deep-body">1장은 기슬르월(11–12월), 2장은 니산월(3–4월)이다. 느헤미야는 소식을 들은 뒤 넉 달 동안 기도하며 때를 기다렸다. 왕 앞에서 슬픈 얼굴을 보이는 것은 위험한 일이었다. 바사의 왕궁에서는 왕 앞에서 슬픈 기색을 보이면 불충으로 여겨질 수 있었다. 그래서 "크게 두려워하여"라고 한다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span><b class="hl-term has-tip" data-tip="느헤미야 때 사마리아 총독. 성벽 재건을 끝까지 방해했다.">산발랏</b>은 실제 인물이다</div>
+        <div class="deep-body">1903년 애굽의 엘레판틴 섬에서 발견된 아람어 파피루스(주전 407년)에 "사마리아 총독 산발랏"의 아들들 이름이 나온다. 느헤미야를 방해한 산발랏이 실제로 사마리아를 다스리던 인물이었음을 보여 준다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 무너진 성벽 소식과 기도</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 함께 쌓은 성벽</a></nav>
+</section>
+
+<section class="chapter part1" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>3장 · 함께 쌓은 성벽</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 3:1-32</span><span class="ref-item">3:28</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-5절</div>
+        <div>
+          <div class="flow-title">대제사장부터 시작하다</div>
+          <div class="flow-body">대제사장 엘리아십과 형제 제사장들이 일어나 <b class="hl-term">양문</b>을 건축하여 성별한다. <b class="hl-term has-tip" data-tip="베들레헴 남쪽 약 9km의 마을. 아모스의 고향.">드고아</b> 사람들도 건축했으나 그 귀족들은 주의 일을 돕지 않았다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-27절</div>
+        <div>
+          <div class="flow-title">사람마다 맡은 구간</div>
+          <div class="flow-body">금장색 웃시엘, 향품 장사 하나냐, 예루살렘 지방 절반을 다스리는 살룸과 <b class="hl-quote">"그의 딸들"</b>, 여러 성읍 사람들이 구간을 나누어 건축한다. 많은 사람이 <b class="hl-quote">"자기 집과 마주 대한 부분을"</b> 중수했다. 바룩은 "힘써" 일했다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">28-32절</div>
+        <div>
+          <div class="flow-title">양문에서 다시 양문으로</div>
+          <div class="flow-body">제사장들은 각기 자기 집과 마주 대한 부분을, 금장색과 상인들은 모퉁이 성루에서 양문까지 중수한다. 명단은 양문에서 시작해 양문에서 끝난다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 모두가 함께하는 하나님의 일</div>
+        <div class="teach-body">제사장, 장인, 상인, 관리, 그리고 딸들까지 함께했다. 교회의 일도 직분이나 직업과 상관없이 모두가 함께하는 일이다(고전 12장).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 내 집 앞부터</div>
+        <div class="teach-body">"자기 집과 마주 대한 부분"을 맡았다. 가장 가까운 곳, 내 가정과 이웃부터 세우는 것이 하나님 나라를 세우는 길이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님은 이름을 기억하신다</div>
+        <div class="teach-body">일한 사람들의 이름과 구간이 하나하나 기록되었다. 작은 수고도 하나님은 잊지 않으신다(히 6:10).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 돕지 않은 귀족들도 기록된다</div>
+        <div class="teach-body">드고아의 귀족들은 목을 내밀지 않았다. 반면 드고아 백성은 두 구간을 맡았다(3:5, 27).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>성문들의 이름</div>
+        <div class="deep-body">느헤미야 3장에는 양문, 어문(물고기 문), 옛 문, 골짜기 문, 분문, 샘문, 수문, 마문, 동문, 함밉갓 문 등 열 개의 문이 나온다. 양문은 성전 제물로 쓸 양을 들이던 문으로 성전 가까이 있었고, 요한복음 5:2의 베데스다 못이 그 곁에 있었다. 명단이 양문에서 시작해 양문에서 끝나는 것은 성벽 재건이 예배의 회복과 연결되어 있음을 보여 준다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 왕 앞에서 드린 화살 기도</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>다음 장</small>4장 · 조롱과 위협 속에서</a></nav>
+</section>
+
+<section class="chapter part1" id="ch4">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>4장 · 조롱과 위협 속에서</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 4:1-23</span><span class="ref-item">4:14 · 4:17</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">여우가 올라가도 무너지리라</div>
+          <div class="flow-body">산발랏이 크게 분노하여 유다 사람들을 비웃는다. "이 미련한 유다 사람들이 하는 일이 무엇인가." 도비야는 <b class="hl-quote">"그들이 건축하는 돌 성벽은 여우가 올라가도 곧 무너지리라"</b> 한다. 느헤미야는 기도하고 계속 쌓는다. 성벽이 다 연결되어 절반 높이에 이르렀으니 <b class="hl-quote">"이는 백성이 마음 들여 일을 하였음이라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-14절</div>
+        <div>
+          <div class="flow-title">기도하며 파수꾼을 세우다</div>
+          <div class="flow-body">대적들이 함께 와서 치려고 꾀한다. <b class="hl-quote">"우리가 우리 하나님께 기도하며 그들로 말미암아 파수꾼을 두어 주야로 방비하는데"</b>. 유다 사람들은 힘이 빠지고 흙무더기가 많다고 낙심한다. 느헤미야는 말한다. "너희는 그들을 두려워하지 말고 지극히 크시고 두려우신 주를 기억하고 너희 형제와 자녀와 아내와 집을 위하여 싸우라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-23절</div>
+        <div>
+          <div class="flow-title">한 손에는 일, 한 손에는 병기</div>
+          <div class="flow-body">그 후로 젊은이 절반은 일하고 절반은 창과 방패를 잡았다. <b class="hl-quote">"짐을 나르는 자는 한 손으로 일을 하며 한 손에는 병기를 잡았는데"</b>. 나팔 부는 자를 곁에 두고, 어디서든 나팔 소리가 나면 그리로 모이게 했다. 그들은 옷을 벗지 않고 지냈다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 조롱에는 기도로, 일은 계속</div>
+        <div class="teach-body">느헤미야는 조롱에 말로 맞서지 않았다. 하나님께 기도하고 일을 계속했다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 기도와 대비는 함께 간다</div>
+        <div class="teach-body">"기도하며 파수꾼을 두어." 믿음은 준비를 무시하지 않는다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 낙심은 안에서도 온다</div>
+        <div class="teach-body">바깥의 위협만큼 무서운 것은 "힘이 빠지고 흙무더기가 많다"는 안의 낙심이었다. 그때 필요한 것은 크고 두려우신 하나님을 기억하는 것이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 함께 모이는 신호</div>
+        <div class="teach-body">나팔 소리가 나면 그리로 모였다. 공동체는 서로를 지키기 위해 모이는 곳이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">한 손에는 벽돌, 한 손에는 창을 들고 일했어요. 기도하면서 파수꾼도 세웠어요. 믿음과 준비가 함께 갔어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"여우가 올라가도 무너지리라"</div>
+        <div class="deep-body">도비야의 조롱은 성벽이 너무 허술해서 작은 여우 한 마리의 무게도 못 견디리라는 뜻이다. 실제로 예루살렘 다윗 성 동쪽 비탈에서 발굴된 성벽 일부를 느헤미야 시대의 성벽으로 보는 학자들이 있다. 그 성벽은 서둘러 쌓은 흔적이 있지만 실제로 도시를 지켰다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>이전 장</small>3장 · 함께 쌓은 성벽</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>다음 장</small>5장 · 안에서 터진 원성</a></nav>
+</section>
+
+<section class="chapter part1" id="ch5">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>5장 · 안에서 터진 원성</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 5:1-19</span><span class="ref-item">5:15</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-5절</div>
+        <div>
+          <div class="flow-title">형제에게 팔려 간 자녀들</div>
+          <div class="flow-body">백성과 아내들이 크게 부르짖는다. 흉년에 곡식을 얻으려고 밭과 집을 저당 잡혔고, 왕에게 세금을 내려고 돈을 빌렸으며, 자녀를 종으로 팔게 되었다. 빌려준 사람들은 같은 유다 사람이었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-13절</div>
+        <div>
+          <div class="flow-title">"하나님을 경외하는 가운데 행할 것이 아니냐"</div>
+          <div class="flow-body">느헤미야는 크게 노하고 귀족과 관리들을 꾸짖는다. <b class="hl-quote">"너희의 소행이 좋지 못하도다 우리의 원수 이방 사람의 비방을 생각하고 우리 하나님을 경외하는 가운데 행할 것이 아니냐"</b>. 그들은 이자를 받지 않고 밭과 집을 돌려주기로 맹세한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-19절</div>
+        <div>
+          <div class="flow-title">총독의 녹을 받지 않다</div>
+          <div class="flow-body">느헤미야는 총독으로 있던 열두 해 동안 총독의 녹을 먹지 않았다. 이전 총독들은 백성에게 무거운 짐을 지웠지만 <b class="hl-quote">"나는 하나님을 경외하므로 이같이 행하지 아니하고"</b> 날마다 백오십 명을 자기 상에서 먹였다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 공동체를 무너뜨리는 것은 안의 불의다</div>
+        <div class="teach-body">외부의 조롱과 위협보다 더 위험한 것은 형제끼리 착취하는 일이었다. 성벽을 쌓는 중에도 공동체 안의 정의를 먼저 바로 세웠다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님을 경외하는 경제생활</div>
+        <div class="teach-body">하나님의 백성은 돈 문제에서도 하나님을 경외해야 한다. 율법은 형제에게 이자를 받지 말라고 했다(레 25:35-37).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 지도자는 자기 권리를 내려놓는다</div>
+        <div class="teach-body">느헤미야는 받을 수 있는 녹을 받지 않았다. 바울도 복음을 위해 자기 권리를 쓰지 않았다(고전 9:12).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"백분의 일"의 이자는 얼마나 될까?</div>
+        <div class="deep-body">5:11의 "백분의 일"은 매달 1%의 이자로 보는 견해가 많다. 1년이면 12%다. 당시 바빌로니아에서는 20~40%의 이자도 흔했으니 낮아 보이지만, 율법은 가난한 형제에게서 이자를 받는 것 자체를 금했다(출 22:25). 흉년에 먹을 것을 위해 빚진 사람들에게는 그마저 감당할 수 없는 짐이었다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>느헤미야가 날마다 먹인 사람들</div>
+        <div class="deep-body">5:17-18에 따르면 느헤미야의 상에는 유다 관리 백오십 명과 주변에서 온 사람들이 함께 먹었고, 날마다 소 한 마리, 살진 양 여섯 마리, 닭이 준비되었다. 이 비용을 백성에게 받지 않고 자기 재산으로 감당했다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>이전 장</small>4장 · 조롱과 위협 속에서</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>다음 장</small>6장 · 52일 만에 완공된 성벽</a></nav>
+</section>
+
+<section class="chapter part1" id="ch6">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>6장 · 52일 만에 완공된 성벽</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 6:1-19</span><span class="ref-item">6:15-16</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">"내가 이제 큰 역사를 하니"</div>
+          <div class="flow-body">산발랏과 게셈이 오노 평지에서 만나자고 네 번이나 청한다. 느헤미야는 <b class="hl-quote">"내가 이제 큰 역사를 하니 내려가지 못하겠노라 어찌하여 역사를 중지하게 하고 너희에게로 내려가겠느냐"</b> 답한다. 다섯 번째에는 그가 왕이 되려 한다는 소문을 담은 공개 편지가 온다. 느헤미야는 기도한다. "이제 내 손을 힘 있게 하옵소서."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-14절</div>
+        <div>
+          <div class="flow-title">"성전 안으로 숨자"</div>
+          <div class="flow-body">스마야가 "밤에 너를 죽이러 오리니 성전 안으로 들어가 문을 닫자" 한다. 느헤미야는 말한다. <b class="hl-quote">"나와 같은 자가 어찌 도망하며 나와 같은 몸이면 누가 성전에 들어가서 생명을 보존하겠느냐"</b>. 그는 스마야가 도비야와 산발랏에게 뇌물을 받은 것을 깨닫는다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-19절</div>
+        <div>
+          <div class="flow-title">오십이 일 만에</div>
+          <div class="flow-body"><b class="hl-quote">"성벽 역사가 오십이 일 만인 엘룰월 이십오일에 끝나매"</b>. 대적들과 주변 나라들이 이 일을 듣고 두려워하며 <b class="hl-quote">"이 역사를 우리 하나님께서 이루신 것을 앎이니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 큰일을 하는 사람은 내려가지 않는다</div>
+        <div class="teach-body">느헤미야는 대화를 핑계로 일을 멈추지 않았다. 해야 할 일에 집중하는 것도 믿음이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 거짓 소문 앞에서 기도로</div>
+        <div class="teach-body">그는 소문에 해명하느라 지치지 않고 "내 손을 힘 있게 하옵소서" 기도했다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 영적인 말로 포장된 덫</div>
+        <div class="teach-body">성전으로 숨자는 말은 경건해 보였지만, 평신도는 성소에 들어갈 수 없었다(민 18:7). 말씀으로 분별해야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 하나님이 하신 일임을 세상도 안다</div>
+        <div class="teach-body">52일 만의 완공을 보고 대적들이 하나님이 하신 일임을 알았다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>52일은 정말 가능했을까?</div>
+        <div class="deep-body">엘룰월 이십오일은 주전 445년 10월 초로 본다. 성벽을 새로 쌓은 것이 아니라 무너진 성벽과 불탄 문을 수리한 것이었고, 백성 전체가 구간을 나누어 동시에 일했다(3장). 요세푸스는 2년 4개월이 걸렸다고 기록하는데, 이는 성벽 완성 후 추가 공사까지 포함한 기간으로 보는 견해가 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>이전 장</small>5장 · 안에서 터진 원성</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>다음 장</small>7장 · 성을 지킬 사람과 명단</a></nav>
+</section>
+
+<section class="chapter part1" id="ch7">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>7장 · 성을 지킬 사람과 명단</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 7:1-73</span><span class="ref-item">스 2장</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">문지기와 성을 맡을 사람</div>
+          <div class="flow-body">성벽이 완성되고 문짝을 단 뒤, 문지기와 노래하는 자들과 레위 사람들을 세운다. 느헤미야는 아우 하나니와 영문의 관원 하나냐에게 예루살렘을 맡긴다. <b class="hl-quote">"하나냐는 충성스러운 사람이요 하나님을 경외함이 무리들보다 더한 자라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-5절</div>
+        <div>
+          <div class="flow-title">성은 크나 백성은 적고</div>
+          <div class="flow-body">성읍은 넓고 크나 그 가운데 백성이 적고 가옥이 아직 건축되지 않았다. 하나님이 느헤미야의 마음을 감동시켜 귀족과 백성을 모아 계보대로 등록하게 하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-73절</div>
+        <div>
+          <div class="flow-title">처음 돌아온 사람들의 명단</div>
+          <div class="flow-body">느헤미야는 처음 돌아온 사람들의 족보를 찾아 그대로 기록한다. 에스라 2장과 거의 같은 명단이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 세우는 것보다 지키는 것</div>
+        <div class="teach-body">성벽을 다 쌓은 뒤 느헤미야는 지킬 사람을 세웠다. 신앙도 세우는 것만큼 지키는 것이 중요하다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 충성과 경외가 기준이다</div>
+        <div class="teach-body">그는 능력보다 충성과 하나님을 경외하는 마음을 보고 사람을 세웠다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 성벽보다 사람이 필요하다</div>
+        <div class="teach-body">성은 넓은데 사람이 적었다. 교회도 건물이 아니라 사람이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>왜 같은 명단이 두 번 나올까?</div>
+        <div class="deep-body">에스라 2장과 느헤미야 7장의 명단은 거의 같다. 느헤미야는 예루살렘에 사람을 채우려고 첫 귀환자들의 족보를 다시 확인했다(7:5). 같은 명단을 다시 실음으로써, 성전을 세운 첫 세대와 성벽을 세운 지금 세대가 하나의 공동체임을 보여 준다. 숫자 몇 개가 다른 것은 필사 과정이나 기록 시점의 차이로 본다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>이전 장</small>6장 · 52일 만에 완공된 성벽</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>다음 장</small>8장 · 수문 앞 광장의 말씀</a></nav>
+</section>
+
+<section class="chapter part2" id="ch8">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>8장 · 수문 앞 광장의 말씀</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 8:1-18</span><span class="ref-item">8:8-10</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">에스라가 책을 펴다</div>
+          <div class="flow-body">일곱째 달 초하루에 모든 백성이 일제히 <b class="hl-term">수문</b> 앞 광장에 모여 학사 에스라에게 율법책을 가져오라 한다. 에스라는 나무 강단에 서서 새벽부터 정오까지 읽는다. 그가 책을 펴자 모든 백성이 일어선다. 에스라가 하나님을 송축하자 백성이 손을 들고 "아멘 아멘" 하며 엎드려 경배한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-12절</div>
+        <div>
+          <div class="flow-title">뜻을 해석하여 깨닫게 하다</div>
+          <div class="flow-body">레위 사람들이 백성에게 율법을 깨닫게 한다. <b class="hl-quote">"하나님의 율법책을 낭독하고 그 뜻을 해석하여 백성에게 그 낭독하는 것을 다 깨닫게 하니"</b>. 백성이 율법의 말씀을 듣고 울자, 느헤미야와 에스라가 말한다. "오늘은 성일이니 슬퍼하지 말라." <b class="hl-quote">"여호와로 인하여 기뻐하는 것이 너희의 힘이니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-18절</div>
+        <div>
+          <div class="flow-title"><b class="hl-term has-tip" data-tip="일곱째 달 15일부터 이레 동안 초막에 살며 광야 생활과 추수를 기억하는 절기.">초막절</b>을 지키다</div>
+          <div class="flow-body">이튿날 율법을 더 깊이 공부하다가 일곱째 달 절기에 초막에 거하라는 말씀을 발견한다. 백성은 나뭇가지를 꺾어 지붕과 뜰과 광장에 초막을 짓는다. <b class="hl-quote">"눈의 아들 여호수아 때로부터 그 날까지 이스라엘 자손이 이같이 행함이 없었으므로 이에 크게 즐거워하며"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 성벽 다음은 말씀이다</div>
+        <div class="teach-body">성벽을 완성한 백성이 가장 먼저 한 일은 말씀을 듣는 것이었다. 공동체를 진짜로 세우는 것은 말씀이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 말씀은 깨달아야 한다</div>
+        <div class="teach-body">읽기만 한 것이 아니라 뜻을 풀어 깨닫게 했다. 설교와 성경 공부가 하는 일이 바로 이것이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 눈물 다음은 기쁨이다</div>
+        <div class="teach-body">말씀은 죄를 깨닫게 해 눈물을 흘리게 하지만, 결국 하나님으로 기뻐하게 한다. 그 기쁨이 우리의 힘이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 말씀대로 살 때 기쁨이 커진다</div>
+        <div class="teach-body">말씀을 공부하다 발견한 초막절을 바로 지켰을 때 여호수아 이후 최고의 기쁨이 있었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">성벽을 다 쌓고 나서 백성이 가장 먼저 한 일은 말씀을 듣는 거였어요. 새벽부터 정오까지 서서 들었어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"그 뜻을 해석하여"</div>
+        <div class="deep-body">포로기를 지나며 많은 유대인은 히브리어보다 아람어에 익숙해졌다. 그래서 레위 사람들이 히브리어 성경을 읽고 아람어로 풀어 주었을 것으로 본다. 이것이 후대에 회당에서 성경을 읽고 아람어로 번역해 주던 관습(탈굼)의 시작으로 여겨진다. 말씀을 사람들의 말로 풀어 주는 일은 이때부터 하나님의 백성 가운데 중요한 사역이었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>이전 장</small>7장 · 성을 지킬 사람과 명단</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>다음 장</small>9장 · 레위인들의 긴 기도</a></nav>
+</section>
+
+<section class="chapter part2" id="ch9">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>9장 · 레위인들의 긴 기도</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 9:1-38</span><span class="ref-item">9:17 · 9:33</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-5절</div>
+        <div>
+          <div class="flow-title">굵은 베를 입고 모이다</div>
+          <div class="flow-body">그 달 이십사일에 백성이 금식하며 굵은 베 옷을 입고 티끌을 뒤집어쓰고 모인다. 낮 사분의 일은 율법책을 낭독하고, 사분의 일은 죄를 자복하며 경배한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-31절</div>
+        <div>
+          <div class="flow-title">이스라엘의 역사를 기도로</div>
+          <div class="flow-body">레위 사람들이 하나님의 역사를 처음부터 고백한다. 창조, 아브라함을 택하심, 출애굽, 광야의 만나와 반석의 물, 가나안 정복. 그리고 백성의 반복된 반역. 그러나 <b class="hl-quote">"주는 용서하시는 하나님이시라 은혜로우시며 긍휼히 여기시며 더디 노하시며 인자가 풍부하시므로 그들을 버리지 아니하셨나이다"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">32-38절</div>
+        <div>
+          <div class="flow-title">지금 우리는 종이 되었나이다</div>
+          <div class="flow-body">"주께서 행하신 일은 다 진실하시니 이는 우리는 악을 행하였사오나 주는 진실하게 행하셨음이니이다." 지금도 자기 땅에서 이방 왕들의 종이 되었으니, 견고한 언약을 세워 기록하고 서명하겠다고 한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 역사를 기억하는 기도</div>
+        <div class="teach-body"><b class="hl-term has-tip" data-tip="레위 지파 사람. 성전에서 제사장을 돕고 노래하며 율법을 가르쳤다.">레위인</b>들은 하나님이 하신 일을 처음부터 다시 말했다. 하나님의 지난 신실하심을 기억할 때 오늘의 회개가 깊어진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 반복되는 반역, 반복되는 은혜</div>
+        <div class="teach-body">백성은 계속 넘어졌지만 하나님은 계속 용서하셨다. 이것이 성경 전체의 이야기다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님은 의로우시다</div>
+        <div class="teach-body">고난의 원인을 하나님께 돌리지 않고 자기 죄를 인정했다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>9:17의 고백</div>
+        <div class="deep-body">"은혜로우시며 긍휼히 여기시며 더디 노하시며 인자가 풍부하시므로"는 하나님이 시내산에서 모세에게 자신을 소개하신 말씀(출 34:6-7)이다. 이 고백은 구약 곳곳에서 되풀이된다(민 14:18; 시 86:15; 103:8; 욜 2:13; 욘 4:2). 레위인들은 금송아지 사건(9:18) 바로 앞에 이 말씀을 두어, 가장 큰 배신 앞에서도 하나님이 자신을 어떤 분으로 알리셨는지 기억했다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>이전 장</small>8장 · 수문 앞 광장의 말씀</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>다음 장</small>10장 · 언약에 서명하다</a></nav>
+</section>
+
+<section class="chapter part2" id="ch10">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>10장 · 언약에 서명하다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 10:1-39</span><span class="ref-item">10:39</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-27절</div>
+        <div>
+          <div class="flow-title">이름을 기록하고 인봉하다</div>
+          <div class="flow-body">총독 느헤미야를 시작으로 제사장과 레위 사람들과 백성의 지도자들이 언약 문서에 이름을 기록하고 인봉한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">28-31절</div>
+        <div>
+          <div class="flow-title">하나님의 율법을 따르기로</div>
+          <div class="flow-body">남은 백성도 아내와 자녀와 함께 저주로 맹세한다. 하나님의 율법을 지키고, 이방 사람과 통혼하지 않고, 안식일에 물건을 사지 않고, 일곱째 해마다 땅을 쉬게 하고 빚을 탕감하기로 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">32-39절</div>
+        <div>
+          <div class="flow-title">하나님의 집을 위하여</div>
+          <div class="flow-body">해마다 <b class="hl-term has-tip" data-tip="무게이자 돈의 단위. 은 한 세겔은 약 11.4g으로, 당시 일꾼의 넉 달 품삯쯤이었다.">세겔</b>의 삼분의 일을 성전 비용으로 내고, 제단의 나무를 바치고, 처음 열매와 맏아들과 십일조를 드리기로 한다. <b class="hl-quote">"우리가 우리 하나님의 전을 버려두지 아니하리라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 결심은 구체적이어야 한다</div>
+        <div class="teach-body">그들은 결혼, 안식일, 안식년, 헌물까지 구체적으로 약속했다. 신앙의 결단은 삶의 구체적인 영역에서 드러난다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 가정이 함께 서약하다</div>
+        <div class="teach-body">아내와 아들딸, 지식과 총명이 있는 자들이 다 함께했다. 신앙은 가정이 함께 걷는 길이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님의 집을 버려두지 않겠다</div>
+        <div class="teach-body">언약의 마지막 문장은 예배 공동체를 지키겠다는 다짐이었다. 학개가 책망한 "버려둔 성전"(학 1:4)과 대조된다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>세겔의 삼분의 일은 얼마일까?</div>
+        <div class="deep-body">율법은 성전세로 반 세겔을 내게 했다(출 30:13). 그런데 여기서는 삼분의 일 세겔이다. 당시 경제 사정이 어려웠거나 바사의 세겔 단위가 달랐기 때문으로 본다. 한 세겔(약 11.4g의 은)을 일꾼의 넉 달 품삯 정도로 보면, 삼분의 일 세겔은 한 달 남짓 품삯, 오늘날로 약 2백만~3백만 원쯤이다. 예수님 시대에는 다시 반 세겔(두 드라크마)을 냈다(마 17:24).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>이전 장</small>9장 · 레위인들의 긴 기도</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>다음 장</small>11장 · 예루살렘에 살기로 자원한 사람들</a></nav>
+</section>
+
+<section class="chapter part2" id="ch11">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>11장 · 예루살렘에 살기로 자원한 사람들</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 11:1-36</span><span class="ref-item">11:2</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-2절</div>
+        <div>
+          <div class="flow-title">열 명 중 한 명</div>
+          <div class="flow-body">백성의 지도자들은 예루살렘에 살고, 남은 백성은 제비 뽑아 열 명 중 한 명을 거룩한 성 예루살렘에 살게 한다. <b class="hl-quote">"예루살렘에 거주하기를 자원하는 모든 자를 위하여 백성들이 복을 빌었느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">3-24절</div>
+        <div>
+          <div class="flow-title">예루살렘에 거주한 사람들</div>
+          <div class="flow-body">유다 자손과 베냐민 자손, 제사장과 레위 사람과 문지기들의 명단이 기록된다. 큰 용사들과 성전 일을 맡은 사람들이 그 가운데 있었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">25-36절</div>
+        <div>
+          <div class="flow-title">다른 성읍들</div>
+          <div class="flow-body">나머지 사람들은 유다와 베냐민의 여러 성읍에 흩어져 살았다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 편한 곳보다 필요한 곳</div>
+        <div class="teach-body">예루살렘은 대적들의 표적이 되기 쉬운 위험한 곳이었다. 그곳에 살겠다고 자원한 사람들은 축복을 받았다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 자원하는 마음</div>
+        <div class="teach-body">제비로 뽑힌 사람도 있었지만, 스스로 자원한 사람들도 있었다. 하나님은 즐거이 드리는 마음을 기뻐하신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 흩어진 곳에서도 하나님의 백성</div>
+        <div class="teach-body">성 밖의 성읍들에 산 사람들도 같은 공동체의 일원이었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>예루살렘에 사는 것은 왜 희생이었을까?</div>
+        <div class="deep-body">성벽은 세워졌지만 성 안은 집도 적고 폐허가 많았다(7:4). 농사지을 땅은 성 밖에 있었고, 대적의 공격을 가장 먼저 받는 곳이었다. 그래서 예루살렘에 산다는 것은 생업과 안전을 내려놓는 결단이었다. 그런 사람들을 위해 백성이 복을 빌었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>이전 장</small>10장 · 언약에 서명하다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>다음 장</small>12장 · 성벽 봉헌식</a></nav>
+</section>
+
+<section class="chapter part2" id="ch12">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>12장 · 성벽 봉헌식</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 12:1-47</span><span class="ref-item">12:43</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-26절</div>
+        <div>
+          <div class="flow-title">제사장과 레위인의 명단</div>
+          <div class="flow-body"><b class="hl-term has-tip" data-tip="다윗 왕가의 후손으로, 포로에서 돌아온 백성을 이끈 유다 총독. 예수님의 족보에 나온다(마 1:12).">스룹바벨</b>과 예수아와 함께 올라온 제사장과 레위인들, 그리고 그 후손의 명단이 이어진다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">27-43절</div>
+        <div>
+          <div class="flow-title">성벽 위의 두 찬양대</div>
+          <div class="flow-body">성벽을 봉헌할 때 레위 사람들을 찾아 감사의 노래를 부르게 한다. 느헤미야는 감사 찬송하는 <b class="hl-term">두 큰 무리</b>를 세워, 하나는 에스라가 앞서서 오른쪽으로, 하나는 느헤미야가 뒤따라 왼쪽으로 성벽 위를 돈다. 두 무리는 성전에서 만난다. <b class="hl-quote">"이 날에 무리가 큰 제사를 드리고 심히 즐거워하였으니 이는 하나님이 크게 즐거워하게 하셨음이라… 예루살렘이 즐거워하는 소리가 멀리 들렸느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">44-47절</div>
+        <div>
+          <div class="flow-title">섬기는 사람들을 돌보다</div>
+          <div class="flow-body">곳간을 맡을 사람을 세우고, 노래하는 자와 문지기들의 몫을 날마다 준다. 다윗과 솔로몬 때의 규례대로였다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 완공의 끝은 감사다</div>
+        <div class="teach-body">성벽 봉헌식의 중심은 감사 찬양이었다. 하나님이 하신 일 앞에서 가장 어울리는 응답은 감사다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 두 무리가 한 곳에서 만나다</div>
+        <div class="teach-body">두 찬양대는 반대 방향으로 돌아 성전에서 만났다. 다른 길로 가도 예배에서 하나가 된다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님이 주시는 기쁨</div>
+        <div class="teach-body">"하나님이 크게 즐거워하게 하셨음이라." 참된 기쁨은 하나님이 주신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 기쁨이 멀리 들리다</div>
+        <div class="teach-body">에스라 3:13의 울음과 웃음이 섞인 소리는 이제 기쁨의 소리로 멀리 들렸다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">두 찬양대가 성벽 위를 반대 방향으로 돌다가 성전에서 만났어요. 여우도 못 버틴다고 조롱받던 그 성벽 위를 찬양하며 걸었어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>성벽 위로 걸을 수 있었을까?</div>
+        <div class="deep-body">두 찬양대가 성벽 위를 행진했다는 것은 성벽이 꽤 두꺼웠다는 뜻이다. 4:3에서 도비야는 여우가 올라가도 무너지리라고 조롱했지만, 이제 그 성벽 위로 수많은 사람이 찬양하며 걸었다. 조롱이 찬양으로 바뀐 장면이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>이전 장</small>11장 · 예루살렘에 살기로 자원한 사람들</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>다음 장</small>13장 · 다시 무너진 개혁</a></nav>
+</section>
+
+<section class="chapter part2" id="ch13">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>13장 · 다시 무너진 개혁</h1>
+      <div class="ref-strip">
+        <span class="ref-item">느 13:1-31</span><span class="ref-item">13:14 · 13:31</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">성전 방을 차지한 도비야</div>
+          <div class="flow-body">느헤미야가 바벨론 왕에게 갔다가 돌아와 보니, 대제사장 엘리아십이 원수 <b class="hl-term">도비야</b>를 위해 성전 뜰의 큰 방을 내주었다. 느헤미야는 심히 근심하여 도비야의 세간을 다 밖으로 내던지고 방을 정결하게 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-22절</div>
+        <div>
+          <div class="flow-title">십일조와 안식일</div>
+          <div class="flow-body">레위 사람들이 몫을 받지 못해 각자 밭으로 돌아갔다. 느헤미야는 관리들을 꾸짖고 다시 곳간을 채운다. 안식일에 포도즙 틀을 밟고 물건을 팔던 사람들을 막고, 안식일 전날 해 질 때 성문을 닫게 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">23-31절</div>
+        <div>
+          <div class="flow-title">머리털을 뽑다</div>
+          <div class="flow-body">이방 여인과 결혼하여 자녀들이 유다 말을 못 하는 것을 보고, 느헤미야는 그들을 책망하고 저주하며 몇 사람을 때리고 <b class="hl-quote">"그들의 머리털을 뽑고"</b> 맹세하게 한다. 대제사장의 손자도 산발랏의 사위가 되어 있었다. 그는 기도로 책을 마친다. <b class="hl-quote">"내 하나님이여 나를 기억하사 복을 주옵소서"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 개혁은 한 번으로 끝나지 않는다</div>
+        <div class="teach-body">10장에서 서명한 약속들, 곧 결혼, 안식일, 십일조가 13장에서 다 무너졌다. 신앙은 날마다 다시 세워야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 지도자가 떠난 사이</div>
+        <div class="teach-body">느헤미야가 자리를 비운 사이 무너졌다. 사람에게 기댄 개혁에는 한계가 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ "나를 기억하소서"</div>
+        <div class="teach-body">느헤미야는 13장에서 네 번 이렇게 기도한다. 사람들이 몰라주어도 하나님이 기억하시면 충분하다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 더 큰 개혁을 기다리며</div>
+        <div class="teach-body">구약의 역사서는 이렇게 끝난다. 사람의 노력으로는 마음을 바꿀 수 없기에, 새 언약(렘 31:33)과 오실 이를 기다리게 한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>에스라는 머리털을 뜯고, 느헤미야는 머리털을 뽑았다</div>
+        <div class="deep-body">같은 문제(이방 결혼) 앞에서 에스라는 자기 머리털을 뜯으며 기도했고(스 9:3), 느헤미야는 죄를 지은 사람들의 머리털을 뽑았다(느 13:25). 한 사람은 자신을 낮추었고 다른 한 사람은 책임을 물었다. 두 지도자의 성품이 다르게 드러나지만, 둘 다 하나님의 백성이 거룩함을 잃는 것을 참을 수 없었다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>느헤미야와 말라기</div>
+        <div class="deep-body">느헤미야 13장의 문제들, 곧 제사장의 타락, 십일조를 드리지 않음, 이방 결혼은 말라기가 책망한 문제와 거의 같다(말 1:6-8; 2:11; 3:8-10). 그래서 말라기는 느헤미야의 두 번째 방문 무렵(주전 430년경)에 활동했다고 본다. 구약의 마지막 선지서와 마지막 역사서가 같은 시대를 다룬다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>이전 장</small>12장 · 성벽 봉헌식</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>
