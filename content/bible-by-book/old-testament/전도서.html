@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전도서 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>전도서</h1>
+   <p class="hero-lead">해 아래에서 모든 것을 다 해 본 사람이, 붙잡을 수 없는 바람 끝에서 해 위의 하나님을 가리키는 책</p>
+   <div class="kpis">
+    <div class="kpi"><b>12</b><span>장</span></div>
+    <div class="kpi"><b>5</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">전 1:1 – 12:14</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="전도서 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4"/><path d="M12 1v2M12 15v2M4 9H2M22 9h-2M6.3 3.3l1.4 1.4M17.7 3.3l-1.4 1.4"/><path d="M2 21c3-2 6-2 10 0s7 2 10 0"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">전도서</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">&quot;헛되다&quot;를 서른여덟 번 외친 책</text><rect x="44" y="180" width="400" height="32" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="32" rx="4" fill="#0b7f78"/><text x="68" y="202" font-size="15" font-weight="700" fill="#0b7f78">1–2장</text><text x="160" y="202" font-size="16" font-weight="700" fill="#16181c">해 아래 모든 것을 시험한 왕</text><rect x="44" y="224" width="400" height="32" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="224" width="8" height="32" rx="4" fill="#8a2f73"/><text x="68" y="246" font-size="15" font-weight="700" fill="#8a2f73">3–4장</text><text x="160" y="246" font-size="16" font-weight="700" fill="#16181c">때와 영원</text><rect x="44" y="268" width="400" height="32" rx="14" fill="#fff" stroke="#b8862b" stroke-width="1.5"/><rect x="44" y="268" width="8" height="32" rx="4" fill="#b8862b"/><text x="68" y="290" font-size="15" font-weight="700" fill="#b8862b">5–6장</text><text x="160" y="290" font-size="16" font-weight="700" fill="#16181c">하나님 앞에서의 말과 재물</text><rect x="44" y="312" width="400" height="32" rx="14" fill="#fff" stroke="#2f5fa8" stroke-width="1.5"/><rect x="44" y="312" width="8" height="32" rx="4" fill="#2f5fa8"/><text x="68" y="334" font-size="15" font-weight="700" fill="#2f5fa8">7–10장</text><text x="160" y="334" font-size="16" font-weight="700" fill="#16181c">지혜의 한계와 부조리</text><rect x="44" y="356" width="400" height="32" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="356" width="8" height="32" rx="4" fill="#0b7f78"/><text x="68" y="378" font-size="15" font-weight="700" fill="#0b7f78">11–12장</text><text x="160" y="378" font-size="16" font-weight="700" fill="#16181c">젊을 때 창조주를 기억하라</text></g></svg></div><figcaption>전도서의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 전도서 한눈에 보기</h1>
+    <p class="video-lead">전도서의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/8bnFXIKuq3U" title="바이블프로젝트 전도서" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">전도서</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>전도서 전체 서론</h1>
+  <p class="intro-lead">"일의 결국을 다 들었으니 하나님을 경외하고 그의 명령들을 지킬지어다 이것이 모든 사람의 본분이니라"</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>전도서는 <b class="hl-term">"다윗의 아들 예루살렘 왕 전도자의 말씀이라"</b>로 시작한다(1:1). 교회와 유대 전통은 이 전도자를 <b class="hl-term">솔로몬</b>으로 받아 왔다. 지혜와 부와 권력을 다 가진 왕이 그 모든 것을 시험해 보고 남긴 기록이다. 책 안에서 그는 이름 대신 <b class="hl-term has-tip" data-tip="&quot;회중을 모으는 사람&quot;. 헬라어 칠십인역은 &quot;에클레시아스테스&quot;로 옮겼는데, &quot;교회(에클레시아)&quot;와 같은 뿌리다.">코헬렛</b>, 곧 "전도자"라고만 불린다. 언어와 문체를 근거로 솔로몬의 이름으로 후대 지혜자가 정리했다고 보는 학자들도 있다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>책의 구조</h3>
+    <p>1:2의 <b class="hl-term">"헛되고 헛되며 헛되고 헛되니 모든 것이 헛되도다"</b>와 12:8의 같은 외침이 책을 감싼다. 그 사이에서 전도자는 자기 실험(1–2장), 때와 시간(3장), 사회의 부조리(4–6장), 지혜의 한계(7–10장)를 다루고, 마지막에 젊은이에게 주는 권면(11–12장)으로 맺는다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>"헛되다"로 옮긴 히브리어 <b class="hl-term">"헤벨"</b>은 전도서에 38번 나온다. 본래 뜻은 <b class="hl-term">입김, 수증기</b>다. 나쁘다는 말이 아니라 <b class="hl-term">붙잡을 수 없고 금방 사라진다</b>는 말이다. 전도서는 <b class="hl-term">"해 아래"</b>라는 말을 서른 번 가까이 쓴다. 하나님 없이 땅의 것만으로 인생을 설명하려 할 때 무엇이 남는지 정직하게 묻는다. 그러면서도 먹고 마시고 일하는 기쁨을 <b class="hl-term">하나님의 선물</b>로 누리라고 거듭 말한다(2:24; 3:13; 5:18; 9:7). 그리고 <b class="hl-term">"하나님을 경외하고 그의 명령들을 지킬지어다"</b>로 맺는다(12:13).</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>전도서는 <b class="hl-term">해 아래 모든 것을 시험한 왕</b>(1–2장), <b class="hl-term">때와 영원</b>(3–4장), <b class="hl-term">하나님 앞에서의 말과 재물</b>(5–6장), <b class="hl-term">지혜의 한계와 부조리</b>(7–10장), <b class="hl-term">젊을 때 창조주를 기억하라</b>(11–12장)로 나뉜다. 지은이는 결론을 미리 말하지 않고, 독자와 함께 막다른 길을 하나씩 걸어 본다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="전도서 전체 구조: 1–2장 해 아래 모든 것을 시험한 왕, 3–4장 때와 영원, 5–6장 하나님 앞에서의 말과 재물, 7–10장 지혜의 한계와 부조리, 11–12장 젊을 때 창조주를 기억하라"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="99.3" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="61.7" y="53" font-size="15" font-weight="700" fill="#0b7f78">1–2장</text><text x="61.7" y="104" font-size="14" font-weight="600" fill="#16181c">왕의 실험</text><rect x="115.3" y="18" width="99.3" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="165.0" y="53" font-size="15" font-weight="700" fill="#8a2f73">3–4장</text><text x="165.0" y="124" font-size="14" font-weight="600" fill="#16181c">때와 영원</text><rect x="218.7" y="18" width="99.3" height="58" rx="12" fill="#f8f0e0" stroke="#b8862b" stroke-width="1.5"/><text x="268.3" y="53" font-size="15" font-weight="700" fill="#b8862b">5–6장</text><text x="268.3" y="104" font-size="14" font-weight="600" fill="#16181c">말과 재물</text><rect x="322.0" y="18" width="202.7" height="58" rx="12" fill="#e7eef9" stroke="#2f5fa8" stroke-width="1.5"/><text x="423.3" y="53" font-size="15" font-weight="700" fill="#2f5fa8">7–10장</text><text x="423.3" y="124" font-size="14" font-weight="600" fill="#16181c">지혜의 한계</text><rect x="528.7" y="18" width="99.3" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="578.3" y="53" font-size="15" font-weight="700" fill="#0b7f78">11–12장</text><text x="578.3" y="104" font-size="14" font-weight="600" fill="#16181c">창조주를 기억</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1&ndash;2장</div>
+        <div class="oi-title">해 아래 모든 것을 시험한 왕</div>
+        <div class="oi-body">헛되고 헛되도다, 돌고 도는 세상, 지혜·쾌락·사업을 다 해 본 왕.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">3&ndash;4장</div>
+        <div class="oi-title">때와 영원</div>
+        <div class="oi-body">범사에 기한이 있고, 영원을 사모하는 마음, 학대받는 자, 세 겹 줄.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">5&ndash;6장</div>
+        <div class="oi-title">하나님 앞에서의 말과 재물</div>
+        <div class="oi-body">하나님 앞에서 말을 적게, 서원, 은을 사랑하는 자, 누리지 못하는 부.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">7&ndash;10장</div>
+        <div class="oi-title">지혜의 한계와 부조리</div>
+        <div class="oi-body">초상집이 잔칫집보다 나은 이유, 지나치게 의롭지 말라, 아무도 모르는 내일.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">11&ndash;12장</div>
+        <div class="oi-title">젊을 때 창조주를 기억하라</div>
+        <div class="oi-body">물 위에 떡을 던지라, 은 줄이 풀리기 전에, 모든 사람의 본분.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/21.%20%EC%A0%84%EB%8F%84%EC%84%9C%20%ED%97%9B%EB%90%98%EB%8B%A4%EB%A5%BC%20%EC%84%9C%EB%A5%B8%EC%97%AC%EB%8D%9F%20%EB%B2%88%20%EC%99%B8%EC%B9%9C%20%EC%B1%85.html">숨은 이야기 · 전도서 ›</a><a href="%EC%9E%A0%EC%96%B8.html">권별 공부 · 잠언 ›</a><a href="%EC%9A%A5%EA%B8%B0.html">권별 공부 · 욥기 ›</a><a href="%EC%95%84%EA%B0%80.html">권별 공부 · 아가 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 2장</span><b>해 아래 모든 것을 시험한 왕</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">헛되고 헛되도다</span>
+      <span class="toc-sub">입김 같은 인생, 돌고 도는 세상, 해 아래 새것이 없다</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">왕의 실험실</span>
+      <span class="toc-sub">쾌락, 큰 사업, 지혜를 다 해 보았으나, 먹고 마시는 것도 하나님의 손에서</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>3 &ndash; 4장</span><b>때와 영원</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-num">03</span>
+      <span class="toc-title">범사에 기한이 있고</span>
+      <span class="toc-sub">때에 관한 노래, 영원을 사모하는 마음</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
+      <span class="toc-num">04</span>
+      <span class="toc-title">세 겹 줄</span>
+      <span class="toc-sub">학대받는 자의 눈물, 둘이 하나보다 나음</span>
+    </a></div></div>
+<div class="toc-part p3"><div class="toc-part-h"><span>5 &ndash; 6장</span><b>하나님 앞에서의 말과 재물</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
+      <span class="toc-num">05</span>
+      <span class="toc-title">말을 적게 하라</span>
+      <span class="toc-sub">하나님의 집에 들어갈 때, 서원, 은을 사랑하는 자</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
+      <span class="toc-num">06</span>
+      <span class="toc-title">누리지 못하는 부</span>
+      <span class="toc-sub">가졌으나 누리지 못하는 사람, 눈으로 보는 것이 낫다</span>
+    </a></div></div>
+<div class="toc-part p4"><div class="toc-part-h"><span>7 &ndash; 10장</span><b>지혜의 한계와 부조리</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
+      <span class="toc-num">07</span>
+      <span class="toc-title">초상집이 잔칫집보다</span>
+      <span class="toc-sub">좋은 이름, 지나치게 의롭지도 말라, 사람을 정직하게 지으셨으나</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
+      <span class="toc-num">08</span>
+      <span class="toc-title">누가 지혜자와 같으랴</span>
+      <span class="toc-sub">왕의 명령, 악인이 장사되는 것, 사람이 다 알 수 없는 하나님의 일</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
+      <span class="toc-num">09</span>
+      <span class="toc-title">산 개가 죽은 사자보다</span>
+      <span class="toc-sub">같은 결국, 네 음식을 기쁨으로 먹으라, 가난한 지혜자</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
+      <span class="toc-num">10</span>
+      <span class="toc-title">죽은 파리 한 마리</span>
+      <span class="toc-sub">작은 우매, 도끼를 갈지 아니하면, 새가 말을 전한다</span>
+    </a></div></div>
+<div class="toc-part p1"><div class="toc-part-h"><span>11 &ndash; 12장</span><b>젊을 때 창조주를 기억하라</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
+      <span class="toc-num">11</span>
+      <span class="toc-title">물 위에 떡을 던지라</span>
+      <span class="toc-sub">일곱이나 여덟에게 나누라, 바람만 살피는 자, 청년의 때</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
+      <span class="toc-num">12</span>
+      <span class="toc-title">곤고한 날이 이르기 전에</span>
+      <span class="toc-sub">청년의 때에 창조주를 기억하라, 은 줄이 풀리기 전에, 모든 사람의 본분</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 헛되고 헛되도다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 1:1-18</span><span class="ref-item">1:2 · 1:9</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">헛되고 헛되며</div>
+          <div class="flow-body"><b class="hl-quote">"전도자가 이르되 헛되고 헛되며 헛되고 헛되니 모든 것이 헛되도다"</b>. 해 아래에서 수고하는 모든 수고가 사람에게 무엇이 유익한가.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-11절</div>
+        <div>
+          <div class="flow-title">돌고 도는 세상</div>
+          <div class="flow-body">한 세대는 가고 한 세대는 오되 땅은 영원히 있다. 해는 떴다가 지며 그 떴던 곳으로 빨리 돌아가고, 바람은 남으로 불다가 북으로 돌아가며, 모든 강물은 바다로 흐르되 바다를 채우지 못한다. 눈은 보아도 족함이 없고 귀는 들어도 가득 차지 않는다. <b class="hl-quote">"이미 있던 것이 후에 다시 있겠고 이미 한 일을 후에 다시 할지라 해 아래에는 새 것이 없나니"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-18절</div>
+        <div>
+          <div class="flow-title">바람을 잡으려는 것</div>
+          <div class="flow-body">나 전도자는 예루살렘에서 이스라엘 왕이 되어 하늘 아래에서 행하는 모든 일을 지혜를 써서 연구하였다. <b class="hl-quote">"내가 해 아래에서 행하는 모든 일을 보았노라 보라 모두 다 헛되어 바람을 잡으려는 것이로다"</b>. 지혜가 많으면 번뇌도 많으니 지식을 더하는 자는 근심을 더한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 정직한 질문</div>
+        <div class="teach-body">성경은 "다 소용없다"는 탄식까지 담아 준다. 하나님 앞에서는 솔직하게 물어도 된다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 채워지지 않는 마음</div>
+        <div class="teach-body">눈과 귀는 아무리 보고 들어도 족하지 않다. 세상 것으로는 마음이 다 차지 않는다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 해 아래와 해 위</div>
+        <div class="teach-body">"해 아래"라는 말은 하나님을 빼고 본 세상이다. 해 위에 계신 분을 만나야 답이 보인다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">전도서의 "헛되다"는 "나쁘다"가 아니라 "입김처럼 금방 사라진다"는 뜻이에요. 붙잡으려 하면 손에 남지 않아요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="0">헤벨</b>은 어떤 뜻일까?</div>
+        <div class="deep-body">"헤벨"은 창세기 4장의 "아벨"과 같은 단어다. 아벨은 꽃처럼 피기도 전에 형의 손에 죽었다. 이름 그대로 입김처럼 짧은 생이었다. 바울도 로마서 8:20에서 "피조물이 허무한 데 굴복하는 것"이라 하는데, 이 "허무"는 <b class="hl-term has-tip" data-tip="주전 3–2세기에 알렉산드리아에서 히브리어 구약을 헬라어로 옮긴 번역. 신약 저자들이 자주 인용했다.">칠십인역</b>이 전도서의 "헛되다"를 옮긴 바로 그 단어다. 바울은 이어서 그 허무에서 해방될 소망을 말한다(롬 8:21).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 왕의 실험실</a></nav>
+</section>
+
+<section class="chapter part1" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · 왕의 실험실</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 2:1-26</span><span class="ref-item">2:11 · 2:24</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">다 해 보았다</div>
+          <div class="flow-body">나는 내 마음에 이르기를 "자, 내가 시험삼아 너를 즐겁게 하리니" 하였다. 술로 육신을 즐겁게 하고, 집을 짓고 포도원을 심고 동산과 과원을 만들고, 못을 파서 나무를 기르고, 남녀 노비와 소와 양 떼를 가졌다. 은금과 노래하는 자들도 모았다. <b class="hl-quote">"그 후에 내가 생각해 본즉 내 손으로 한 모든 일과 내가 수고한 모든 것이 다 헛되어 바람을 잡는 것이며 해 아래에서 무익한 것이로다"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-23절</div>
+        <div>
+          <div class="flow-title">지혜자도 죽는다</div>
+          <div class="flow-body">지혜가 우매보다 뛰어남이 빛이 어둠보다 뛰어남 같다. 그러나 지혜자나 우매자나 똑같이 죽고 오래 기억되지 못한다. 내가 수고한 것을 내 뒤에 올 사람에게 남겨 주어야 하는데, 그가 지혜자일지 우매자일지 누가 알랴.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">24-26절</div>
+        <div>
+          <div class="flow-title">하나님의 손에서</div>
+          <div class="flow-body"><b class="hl-quote">"사람이 먹고 마시며 수고하는 것보다 그의 마음을 더 기쁘게 하는 것은 없나니 내가 이것도 본즉 하나님의 손에서 나오는 것이로다"</b>. 하나님은 그가 기뻐하시는 자에게 지혜와 지식과 희락을 주신다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 가장 많이 가진 사람의 고백</div>
+        <div class="teach-body">모든 것을 가진 왕이 "남는 것이 없다"고 말했다. 더 가지면 행복해진다는 생각은 착각이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 죽음 앞에서 같아진다</div>
+        <div class="teach-body">지혜자도 우매자도 죽는다. 죽음 앞에서 사람이 모은 것은 아무것도 따라가지 않는다(눅 12:20).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 평범한 기쁨은 선물</div>
+        <div class="teach-body">먹고 마시고 일하는 기쁨은 하나님의 손에서 나온다. 전도서는 이 말을 여섯 번 되풀이한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>솔로몬의 큰 사업</div>
+        <div class="deep-body">2:4-8의 목록은 열왕기상의 기록과 잘 맞는다. 솔로몬은 성전을 칠 년, 자기 왕궁을 십삼 년 동안 지었다(왕상 6:38; 7:1). 해마다 금 666달란트가 들어왔고(왕상 10:14), 노래하는 자와 병거와 말이 많았다. 예루살렘 남쪽 베들레헴 근처에는 "솔로몬의 연못"이라 불리는 큰 저수지 세 개가 남아 있다. 지금의 것은 훨씬 뒤 시대에 만들어졌지만, "못을 팠다"(2:6)는 말과 함께 오래 이야기되어 왔다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 헛되고 헛되도다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 범사에 기한이 있고</a></nav>
+</section>
+
+<section class="chapter part2" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>3장 · 범사에 기한이 있고</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 3:1-22</span><span class="ref-item">3:1 · 3:11</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">범사에 때가 있다</div>
+          <div class="flow-body"><b class="hl-quote">"범사에 기한이 있고 천하 만사가 다 때가 있나니"</b>. 날 때와 죽을 때, 심을 때와 뽑을 때, 울 때와 웃을 때, 슬퍼할 때와 춤출 때, 찢을 때와 꿰맬 때, 잠잠할 때와 말할 때, 사랑할 때와 미워할 때, 전쟁할 때와 평화할 때가 있다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-15절</div>
+        <div>
+          <div class="flow-title">영원을 사모하는 마음</div>
+          <div class="flow-body"><b class="hl-quote">"하나님이 모든 것을 지으시되 때를 따라 아름답게 하셨고 또 사람들에게는 영원을 사모하는 마음을 주셨느니라 그러나 하나님께서 하시는 일의 시종을 사람으로 측량할 수 없게 하셨도다"</b>. 하나님께서 행하시는 모든 것은 영원히 있을 것이라, 그 위에 더할 수도 없고 덜할 수도 없다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-22절</div>
+        <div>
+          <div class="flow-title">사람도 짐승도</div>
+          <div class="flow-body">재판하는 곳에도 악이 있다. 하나님이 의인과 악인을 심판하시리니 모든 일에 때가 있다. 사람에게 닥치는 일이 짐승에게도 닥치니 다 흙으로 돌아간다. 사람이 자기 일에 즐거워함보다 더 나은 것이 없다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 지금은 어떤 때인가</div>
+        <div class="teach-body">울 때도 춤출 때도 하나님이 정하신 때 안에 있다. 지금 내가 어떤 때를 지나는지 하나님께 묻자.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 마음속의 영원</div>
+        <div class="teach-body">짐승은 때를 따라 살지만 사람은 영원을 사모한다. 그 갈증은 하나님만 채우실 수 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 측량할 수 없는 하나님의 일</div>
+        <div class="teach-body">처음과 끝을 다 알 수 없어도, 하나님은 때를 따라 아름답게 하신다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">3장 11절은 전도서의 숨은 보석이에요. 사람이 아무리 가져도 허전한 건, 마음에 영원을 두셨기 때문이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="1">때</b>의 노래</div>
+        <div class="deep-body">3:11의 "영원"은 히브리어 "올람"이다. 하나님은 사람 마음에 영원을 두셨다. 아우구스티누스는 『고백록』 첫머리에서 이렇게 고백했다. "주께서 우리를 주를 향하여 지으셨으므로, 우리 마음은 주 안에서 쉬기까지 쉼이 없나이다."</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 왕의 실험실</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>다음 장</small>4장 · 세 겹 줄</a></nav>
+</section>
+
+<section class="chapter part2" id="ch4">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>4장 · 세 겹 줄</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 4:1-16</span><span class="ref-item">4:9-12</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">위로자가 없도다</div>
+          <div class="flow-body">해 아래에서 학대받는 자들의 눈물을 보라. <b class="hl-quote">"그들에게 위로자가 없도다 그들을 학대하는 자들의 손에는 권세가 있으나 그들에게는 위로자가 없도다"</b>. 모든 수고와 재주로 말미암아 이웃에게 시기를 받는다. 한 손에만 가득하고 편안한 것이 두 손에 가득하고 수고하며 바람을 잡는 것보다 낫다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-12절</div>
+        <div>
+          <div class="flow-title">둘이 하나보다 낫다</div>
+          <div class="flow-body">아들도 형제도 없는 사람이 쉬지 않고 수고하나 "내가 누구를 위하여는 수고하고 나를 위하여는 행복을 누리지 못하게 하는가" 하지도 않는다. <b class="hl-quote">"두 사람이 한 사람보다 나음은 그들이 수고함으로 좋은 상을 얻을 것임이라 혹시 그들이 넘어지면 하나가 그 동무를 붙들어 일으키려니와 홀로 있어 넘어지고 붙들어 일으킬 자가 없는 자에게는 화가 있으리라"</b>. <b class="hl-quote">"한 사람이면 패하겠거니와 두 사람이면 맞설 수 있나니 세 겹 줄은 쉽게 끊어지지 아니하느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-16절</div>
+        <div>
+          <div class="flow-title">권력도 지나간다</div>
+          <div class="flow-body">가난하여도 지혜로운 젊은이가 늙고 둔하여 경고를 더 받을 줄 모르는 왕보다 낫다. 그러나 그 젊은이를 따르던 무리도 뒤에 오는 자들은 그를 기뻐하지 않는다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 눈물을 보는 눈</div>
+        <div class="teach-body">전도자는 학대받는 자의 눈물을 보았다. 신앙은 고통받는 이웃을 보는 눈을 열어 준다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 혼자 달리지 않기</div>
+        <div class="teach-body">혼자 쉬지 않고 수고하는 사람을 전도서는 "헛되다"고 한다. 함께 나누는 삶이 복되다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 세 겹 줄</div>
+        <div class="teach-body">둘이 함께 서고, 그 가운데 하나님이 계실 때 쉽게 끊어지지 않는다. 결혼식에서 자주 읽는 말씀이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">두 사람이 넘어지면 하나가 일으켜 줘요. 함께 걷는 사람이 있다는 게 하나님이 주신 복이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>세 겹 줄은 무엇일까?</div>
+        <div class="deep-body">고대의 밧줄은 가는 실을 세 가닥으로 꼬아 만들었다. 한 가닥은 쉽게 끊어지지만 셋을 꼬면 훨씬 단단해진다. 전도자는 "둘이 하나보다 낫다"고 말한 뒤 갑자기 "셋"을 말한다. 그래서 교회는 이 셋째 줄을 부부나 동역자 사이에 함께하시는 하나님으로 읽어 왔다. 목장도 서로 붙들어 일으키는 세 겹 줄이 될 수 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>이전 장</small>3장 · 범사에 기한이 있고</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>다음 장</small>5장 · 말을 적게 하라</a></nav>
+</section>
+
+<section class="chapter part3" id="ch5">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>5장 · 말을 적게 하라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 5:1-20</span><span class="ref-item">5:2 · 5:10 · 5:19</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">하나님 앞에서</div>
+          <div class="flow-body"><b class="hl-quote">"너는 하나님의 집에 들어갈 때에 네 발을 삼갈지어다 가까이 하여 말씀을 듣는 것이 우매한 자들이 제물 드리는 것보다 나으니"</b>. <b class="hl-quote">"하나님은 하늘에 계시고 너는 땅에 있음이니라 그런즉 마땅히 말을 적게 할 것이라"</b>. 하나님께 서원하였거든 갚기를 더디하지 말라. 서원하고 갚지 아니하는 것보다 서원하지 아니하는 것이 낫다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-17절</div>
+        <div>
+          <div class="flow-title">은을 사랑하는 자</div>
+          <div class="flow-body"><b class="hl-quote">"은을 사랑하는 자는 은으로 만족하지 못하고 풍요를 사랑하는 자는 소득으로 만족하지 아니하나니 이것도 헛되도다"</b>. 재산이 많아지면 먹는 자들도 많아진다. 노동자는 잠을 달게 자지만 부자는 배부름 때문에 자지 못한다. 모태에서 벌거벗고 나왔으니 그가 나온 대로 돌아가고 수고하여 얻은 것을 아무것도 가져가지 못한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">18-20절</div>
+        <div>
+          <div class="flow-title">누리는 것도 선물</div>
+          <div class="flow-body">사람이 하나님께서 주신 바 그 일평생에 먹고 마시며 해 아래에서 하는 모든 수고 중에서 낙을 보는 것이 선하고 아름다움을 보았다. <b class="hl-quote">"하나님께서 그에게 재물과 부요를 주사 능히 그것을 누리게 하시며… 이것은 하나님의 선물이라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 예배는 듣는 데서</div>
+        <div class="teach-body">하나님의 집에서는 많이 말하기보다 가까이 가서 듣는 것이 먼저다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 약속의 무게</div>
+        <div class="teach-body">하나님께 한 약속은 가볍지 않다. 지킬 수 없는 서원보다 정직한 침묵이 낫다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 만족은 액수에 있지 않다</div>
+        <div class="teach-body">돈을 사랑하는 사람은 아무리 벌어도 배부르지 않다. 누릴 수 있는 마음이 하나님의 선물이다(딤전 6:6-10).</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>이전 장</small>4장 · 세 겹 줄</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>다음 장</small>6장 · 누리지 못하는 부</a></nav>
+</section>
+
+<section class="chapter part3" id="ch6">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>6장 · 누리지 못하는 부</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 6:1-12</span><span class="ref-item">6:2 · 6:9</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">가지고도 누리지 못하면</div>
+          <div class="flow-body">하나님이 어떤 사람에게 재물과 부요와 존귀를 주시되 그가 누리지 못하게 하시니 다른 사람이 누린다. 사람이 자녀 백 명을 낳고 장수하여도 그의 영혼이 낙을 누리지 못하면, 낙태된 자가 그보다 낫다고 전도자는 말한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-9절</div>
+        <div>
+          <div class="flow-title">눈으로 보는 것</div>
+          <div class="flow-body">사람의 수고는 다 자기의 입을 위함이나 그 식욕은 채울 수 없다. <b class="hl-quote">"눈으로 보는 것이 마음으로 공상하는 것보다 나으나 이것도 헛되어 바람을 잡는 것이로다"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-12절</div>
+        <div>
+          <div class="flow-title">누가 알리요</div>
+          <div class="flow-body">이미 있는 무엇이든지 오래 전부터 그의 이름이 이미 불린 바 되었다. 헛된 생명의 모든 날을 그림자 같이 보내는 일평생에 무엇이 사람에게 낙인지를 누가 알며, 그 후에 해 아래에서 무슨 일이 있을 것을 누가 능히 그에게 고하리요.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 누림도 은혜</div>
+        <div class="teach-body">가진 것과 누리는 것은 다르다. 누리게 하시는 분은 하나님이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 지금 손에 있는 것</div>
+        <div class="teach-body">눈앞에 주신 것에 감사하는 것이 끝없이 바라는 것보다 낫다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 미래를 아는 분</div>
+        <div class="teach-body">"그 후에 무슨 일이 있을지 누가 알리요." 우리는 모르지만 하나님은 아신다.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>이전 장</small>5장 · 말을 적게 하라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>다음 장</small>7장 · 초상집이 잔칫집보다</a></nav>
+</section>
+
+<section class="chapter part4" id="ch7">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>7장 · 초상집이 잔칫집보다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 7:1-29</span><span class="ref-item">7:2 · 7:14 · 7:29</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-14절</div>
+        <div>
+          <div class="flow-title">초상집에 가는 것이</div>
+          <div class="flow-body"><b class="hl-quote">"좋은 이름이 좋은 기름보다 낫고 죽는 날이 출생하는 날보다 나으며 초상집에 가는 것이 잔칫집에 가는 것보다 나으니 모든 사람의 끝이 이와 같이 됨이라 산 자는 이것을 그의 마음에 둘지어다"</b>. 옛날이 오늘보다 나은 것이 어찌 됨이냐 하지 말라. <b class="hl-quote">"형통한 날에는 기뻐하고 곤고한 날에는 되돌아 보아라 이 두 가지를 하나님이 병행하게 하사"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-22절</div>
+        <div>
+          <div class="flow-title">지나치게 의롭지도 말라</div>
+          <div class="flow-body">의인이 자기 의로움에도 멸망하고 악인이 자기 악행에도 장수하는 일이 있다. <b class="hl-quote">"지나치게 의인이 되지 말며 지나치게 지혜자도 되지 말라"</b>. 선을 행하고 죄를 범하지 아니하는 의인은 세상에 없다. 남의 말에 마음을 두지 말라. 너도 남을 저주하였다는 것을 네 마음도 알고 있다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">23-29절</div>
+        <div>
+          <div class="flow-title">사람이 꾀를 낸 것</div>
+          <div class="flow-body">내가 지혜로 이 모든 것을 시험하였으나 지혜가 나를 멀리하였도다. <b class="hl-quote">"내가 깨달은 것은 오직 이것이라 곧 하나님은 사람을 정직하게 지으셨으나 사람이 많은 꾀들을 낸 것이니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 끝을 생각하는 지혜</div>
+        <div class="teach-body">장례식장에서 사람은 자기 인생의 끝을 생각한다. 끝을 아는 사람이 오늘을 바르게 산다(시 90:12).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 좋은 날도 어려운 날도</div>
+        <div class="teach-body">하나님은 형통한 날과 곤고한 날을 함께 두셨다. 좋을 때 감사하고 어려울 때 돌아보자.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 완벽주의의 덫</div>
+        <div class="teach-body">7:16은 의를 행하지 말라는 말이 아니라, 스스로 의롭다 여기는 교만과 자기 의를 경계하는 말이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"지나치게 의인이 되지 말라"는 무슨 뜻일까?</div>
+        <div class="deep-body">7:16은 의롭게 살지 말라는 뜻이 아니다. 바로 앞 절에서 전도자는 의인이 망하고 악인이 사는 부조리를 보았다. "의롭게 살면 반드시 잘된다"는 계산으로 의를 쌓거나, 남보다 의롭다고 여기며 자기 의를 내세우는 태도를 경계한 것이다. 예수님이 꾸짖으신 바리새인의 의가 그랬다(눅 18:9-14). 7:20은 그 이유를 말한다. "선을 행하고 죄를 범하지 아니하는 의인은 세상에 없기 때문이로다." 바울은 로마서 3:10에서 비슷한 고백을 한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>이전 장</small>6장 · 누리지 못하는 부</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>다음 장</small>8장 · 누가 지혜자와 같으랴</a></nav>
+</section>
+
+<section class="chapter part4" id="ch8">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>8장 · 누가 지혜자와 같으랴</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 8:1-17</span><span class="ref-item">8:8 · 8:17</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">왕의 명령과 사람의 한계</div>
+          <div class="flow-body"><b class="hl-quote">"지혜는 사람의 얼굴에 광채가 나게 하나니 그의 얼굴의 사나운 것이 변하느니라"</b>. 왕의 명령을 지키라. 모든 일에는 때와 판단이 있다. <b class="hl-quote">"바람을 주장하여 바람을 움직이게 할 사람도 없고 죽는 날을 주장할 사람도 없으며"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-15절</div>
+        <div>
+          <div class="flow-title">속히 집행되지 않는 징벌</div>
+          <div class="flow-body">악한 일에 관한 징벌이 속히 실행되지 아니하므로 인생들이 악을 행하는 데에 마음이 담대하도다. 그러나 하나님을 경외하는 자들이 잘될 것을 내가 아노니. 그래서 전도자는 희락을 찬양한다. 먹고 마시고 즐거워하는 것보다 더 나은 것이 해 아래에는 없다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-17절</div>
+        <div>
+          <div class="flow-title">다 알 수 없다</div>
+          <div class="flow-body"><b class="hl-quote">"하나님의 모든 행사를 살펴보니 해 아래에서 행해지는 일을 사람이 능히 알아낼 수 없도다 사람이 아무리 애써 알아보려고 할지라도 능히 알지 못하나니 비록 지혜자가 아노라 할지라도 능히 알아내지 못하리로다"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 심판이 더딘 이유</div>
+        <div class="teach-body">악이 곧바로 벌받지 않는다고 하나님이 모르시는 것이 아니다. 하나님은 회개할 시간을 주시며 오래 참으신다(벧후 3:9).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 죽음은 아무도 다스리지 못한다</div>
+        <div class="teach-body">바람과 죽는 날은 사람 손에 없다. 그 앞에서 겸손해진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 모르는 것을 인정하는 지혜</div>
+        <div class="teach-body">지혜자도 하나님의 일을 다 알지 못한다. "모른다"고 고백할 줄 아는 것이 지혜다.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>이전 장</small>7장 · 초상집이 잔칫집보다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>다음 장</small>9장 · 산 개가 죽은 사자보다</a></nav>
+</section>
+
+<section class="chapter part4" id="ch9">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>9장 · 산 개가 죽은 사자보다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 9:1-18</span><span class="ref-item">9:4 · 9:7-10</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">산 개가 죽은 사자보다</div>
+          <div class="flow-body">의인과 지혜자와 그들의 행위나 다 하나님의 손 안에 있다. 모든 사람에게 그 모든 것이 일반이라, 의인과 악인에게 그 결국이 같다. <b class="hl-quote">"모든 산 자들 중에 들어 있는 자에게는 누구나 소망이 있음은 산 개가 죽은 사자보다 나음이니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-10절</div>
+        <div>
+          <div class="flow-title">기쁨으로 먹으라</div>
+          <div class="flow-body"><b class="hl-quote">"너는 가서 기쁨으로 네 음식물을 먹고 즐거운 마음으로 네 포도주를 마실지어다 이는 하나님이 네가 하는 일들을 벌써 기쁘게 받으셨음이니라"</b>. 네 헛된 평생의 모든 날에 사랑하는 아내와 함께 즐겁게 살지어다. <b class="hl-quote">"네 손이 일을 얻는 대로 힘을 다하여 할지어다"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-18절</div>
+        <div>
+          <div class="flow-title">가난한 지혜자</div>
+          <div class="flow-body">빠른 경주자라고 선착하는 것이 아니며 용사라고 전쟁에 승리하는 것이 아니다. 시기와 기회는 그들 모두에게 임한다. 작은 성읍을 큰 왕이 에워쌌을 때 가난한 지혜자가 그 성을 건졌으나 아무도 그 가난한 사람을 기억하지 못하였다. 지혜가 무기보다 낫다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 살아 있는 동안이 기회</div>
+        <div class="teach-body">살아 있는 사람에게는 소망이 있다. 오늘이 하나님을 만나고 사랑할 기회다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 오늘의 밥상, 오늘의 일</div>
+        <div class="teach-body">하나님이 이미 받으셨으니 기쁨으로 먹고, 맡은 일은 힘을 다해 하라.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 잊혀도 헛되지 않다</div>
+        <div class="teach-body">성을 건진 지혜자를 사람들은 잊었다. 그러나 하나님은 숨은 수고를 기억하신다(히 6:10).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">산 개가 죽은 사자보다 낫대요. 오늘 숨 쉬고 있다는 것만으로도 아직 소망이 있다는 뜻이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>산 개와 죽은 사자</div>
+        <div class="deep-body">고대 근동에서 개는 길거리에서 쓰레기를 뒤지는 천한 짐승이었다. 사람을 낮출 때 "죽은 개"라고 불렀다(삼상 24:14; 삼하 9:8). 사자는 왕과 힘의 상징이었다. 그런데 전도자는 가장 천한 산 것이 가장 귀한 죽은 것보다 낫다고 한다. 살아 있다는 것 자체가 하나님의 선물이고, 소망이 있는 자리라는 말이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>이전 장</small>8장 · 누가 지혜자와 같으랴</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>다음 장</small>10장 · 죽은 파리 한 마리</a></nav>
+</section>
+
+<section class="chapter part4" id="ch10">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>10장 · 죽은 파리 한 마리</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 10:1-20</span><span class="ref-item">10:1 · 10:10</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">죽은 파리</div>
+          <div class="flow-body"><b class="hl-quote">"죽은 파리들이 향기름을 악취가 나게 만드는 것 같이 적은 우매가 지혜와 존귀를 더럽히느니라"</b>. 지혜자의 마음은 오른쪽에 있고 우매자의 마음은 왼쪽에 있다. 우매한 자가 크게 높은 지위들을 얻고 부자들이 낮은 지위에 앉는 것을 보았다. 종들은 말을 타고 고관들은 종들처럼 땅에 걸어 다닌다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-15절</div>
+        <div>
+          <div class="flow-title">도끼를 갈라</div>
+          <div class="flow-body">함정을 파는 자는 거기에 빠지기 쉽고 담을 허는 자는 뱀에게 물리기 쉽다. <b class="hl-quote">"철 연장이 무디어졌는데도 날을 갈지 아니하면 힘이 더 드느니라 오직 지혜는 성공하기에 유익하니라"</b>. 지혜자의 입의 말들은 은혜로우나 우매자의 입술들은 자기를 삼킨다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-20절</div>
+        <div>
+          <div class="flow-title">새가 그 말을 전할 것</div>
+          <div class="flow-body">왕은 어리고 대신들은 아침부터 잔치하는 나라여, 네게 화가 있도다. 게으른즉 서까래가 내려앉고 손을 놓은즉 집이 샌다. <b class="hl-quote">"심중에라도 왕을 저주하지 말며 침실에서라도 부자를 저주하지 말라 공중의 새가 그 소리를 전하고 날짐승이 그 일을 전파할 것임이니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 작은 것이 망친다</div>
+        <div class="teach-body">향기름 한 병이 파리 한 마리로 못 쓰게 된다. 작은 어리석음이 오랜 신뢰를 무너뜨린다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 날을 가는 시간</div>
+        <div class="teach-body">무딘 도끼로 계속 찍는 것보다 멈추어 날을 가는 것이 낫다. 쉼과 기도, 배움은 날을 가는 시간이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 보이지 않는 곳의 말</div>
+        <div class="teach-body">아무도 듣지 않는 줄 알았던 말도 퍼져 나간다. 속으로 하는 말까지 삼가자.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"새가 말을 전한다"</div>
+        <div class="deep-body">우리 속담 "낮말은 새가 듣고 밤말은 쥐가 듣는다"와 꼭 닮은 말이다. 3천 년 전 이스라엘에서도 사람들은 같은 지혜를 알고 있었다. 영어에도 "a little bird told me(작은 새가 알려 줬어)"라는 표현이 있는데, 많은 사람이 이 전도서 구절에서 왔다고 본다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>이전 장</small>9장 · 산 개가 죽은 사자보다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>다음 장</small>11장 · 물 위에 떡을 던지라</a></nav>
+</section>
+
+<section class="chapter part1" id="ch11">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>11장 · 물 위에 떡을 던지라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 11:1-10</span><span class="ref-item">11:1 · 11:4 · 11:9</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">물 위에 던지라</div>
+          <div class="flow-body"><b class="hl-quote">"너는 네 떡을 물 위에 던져라 여러 날 후에 도로 찾으리라"</b>. 일곱에게나 여덟에게 나누어 줄지어다. 무슨 재앙이 땅에 임할는지 네가 알지 못함이니라. <b class="hl-quote">"풍세를 살펴보는 자는 파종하지 아니할 것이요 구름을 바라보는 자는 거두지 아니하리라"</b>. 아침에 씨를 뿌리고 저녁에도 손을 놓지 말라. 이것이 잘될는지, 저것이 잘될는지, 혹 둘이 다 잘될는지 알지 못함이니라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-8절</div>
+        <div>
+          <div class="flow-title">빛은 실로 아름답다</div>
+          <div class="flow-body">빛은 실로 아름다운 것이라 눈으로 해를 보는 것이 즐거운 일이로다. 사람이 여러 해를 살면 항상 즐거워할지로다. 그러나 캄캄한 날들이 많으리니 그 날들을 생각할지로다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-10절</div>
+        <div>
+          <div class="flow-title">청년이여 즐거워하라</div>
+          <div class="flow-body"><b class="hl-quote">"청년이여 네 어린 때를 즐거워하며 네 청년의 날들을 마음에 기뻐하여 마음에 원하는 길들과 네 눈이 보는 대로 행하라 그러나 하나님이 이 모든 일로 말미암아 너를 심판하실 줄 알라"</b>. 근심이 네 마음에서 떠나게 하며 악이 네 몸에서 물러가게 하라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 모른다는 것은 핑계가 아니다</div>
+        <div class="teach-body">결과를 모르니 손을 놓는 것이 아니라, 모르니 더 넓게 뿌린다. 하나님이 거두게 하신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 완벽한 때를 기다리지 말라</div>
+        <div class="teach-body">바람과 구름만 보는 사람은 씨를 뿌리지 못한다. 순종은 지금 하는 것이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 젊음은 기쁨이자 책임</div>
+        <div class="teach-body">청년의 때를 마음껏 기뻐하되, 하나님 앞에 서는 날을 기억하라.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">완벽한 날씨를 기다리면 씨를 못 뿌려요. 결과는 모르지만 오늘 뿌리는 게 믿음이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="2">떡을 물 위에</b>의 뜻</div>
+        <div class="deep-body">11:5는 "바람의 길이 어떠함과 아이 밴 자의 태에서 뼈가 어떻게 자라는지를 네가 알지 못함 같이 만사를 성취하시는 하나님의 일을 네가 알지 못하느니라"라고 한다. 예수님도 니고데모에게 바람을 들어 성령의 일을 설명하셨다(요 3:8).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>이전 장</small>10장 · 죽은 파리 한 마리</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>다음 장</small>12장 · 곤고한 날이 이르기 전에</a></nav>
+</section>
+
+<section class="chapter part1" id="ch12">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>12장 · 곤고한 날이 이르기 전에</h1>
+      <div class="ref-strip">
+        <span class="ref-item">전 12:1-14</span><span class="ref-item">12:1 · 12:13-14</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">창조주를 기억하라</div>
+          <div class="flow-body"><b class="hl-quote">"너는 청년의 때에 너의 창조주를 기억하라 곤고한 날이 이르기 전에, 나는 아무 낙이 없다고 할 해들이 가깝기 전에"</b>. 해와 빛과 달과 별들이 어둡기 전에, 집을 지키는 자들이 떨며 맷돌질하는 자들이 적으므로 그치며, 살구나무가 꽃이 필 때. <b class="hl-quote">"은 줄이 풀리고 금 그릇이 깨지고 항아리가 샘 곁에서 깨지고 바퀴가 우물 위에서 깨지고 흙은 여전히 땅으로 돌아가고 영은 그것을 주신 하나님께로 돌아가기 전에 기억하라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-12절</div>
+        <div>
+          <div class="flow-title">전도자의 마지막 말</div>
+          <div class="flow-body"><b class="hl-quote">"전도자가 이르되 헛되고 헛되도다 모든 것이 헛되도다"</b>. 전도자는 지혜자이어서 여전히 백성에게 지식을 가르쳤고 많은 잠언을 지어 바르게 썼다. 지혜자들의 말씀들은 찌르는 채찍들 같고 회중의 스승들의 말씀들은 잘 박힌 못 같으니 다 한 목자가 주신 바이다. 많은 책들을 짓는 것은 끝이 없고 많이 공부하는 것은 몸을 피곤하게 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-14절</div>
+        <div>
+          <div class="flow-title">일의 결국</div>
+          <div class="flow-body"><b class="hl-quote">"일의 결국을 다 들었으니 하나님을 경외하고 그의 명령들을 지킬지어다 이것이 모든 사람의 본분이니라 하나님은 모든 행위와 모든 은밀한 일을 선악 간에 심판하시리라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 젊을 때가 가장 좋은 때</div>
+        <div class="teach-body">몸과 마음이 건강할 때 창조주를 기억하라. 미루면 기억하기 어려운 날이 온다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 한 목자가 주신 말씀</div>
+        <div class="teach-body">12:11의 "한 목자"는 하나님이시다. 지혜의 말씀은 사람을 찌르기도 하고 단단히 붙들어 주기도 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 해 위의 결론</div>
+        <div class="teach-body">해 아래에서 다 헛되다고 말한 책이 하나님을 경외하라는 말로 끝난다. 답은 해 위에 있다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">전도서는 "헛되다"로 시작해서 "하나님을 경외하라"로 끝나요. 해 아래의 끝에서 해 위를 보게 하는 책이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="3">은 줄</b>이 풀리기 전에</div>
+        <div class="deep-body">12:13의 "본분"은 히브리어로 그냥 "모든 사람"이다. 직역하면 "이것이 사람의 전부다"가 된다. 하나님을 경외하는 것이 사람의 할 일일 뿐 아니라 사람다움의 전부라는 뜻이다. 예수님은 수고하고 무거운 짐 진 자들을 부르셨다(마 11:28). 해 아래 헛됨에 지친 사람에게 해 위에서 오신 분이 쉼을 주신다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>이전 장</small>11장 · 물 위에 떡을 던지라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [{"title": "\"헤벨\"은 입김", "body": "\"헛되다\"로 옮긴 히브리어 \"헤벨\"의 본래 뜻은 입김, 수증기, 숨이다. 추운 날 내쉬면 잠깐 보였다가 사라지는 하얀 입김을 생각하면 된다. 전도서에 38번 나온다. \"하벨 하발림(헛되고 헛되다)\"은 \"왕 중의 왕\"처럼 최상급 표현이다. \"가장 덧없는 덧없음\"이라는 뜻이다."}, {"title": "\"때\"의 노래", "body": "3:2-8에는 \"때\"가 스물여덟 번, 곧 반대되는 것끼리 열네 쌍이 나온다. 일곱(완전)의 두 배다. 사람의 일생 전체가 이 짝들 사이를 오간다. 1959년 미국 가수 피트 시거가 이 구절에 곡을 붙인 노래 \"Turn! Turn! Turn!\"을 만들었고, 1965년 밴드 버즈가 불러 미국 음악 순위 1위에 올랐다. 가사의 거의 전부가 전도서에서 왔다."}, {"title": "\"떡을 물 위에 던져라\"의 두 가지 읽기", "body": "첫째는 장사로 읽는다. 곡식을 배에 실어 바다 건너 보내면 여러 날 뒤 이익이 되어 돌아온다는 것이다. 솔로몬은 다시스의 배로 무역을 했다(왕상 10:22). 다음 절의 \"일곱에게나 여덟에게 나누라\"도 한 배에 다 싣지 말고 나누어 보내라는 말로 읽힌다. 둘째는 구제로 읽는다. 돌려받을 수 없을 것 같은 곳에 아낌없이 나누면 하나님이 갚으신다는 것이다(잠 19:17; 눅 6:38). 두 읽기 모두 결과를 다 알 수 없어도 믿음으로 넉넉히 내어놓으라는 같은 방향을 가리킨다."}, {"title": "12장의 늙음 그림 풀이", "body": "12:2-7은 늙어 가는 몸을 무너져 가는 집에 빗댄 시로 많이 읽는다. \"집을 지키는 자들이 떤다\"는 손과 팔의 떨림, \"힘 있는 자들이 구부러진다\"는 굽은 다리, \"맷돌질하는 자들이 적어서 그친다\"는 빠진 이, \"창들로 내다보는 자가 어두워진다\"는 흐려진 눈, \"새의 소리로 말미암아 일어난다\"는 새벽잠이 없어짐, \"살구나무가 꽃이 핀다\"는 하얗게 센 머리(살구꽃은 흰색이다), \"메뚜기도 짐이 된다\"는 작은 것도 무거워짐이다. \"은 줄\"과 \"금 그릇\"은 등잔을 매단 줄과 등잔이 끊어지고 깨지는 모습으로, 생명이 끝나는 순간을 그린다."}];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>

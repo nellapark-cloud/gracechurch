@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>잠언 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>잠언</h1>
+   <p class="hero-lead">여호와를 경외하는 것에서 시작해, 부엌과 장터와 성문 앞의 하루하루를 지혜롭게 사는 법을 가르치는 책</p>
+   <div class="kpis">
+    <div class="kpi"><b>31</b><span>장</span></div>
+    <div class="kpi"><b>5</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">잠 1:1 – 31:31</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="잠언 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">잠언</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">왕이 아들에게 개미를 보라고 한 책</text><rect x="44" y="180" width="400" height="32" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="32" rx="4" fill="#0b7f78"/><text x="68" y="202" font-size="15" font-weight="700" fill="#0b7f78">1–9장</text><text x="160" y="202" font-size="16" font-weight="700" fill="#16181c">아버지의 훈계와 지혜의 부름</text><rect x="44" y="224" width="400" height="32" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="224" width="8" height="32" rx="4" fill="#8a2f73"/><text x="68" y="246" font-size="15" font-weight="700" fill="#8a2f73">10–22장</text><text x="160" y="246" font-size="16" font-weight="700" fill="#16181c">솔로몬의 잠언</text><rect x="44" y="268" width="400" height="32" rx="14" fill="#fff" stroke="#b8862b" stroke-width="1.5"/><rect x="44" y="268" width="8" height="32" rx="4" fill="#b8862b"/><text x="68" y="290" font-size="15" font-weight="700" fill="#b8862b">23–24장</text><text x="160" y="290" font-size="16" font-weight="700" fill="#16181c">지혜 있는 자들의 말씀</text><rect x="44" y="312" width="400" height="32" rx="14" fill="#fff" stroke="#2f5fa8" stroke-width="1.5"/><rect x="44" y="312" width="8" height="32" rx="4" fill="#2f5fa8"/><text x="68" y="334" font-size="15" font-weight="700" fill="#2f5fa8">25–29장</text><text x="160" y="334" font-size="16" font-weight="700" fill="#16181c">히스기야의 신하들이 모은 잠언</text><rect x="44" y="356" width="400" height="32" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="356" width="8" height="32" rx="4" fill="#0b7f78"/><text x="68" y="378" font-size="15" font-weight="700" fill="#0b7f78">30–31장</text><text x="160" y="378" font-size="16" font-weight="700" fill="#16181c">아굴과 르무엘의 말씀</text></g></svg></div><figcaption>잠언의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 잠언 한눈에 보기</h1>
+    <p class="video-lead">잠언의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/WPAs3uHoPDI" title="바이블프로젝트 잠언" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">잠언</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>잠언 전체 서론</h1>
+  <p class="intro-lead">"여호와를 경외하는 것이 지식의 근본이거늘 미련한 자는 지혜와 훈계를 멸시하느니라"</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>잠언은 <b class="hl-term">"다윗의 아들 이스라엘 왕 솔로몬의 잠언이라"</b>로 시작한다(1:1). 솔로몬은 잠언 삼천 가지를 말했다(왕상 4:32). 그러나 책 안에는 다른 이름도 나온다. <b class="hl-term">지혜 있는 자들</b>(22:17; 24:23), 솔로몬의 잠언을 다시 모은 <b class="hl-term">히스기야의 신하들</b>(25:1), <b class="hl-term">아굴</b>(30장), <b class="hl-term">르무엘 왕의 어머니</b>(31장)다. 솔로몬 때(주전 10세기)에 시작되어 히스기야 때(주전 8세기 말)를 지나 지금의 모습으로 모였다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>책의 구조</h3>
+    <p>1–9장은 <b class="hl-term">아버지가 아들에게 주는 긴 훈계</b>다. "내 아들아"라는 부름이 스무 번 넘게 나온다. 10장부터는 <b class="hl-term">한두 줄짜리 짧은 잠언</b>이 이어진다. 앞 줄과 뒷 줄이 서로 맞서거나(대조) 같은 뜻을 되풀이하는(같은 뜻) <b class="hl-term">대구</b>가 잠언의 기본 모양이다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>잠언의 첫 문장과 마지막 장은 같은 말로 묶여 있다. <b class="hl-term">"여호와를 경외하는 것이 지식의 근본"</b>(1:7)에서 시작해 <b class="hl-term">"여호와를 경외하는 여자는 칭찬을 받을 것이라"</b>(31:30)로 끝난다. 잠언의 지혜는 처세술이 아니라 하나님 앞에서 사는 법이다. 말, 돈, 일, 친구, 가정, 술, 분노 같은 평범한 일상이 모두 하나님을 경외하는 자리가 된다. 신약은 <b class="hl-term">그리스도 안에 지혜와 지식의 모든 보화가 감추어져 있다</b>고 말한다(골 2:3).</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>잠언은 <b class="hl-term">아버지의 훈계와 지혜의 부름</b>(1–9장), <b class="hl-term">솔로몬의 잠언</b>(10:1–22:16), <b class="hl-term">지혜 있는 자들의 말씀</b>(22:17–24:34), <b class="hl-term">히스기야의 신하들이 모은 솔로몬의 잠언</b>(25–29장), <b class="hl-term">아굴과 르무엘의 말씀</b>(30–31장)으로 나뉜다. 22장은 16절까지가 솔로몬의 잠언이고, 17절부터 새 단락이 시작된다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="잠언 전체 구조: 1–9장 아버지의 훈계와 지혜의 부름, 10–22장 솔로몬의 잠언, 23–24장 지혜 있는 자들의 말씀, 25–29장 히스기야의 신하들이 모은 잠언, 30–31장 아굴과 르무엘의 말씀"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="176.0" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="100.0" y="53" font-size="15" font-weight="700" fill="#0b7f78">1–9장</text><text x="100.0" y="104" font-size="14" font-weight="600" fill="#16181c">아버지의 훈계</text><rect x="192.0" y="18" width="256.0" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="320.0" y="53" font-size="15" font-weight="700" fill="#8a2f73">10–22장</text><text x="320.0" y="124" font-size="14" font-weight="600" fill="#16181c">솔로몬의 잠언</text><rect x="452.0" y="18" width="36.0" height="58" rx="12" fill="#f8f0e0" stroke="#b8862b" stroke-width="1.5"/><text x="470.0" y="53" font-size="12" font-weight="700" fill="#b8862b">23–24장</text><text x="470.0" y="104" font-size="14" font-weight="600" fill="#16181c">지혜 있는 자</text><rect x="492.0" y="18" width="96.0" height="58" rx="12" fill="#e7eef9" stroke="#2f5fa8" stroke-width="1.5"/><text x="540.0" y="53" font-size="15" font-weight="700" fill="#2f5fa8">25–29장</text><text x="540.0" y="124" font-size="14" font-weight="600" fill="#16181c">히스기야 편집</text><rect x="592.0" y="18" width="36.0" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="610.0" y="53" font-size="12" font-weight="700" fill="#0b7f78">30–31장</text><text x="587.0" y="104" font-size="14" font-weight="600" fill="#16181c">아굴과 르무엘</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1&ndash;9장</div>
+        <div class="oi-title">아버지의 훈계와 지혜의 부름</div>
+        <div class="oi-body">"내 아들아", 두 길, 개미에게 가라, 지혜와 미련함의 두 잔치.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">10&ndash;22장</div>
+        <div class="oi-title">솔로몬의 잠언</div>
+        <div class="oi-body">한두 줄로 된 대구의 잠언, 말과 돈과 일과 가정에 대한 지혜(10:1–22:16).</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">23&ndash;24장</div>
+        <div class="oi-title">지혜 있는 자들의 말씀</div>
+        <div class="oi-body">"서른 가지 말씀", 날개 달린 재물, 술의 재앙, 게으른 자의 밭(22:17–24:34).</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">25&ndash;29장</div>
+        <div class="oi-title">히스기야의 신하들이 모은 잠언</div>
+        <div class="oi-body">은 쟁반에 금 사과, 원수 머리에 숯불, 철이 철을 날카롭게.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">30&ndash;31장</div>
+        <div class="oi-title">아굴과 르무엘의 말씀</div>
+        <div class="oi-body">작고 지혜로운 넷, 가난도 부함도 마옵소서, 현숙한 여인의 알파벳 노래.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/20.%20%EC%9E%A0%EC%96%B8%20%EC%99%95%EC%9D%B4%20%EC%95%84%EB%93%A4%EC%97%90%EA%B2%8C%20%EA%B0%9C%EB%AF%B8%EB%A5%BC%20%EB%B3%B4%EB%9D%BC%EA%B3%A0%20%ED%95%9C%20%EC%B1%85.html">숨은 이야기 · 잠언 ›</a><a href="%EC%A0%84%EB%8F%84%EC%84%9C.html">권별 공부 · 전도서 ›</a><a href="%EC%9A%A5%EA%B8%B0.html">권별 공부 · 욥기 ›</a><a href="%EC%95%84%EA%B0%80.html">권별 공부 · 아가 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 9장</span><b>아버지의 훈계와 지혜의 부름</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">지식의 근본</span>
+      <span class="toc-sub">잠언을 쓴 목적, 여호와를 경외함, 길거리에서 외치는 지혜</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">은을 구하는 것같이</span>
+      <span class="toc-sub">지혜를 찾으면 깨닫게 되는 것, 지혜가 지켜 주는 길</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-num">03</span>
+      <span class="toc-title">네 길을 인정하라</span>
+      <span class="toc-sub">마음을 다하여 여호와를 신뢰하라, 징계, 생명나무 같은 지혜</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
+      <span class="toc-num">04</span>
+      <span class="toc-title">네 마음을 지키라</span>
+      <span class="toc-sub">아버지에게서 받은 가르침, 두 길, 생명의 근원</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
+      <span class="toc-num">05</span>
+      <span class="toc-title">네 샘에서 마시라</span>
+      <span class="toc-sub">꿀 같은 입술의 끝은 쑥, 네 아내를 즐거워하라</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
+      <span class="toc-num">06</span>
+      <span class="toc-title">개미에게 가서 보라</span>
+      <span class="toc-sub">보증, 게으름, 여호와께서 미워하시는 것</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
+      <span class="toc-num">07</span>
+      <span class="toc-title">창문 너머로 본 젊은이</span>
+      <span class="toc-sub">지혜를 누이라 부르라, 저녁에 길을 나선 어리석은 젊은이</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
+      <span class="toc-num">08</span>
+      <span class="toc-title">지혜가 부르는 소리</span>
+      <span class="toc-sub">성문에서 부르는 지혜, 창조 전부터 함께 있던 지혜</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
+      <span class="toc-num">09</span>
+      <span class="toc-title">두 잔치의 초대</span>
+      <span class="toc-sub">지혜의 집과 미련한 여자의 집, 똑같은 초대장</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>10 &ndash; 22장</span><b>솔로몬의 잠언</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
+      <span class="toc-num">10</span>
+      <span class="toc-title">솔로몬의 잠언이 시작되다</span>
+      <span class="toc-sub">지혜로운 아들과 미련한 아들, 말이 많으면</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
+      <span class="toc-num">11</span>
+      <span class="toc-title">속이는 저울</span>
+      <span class="toc-sub">공평한 추, 흩어 구제하는 자, 돼지 코의 금고리</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
+      <span class="toc-num">12</span>
+      <span class="toc-title">징계를 좋아하는 자</span>
+      <span class="toc-sub">어진 여인, 가축을 돌보는 의인, 칼 같은 말</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
+      <span class="toc-num">13</span>
+      <span class="toc-title">소망이 더디 이루어지면</span>
+      <span class="toc-sub">생명나무 같은 소원, 지혜로운 자와 동행하라</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')">
+      <span class="toc-num">14</span>
+      <span class="toc-title">사람이 보기에 바른 길</span>
+      <span class="toc-sub">집을 세우는 여인, 웃음 속의 슬픔, 가난한 자를 불쌍히 여기라</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')">
+      <span class="toc-num">15</span>
+      <span class="toc-title">유순한 대답</span>
+      <span class="toc-sub">분노를 쉬게 하는 말, 채소를 먹으며 사랑하는 집</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')">
+      <span class="toc-num">16</span>
+      <span class="toc-title">사람이 계획할지라도</span>
+      <span class="toc-sub">행사를 여호와께 맡기라, 교만은 패망의 선봉</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')">
+      <span class="toc-num">17</span>
+      <span class="toc-title">마른 떡 한 조각</span>
+      <span class="toc-sub">도가니와 풀무, 위급할 때의 형제, 즐거운 마음은 양약</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')">
+      <span class="toc-num">18</span>
+      <span class="toc-title">견고한 망대</span>
+      <span class="toc-sub">여호와의 이름, 듣기 전에 대답하지 말라, 혀의 힘</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')">
+      <span class="toc-num">19</span>
+      <span class="toc-title">여호와께 꾸어 드리는 것</span>
+      <span class="toc-sub">가난한 자를 불쌍히 여김, 여호와의 뜻만 서리라</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')">
+      <span class="toc-num">20</span>
+      <span class="toc-title">여호와의 등불</span>
+      <span class="toc-sub">포도주는 거만하게 하는 것, 두 가지 추, 사람의 영혼</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')">
+      <span class="toc-num">21</span>
+      <span class="toc-title">봇물 같은 왕의 마음</span>
+      <span class="toc-sub">제사보다 의와 공평, 다투는 여인, 이김은 여호와께</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')">
+      <span class="toc-num">22</span>
+      <span class="toc-title">많은 재물보다 명예</span>
+      <span class="toc-sub">아이에게 길을 가르치라, 지혜 있는 자들의 서른 가지 말씀</span>
+    </a></div></div>
+<div class="toc-part p3"><div class="toc-part-h"><span>23 &ndash; 24장</span><b>지혜 있는 자들의 말씀</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')">
+      <span class="toc-num">23</span>
+      <span class="toc-title">날개 달린 재물</span>
+      <span class="toc-sub">관원의 식탁, 옛 지계석, 재앙이 누구에게 있느냐</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')">
+      <span class="toc-num">24</span>
+      <span class="toc-title">게으른 자의 밭</span>
+      <span class="toc-sub">사망으로 끌려가는 자를 건지라, 원수가 넘어질 때</span>
+    </a></div></div>
+<div class="toc-part p4"><div class="toc-part-h"><span>25 &ndash; 29장</span><b>히스기야의 신하들이 모은 잠언</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')">
+      <span class="toc-num">25</span>
+      <span class="toc-title">은 쟁반에 금 사과</span>
+      <span class="toc-sub">히스기야의 신하들이 옮겨 쓴 잠언, 원수 머리에 숯불</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')">
+      <span class="toc-num">26</span>
+      <span class="toc-title">미련한 자에게 대답하라, 하지 말라</span>
+      <span class="toc-sub">나란히 놓인 반대 잠언, 개가 토한 것, 게으른 자의 핑계</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')">
+      <span class="toc-num">27</span>
+      <span class="toc-title">철이 철을 날카롭게</span>
+      <span class="toc-sub">내일 일을 자랑하지 말라, 친구의 아픈 책망, 양 떼의 형편</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')">
+      <span class="toc-num">28</span>
+      <span class="toc-title">쫓아오는 자가 없어도</span>
+      <span class="toc-sub">사자 같은 의인, 죄를 자복하는 자, 귀를 돌리면</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')">
+      <span class="toc-num">29</span>
+      <span class="toc-title">묵시가 없으면</span>
+      <span class="toc-sub">책망을 자주 받으면서도, 사람을 두려워하면 올무</span>
+    </a></div></div>
+<div class="toc-part p1"><div class="toc-part-h"><span>30 &ndash; 31장</span><b>아굴과 르무엘의 말씀</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')">
+      <span class="toc-num">30</span>
+      <span class="toc-title">아굴의 잠언</span>
+      <span class="toc-sub">가난도 부함도 마옵소서, 작고 지혜로운 넷</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')">
+      <span class="toc-num">31</span>
+      <span class="toc-title">현숙한 여인</span>
+      <span class="toc-sub">르무엘 왕의 어머니, 알파벳으로 노래한 여인</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 지식의 근본</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 1:1-33</span><span class="ref-item">1:7</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">이 책을 쓴 까닭</div>
+          <div class="flow-body">솔로몬의 잠언은 지혜와 훈계를 알게 하고, 어리석은 자를 슬기롭게 하며, 젊은 자에게 지식과 근신함을 주려고 썼다. 그리고 책 전체의 머릿돌이 놓인다. <b class="hl-quote">"여호와를 경외하는 것이 지식의 근본이거늘 미련한 자는 지혜와 훈계를 멸시하느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-19절</div>
+        <div>
+          <div class="flow-title">악한 자의 꾀를 따르지 말라</div>
+          <div class="flow-body"><b class="hl-quote">"내 아들아 네 아비의 훈계를 들으며 네 어미의 법을 떠나지 말라"</b>. 무리가 "함께 숨어 기다리다가 남의 것을 빼앗자, 우리가 한 주머니를 두자" 하고 꾀어도 따라가지 말라. 그들은 남을 노리다가 결국 자기 피를 흘린다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-33절</div>
+        <div>
+          <div class="flow-title">길거리에서 외치는 지혜</div>
+          <div class="flow-body">지혜가 길거리와 광장과 성문 어귀에서 소리친다. 어리석은 자들아 언제까지 어리석음을 좋아하겠느냐. 내 책망을 듣고 돌이키라. 부를 때 듣지 않던 자는 재앙이 닥칠 때 부르짖어도 대답을 얻지 못한다. <b class="hl-quote">"오직 내 말을 듣는 자는 평안히 살며 재앙의 두려움이 없이 안전하리라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 경외가 먼저다</div>
+        <div class="teach-body">잠언의 지혜는 머리가 좋은 데서가 아니라 하나님을 두려워하고 존경하는 데서 시작한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 지혜는 숨어 있지 않다</div>
+        <div class="teach-body">지혜는 골방이 아니라 길거리와 장터에서 외친다. 하나님은 일상 한가운데서 우리를 부르신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 친구를 고르는 일</div>
+        <div class="teach-body">"한 주머니를 두자"는 말은 달콤하다. 누구와 함께 걷느냐가 어디로 가느냐를 정한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">잠언 첫 장은 "아들아, 친구 잘 골라라"로 시작해요. 3천 년 전 아버지의 잔소리가 지금 들어도 딱 맞아요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="0">근본</b>은 어떤 뜻일까?</div>
+        <div class="deep-body">1:7의 "근본"은 시작점이자 으뜸이라는 뜻이다. 9:10은 같은 고백을 다른 단어로 되풀이한다. "여호와를 경외하는 것이 지혜의 근본이요 거룩하신 자를 아는 것이 명철이니라." 1–9장 전체가 이 두 말씀 사이에 묶여 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 은을 구하는 것같이</a></nav>
+</section>
+
+<section class="chapter part1" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · 은을 구하는 것같이</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 2:1-22</span><span class="ref-item">2:4-6</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">감추어진 보배를 찾듯</div>
+          <div class="flow-body"><b class="hl-quote">"은을 구하는 것같이 그것을 구하며 감추어진 보배를 찾는 것같이 그것을 찾으면 여호와 경외하기를 깨달으며 하나님을 알게 되리니"</b>. 지혜는 여호와께서 주신다. 그분은 정직한 자를 위하여 완전한 지혜를 예비하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-15절</div>
+        <div>
+          <div class="flow-title">지혜가 너를 지키리라</div>
+          <div class="flow-body">지혜가 마음에 들어가면 근신이 너를 지키고 명철이 너를 보호한다. 악한 길과 패역한 말을 하는 자에게서 건져 낸다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-22절</div>
+        <div>
+          <div class="flow-title">음녀에게서 건지리라</div>
+          <div class="flow-body">지혜는 말로 호리는 이방 계집에게서도 건진다. 그 집은 사망으로, 그 길은 <b class="hl-term has-tip" data-tip="구약에서 죽은 사람이 가는 곳을 가리키는 말. &quot;음부&quot;, &quot;무덤&quot;으로도 옮긴다.">스올</b>로 기울어진다. 정직한 자는 땅에 거하고 악인은 땅에서 끊어진다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 지혜는 캐내는 것</div>
+        <div class="teach-body">은을 캐는 광부처럼 말씀을 깊이 파는 사람이 하나님을 알게 된다. 대충 훑어서는 보배를 못 찾는다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 지혜는 선물이다</div>
+        <div class="teach-body">찾는 것은 우리 몫이지만 주시는 분은 하나님이다(2:6; 약 1:5).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 지혜는 울타리다</div>
+        <div class="teach-body">지혜는 우리를 묶는 줄이 아니라 위험한 길에서 지켜 주는 울타리다.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 지식의 근본</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 네 길을 인정하라</a></nav>
+</section>
+
+<section class="chapter part1" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>3장 · 네 길을 인정하라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 3:1-35</span><span class="ref-item">3:5-6 · 3:11-12</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">마음을 다하여 신뢰하라</div>
+          <div class="flow-body"><b class="hl-quote">"너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라 너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라"</b>. 네 재물과 첫 열매로 여호와를 공경하라. <b class="hl-quote">"내 아들아 여호와의 징계를 경히 여기지 말라… 여호와께서 그 사랑하시는 자를 징계하시기를 마치 아비가 그 기뻐하는 아들을 징계함 같이 하시느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-26절</div>
+        <div>
+          <div class="flow-title">진주보다 귀한 지혜</div>
+          <div class="flow-body">지혜를 얻은 자는 복이 있다. 지혜는 은보다, 정금보다, 진주보다 귀하다. <b class="hl-quote">"지혜는 그 얻은 자에게 생명나무라"</b>. 여호와는 지혜로 땅을 세우셨다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">27-35절</div>
+        <div>
+          <div class="flow-title">이웃에게 선을 베풀라</div>
+          <div class="flow-body">네 손이 선을 베풀 힘이 있거든 마땅히 받을 자에게 베풀기를 아끼지 말라. "내일 주겠노라" 하지 말라. 이웃을 해하려 꾀하지 말고, 이유 없이 다투지 말라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 내 명철보다 하나님</div>
+        <div class="teach-body">"내가 다 안다"는 마음이 가장 위험하다. 범사에 하나님을 인정하는 사람이 바른 길로 간다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 징계는 사랑의 표시</div>
+        <div class="teach-body">하나님의 징계는 미워서가 아니라 사랑하셔서다. 히브리서 12:5-6이 이 말씀을 그대로 인용한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 지금 할 수 있는 선</div>
+        <div class="teach-body">도울 힘이 있을 때 "내일"로 미루지 않는 것도 지혜다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"생명나무"가 잠언에 나오는 이유</div>
+        <div class="deep-body">생명나무는 에덴동산 한가운데 있던 나무다(창 2:9). 사람은 죄 때문에 그 나무에서 쫓겨났다(창 3:24). 잠언은 지혜를 "생명나무"라 부른다(3:18). 의인의 열매(11:30), 이루어진 소원(13:12), 온순한 혀(15:4)도 생명나무라 한다. 잃어버린 에덴의 생명이 하나님을 경외하는 삶 속에서 다시 맛보아진다는 말이다. 성경의 마지막 장에서 생명나무는 새 예루살렘에 다시 선다(계 22:2).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 은을 구하는 것같이</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>다음 장</small>4장 · 네 마음을 지키라</a></nav>
+</section>
+
+<section class="chapter part1" id="ch4">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>4장 · 네 마음을 지키라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 4:1-27</span><span class="ref-item">4:23</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">삼대를 내려온 가르침</div>
+          <div class="flow-body"><b class="hl-quote">"내가 내 아버지에게 아들이었으며 내 어머니 보기에 유약한 외아들이었노라 아버지가 내게 가르쳐 이르기를…"</b>. 솔로몬은 다윗에게서 받은 가르침을 다시 아들에게 준다. "지혜를 얻으며 명철을 얻으라."</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-19절</div>
+        <div>
+          <div class="flow-title">두 길</div>
+          <div class="flow-body">악인의 길에 들어가지 말라. <b class="hl-quote">"의인의 길은 돋는 햇볕 같아서 점점 빛나서 한낮의 광명에 이르거니와 악인의 길은 어둠 같아서 그가 걸려 넘어져도 그것이 무엇인지 깨닫지 못하느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-27절</div>
+        <div>
+          <div class="flow-title">마음, 입, 눈, 발</div>
+          <div class="flow-body"><b class="hl-quote">"모든 지킬 만한 것 중에 더욱 네 마음을 지키라 생명의 근원이 이에서 남이니라"</b>. 구부러진 말을 버리고, 눈은 앞을 바로 보고, 발이 행할 길을 평탄하게 하라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 믿음은 대물림된다</div>
+        <div class="teach-body">다윗이 솔로몬에게, 솔로몬이 아들에게 가르쳤다. 가정은 첫 번째 교회다(신 6:6-7).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 길은 점점 밝아진다</div>
+        <div class="teach-body">의인의 길은 한 번에 대낮이 되지 않는다. 동트는 빛처럼 점점 밝아진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 마음이 먼저다</div>
+        <div class="teach-body">말과 눈과 발이 모두 마음에서 나온다. 행동을 고치려면 마음부터 지켜야 한다(마 15:18-19).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">4장 23절은 잠언에서 가장 많이 외우는 말씀 중 하나예요. 마음을 지키면 입과 눈과 발이 따라와요.</div>
+  </div>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>이전 장</small>3장 · 네 길을 인정하라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>다음 장</small>5장 · 네 샘에서 마시라</a></nav>
+</section>
+
+<section class="chapter part1" id="ch5">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>5장 · 네 샘에서 마시라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 5:1-23</span><span class="ref-item">5:15-18</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-14절</div>
+        <div>
+          <div class="flow-title">꿀 같은 입술</div>
+          <div class="flow-body"><b class="hl-quote">"음녀의 입술은 꿀을 떨어뜨리며 그의 입은 기름보다 미끄러우나 나중은 쑥 같이 쓰고 두 날 가진 칼 같이 날카로우며"</b>. 그 집 문에 가까이 가지도 말라. 그러지 않으면 존영과 재물과 세월을 남에게 빼앗기고 마지막에 "내가 어찌하여 훈계를 싫어하였던가" 하며 한탄하게 된다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-20절</div>
+        <div>
+          <div class="flow-title">네 우물의 물을 마시라</div>
+          <div class="flow-body"><b class="hl-quote">"너는 네 우물에서 물을 마시며 네 샘에서 흐르는 물을 마시라… 네 샘으로 복되게 하라 네가 젊어서 취한 아내를 즐거워하라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">21-23절</div>
+        <div>
+          <div class="flow-title">여호와가 보신다</div>
+          <div class="flow-body">사람의 길은 여호와의 눈앞에 있으니 그가 그 사람의 모든 길을 평탄하게 하신다. 악인은 자기의 악에 걸리고 그 죄의 줄에 매인다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 유혹은 처음엔 달다</div>
+        <div class="teach-body">죄는 처음에 꿀처럼 달고 끝에 쑥처럼 쓰다. 끝을 보는 눈이 지혜다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 부부의 사랑은 하나님의 선물</div>
+        <div class="teach-body">잠언은 성을 부끄러워하지 않는다. 부부 사이의 기쁨을 "네 샘으로 복되게 하라"고 축복한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 경계선은 멀리</div>
+        <div class="teach-body">"그 집 문에 가까이 가지도 말라." 죄 가까이에서 버티기보다 멀리 떨어지는 것이 지혜다.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>이전 장</small>4장 · 네 마음을 지키라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>다음 장</small>6장 · 개미에게 가서 보라</a></nav>
+</section>
+
+<section class="chapter part1" id="ch6">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>6장 · 개미에게 가서 보라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 6:1-35</span><span class="ref-item">6:6-8 · 6:16-19</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-5절</div>
+        <div>
+          <div class="flow-title">보증을 섰거든</div>
+          <div class="flow-body">이웃을 위하여 보증을 섰다면 노루가 사냥꾼의 손에서 벗어나듯 서둘러 가서 풀려나라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-11절</div>
+        <div>
+          <div class="flow-title">개미에게 가서</div>
+          <div class="flow-body"><b class="hl-quote">"게으른 자여 개미에게 가서 그가 하는 것을 보고 지혜를 얻으라 개미는 두령도 없고 감독자도 없고 통치자도 없으되 먹을 것을 여름 동안에 예비하며 추수 때에 양식을 모으느니라"</b>. 좀 더 자자, 좀 더 졸자 하면 빈궁이 강도 같이 온다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-19절</div>
+        <div>
+          <div class="flow-title">여호와께서 미워하시는 예닐곱 가지</div>
+          <div class="flow-body"><b class="hl-quote">"여호와께서 미워하시는 것 곧 그의 마음에 싫어하시는 것이 예닐곱 가지이니"</b> 교만한 눈, 거짓된 혀, 무죄한 자의 피를 흘리는 손, 악한 계교를 꾀하는 마음, 빨리 악으로 달려가는 발, 거짓을 말하는 망령된 증인, 형제 사이를 이간하는 자다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-35절</div>
+        <div>
+          <div class="flow-title">아비의 명령은 등불</div>
+          <div class="flow-body">네 아비의 명령과 어미의 법을 마음에 새기라. <b class="hl-quote">"명령은 등불이요 법은 빛이요 훈계의 책망은 곧 생명의 길이라"</b>. 사람이 불을 품에 품고서 그의 옷이 어찌 타지 아니하겠느냐. 간음은 자기 영혼을 망하게 한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 작은 개미가 선생</div>
+        <div class="teach-body">왕이 아들에게 개미를 보라고 했다. 하나님은 작은 피조물을 통해서도 우리를 가르치신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 감독이 없어도 성실하게</div>
+        <div class="teach-body">개미는 시키는 사람이 없어도 일한다. 그리스도인의 성실은 보는 눈 때문이 아니라 하나님 앞에서 나온다(골 3:23).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님이 미워하시는 마지막 것</div>
+        <div class="teach-body">일곱 가지의 마지막은 "형제 사이를 이간하는 자"다. 공동체를 갈라놓는 말을 하나님은 미워하신다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">개미에게는 시키는 사람이 없어요. 그런데도 여름에 겨울을 준비해요. 성실은 누가 보는지와 상관없어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="1">개미</b>는 정말 양식을 모을까?</div>
+        <div class="deep-body">잠언은 30:25에서도 개미를 "힘이 없는 종류로되 먹을 것을 여름에 준비하는" 작고 지혜로운 것으로 꼽는다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>"예닐곱"이라는 숫자 잠언</div>
+        <div class="deep-body">"여섯… 일곱"처럼 숫자를 하나 올려 말하는 방식은 히브리 시의 기법이다. 마지막 일곱째에 강조점이 있다. 30장의 "셋… 넷" 잠언(30:15, 18, 21, 29)과 아모스 1–2장의 "서너 가지 죄"도 같은 모양이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>이전 장</small>5장 · 네 샘에서 마시라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>다음 장</small>7장 · 창문 너머로 본 젊은이</a></nav>
+</section>
+
+<section class="chapter part1" id="ch7">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>7장 · 창문 너머로 본 젊은이</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 7:1-27</span><span class="ref-item">7:4 · 7:22-23</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-5절</div>
+        <div>
+          <div class="flow-title">지혜를 누이라 부르라</div>
+          <div class="flow-body">내 계명을 지켜 살며 내 법을 네 눈동자처럼 지키라. 손가락에 매고 마음판에 새기라. <b class="hl-quote">"지혜에게 너는 내 누이라 하며 명철에게 너는 내 친족이라 하라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-23절</div>
+        <div>
+          <div class="flow-title">창문으로 내다보니</div>
+          <div class="flow-body">내가 집 창문으로 내다보니 어리석은 젊은이 하나가 저물 때, 어두운 밤에 그 여인의 집 쪽으로 가고 있었다. 여인이 "화목제를 드려 서원한 것을 오늘 갚았다, 남편은 먼 길을 갔다"며 그를 꾄다. 젊은이는 <b class="hl-quote">"소가 도수장으로 가는 것 같고… 새가 빨리 그물로 들어가되 그의 생명을 잃어버릴 줄을 알지 못함과 같으니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">24-27절</div>
+        <div>
+          <div class="flow-title">그 길로 치우치지 말라</div>
+          <div class="flow-body">네 마음이 그 길로 치우치지 말며 미혹되지 말라. 그의 집은 스올의 길이라 사망의 방으로 내려간다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 유혹은 시간과 장소를 고른다</div>
+        <div class="teach-body">젊은이는 저물 때 그 집 근처를 어슬렁거렸다. 넘어짐은 대개 그 길로 먼저 발을 옮긴 데서 시작된다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 종교적인 말로 꾀는 유혹</div>
+        <div class="teach-body">여인은 "제사를 드렸다"고 말했다. 경건한 말로 포장된 죄가 더 위험하다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 지혜를 가족처럼</div>
+        <div class="teach-body">지혜를 "누이"라 부르라. 말씀과 친밀한 사람이 유혹 앞에서 버틴다.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>이전 장</small>6장 · 개미에게 가서 보라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>다음 장</small>8장 · 지혜가 부르는 소리</a></nav>
+</section>
+
+<section class="chapter part1" id="ch8">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>8장 · 지혜가 부르는 소리</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 8:1-36</span><span class="ref-item">8:22-31</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-21절</div>
+        <div>
+          <div class="flow-title">성문 곁에서 부르는 지혜</div>
+          <div class="flow-body"><b class="hl-quote">"지혜가 부르지 아니하느냐 명철이 소리를 높이지 아니하느냐"</b>. 지혜는 높은 곳과 길가와 성문 곁에서 외친다. 내 말은 다 의로우니, 은보다 내 훈계를 받으라. <b class="hl-quote">"나를 사랑하는 자들이 나의 사랑을 입으며 나를 간절히 찾는 자가 나를 만날 것이니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">22-31절</div>
+        <div>
+          <div class="flow-title">창조 전에 계셨던 지혜</div>
+          <div class="flow-body"><b class="hl-quote">"여호와께서 그 조화의 시작 곧 태초에 일하시기 전에 나를 가지셨으며"</b>. 땅이 생기기 전, 바다와 산이 세워지기 전에 지혜가 있었다. 하나님이 하늘을 지으실 때 <b class="hl-quote">"내가 그 곁에 있어서 창조자가 되어 날마다 그의 기뻐하신 바가 되었으며"</b> 사람이 사는 땅에서 즐거워했다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">32-36절</div>
+        <div>
+          <div class="flow-title">나를 얻는 자는 생명을 얻고</div>
+          <div class="flow-body">아들들아 들으라. 날마다 내 문 곁에서 기다리는 자는 복이 있다. <b class="hl-quote">"무릇 나를 얻는 자는 생명을 얻고 여호와께 은총을 얻을 것임이니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 지혜는 인격처럼 부른다</div>
+        <div class="teach-body">잠언은 지혜를 사람처럼 그린다. 지혜는 우리를 찾아와 부르고, 만나 주고, 사랑한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 세상은 지혜로 지어졌다</div>
+        <div class="teach-body">세상에는 하나님이 새겨 두신 질서가 있다. 그 질서를 따라 사는 것이 지혜다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 날마다 문 곁에서</div>
+        <div class="teach-body">지혜는 한 번 듣는 것이 아니라 날마다 문 곁에서 기다리는 것이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">잠언 8장의 지혜는 요한복음 1장의 "태초에 계신 말씀"과 많이 닮았어요. 교회가 오래전부터 이 장을 사랑한 이유예요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>잠언 8장의 지혜와 예수님</div>
+        <div class="deep-body">요한복음 1:1-3은 "태초에 말씀이 계시니라… 만물이 그로 말미암아 지은 바 되었으니"라고 한다. 골로새서 1:15-17은 그리스도를 "모든 피조물보다 먼저 나신 이"라 부르고, 고린도전서 1:24는 그리스도를 "하나님의 지혜"라 한다. 교회는 잠언 8장의 지혜에서 영원하신 아들의 그림자를 보아 왔다. 다만 8장은 시적인 의인화다. 4세기에 아리우스는 8:22를 근거로 아들이 지음 받은 존재라고 주장했다. 니케아 공의회(325년)는 아들이 아버지와 본질이 같으신 영원한 하나님이라고 고백했다. 그림자를 실체보다 앞세우지 않도록 조심해서 읽어야 한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>이전 장</small>7장 · 창문 너머로 본 젊은이</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>다음 장</small>9장 · 두 잔치의 초대</a></nav>
+</section>
+
+<section class="chapter part1" id="ch9">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>9장 · 두 잔치의 초대</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 9:1-18</span><span class="ref-item">9:4 · 9:10 · 9:16</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">일곱 기둥의 집</div>
+          <div class="flow-body"><b class="hl-quote">"지혜가 그의 집을 짓고 일곱 기둥을 다듬고"</b> 짐승을 잡고 포도주를 혼합하여 상을 차렸다. 여종을 보내 성중 높은 곳에서 부른다. <b class="hl-quote">"어리석은 자는 이리로 돌이키라"</b>. 와서 내 식물을 먹으며 어리석음을 버리고 생명을 얻으라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-12절</div>
+        <div>
+          <div class="flow-title">지혜의 근본</div>
+          <div class="flow-body">거만한 자를 책망하면 도리어 미움을 받지만 지혜 있는 자를 책망하면 너를 사랑한다. <b class="hl-quote">"여호와를 경외하는 것이 지혜의 근본이요 거룩하신 자를 아는 것이 명철이니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-18절</div>
+        <div>
+          <div class="flow-title">미련한 여자의 잔치</div>
+          <div class="flow-body">미련한 여자는 떠들며 자기 집 문에 앉아 지나가는 자를 부른다. 그런데 부르는 말이 지혜와 똑같다. <b class="hl-quote">"무릇 어리석은 자는 이리로 돌이키라"</b>. "도둑질한 물이 달고 몰래 먹는 떡이 맛이 있다" 하지만, 그 손님들은 스올 깊은 곳에 있다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 초대장은 똑같아 보인다</div>
+        <div class="teach-body">지혜와 미련함은 같은 말로 부른다(9:4, 16). 말이 아니라 그 집의 끝을 보고 골라야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 책망을 대하는 태도</div>
+        <div class="teach-body">지혜로운 사람은 책망하는 사람을 사랑한다. 책망을 듣는 귀가 자라는 사람의 표시다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 잠언 1–9장의 마무리</div>
+        <div class="teach-body">1:7에서 시작한 "경외"가 9:10에서 다시 나온다. 이제 10장부터 그 경외가 일상의 짧은 잠언으로 풀린다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">두 여자가 똑같은 말로 불러요. "어리석은 자는 이리로 돌이키라." 그래서 어느 집 문인지 끝까지 봐야 해요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="2">일곱 기둥</b>은 무엇일까?</div>
+        <div class="deep-body">지혜의 잔치에는 짐승을 잡고 포도주를 섞은 정식 상이 차려진다. 미련한 여자의 잔치에는 훔친 물과 몰래 먹는 떡뿐이다. 예수님도 큰 잔치 비유로 사람들을 부르셨다(눅 14:16-24).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>이전 장</small>8장 · 지혜가 부르는 소리</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>다음 장</small>10장 · 솔로몬의 잠언이 시작되다</a></nav>
+</section>
+
+<section class="chapter part2" id="ch10">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>10장 · 솔로몬의 잠언이 시작되다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 10:1-32</span><span class="ref-item">10:12 · 10:19</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">두 아들</div>
+          <div class="flow-body"><b class="hl-quote">"솔로몬의 잠언이라 지혜로운 아들은 아비를 기쁘게 하거니와 미련한 아들은 어미의 근심이니라"</b>. 여기서부터 한두 줄짜리 짧은 잠언이 이어진다. 손을 게으르게 놀리는 자는 가난하게 되고 손이 부지런한 자는 부하게 된다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-21절</div>
+        <div>
+          <div class="flow-title">사랑은 허물을 덮는다</div>
+          <div class="flow-body"><b class="hl-quote">"미움은 다툼을 일으켜도 사랑은 모든 허물을 가리느니라"</b>. <b class="hl-quote">"말이 많으면 허물을 면하기 어려우나 그 입술을 제어하는 자는 지혜가 있느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">22-32절</div>
+        <div>
+          <div class="flow-title">여호와의 복</div>
+          <div class="flow-body"><b class="hl-quote">"여호와께서 주시는 복은 사람을 부하게 하고 근심을 겸하여 주지 아니하시느니라"</b>. 여호와를 경외하면 장수하고 악인의 수명은 짧아진다. 의인의 입은 지혜를 내고 패역한 혀는 베임을 당한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 잠언은 공식이 아니라 원리</div>
+        <div class="teach-body">"부지런하면 부해진다"는 대체로 맞는 원리다. 그러나 욥처럼 예외도 있다. 잠언은 약속 조항이 아니라 삶의 큰 방향을 가르친다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 사랑으로 덮기</div>
+        <div class="teach-body">베드로전서 4:8이 이 말씀을 인용한다. 허물을 들추기보다 덮어 주는 것이 사랑이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 말을 아끼는 지혜</div>
+        <div class="teach-body">10장에만 입과 혀와 입술 이야기가 열 번 넘게 나온다. 잠언은 말을 아주 중요하게 다룬다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="3">대구</b>로 읽기</div>
+        <div class="deep-body">10장부터는 한 절 한 절이 따로 선 잠언이다. 순서대로 읽기보다 같은 주제(말, 돈, 게으름, 친구)끼리 모아 읽으면 더 잘 보인다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>솔로몬의 잠언은 몇 개일까?</div>
+        <div class="deep-body">10:1–22:16에는 잠언이 375절 있다. 히브리어 글자는 숫자로도 쓰이는데, "솔로몬(שלמה)"의 글자 값을 더하면 300+30+40+5=375가 된다. 우연인지 편집자의 뜻인지는 알 수 없지만, 유대 전통에서 오래 이야기된 재미있는 짝이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>이전 장</small>9장 · 두 잔치의 초대</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>다음 장</small>11장 · 속이는 저울</a></nav>
+</section>
+
+<section class="chapter part2" id="ch11">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>11장 · 속이는 저울</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 11:1-31</span><span class="ref-item">11:1 · 11:24-25</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">공평한 추를 기뻐하신다</div>
+          <div class="flow-body"><b class="hl-quote">"속이는 저울은 여호와께서 미워하시나 공평한 추는 그가 기뻐하시느니라"</b>. 교만이 오면 욕도 오거니와 겸손한 자에게는 지혜가 있다. 성읍은 정직한 자의 축복으로 진흥한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-22절</div>
+        <div>
+          <div class="flow-title">말과 아름다움</div>
+          <div class="flow-body">지략이 없으면 백성이 망하여도 지략이 많으면 평안을 누린다. 남의 보증이 되는 자는 손해를 당한다. <b class="hl-quote">"아름다운 여인이 삼가지 아니하는 것은 마치 돼지 코에 금 고리 같으니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">23-31절</div>
+        <div>
+          <div class="flow-title">흩어 구제하는 자</div>
+          <div class="flow-body"><b class="hl-quote">"흩어 구제하여도 더욱 부하게 되는 일이 있나니 과도히 아껴도 가난하게 될 뿐이니라 구제를 좋아하는 자는 풍족하여질 것이요 남을 윤택하게 하는 자는 자기도 윤택하여지리라"</b>. <b class="hl-quote">"의인의 열매는 생명나무라 지혜로운 자는 사람을 얻느니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 장사도 예배다</div>
+        <div class="teach-body">하나님은 저울 눈금까지 보신다. 정직한 일과 거래가 하나님을 기쁘시게 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 나누면 넉넉해진다</div>
+        <div class="teach-body">하나님 나라의 셈법은 이상하다. 흩는 사람이 더 풍족해진다(고후 9:6-8).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 겉보다 속</div>
+        <div class="teach-body">금 고리도 돼지 코에 걸리면 우습다. 아름다움보다 삼가는 마음이 귀하다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>고대의 저울과 추</div>
+        <div class="deep-body">시장에서는 막대 저울에 돌로 만든 추를 달아 무게를 쟀다. 사는 데 쓰는 무거운 추와 파는 데 쓰는 가벼운 추를 따로 지니고 속이는 일이 흔했다. 율법은 이것을 금했다(신 25:13-16; 레 19:35-36). 잠언은 이 문제를 네 번이나 다룬다(11:1; 16:11; 20:10, 23). 이스라엘 땅에서는 "베가", "핌" 같은 글씨가 새겨진 돌 추가 실제로 많이 발굴되었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>이전 장</small>10장 · 솔로몬의 잠언이 시작되다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>다음 장</small>12장 · 징계를 좋아하는 자</a></nav>
+</section>
+
+<section class="chapter part2" id="ch12">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>12장 · 징계를 좋아하는 자</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 12:1-28</span><span class="ref-item">12:1 · 12:18</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">징계를 좋아하는 자</div>
+          <div class="flow-body"><b class="hl-quote">"훈계를 좋아하는 자는 지식을 좋아하거니와 징계를 싫어하는 자는 짐승과 같으니라"</b>. <b class="hl-quote">"어진 여인은 그 지아비의 면류관이나 욕을 끼치는 여인은 그 지아비의 뼈가 썩음 같게 하느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-17절</div>
+        <div>
+          <div class="flow-title">가축까지 돌보는 마음</div>
+          <div class="flow-body"><b class="hl-quote">"의인은 자기의 가축의 생명을 돌보나 악인의 긍휼은 잔인이니라"</b>. 미련한 자는 분노를 당장 나타내거니와 슬기로운 자는 수욕을 참는다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">18-28절</div>
+        <div>
+          <div class="flow-title">칼 같은 말, 약 같은 말</div>
+          <div class="flow-body"><b class="hl-quote">"칼로 찌름 같이 함부로 말하는 자가 있거니와 지혜로운 자의 혀는 양약 같으니라"</b>. 근심이 사람의 마음에 있으면 번뇌하게 되나 선한 말은 그것을 즐겁게 한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 고쳐 주는 말을 반기기</div>
+        <div class="teach-body">책망을 싫어하는 사람은 자라지 못한다. 지적을 받을 때 그 사람이 나를 돕고 있음을 기억하자.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 작은 생명에 대한 긍휼</div>
+        <div class="teach-body">의인은 말 못하는 가축까지 돌본다. 긍휼은 약한 존재를 대하는 태도에서 드러난다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 말 한마디의 힘</div>
+        <div class="teach-body">같은 혀가 칼도 되고 약도 된다. 오늘 내 말은 누군가를 찔렀는가, 싸매었는가.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"어진 여인"과 31장의 "현숙한 여인"</div>
+        <div class="deep-body">12:4의 "어진 여인"은 히브리어로 "에셰트 하일"이다. 31:10의 "현숙한 여인"과 똑같은 말이다. "하일"은 힘, 용기, 능력이라는 뜻으로, 군대나 용사에게도 쓰는 단어다. 잠언은 이 표현을 12장에서 한 번 보여 주고, 31장에서 긴 노래로 다시 그린다. 룻기 3:11에서 보아스도 룻을 이렇게 부른다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>이전 장</small>11장 · 속이는 저울</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>다음 장</small>13장 · 소망이 더디 이루어지면</a></nav>
+</section>
+
+<section class="chapter part2" id="ch13">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>13장 · 소망이 더디 이루어지면</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 13:1-25</span><span class="ref-item">13:12 · 13:20</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">입을 지키는 자</div>
+          <div class="flow-body"><b class="hl-quote">"입을 지키는 자는 자기의 생명을 보전하나 입술을 크게 벌리는 자에게는 멸망이 오느니라"</b>. 망령되이 얻은 재물은 줄어가고 손으로 모은 것은 늘어간다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-19절</div>
+        <div>
+          <div class="flow-title">더디 이루어지는 소망</div>
+          <div class="flow-body"><b class="hl-quote">"소망이 더디 이루어지면 그것이 마음을 상하게 하거니와 소원이 이루어지는 것은 곧 생명나무니라"</b>. 지혜 있는 자의 교훈은 생명의 샘이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-25절</div>
+        <div>
+          <div class="flow-title">누구와 걷느냐</div>
+          <div class="flow-body"><b class="hl-quote">"지혜로운 자와 동행하면 지혜를 얻고 미련한 자와 사귀면 해를 받느니라"</b>. 선인은 그 산업을 자자손손에게 끼친다. 매를 아끼는 자는 자식을 미워하는 자라, 자식을 사랑하는 자는 근실히 징계한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 기다림의 아픔을 아신다</div>
+        <div class="teach-body">잠언은 더딘 소망이 마음을 상하게 한다고 솔직히 말한다. 하나님은 기다리는 사람의 마음을 아신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 동행이 사람을 만든다</div>
+        <div class="teach-body">함께 걷는 사람을 닮는다. 교회 공동체와 목장은 지혜로운 자와 동행하는 자리다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 사랑의 훈계</div>
+        <div class="teach-body">13:24의 "매"는 화풀이가 아니라 자녀를 바른 길로 이끄는 사랑의 훈계를 말한다. 바울은 "아비들아 너희 자녀를 노엽게 하지 말라"고 덧붙인다(엡 6:4).</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>이전 장</small>12장 · 징계를 좋아하는 자</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>다음 장</small>14장 · 사람이 보기에 바른 길</a></nav>
+</section>
+
+<section class="chapter part2" id="ch14">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>14장 · 사람이 보기에 바른 길</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 14:1-35</span><span class="ref-item">14:12 · 14:31</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">바른 것 같은 길</div>
+          <div class="flow-body"><b class="hl-quote">"지혜로운 여인은 집을 세우되 미련한 여인은 자기 손으로 그것을 허느니라"</b>. <b class="hl-quote">"어떤 길은 사람이 보기에 바르나 필경은 사망의 길이니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-24절</div>
+        <div>
+          <div class="flow-title">웃음 속의 슬픔</div>
+          <div class="flow-body"><b class="hl-quote">"웃을 때에도 마음에 슬픔이 있고 즐거움의 끝에도 근심이 있느니라"</b>. 어리석은 자는 온갖 말을 믿으나 슬기로운 자는 자기의 행동을 삼간다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">25-35절</div>
+        <div>
+          <div class="flow-title">지으신 이를 멸시하는 일</div>
+          <div class="flow-body">여호와를 경외하는 것은 생명의 샘이다. <b class="hl-quote">"가난한 사람을 학대하는 자는 그를 지으신 이를 멸시하는 자요 궁핍한 사람을 불쌍히 여기는 자는 주를 공경하는 자니라"</b>. 노하기를 더디하는 자는 크게 명철하다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 내 눈의 바름이 기준이 아니다</div>
+        <div class="teach-body">14:12는 16:25에 한 글자도 다르지 않게 다시 나온다. 두 번이나 경고할 만큼 중요하다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 웃는 얼굴 뒤의 마음</div>
+        <div class="teach-body">밝게 웃는 사람에게도 슬픔이 있을 수 있다. 겉만 보지 않고 마음을 살피는 사랑이 필요하다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 가난한 자에게 한 일</div>
+        <div class="teach-body">가난한 자를 대하는 것이 곧 하나님을 대하는 것이다(마 25:40).</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>이전 장</small>13장 · 소망이 더디 이루어지면</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>다음 장</small>15장 · 유순한 대답</a></nav>
+</section>
+
+<section class="chapter part2" id="ch15">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>15장 · 유순한 대답</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 15:1-33</span><span class="ref-item">15:1 · 15:16-17</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">유순한 대답</div>
+          <div class="flow-body"><b class="hl-quote">"유순한 대답은 분노를 쉬게 하여도 과격한 말은 노를 격동하느니라"</b>. <b class="hl-quote">"여호와의 눈은 어디서든지 악인과 선인을 감찰하시느니라"</b>. 온순한 혀는 곧 생명나무다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-23절</div>
+        <div>
+          <div class="flow-title">적은 것과 큰 것</div>
+          <div class="flow-body"><b class="hl-quote">"가산이 적어도 여호와를 경외하는 것이 크게 부하고 번뇌하는 것보다 나으니라 채소를 먹으며 서로 사랑하는 것이 살진 소를 먹으며 서로 미워하는 것보다 나으니라"</b>. 의논이 없으면 경영이 무너지고 지략이 많으면 경영이 성립한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">24-33절</div>
+        <div>
+          <div class="flow-title">겸손이 존귀의 길잡이</div>
+          <div class="flow-body">여호와는 악인을 멀리하시고 의인의 기도를 들으신다. <b class="hl-quote">"여호와를 경외하는 것은 지혜의 훈계라 겸손은 존귀의 길잡이니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 말의 온도</div>
+        <div class="teach-body">같은 내용도 부드럽게 말하면 다툼이 가라앉는다. 대답의 온도가 관계의 온도를 정한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 밥상의 분위기</div>
+        <div class="teach-body">비싼 음식보다 사랑이 있는 밥상이 낫다. 가정의 행복은 반찬 수가 아니라 서로의 마음에 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 혼자 정하지 않기</div>
+        <div class="teach-body">의논하는 사람이 일을 이룬다. 교회 일도 함께 기도하고 의논할 때 바로 선다.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>이전 장</small>14장 · 사람이 보기에 바른 길</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>다음 장</small>16장 · 사람이 계획할지라도</a></nav>
+</section>
+
+<section class="chapter part2" id="ch16">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>16장 · 사람이 계획할지라도</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 16:1-33</span><span class="ref-item">16:3 · 16:9 · 16:18</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">계획과 인도</div>
+          <div class="flow-body"><b class="hl-quote">"너의 행사를 여호와께 맡기라 그리하면 네가 경영하는 것이 이루어지리라"</b>. <b class="hl-quote">"사람이 마음으로 자기의 길을 계획할지라도 그의 걸음을 인도하시는 이는 여호와시니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-24절</div>
+        <div>
+          <div class="flow-title">교만과 겸손</div>
+          <div class="flow-body">공평한 저울과 접시 저울은 여호와의 것이다. <b class="hl-quote">"교만은 패망의 선봉이요 거만한 마음은 넘어짐의 앞잡이니라"</b>. 선한 말은 꿀송이 같아서 마음에 달고 뼈에 양약이 된다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">25-33절</div>
+        <div>
+          <div class="flow-title">자기 마음을 다스리는 자</div>
+          <div class="flow-body">백발은 영화의 면류관이니 공의로운 길에서 얻는다. <b class="hl-quote">"노하기를 더디하는 자는 용사보다 낫고 자기의 마음을 다스리는 자는 성을 빼앗는 자보다 나으니라"</b>. 제비는 사람이 뽑으나 모든 일을 작정하기는 여호와께 있다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 계획하되 맡기기</div>
+        <div class="teach-body">잠언은 계획을 세우지 말라고 하지 않는다. 계획을 세우되 하나님께 맡기라고 한다(약 4:15).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 넘어짐 앞에 오는 것</div>
+        <div class="teach-body">넘어지기 전에 먼저 교만이 온다. 잘될 때가 가장 조심할 때다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 가장 어려운 전쟁</div>
+        <div class="teach-body">성 하나를 빼앗는 것보다 내 마음 하나 다스리는 것이 더 어렵다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">사람은 길을 계획하고 하나님은 걸음을 인도하세요. 계획은 열심히, 결과는 맡기는 거예요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="4">제비</b>는 어떻게 쓰였을까?</div>
+        <div class="deep-body">16장은 "여호와"라는 이름이 유난히 많이 나오는 장이다. 1–9절에만 여덟 번 나온다. 사람의 계획과 하나님의 주권이 한 장 안에 나란히 놓여 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>이전 장</small>15장 · 유순한 대답</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>다음 장</small>17장 · 마른 떡 한 조각</a></nav>
+</section>
+
+<section class="chapter part2" id="ch17">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>17장 · 마른 떡 한 조각</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 17:1-28</span><span class="ref-item">17:17 · 17:22</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">화목한 마른 떡</div>
+          <div class="flow-body"><b class="hl-quote">"마른 떡 한 조각만 있고도 화목하는 것이 제육이 집에 가득하고도 다투는 것보다 나으니라"</b>. <b class="hl-quote">"도가니는 은을, 풀무는 금을 연단하거니와 여호와는 마음을 연단하시느니라"</b>. 허물을 덮어 주는 자는 사랑을 구하는 자다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-20절</div>
+        <div>
+          <div class="flow-title">친구와 형제</div>
+          <div class="flow-body">한 마디로 총명한 자를 경계하는 것이 매 백 대로 미련한 자를 때리는 것보다 낫다. <b class="hl-quote">"친구는 사랑이 끊어지지 아니하고 형제는 위급한 때를 위하여 났느니라"</b>. 다툼의 시작은 둑에서 물이 새는 것 같으니 싸움이 일어나기 전에 시비를 그치라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">21-28절</div>
+        <div>
+          <div class="flow-title">즐거운 마음</div>
+          <div class="flow-body"><b class="hl-quote">"마음의 즐거움은 양약이라도 심령의 근심은 뼈를 마르게 하느니라"</b>. <b class="hl-quote">"미련한 자라도 잠잠하면 지혜로운 자로 여겨지고 그의 입술을 닫으면 슬기로운 자로 여겨지느니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 불 속의 연단</div>
+        <div class="teach-body">은과 금은 불을 지나야 순수해진다. 하나님은 어려움을 통해 우리 마음을 맑게 하신다(벧전 1:7).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 작은 물이 둑을 무너뜨린다</div>
+        <div class="teach-body">다툼은 작은 틈에서 시작된다. 물이 새기 시작할 때 멈추는 것이 지혜다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 기쁨은 약이다</div>
+        <div class="teach-body">즐거운 마음은 몸까지 살린다. 주 안에서 기뻐하는 것은 믿음의 일이다(빌 4:4).</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>이전 장</small>16장 · 사람이 계획할지라도</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>다음 장</small>18장 · 견고한 망대</a></nav>
+</section>
+
+<section class="chapter part2" id="ch18">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>18장 · 견고한 망대</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 18:1-24</span><span class="ref-item">18:10 · 18:21</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">자기 뜻만 따르는 사람</div>
+          <div class="flow-body">무리에게서 스스로 갈라지는 자는 자기 소욕을 따르는 자라. 미련한 자는 명철을 기뻐하지 않고 자기 의사를 드러내기만 기뻐한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-17절</div>
+        <div>
+          <div class="flow-title">견고한 망대</div>
+          <div class="flow-body"><b class="hl-quote">"여호와의 이름은 견고한 망대라 의인은 그리로 달려가서 안전함을 얻느니라"</b>. 부자의 재물은 그의 견고한 성이라 하지만 그것은 그의 상상일 뿐이다. <b class="hl-quote">"사연을 듣기 전에 대답하는 자는 미련하여 욕을 당하느니라"</b>. 송사에서는 먼저 온 사람의 말이 바른 것 같으나 그 이웃이 와서 밝혀 준다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">18-24절</div>
+        <div>
+          <div class="flow-title">죽고 사는 것이 혀에</div>
+          <div class="flow-body"><b class="hl-quote">"죽고 사는 것이 혀의 힘에 달렸나니 혀를 쓰기 좋아하는 자는 혀의 열매를 먹으리라"</b>. 아내를 얻는 자는 복을 얻고 여호와께 은총을 받는다. <b class="hl-quote">"어떤 친구는 형제보다 친밀하니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 달려갈 곳</div>
+        <div class="teach-body">두려울 때 달려갈 망대가 있다. 재물이 아니라 여호와의 이름이 피난처다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 끝까지 듣기</div>
+        <div class="teach-body">말을 다 듣기 전에 판단하지 않기. 한쪽 말만 듣고 결론 내리지 않기.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 형제보다 가까운 친구</div>
+        <div class="teach-body">예수님은 우리를 "친구"라 부르셨다(요 15:15). 우리도 누군가에게 그런 친구가 될 수 있다.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>이전 장</small>17장 · 마른 떡 한 조각</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>다음 장</small>19장 · 여호와께 꾸어 드리는 것</a></nav>
+</section>
+
+<section class="chapter part2" id="ch19">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>19장 · 여호와께 꾸어 드리는 것</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 19:1-29</span><span class="ref-item">19:17 · 19:21</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-10절</div>
+        <div>
+          <div class="flow-title">성실한 가난</div>
+          <div class="flow-body"><b class="hl-quote">"가난하여도 성실하게 행하는 자는 입술이 패역하고 미련한 자보다 나으니라"</b>. 지식 없는 소원은 선하지 못하고 발이 급한 사람은 잘못 간다. 사람이 미련하여 자기 길을 굽게 하고 마음으로 여호와를 원망한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-20절</div>
+        <div>
+          <div class="flow-title">노하기를 더디하는 슬기</div>
+          <div class="flow-body"><b class="hl-quote">"노하기를 더디하는 것이 사람의 슬기요 허물을 용서하는 것이 자기의 영광이니라"</b>. 집과 재물은 조상에게서 상속하거니와 슬기로운 아내는 여호와께로서 말미암는다. <b class="hl-quote">"가난한 자를 불쌍히 여기는 것은 여호와께 꾸어 드리는 것이니 그의 선행을 그에게 갚아 주시리라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">21-29절</div>
+        <div>
+          <div class="flow-title">여호와의 뜻만 완전히</div>
+          <div class="flow-body"><b class="hl-quote">"사람의 마음에는 많은 계획이 있어도 오직 여호와의 뜻만이 완전히 서리라"</b>. 사람은 자기의 인자함으로 남에게 사모함을 받는다. 게으른 자는 자기의 손을 그릇에 넣고서도 입으로 올리기를 괴로워한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님께 빌려 드리는 구제</div>
+        <div class="teach-body">가난한 이웃에게 준 것은 하나님께 꾸어 드린 것이다. 하나님은 빚을 지고 계시지 않는 분이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 용서는 영광</div>
+        <div class="teach-body">허물을 덮는 것은 약함이 아니라 영광이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 내 잘못을 하나님 탓으로</div>
+        <div class="teach-body">19:3은 자기 어리석음으로 망하고 하나님을 원망하는 사람의 모습을 비춘다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">게으른 사람은 숟가락을 그릇에 넣고도 입까지 올리기 귀찮아한대요(19:24). 잠언에도 웃음이 있어요.</div>
+  </div>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>이전 장</small>18장 · 견고한 망대</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>다음 장</small>20장 · 여호와의 등불</a></nav>
+</section>
+
+<section class="chapter part2" id="ch20">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>20장 · 여호와의 등불</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 20:1-30</span><span class="ref-item">20:9 · 20:27</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">누가 깨끗하다 하랴</div>
+          <div class="flow-body"><b class="hl-quote">"포도주는 거만하게 하는 것이요 독주는 떠들게 하는 것이라 이에 미혹되는 자마다 지혜가 없느니라"</b>. 다툼을 멀리하는 것이 사람에게 영광이다. <b class="hl-quote">"내가 내 마음을 정하게 하였다 내 죄를 깨끗하게 하였다 할 자가 누구냐"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-23절</div>
+        <div>
+          <div class="flow-title">두 가지 추</div>
+          <div class="flow-body">듣는 귀와 보는 눈은 다 여호와께서 지으신 것이다. <b class="hl-quote">"한결같지 않은 저울 추와 한결같지 않은 되는 다 여호와께서 미워하시느니라"</b>. 너는 악을 갚겠다 말하지 말고 여호와를 기다리라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">24-30절</div>
+        <div>
+          <div class="flow-title">사람의 영혼은 등불</div>
+          <div class="flow-body"><b class="hl-quote">"사람의 걸음은 여호와로 말미암나니 사람이 어찌 자기의 길을 알 수 있으랴"</b>. <b class="hl-quote">"사람의 영혼은 여호와의 등불이라 사람의 깊은 속을 살피느니라"</b>. 젊은 자의 영화는 힘이요 늙은 자의 아름다움은 백발이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 아무도 스스로 깨끗하지 않다</div>
+        <div class="teach-body">20:9는 모든 사람이 죄인임을 고백한다(롬 3:23). 그래서 우리에게는 은혜가 필요하다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 갚는 일은 하나님께</div>
+        <div class="teach-body">"악을 갚겠다" 하지 말라. 원수 갚는 것은 하나님께 맡기라(롬 12:19).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 젊음과 늙음 모두 아름답다</div>
+        <div class="teach-body">젊은이는 힘으로, 어르신은 백발로 빛난다. 세대마다 하나님이 주신 아름다움이 있다.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>이전 장</small>19장 · 여호와께 꾸어 드리는 것</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>다음 장</small>21장 · 봇물 같은 왕의 마음</a></nav>
+</section>
+
+<section class="chapter part2" id="ch21">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>21장 · 봇물 같은 왕의 마음</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 21:1-31</span><span class="ref-item">21:1 · 21:3 · 21:31</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">왕의 마음도 그 손에</div>
+          <div class="flow-body"><b class="hl-quote">"왕의 마음이 여호와의 손에 있음이 마치 봇물과 같아서 그가 임의로 인도하시느니라"</b>. <b class="hl-quote">"의와 공평을 행하는 것은 여호와께서 제사드리는 것보다 기쁘게 여기시느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-23절</div>
+        <div>
+          <div class="flow-title">귀를 막으면</div>
+          <div class="flow-body"><b class="hl-quote">"귀를 막고 가난한 자가 부르짖는 소리를 듣지 아니하면 자기가 부르짖을 때에도 들을 자가 없으리라"</b>. <b class="hl-quote">"다투며 성내는 여인과 함께 사는 것보다 광야에서 사는 것이 나으니라"</b>. 지혜로운 자는 용사의 성에 올라가서 그 성이 의뢰하는 방벽을 허문다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">24-31절</div>
+        <div>
+          <div class="flow-title">이기는 것은 여호와께</div>
+          <div class="flow-body">지혜로도, 명철로도, 모략으로도 여호와를 당하지 못한다. <b class="hl-quote">"싸울 날을 위하여 마병을 예비하거니와 이기는 것은 여호와께 있느니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 세상 권력도 하나님 손에</div>
+        <div class="teach-body">농부가 물길을 돌리듯 하나님은 왕의 마음도 돌리신다. <b class="hl-term has-tip" data-tip="페르시아 제국을 세운 왕. 주전 539년 바벨론을 정복하고 이듬해 포로 귀환을 허락했다.">고레스</b>와 <b class="hl-term has-tip" data-tip="페르시아 왕 아닥사스다 1세(재위 주전 465–424년). 에스라와 느헤미야를 예루살렘에 보냈다.">아닥사스다</b>가 그랬다(스 1:1; 7:27).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 예배와 삶</div>
+        <div class="teach-body">제사보다 의와 공평이 먼저다. 예배당 안의 예배와 삶의 예배가 하나여야 한다(미 6:6-8).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 준비와 신뢰</div>
+        <div class="teach-body">말을 예비하는 것도 우리 몫이고 이김을 맡기는 것도 우리 몫이다. 준비하고 신뢰하라.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="5">봇물</b>의 그림</div>
+        <div class="deep-body">21:9의 "움막 모퉁이" 잠언은 25:24에 한 글자도 다르지 않게 다시 나온다. 21:19는 그것을 "광야"로 바꾸어 한 번 더 말한다. 집안의 다툼이 얼마나 괴로운지 세 번이나 말한 셈이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>이전 장</small>20장 · 여호와의 등불</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>다음 장</small>22장 · 많은 재물보다 명예</a></nav>
+</section>
+
+<section class="chapter part2" id="ch22">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>22장 · 많은 재물보다 명예</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 22:1-29</span><span class="ref-item">22:6 · 22:17-21</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">부자와 가난한 자</div>
+          <div class="flow-body"><b class="hl-quote">"많은 재물보다 명예를 택할 것이요 은이나 금보다 은총을 더욱 택할 것이니라"</b>. <b class="hl-quote">"가난한 자와 부한 자가 함께 살거니와 그 모두를 지으신 이는 여호와시니라"</b>. <b class="hl-quote">"마땅히 행할 길을 아이에게 가르치라 그리하면 늙어도 그것을 떠나지 아니하리라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-16절</div>
+        <div>
+          <div class="flow-title">솔로몬의 잠언 끝</div>
+          <div class="flow-body">마음의 정결을 사랑하는 자의 입술에는 덕이 있다. 아이의 마음에는 미련한 것이 얽혔으나 징계하는 채찍이 이를 멀리 쫓아낸다. 10:1에서 시작한 솔로몬의 잠언이 16절에서 끝난다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">17-29절</div>
+        <div>
+          <div class="flow-title">지혜 있는 자의 말씀</div>
+          <div class="flow-body"><b class="hl-quote">"너는 귀를 기울여 지혜 있는 자의 말씀을 들으며 내 지식에 마음을 둘지어다"</b>. 내가 모략과 지식의 아름다운 것을 기록하여 너로 진리의 확실한 말씀을 깨닫게 하려 함이다. 약한 자를 빼앗지 말고, 노를 품는 자와 사귀지 말며, 옛 지계석을 옮기지 말라. <b class="hl-quote">"네가 자기의 사업에 능숙한 사람을 보았느냐 이러한 사람은 왕 앞에 설 것이요"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 신앙은 어릴 때부터</div>
+        <div class="teach-body">아이에게 "마땅히 행할 길"을 가르치는 일은 가정과 교회가 함께 맡은 일이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 모두를 지으신 하나님</div>
+        <div class="teach-body">부자도 가난한 자도 같은 하나님이 지으셨다. 교회 안에서는 높고 낮음이 없다(약 2:1-5).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 맡은 일에 능숙하게</div>
+        <div class="teach-body">자기 일을 성실하게 잘하는 사람은 왕 앞에 선다. 일터의 성실도 하나님께 드리는 예배다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">22장 17절부터 새 단락이에요. 지혜 있는 사람들이 남긴 "서른 가지 말씀"이 24장까지 이어져요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="6">서른 가지</b>이란?</div>
+        <div class="deep-body">많은 학자는 이스라엘의 지혜자들이 주변 나라의 지혜도 알았고, 그 가운데 좋은 것을 하나님을 경외하는 틀 안에 다시 담았다고 본다. 22:19는 이 말씀을 주는 목적을 분명히 한다. "내가 이것을 오늘 특별히 네게 알게 한 것은 너로 여호와를 의뢰하게 하려 함이라." 같은 말이라도 누구를 믿게 하느냐가 다르다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>이전 장</small>21장 · 봇물 같은 왕의 마음</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>다음 장</small>23장 · 날개 달린 재물</a></nav>
+</section>
+
+<section class="chapter part3" id="ch23">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>23장 · 날개 달린 재물</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 23:1-35</span><span class="ref-item">23:4-5 · 23:29-35</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">날개를 달고 날아가는 재물</div>
+          <div class="flow-body">관원과 함께 앉아 음식을 먹을 때 네 목에 칼을 두라. <b class="hl-quote">"부자 되기에 애쓰지 말고 네 사사로운 지혜를 버릴지어다 네가 어찌 허무한 것에 주목하겠느냐 정녕히 재물은 스스로 날개를 내어 하늘을 나는 독수리처럼 날아가리라"</b>. 옛 지계석을 옮기지 말며 고아들의 밭을 침범하지 말라. 그들의 구속자는 강하시다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-25절</div>
+        <div>
+          <div class="flow-title">네 마음을 내게 주며</div>
+          <div class="flow-body">훈계에 착심하며 지식의 말씀에 귀를 기울이라. 마음으로 죄인의 형통을 부러워하지 말고 항상 여호와를 경외하라. 정녕히 네 장래가 있겠고 네 소망이 끊어지지 아니하리라. <b class="hl-quote">"내 아들아 네 마음을 내게 주며 네 눈으로 내 길을 즐거워할지어다"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">29-35절</div>
+        <div>
+          <div class="flow-title">재앙이 누구에게 있느냐</div>
+          <div class="flow-body"><b class="hl-quote">"재앙이 뉘게 있느뇨 근심이 뉘게 있느뇨 분쟁이 뉘게 있느뇨… 술에 잠긴 자에게 있고 혼합한 술을 구하러 다니는 자에게 있느니라"</b>. 포도주는 붉고 잔에서 번쩍이며 순하게 내려가나 마침내 뱀 같이 물고 독사 같이 쏜다. 깨면 "내가 언제나 깰까 다시 술을 찾겠다" 한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 재물은 날아간다</div>
+        <div class="teach-body">재물은 붙잡아 둘 수 없다. 하늘에 쌓는 보물이 남는다(마 6:19-20).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 약한 자의 구속자</div>
+        <div class="teach-body">고아의 땅을 빼앗는 자를 하나님이 직접 상대하신다. 하나님은 약한 자 편에 서신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 중독의 모습</div>
+        <div class="teach-body">23장 마지막은 술에 매인 사람의 모습을 정확히 그린다. 다시 찾게 되는 것이 중독이다. 성도는 술 취하지 말고 성령으로 충만하라(엡 5:18).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"옛 지계석"은 무엇일까?</div>
+        <div class="deep-body">지계석은 밭과 밭 사이 경계에 세운 돌이다. 이스라엘의 땅은 여호수아 때 지파와 가문별로 나누어 준 하나님의 기업이었다. 밤에 돌을 몇 걸음 옮기면 이웃 땅을 빼앗을 수 있었다. 율법은 이것을 저주받을 일로 정했다(신 19:14; 27:17). 22:28과 23:10이 같은 경고를 두 번 한다. 특히 지켜 줄 사람이 없는 고아의 밭이 노림을 받았다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>이전 장</small>22장 · 많은 재물보다 명예</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>다음 장</small>24장 · 게으른 자의 밭</a></nav>
+</section>
+
+<section class="chapter part3" id="ch24">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>24장 · 게으른 자의 밭</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 24:1-34</span><span class="ref-item">24:11-12 · 24:30-34</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">건져 낼 책임</div>
+          <div class="flow-body">집은 지혜로 말미암아 건축되고 명철로 말미암아 견고히 된다. <b class="hl-quote">"네가 만일 환난 날에 낙담하면 네 힘이 미약함을 보임이니라"</b>. <b class="hl-quote">"너는 사망으로 끌려가는 자를 건져 주며 살륙을 당하게 된 자를 구원하지 아니하려고 하지 말라"</b>. "나는 알지 못하였노라" 하여도 마음을 저울질하시는 이가 어찌 통찰하지 못하시겠느냐.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-22절</div>
+        <div>
+          <div class="flow-title">원수가 넘어질 때</div>
+          <div class="flow-body">꿀을 먹으라 이것이 좋으니라. 지혜가 네 영혼에게 이와 같은 줄을 알라. <b class="hl-quote">"네 원수가 넘어질 때에 즐거워하지 말며 그가 엎드러질 때에 마음에 기뻐하지 말라"</b>. 일곱 번 넘어질지라도 다시 일어나는 것이 의인이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">23-34절</div>
+        <div>
+          <div class="flow-title">이것도 지혜로운 자들의 말씀</div>
+          <div class="flow-body">재판할 때 낯을 보아 주는 것이 옳지 못하다. 바른 말로 대답함은 입맞춤과 같다. 내가 게으른 자의 밭을 지나며 보니 가시덤불이 퍼졌고 돌담이 무너져 있었다. <b class="hl-quote">"네가 좀 더 자자, 좀 더 졸자, 손을 모으고 좀 더 누워 있자 하니 네 빈궁이 강도 같이 오며 네 곤핍이 군사 같이 이르리라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 모른 척하지 않기</div>
+        <div class="teach-body">위험에 빠진 사람 앞에서 "몰랐다"는 핑계는 하나님 앞에서 통하지 않는다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 다시 일어나는 사람</div>
+        <div class="teach-body">의인은 넘어지지 않는 사람이 아니라 일곱 번 넘어져도 다시 일어나는 사람이다(24:16).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 게으름은 천천히 무너뜨린다</div>
+        <div class="teach-body">밭은 하루아침에 망하지 않는다. 미룬 날들이 쌓여 가시덤불이 된다. 6:10-11의 말씀이 여기서 다시 나온다.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>이전 장</small>23장 · 날개 달린 재물</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')"><small>다음 장</small>25장 · 은 쟁반에 금 사과</a></nav>
+</section>
+
+<section class="chapter part4" id="ch25">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>25장 · 은 쟁반에 금 사과</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 25:1-28</span><span class="ref-item">25:11 · 25:21-22</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-10절</div>
+        <div>
+          <div class="flow-title">일을 숨기는 하나님의 영화</div>
+          <div class="flow-body"><b class="hl-quote">"이것도 솔로몬의 잠언이요 유다 왕 히스기야의 신하들이 편집한 것이니라"</b>. <b class="hl-quote">"일을 숨기는 것은 하나님의 영화요 일을 살피는 것은 왕의 영화니라"</b>. 왕 앞에서 스스로 높은 체하지 말라. 높은 자리에서 내려가라는 말을 듣는 것보다 "이리로 올라오라" 하는 말을 듣는 것이 낫다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-20절</div>
+        <div>
+          <div class="flow-title">경우에 합당한 말</div>
+          <div class="flow-body"><b class="hl-quote">"경우에 합당한 말은 아로새긴 은 쟁반에 금 사과니라"</b>. 충성된 사자는 추수하는 날에 얼음 냉수 같아서 그 주인의 마음을 시원하게 한다. 너는 이웃집에 자주 다니지 말라. 그가 너를 싫어하며 미워할까 두려우니라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">21-28절</div>
+        <div>
+          <div class="flow-title">원수에게 먹이라</div>
+          <div class="flow-body"><b class="hl-quote">"네 원수가 배고파하거든 음식을 먹이고 목말라하거든 물을 마시게 하라 그리하는 것은 핀 숯을 그의 머리에 놓는 것과 일반이요 여호와께서 네게 갚아 주시리라"</b>. 먼 땅에서 오는 좋은 기별은 목마른 사람에게 냉수 같다. <b class="hl-quote">"자기의 마음을 제어하지 아니하는 자는 성읍이 무너지고 성벽이 없는 것과 같으니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 때에 맞는 말</div>
+        <div class="teach-body">같은 말도 때와 자리에 맞으면 금 사과처럼 아름답다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 높은 자리를 탐하지 않기</div>
+        <div class="teach-body">예수님은 잔치 비유에서 25:6-7을 그대로 가르치셨다(눅 14:8-11).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 선으로 악을 이기기</div>
+        <div class="teach-body">바울은 25:21-22를 인용하며 "악에게 지지 말고 선으로 악을 이기라"고 했다(롬 12:20-21).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">원수에게 밥을 주라는 말이 구약에도 있어요. 예수님의 "원수를 사랑하라"가 갑자기 나온 말이 아니에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="7">숯불</b>의 뜻</div>
+        <div class="deep-body">25장의 첫 줄은 이 장들이 히스기야 때(주전 8세기 말) 다시 모였다고 알려 준다. 히스기야는 성전을 깨끗이 하고 다윗과 아삽의 시로 찬양하게 한 왕이다(대하 29:30). 말씀을 되살리는 개혁이 지혜의 말씀을 모으는 일로도 이어졌다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>이전 장</small>24장 · 게으른 자의 밭</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')"><small>다음 장</small>26장 · 미련한 자에게 대답하라, 하지 말라</a></nav>
+</section>
+
+<section class="chapter part4" id="ch26">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>26장 · 미련한 자에게 대답하라, 하지 말라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 26:1-28</span><span class="ref-item">26:4-5 · 26:11</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">두 잠언이 나란히</div>
+          <div class="flow-body"><b class="hl-quote">"미련한 자의 어리석은 것을 따라 그에게 대답하지 말라 두렵건대 너도 그와 같을까 하노라"</b>. 바로 다음 절은 이렇다. <b class="hl-quote">"미련한 자에게는 그의 어리석음을 따라 대답하라 두렵건대 그가 스스로 지혜롭게 여길까 하노라"</b>. <b class="hl-quote">"개가 그 토한 것을 도로 먹는 것 같이 미련한 자는 그 미련한 것을 거듭 행하느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-16절</div>
+        <div>
+          <div class="flow-title">게으른 자의 핑계</div>
+          <div class="flow-body"><b class="hl-quote">"게으른 자는 길에 사자가 있다 거리에 사자가 있다 하느니라 문짝이 돌쩌귀를 따라서 도는 것 같이 게으른 자는 침상에서 도느니라"</b>. 게으른 자는 대답 잘하는 사람 일곱보다 자기를 지혜롭게 여긴다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">17-28절</div>
+        <div>
+          <div class="flow-title">숯과 나무, 장작과 불</div>
+          <div class="flow-body">지나가다가 자기와 상관없는 다툼을 간섭하는 자는 개의 귀를 잡는 자와 같다. <b class="hl-quote">"나무가 다하면 불이 꺼지고 말쟁이가 없어지면 다툼이 쉬느니라"</b>. 함정을 파는 자는 그것에 빠질 것이요 돌을 굴리는 자는 도리어 그것에 치이리라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 지혜는 상황을 읽는다</div>
+        <div class="teach-body">두 잠언은 서로 틀린 것이 아니다. 언제 침묵하고 언제 대답할지 아는 것이 지혜다(전 3:7).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 핑계는 사자처럼 크다</div>
+        <div class="teach-body">하기 싫을 때는 "길에 사자가 있다"는 핑계가 생긴다. 핑계를 걷어 내면 할 일이 보인다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 말을 옮기지 않기</div>
+        <div class="teach-body">장작이 없으면 불이 꺼진다. 말을 옮기지 않는 사람이 다툼을 끝낸다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">26장 4절과 5절은 정반대예요. "대답하지 말라", "대답하라". 지혜는 규칙을 외우는 게 아니라 때를 아는 거예요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>잠언이 일부러 모순을 둔 이유</div>
+        <div class="deep-body">26:4와 26:5는 정반대 명령이 붙어 있어서 유대 학자들 사이에서도 이야기가 되었다. 탈무드는 하나는 율법이나 신앙의 문제에, 다른 하나는 세상 일의 말다툼에 적용된다고 풀었다. 잠언은 처음부터 하나의 공식을 주려는 책이 아니다. 지혜는 규칙표가 아니라 분별력이라는 것을 이 두 줄이 보여 준다. 베드로후서 2:22는 26:11의 개 비유를 인용한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')"><small>이전 장</small>25장 · 은 쟁반에 금 사과</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')"><small>다음 장</small>27장 · 철이 철을 날카롭게</a></nav>
+</section>
+
+<section class="chapter part4" id="ch27">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>27장 · 철이 철을 날카롭게</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 27:1-27</span><span class="ref-item">27:1 · 27:17</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-10절</div>
+        <div>
+          <div class="flow-title">친구의 아픈 책망</div>
+          <div class="flow-body"><b class="hl-quote">"너는 내일 일을 자랑하지 말라 하루 동안에 무슨 일이 일어날는지 네가 알 수 없음이니라"</b>. 타인이 너를 칭찬하게 하고 네 입으로는 하지 말라. <b class="hl-quote">"친구의 아픈 책망은 충직으로 말미암는 것이나 원수의 잦은 입맞춤은 거짓에서 난 것이니라"</b>. 가까운 이웃이 먼 형제보다 낫다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-22절</div>
+        <div>
+          <div class="flow-title">철이 철을</div>
+          <div class="flow-body"><b class="hl-quote">"철이 철을 날카롭게 하는 것 같이 사람이 그의 친구의 얼굴을 빛나게 하느니라"</b>. <b class="hl-quote">"물에 비치면 얼굴이 서로 같은 것 같이 사람의 마음도 서로 비치느니라"</b>. 도가니로 은을, 풀무로 금을 연단하듯 사람은 그가 받는 칭찬으로 연단된다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">23-27절</div>
+        <div>
+          <div class="flow-title">양 떼의 형편을 살피라</div>
+          <div class="flow-body"><b class="hl-quote">"네 양 떼의 형편을 부지런히 살피며 네 소 떼에게 마음을 두라 대저 재물은 영원히 있지 못하나니 면류관이 어찌 대대에 있으랴"</b>. 풀을 벤 후에 새로 움이 돋는다. 어린 양의 털은 네 옷이 되며 염소는 밭을 사는 값이 된다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하루를 하나님께</div>
+        <div class="teach-body">내일을 장담하지 말라. 야고보서 4:13-15가 같은 말을 한다. "주의 뜻이면 우리가 살기도 하고 이것이나 저것을 하리라."</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 서로 날카롭게</div>
+        <div class="teach-body">혼자서는 무뎌진다. 목장과 교회 안에서 서로 부딪히며 다듬어진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 맡은 양을 살피기</div>
+        <div class="teach-body">목자는 양 떼의 형편을 안다. 가정과 목장과 일터에서 내게 맡겨 주신 사람들의 형편을 부지런히 살피자.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>칭찬도 시험이다</div>
+        <div class="deep-body">27:21은 "사람은 그가 받는 칭찬으로 연단된다"고 한다. 은과 금이 불로 시험받듯, 칭찬을 받을 때 그 사람의 속이 드러난다. 칭찬에 교만해지는지, 하나님께 영광을 돌리는지가 보인다. 17:3이 불 속의 연단을 말했다면, 27:21은 칭찬 속의 연단을 말한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')"><small>이전 장</small>26장 · 미련한 자에게 대답하라, 하지 말라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')"><small>다음 장</small>28장 · 쫓아오는 자가 없어도</a></nav>
+</section>
+
+<section class="chapter part4" id="ch28">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>28장 · 쫓아오는 자가 없어도</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 28:1-28</span><span class="ref-item">28:1 · 28:13</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-10절</div>
+        <div>
+          <div class="flow-title">사자 같이 담대하니라</div>
+          <div class="flow-body"><b class="hl-quote">"악인은 쫓아오는 자가 없어도 도망하나 의인은 사자 같이 담대하니라"</b>. 가난하여도 성실하게 행하는 자는 부유하면서 굽게 행하는 자보다 낫다. <b class="hl-quote">"사람이 귀를 돌리고 율법을 듣지 아니하면 그의 기도도 가증하니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-20절</div>
+        <div>
+          <div class="flow-title">자복하고 버리는 자</div>
+          <div class="flow-body"><b class="hl-quote">"자기의 죄를 숨기는 자는 형통하지 못하나 죄를 자복하고 버리는 자는 불쌍히 여김을 받으리라"</b>. 항상 경외하는 자는 복되거니와 마음을 완악하게 하는 자는 재앙에 빠진다. 충성된 자는 복이 많아도 속히 부하고자 하는 자는 형벌을 면하지 못한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">21-28절</div>
+        <div>
+          <div class="flow-title">여호와를 의뢰하는 자</div>
+          <div class="flow-body">사람의 낯을 보아 주는 것이 좋지 못하다. 마음이 탐욕한 자는 다툼을 일으키나 여호와를 의뢰하는 자는 풍족하게 된다. <b class="hl-quote">"가난한 자를 구제하는 자는 궁핍하지 아니하려니와 못 본 체하는 자에게는 저주가 크리라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 양심의 무게</div>
+        <div class="teach-body">죄는 쫓아오는 사람이 없어도 사람을 도망치게 한다. 깨끗한 양심은 사자 같은 담대함을 준다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 숨기지 말고 고백하기</div>
+        <div class="teach-body">죄를 덮으면 짓눌리고 고백하면 자유롭다(시 32:3-5; 요일 1:9).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 들어야 기도가 산다</div>
+        <div class="teach-body">말씀은 듣지 않으면서 기도만 하는 것은 하나님께 말만 하고 듣지는 않는 것이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')"><small>이전 장</small>27장 · 철이 철을 날카롭게</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')"><small>다음 장</small>29장 · 묵시가 없으면</a></nav>
+</section>
+
+<section class="chapter part4" id="ch29">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>29장 · 묵시가 없으면</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 29:1-27</span><span class="ref-item">29:18 · 29:25</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">목을 곧게 하는 자</div>
+          <div class="flow-body"><b class="hl-quote">"자주 책망을 받으면서도 목이 곧은 사람은 갑자기 패망을 당하고 피하지 못하리라"</b>. 의인이 많아지면 백성이 즐거워하고 악인이 권세를 잡으면 백성이 탄식한다. <b class="hl-quote">"어리석은 자는 자기의 노를 다 드러내어도 지혜로운 자는 그것을 억제하느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-21절</div>
+        <div>
+          <div class="flow-title">묵시가 없으면</div>
+          <div class="flow-body">주권자가 거짓말을 들으면 그의 하인들은 다 악하게 된다. <b class="hl-quote">"묵시가 없으면 백성이 방자히 행하거니와 율법을 지키는 자는 복이 있느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">22-27절</div>
+        <div>
+          <div class="flow-title">사람을 두려워하면</div>
+          <div class="flow-body">노하는 자는 다툼을 일으키고 성내는 자는 범죄함이 많다. <b class="hl-quote">"사람의 교만이 그를 낮추겠고 마음이 겸손한 자는 영예를 얻으리라"</b>. <b class="hl-quote">"사람을 두려워하면 올무에 걸리게 되거니와 여호와를 의지하는 자는 안전하리라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 책망을 거듭 거절하면</div>
+        <div class="teach-body">하나님은 오래 참으시지만 끝없이 거절하는 마음은 결국 무너진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 말씀이 백성을 붙잡는다</div>
+        <div class="teach-body">하나님의 말씀이 들리지 않으면 사람들은 고삐 풀린 듯 제멋대로 간다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 누구를 두려워하는가</div>
+        <div class="teach-body">사람의 눈치를 보면 올무에 걸린다. 하나님을 경외하는 사람은 사람 앞에서 자유롭다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">29장 18절의 "묵시"는 사람의 꿈이나 목표가 아니라 하나님의 말씀이에요. 말씀이 없으면 백성이 고삐 풀린 듯 가요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="8">묵시</b>은 무엇일까?</div>
+        <div class="deep-body">"방자히 행한다"는 말은 출애굽기 32:25에서 금송아지 앞의 백성이 "방자하였다"고 할 때 쓰인 단어다. 말씀이 사라진 곳에서 사람들은 고삐가 풀린다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')"><small>이전 장</small>28장 · 쫓아오는 자가 없어도</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')"><small>다음 장</small>30장 · 아굴의 잠언</a></nav>
+</section>
+
+<section class="chapter part1" id="ch30">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>30장 · 아굴의 잠언</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 30:1-33</span><span class="ref-item">30:7-9 · 30:24-28</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">두 가지 구함</div>
+          <div class="flow-body">야게의 아들 아굴의 잠언이다. <b class="hl-quote">"나는 다른 사람에게 비하면 짐승이라 내게는 사람의 총명이 있지 아니하니라"</b>. 하늘에 올라갔다가 내려온 자가 누구인지, 그의 이름과 그의 아들의 이름이 무엇인지 너는 아느냐. <b class="hl-quote">"하나님의 말씀은 다 순전하며 하나님은 그를 의지하는 자의 방패시니라"</b>. 아굴은 두 가지를 구한다. 헛된 것과 거짓말을 멀리하게 하시고, <b class="hl-quote">"나를 가난하게도 마옵시고 부하게도 마옵시고 오직 필요한 양식으로 나를 먹이시옵소서"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-23절</div>
+        <div>
+          <div class="flow-title">셋, 아니 넷</div>
+          <div class="flow-body">거머리에게는 두 딸이 있어 "다오 다오" 한다. 족한 줄을 알지 못하는 것 서넛이 있으니 스올, 아이 배지 못하는 태, 물로 채울 수 없는 땅, 족하다 하지 아니하는 불이다. 기이한 것 서넛은 공중에 날아다니는 독수리의 자취, 반석 위로 기어 다니는 뱀의 자취, 바다로 지나다니는 배의 자취, 남자가 여자와 함께 한 자취다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">24-33절</div>
+        <div>
+          <div class="flow-title">작고도 지혜로운 넷</div>
+          <div class="flow-body"><b class="hl-quote">"땅에 작고도 가장 지혜로운 것 넷이 있나니"</b> 힘이 없으나 먹을 것을 여름에 준비하는 개미, 약하나 집을 바위 사이에 짓는 사반, 임금이 없으나 다 떼를 지어 나아가는 메뚜기, 손에 잡힐 만하여도 왕궁에 있는 도마뱀이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 겸손한 지혜</div>
+        <div class="teach-body">아굴은 자기를 "짐승 같다"고 낮춘다. 하나님 앞에서 모른다고 고백하는 것이 지혜의 시작이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 적당한 양식의 기도</div>
+        <div class="teach-body">너무 가난하면 도둑질할까, 너무 부하면 하나님을 모른다 할까. 예수님의 "일용할 양식" 기도와 같은 마음이다(마 6:11).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 작은 것의 지혜</div>
+        <div class="teach-body">힘없는 개미, 약한 사반, 왕 없는 메뚜기, 작은 도마뱀. 하나님은 약한 것들에게도 살 길을 주셨다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">아굴은 "가난하게도 부하게도 마옵소서"라고 기도했어요. 필요한 만큼이면 충분하다는 고백이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"그의 아들의 이름이 무엇이냐"</div>
+        <div class="deep-body">30:4는 하늘에 올라갔다 내려오고, 바람을 장중에 모으고, 땅의 끝을 정한 이가 누구냐고 묻는다. "그의 이름이 무엇이며 그의 아들의 이름이 무엇인지 너는 아느냐." 구약의 지혜자가 던진 이 질문에 신약은 답한다. "하늘에서 내려온 자 곧 인자 외에는 하늘에 올라간 자가 없느니라"(요 3:13).</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span><b class="hl-insight has-insight" data-insight="9">사반</b>과 도마뱀</div>
+        <div class="deep-body">30:28의 "도마뱀"은 집 벽을 타고 다니는 작은 도마뱀붙이(게코)로 본다. 손에 잡힐 만큼 작아도 왕궁 벽에 붙어 산다. 약함이 끝이 아니라는 그림이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')"><small>이전 장</small>29장 · 묵시가 없으면</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')"><small>다음 장</small>31장 · 현숙한 여인</a></nav>
+</section>
+
+<section class="chapter part1" id="ch31">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>31장 · 현숙한 여인</h1>
+      <div class="ref-strip">
+        <span class="ref-item">잠 31:1-31</span><span class="ref-item">31:8-9 · 31:30</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">어머니가 왕에게</div>
+          <div class="flow-body">르무엘 왕의 말씀이니 그의 어머니가 그를 훈계한 잠언이다. 네 힘을 여자들에게 쓰지 말라. 포도주는 왕들에게 마땅하지 아니하다. 법을 잊어버리고 곤고한 자의 송사를 굽게 할까 두려우니라. <b class="hl-quote">"너는 말 못하는 자와 모든 고독한 자의 송사를 위하여 입을 열지니라 너는 입을 열어 공의로 재판하여 곤고한 자와 궁핍한 자를 신원할지니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-22절</div>
+        <div>
+          <div class="flow-title">진주보다 귀한 여인</div>
+          <div class="flow-body"><b class="hl-quote">"누가 현숙한 여자를 찾아 얻겠느냐 그의 값은 진주보다 더 하니라"</b>. 남편의 마음은 그를 믿는다. 양털과 삼을 구하여 부지런히 일하고, 밤이 새기 전에 일어나 가족에게 음식을 나눈다. 밭을 살펴보고 사며 포도원을 일군다. <b class="hl-quote">"그는 곤고한 자에게 손을 펴며 궁핍한 자를 위하여 손을 내밀며"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">23-31절</div>
+        <div>
+          <div class="flow-title">여호와를 경외하는 여자</div>
+          <div class="flow-body"><b class="hl-quote">"능력과 존귀로 옷을 삼고 후일을 웃으며 입을 열어 지혜를 베풀며 그의 혀로 인애의 법을 말하며"</b>. 자식들은 일어나 감사하고 남편은 칭찬한다. <b class="hl-quote">"고운 것도 거짓되고 아름다운 것도 헛되나 오직 여호와를 경외하는 여자는 칭찬을 받을 것이라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 약한 자를 위해 입을 여는 권력</div>
+        <div class="teach-body">어머니는 왕에게 술보다 말 못하는 자의 송사를 챙기라고 가르쳤다. 힘은 약한 자를 위해 쓰라고 주신 것이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 일상이 신앙이다</div>
+        <div class="teach-body">현숙한 여인은 옷감 짜기, 장사, 밭 사기, 구제를 모두 해낸다. 일상의 성실이 경외의 열매다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 처음과 끝은 경외</div>
+        <div class="teach-body">1:7 "여호와를 경외하는 것이 지식의 근본"에서 시작한 잠언이 31:30 "여호와를 경외하는 여자"로 끝난다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">잠언은 "경외"로 시작해서 "경외"로 끝나요. 처음과 끝이 같으니, 그 사이 모든 지혜가 하나님 앞에서 사는 법이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span><b class="hl-insight has-insight" data-insight="10">알파벳</b>으로 된 마지막 노래</div>
+        <div class="deep-body">10절의 "현숙한 여자"는 "에셰트 하일"로, 12:4의 "어진 여인"과 같은 말이다. 성경 전체에서 이 이름으로 불린 실제 인물은 룻 한 사람이다(룻 3:11). 레닌그라드 사본처럼 오래된 히브리 성경의 순서에서 룻기는 잠언 바로 뒤에 온다. 잠언이 그린 현숙한 여인을, 이어지는 룻기가 실제 이야기로 보여 주는 셈이다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>현숙한 여인은 여성만의 본일까?</div>
+        <div class="deep-body">유대 가정에서는 지금도 안식일 전날 밤에 남편과 자녀들이 이 노래(에셰트 하일)를 불러 아내와 어머니를 축복한다. 잠언에서 지혜는 여인으로 그려진다(1:20; 8–9장). 그래서 31장의 여인은 지혜를 품고 사는 모든 성도의 모습으로도 읽힌다. 남자든 여자든, 여호와를 경외하는 사람이 칭찬을 받는다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')"><small>이전 장</small>30장 · 아굴의 잠언</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [{"title": "\"근본\"과 \"태초\"", "body": "1:7의 \"근본\"은 히브리어 \"레쉬트\"다. 창세기 1:1 \"태초에(베레쉬트)\"와 같은 단어다. \"처음\", \"으뜸\", \"가장 좋은 것\"이라는 뜻도 있다. 세상이 하나님의 \"레쉬트\"에서 시작되었듯, 지혜도 여호와를 경외하는 \"레쉬트\"에서 시작된다."}, {"title": "양식을 모으는 개미", "body": "오랫동안 유럽의 학자들은 개미가 겨울을 위해 곡식을 모은다는 잠언의 말을 의심했다. 유럽에서 흔히 보던 개미들은 씨앗을 모으지 않았기 때문이다. 그런데 1873년 영국의 박물학자 모그리지(J. T. Moggridge)가 지중해 연안 프랑스 남부에서 씨앗을 모아 땅속 창고에 저장하는 \"수확개미\"를 관찰해 책으로 냈다. 이스라엘 땅에도 같은 종류의 수확개미가 흔하다. 솔로몬은 자기 땅에서 본 것을 정확히 말한 것이다."}, {"title": "지혜의 일곱 기둥", "body": "\"일곱 기둥\"이 무엇인지에 대해 여러 해석이 있다. 성경에서 일곱은 완전함을 뜻하므로, 지혜의 집이 부족함 없이 완전하게 지어졌다는 뜻으로 보는 것이 가장 자연스럽다. 고대 근동의 큰 집은 기둥이 안뜰을 둘러싼 모양이었다. 넉넉한 손님을 맞을 만큼 크고 든든한 집이다."}, {"title": "잠언의 대구법", "body": "히브리 시는 운율보다 \"생각의 짝\"으로 쓴다. 앞 줄과 뒷 줄이 반대로 맞서는 \"대조 대구\"(10:1 지혜로운 아들 ↔ 미련한 아들), 같은 뜻을 다른 말로 되풀이하는 \"같은 뜻 대구\"(16:18 교만 ↔ 거만한 마음), 앞 줄을 뒷 줄이 이어 나가는 \"이어지는 대구\"가 있다. 10–15장에는 대조 대구가 특히 많다."}, {"title": "제비뽑기와 하나님의 뜻", "body": "이스라엘은 땅을 나눌 때(수 14:2), 제사장의 순서를 정할 때(대상 24:5) 제비를 뽑았다. 대제사장의 우림과 둠밈도 비슷하게 쓰였다. 사도행전 1:26에서 맛디아를 뽑을 때도 제비를 썼다. 그러나 성령이 오신 뒤(행 2장) 교회는 기도와 말씀과 함께 모여 의논하는 방식으로 뜻을 분별했다(행 15장). 16:33의 핵심은 우연처럼 보이는 일도 하나님의 손 안에 있다는 것이다."}, {"title": "봇물과 물길", "body": "\"봇물\"은 논밭에 물을 대려고 만든 물길(보)의 물이다. 고대 근동의 농부는 작은 흙둑을 터거나 막아 물길을 이리저리 돌렸다. 큰 왕의 마음도 하나님께는 농부가 손으로 돌리는 물길처럼 쉽다는 그림이다."}, {"title": "\"서른 가지\" 말씀과 이집트의 아메네모페", "body": "22:20의 \"아름다운 것\"은 히브리어 사본에 따라 \"그저께\"나 \"서른\"으로 읽힐 수 있는 단어다. 1923년 영국 박물관이 이집트의 \"아메네모페의 교훈\"을 펴냈다. 서른 장으로 된 이 교훈서는 22:17–24:22와 비슷한 말이 많다. \"약한 자를 빼앗지 말라\", \"옛 지계석을 옮기지 말라\", \"재물이 거위처럼 날개를 달고 하늘로 날아간다\"(23:5 참고) 같은 말이다."}, {"title": "원수 머리에 핀 숯", "body": "이 말은 원수를 괴롭히라는 뜻이 아니다. 여러 해석이 있는데, 하나는 이집트의 회개 의식에서 뉘우치는 사람이 숯불을 담은 그릇을 머리에 이었다는 기록과 연결한다. 다른 하나는 불씨를 꺼뜨린 이웃에게 숯을 나누어 주던 옛 생활과 연결한다. 어느 쪽이든 선대를 받은 원수의 마음이 뜨거워져 부끄러워하고 돌이키게 된다는 뜻이다. 바울도 같은 뜻으로 인용했다(롬 12:20-21)."}, {"title": "\"묵시\"는 비전이 아니라 말씀", "body": "29:18의 \"묵시\"는 히브리어 \"하존\"이다. 선지자가 받은 하나님의 계시를 말한다(삼상 3:1 \"그 때에는 여호와의 말씀이 희귀하여 이상이 흔히 보이지 않았더라\"; 사 1:1). 영어 킹제임스 성경이 이 단어를 \"vision\"으로 옮겨서 \"비전이 없으면 백성이 망한다\"는 경영 구호로 많이 쓰였다. 그러나 이 구절은 사람의 목표나 꿈이 아니라 하나님의 말씀이 백성을 바로 세운다는 뜻이다. 뒷 줄의 \"율법을 지키는 자\"가 그것을 보여 준다."}, {"title": "사반은 어떤 짐승일까", "body": "\"사반\"은 바위너구리(하이랙스)로 본다. 토끼만 한 크기에 귀가 작고 꼬리가 거의 없는 짐승이다. 엔게디 같은 사해 근처 바위 지대에 지금도 떼를 지어 산다. 힘이 없어서 바위 틈에 집을 짓고 위험하면 재빨리 숨는다. 시편 104:18도 \"바위는 너구리의 피난처로다\"라고 노래한다."}, {"title": "알파벳으로 쓴 노래", "body": "31:10-31의 스물두 절은 히브리어 알파벳 스물두 글자 순서대로 첫 글자가 시작된다(알렙, 베트, 기멜…). 시편 119편, 예레미야애가 1–4장도 이렇게 쓰였다. \"처음부터 끝까지, 가나다부터 하까지 완전한\" 여인을 노래하는 방식이다."}];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>
