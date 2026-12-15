@@ -246,24 +246,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 .kn-fold{border-radius:20px;background:#FFFFFF;box-shadow:0 8px 22px rgba(2,50,101,.08)}
 #koinonia .kn-fold{background:linear-gradient(135deg,#E4F0FD 0%,#F3F8FE 100%);border:1px solid #CBE0F6}
 #koinonia-thu .kn-fold{background:linear-gradient(135deg,#E9ECFA 0%,#F5F6FD 100%);border:1px solid #D5DAF2}
-.kn-pair{max-width:1248px;margin:0 auto;padding:24px 24px 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;box-sizing:border-box}
+.kn-pair{max-width:1248px;margin:0 auto;padding:24px 24px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;box-sizing:border-box}
 .kn-pair>section{padding:0!important;min-width:0}
 .kn-pair>section>div{max-width:none!important}
-.kn-pair>section:has(details[open]){grid-column:1/-1}
 @media (max-width:760px){.kn-pair{grid-template-columns:1fr}}
-.kn-sum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:20px 24px;border-radius:20px}
-.kn-sum::-webkit-details-marker{display:none}
+.kn-sum{display:flex;align-items:center;gap:14px;padding:20px 24px;border-radius:20px}
 .kn-sum-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .kn-sum-title{font-size:18px;font-weight:800;color:#023265;letter-spacing:-.02em}
 .kn-sum-sub{font-size:13px;color:#5B6478}
-.kn-sum-next:empty{display:none}.kn-sum-next{font-size:12px;font-weight:800;color:#0360C2;background:#E7F0F9;border-radius:999px;padding:5px 11px;white-space:nowrap}
-.kn-sum-icon{flex:none;width:32px;height:32px;border-radius:50%;background:#E7F0F9;position:relative;transition:transform .25s ease}
-.kn-sum-icon::before{content:"";position:absolute;left:11px;top:9px;width:8px;height:8px;border-right:2px solid #0360C2;border-bottom:2px solid #0360C2;transform:rotate(45deg)}
-.kn-fold[open] .kn-sum-icon{transform:rotate(180deg)}
-.kn-sum:hover .kn-sum-icon{background:#D3E1F1}
 .kn-fold-body{padding:0 12px 12px}
 .kn-fold-body .kn-banner,.kn-fold-body .kn-sched{box-shadow:none;border:1px solid #E2ECF6}
-@media (max-width:560px){.kn-sum{padding:16px 18px}.kn-sum-next{display:none}.kn-fold-body{padding:0 8px 8px}}
+@media (max-width:560px){.kn-sum{padding:16px 18px}.kn-fold-body{padding:0 8px 8px}}
 .kn-banner{display:grid;grid-template-columns:1fr;border-radius:20px;overflow:hidden;background:#FFFFFF;box-shadow:0 8px 22px rgba(2,50,101,.08)}
 .kn-banner img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
 .kn-body{padding:28px 28px 26px;display:flex;flex-direction:column;justify-content:center;gap:10px}
@@ -315,10 +308,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 /* 목요 말씀코이노니아: 버건디 글씨 */
 #koinonia-thu{--bg-d:#7A1F2B;--bg-m:#9E3440;--bg-t:#F6E7E9;--bg-t2:#EED3D7}
 #koinonia-thu .kn-sum-title,#koinonia-thu .kn-sched-head h3,#koinonia-thu .kn-when b,#koinonia-thu .kn-theme,#koinonia-thu .kn-facts li{color:var(--bg-d)}
-#koinonia-thu .kn-ref,#koinonia-thu .kn-read,#koinonia-thu .kn-sum-next{color:var(--bg-m)}
-#koinonia-thu .kn-sum-next,#koinonia-thu .kn-sum-icon{background:var(--bg-t)}
-#koinonia-thu .kn-sum:hover .kn-sum-icon{background:var(--bg-t2)}
-#koinonia-thu .kn-sum-icon::before{border-color:var(--bg-d)}
+#koinonia-thu .kn-ref,#koinonia-thu .kn-read{color:var(--bg-m)}
 #koinonia-thu .kn-facts svg{stroke:var(--bg-m)}
 #koinonia-thu .kn-ov .kn-more{background:var(--bg-d);color:#FFFFFF}
 #koinonia-thu .kn-ov .kn-more:hover{background:#5E1620}
@@ -387,8 +377,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 <div class="kn-pair">
 <section id="koinonia" style="padding: 24px 24px 8px">
 <div style="max-width: 1200px; margin: 0 auto">
-<details class="kn-fold">
-<summary class="kn-sum"><span class="kn-sum-text"><span class="kn-sum-title">화요 말씀코이노니아</span><span class="kn-sum-sub">매주 화요일 오후 7:30 · 빌립보서 → 골로새서</span></span><span class="kn-sum-next"></span><span class="kn-sum-icon" aria-hidden="true"></span></summary>
+<div class="kn-fold">
+<div class="kn-sum"><span class="kn-sum-text"><span class="kn-sum-title">화요 말씀코이노니아</span><span class="kn-sum-sub">매주 화요일 오후 7:30 · 빌립보서 → 골로새서</span></span></div>
 <div class="kn-fold-body">
 <div class="kn-banner">
 <div class="kn-card">
@@ -500,13 +490,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 </ol>
 </div>
 </div>
-</details>
+</div>
 </div>
 </section>
 <section id="koinonia-thu" style="padding: 24px 24px 8px">
 <div style="max-width: 1200px; margin: 0 auto">
-<details class="kn-fold">
-<summary class="kn-sum"><span class="kn-sum-text"><span class="kn-sum-title">목요 말씀코이노니아</span><span class="kn-sum-sub">매주 목요일 밤 10시 · 구글 미트(온라인) · 로마서 → 사도행전</span></span><span class="kn-sum-next"></span><span class="kn-sum-icon" aria-hidden="true"></span></summary>
+<div class="kn-fold">
+<div class="kn-sum"><span class="kn-sum-text"><span class="kn-sum-title">목요 말씀코이노니아</span><span class="kn-sum-sub">매주 목요일 밤 10시 · 구글 미트(온라인) · 로마서 → 사도행전</span></span></div>
 <div class="kn-fold-body">
 <div class="kn-banner">
 <div class="kn-card">
@@ -592,7 +582,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0360C2;outline-offset:2p
 </ol>
 </div>
 </div>
-</details>
+</div>
 </div>
 </section>
 </div>
