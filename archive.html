@@ -1122,6 +1122,10 @@ body.room-mode section.stage-room .room__desc{color:#5B6478 !important;margin:0 
 .sub-lead:hover{text-decoration:underline}
 .stage-room .gw-link{margin:0 0 12px !important}
 .pastor-private{margin-top:18px}
+/* 소분류 하나만 보기 */
+body.sub-mode details.doc-group.is-hidden{display:none !important}
+body.sub-mode details.doc-group.is-sub{background:transparent !important;border:0 !important;padding:0 !important;margin:0 !important}
+body.sub-mode details.doc-group.is-sub > summary{display:none !important}
 </style>
 </head>
 <body>
@@ -1680,6 +1684,23 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
       tabs.appendChild(a);
     });
     room.insertBefore(tabs, back.nextSibling);
+    // 소분류를 눌러 들어온 경우: 그 소분류 하나만 보여 줌
+    var key = window.__openKey, el = key && (document.getElementById('list-' + key) || document.getElementById('grp-' + key));
+    var sub = el && Array.prototype.filter.call(room.querySelectorAll(':scope > details.doc-group'), function(d){ return d.contains(el); })[0];
+    if (sub) {
+      document.body.classList.add('sub-mode');
+      Array.prototype.forEach.call(room.querySelectorAll(':scope > details.doc-group'), function(d){ if (d !== sub) d.classList.add('is-hidden'); });
+      sub.classList.add('is-sub'); sub.open = true;
+      var sm = sub.querySelector(':scope > summary'), name = sm ? (sm.firstChild && sm.firstChild.nodeType === 3 ? sm.firstChild.textContent : sm.textContent).trim() : '';
+      var num = room.querySelector('.room__num'), stageName = title ? title.textContent.trim() : '';
+      if (num) num.textContent = num.textContent.trim() + ' · ' + stageName;
+      else if (title) { var tag = document.createElement('span'); tag.className = 'room__num'; tag.textContent = stageName; title.parentNode.insertBefore(tag, title); }
+      if (name && title) { title.textContent = name; document.title = name + ' | 은혜교회 자료실'; }
+      var cnt = sm && sm.querySelector('.count'), desc = room.querySelector('.room__desc');
+      if (desc) { desc.textContent = ''; if (cnt) { var obs = function(){ var t = cnt.textContent.replace(/[()]/g, '').trim(); desc.textContent = t; }; obs(); new MutationObserver(obs).observe(cnt, { childList: true, characterData: true, subtree: true }); } }
+      back.textContent = '← 자료방';
+      tabs.remove();
+    }
   }
 })();
 </script>
@@ -1963,6 +1984,7 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
   var list = document.getElementById('list-' + key) || document.getElementById('grp-' + key); if (!list) return;
   var d = list.closest('details'), first = null;
   while (d) { d.open = true; first = d; d = d.parentElement && d.parentElement.closest('details'); }
+  if (document.body.classList.contains('sub-mode')) return;
   var target = list.closest('details') || list;
   setTimeout(function(){ window.scrollTo(0, target.getBoundingClientRect().top + window.pageYOffset - 84); }, 60);
 })();
