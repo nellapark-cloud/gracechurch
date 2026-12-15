@@ -1,0 +1,3356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>욥기 — 은혜교회 성경공부 시리즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
+b,strong{font-weight:700}
+a{color:inherit}
+[role=button]{cursor:pointer}
+
+/* 위쪽 막대 */
+.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
+.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
+.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
+
+/* 첫 화면 */
+.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
+.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0;margin-right:0}
+.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
+.kpi b.sm{font-size:19px;line-height:2.2}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero-fig{margin:0}
+.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+
+/* 공통 폭 */
+.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
+.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+
+/* 영상 */
+.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.video-lead{color:var(--mut);margin:0 0 20px}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.video-frame{position:relative;padding-bottom:56.25%}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
+.vc-sub{color:var(--mut);font-weight:500}
+
+/* 서론 */
+.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
+.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
+.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+.intro-block p{margin:0}
+.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
+.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.oi{border-radius:18px;padding:18px;background:var(--tealS)}
+.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
+.oi-tag{font:700 13px var(--head);color:var(--teal)}
+.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
+.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
+.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
+
+/* 목차 */
+.toc-part{margin:22px 0 30px}
+.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
+.toc-part-h b{font:700 20px var(--head)}
+.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
+.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
+.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
+.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
+.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
+.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
+
+/* 장 */
+.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
+.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
+.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
+.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
+.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
+.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
+section.sub{margin:30px 0}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
+h2{font-size:21px}
+
+/* 본문 흐름: 세로 타임라인 */
+.flow{position:relative;padding-left:22px}
+.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
+.flow-item{position:relative;display:block;padding:0 0 18px 18px}
+.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
+.flow-body{color:#2c3036}
+
+/* 교훈: 가로로 넘기는 카드 */
+.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
+.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
+.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
+.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
+
+/* 한 줄 생각 */
+.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
+.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
+.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
+
+/* 깊이 생각해볼 문제 */
+.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
+.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
+.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+
+/* 강조 */
+b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
+b.hl-quote{color:var(--plum)}
+b.hl-greek{color:var(--teal)}
+b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
+b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
+b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
+
+/* 이전·다음 장 */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.pn.next{text-align:right}
+.pn:hover{border-color:var(--teal);background:var(--tealS)}
+
+/* 더 알아보기 창 */
+#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
+#insightOverlay.open{display:flex}
+#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#insightOverlay{align-items:center}}
+#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
+#insightCard h3{font-size:21px;margin-bottom:10px}
+#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
+#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
+#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+@media(max-width:820px){
+ .hero-in{grid-template-columns:1fr;gap:28px}
+ .hero{padding-top:84px}
+ .intro-outline{grid-template-columns:1fr}
+ .video-grid{grid-template-columns:1fr}
+ .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+ .teach-grid::-webkit-scrollbar{display:none}
+ .teach-card{flex:0 0 80%;scroll-snap-align:start}
+}
+@media(max-width:560px){
+ body{font-size:16.5px}
+ .kpi{padding-right:16px;margin-right:16px}
+ .kpi b{font-size:32px}
+ .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
+ .pager{grid-template-columns:1fr}
+ .pn.next{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+ .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
+ .hero{padding-top:20px}
+ .chapter{break-before:page}
+}
+
+
+/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
+:root{--navy:#2f5fa8;--navyS:#e7eef9}
+.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+.toc-item{cursor:pointer}
+.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
+.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
+.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
+.part4 .teach-card{border-top-color:var(--navy)}
+.pclip svg{width:100%;height:100%;display:block}
+.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
+.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
+.hidden-key{flex:none}
+.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
+.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
+.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
+.verse-text{font-size:16px;line-height:1.8}
+.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
+.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
+.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
+.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
+.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
+.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
+.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
+@media(max-width:560px){.split-table{grid-template-columns:1fr}}
+
+.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
+.read-more a:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="termTip"></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+
+<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-old" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-old'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-txt">
+   <h1>욥기</h1>
+   <p class="hero-lead">까닭 모를 고난 앞에서 "왜?"라고 묻던 사람이, 대답 대신 하나님을 만나는 이야기</p>
+   <div class="kpis">
+    <div class="kpi"><b>42</b><span>장</span></div>
+    <div class="kpi"><b>4</b><span>부분</span></div>
+    <div class="kpi"><b class="sm">욥 1:1 – 42:17</b><span>본문</span></div>
+   </div>
+   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+  </div>
+  <figure class="hero-fig"><div class="pclip"><svg viewBox="0 0 640 420" role="img" aria-label="욥기 흐름" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient></defs><rect width="640" height="420" fill="url(#hg)"/><g opacity=".16" transform="translate(360 40) scale(5.2)" fill="none" stroke="#0b7f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-6 13-6 16 0"/><path d="M12 4v4"/><path d="M6.5 6.5l2 2"/><path d="M17.5 6.5l-2 2"/><path d="M3 21h18"/></g><g font-family="IBM Plex Sans KR,Pretendard,sans-serif"><text x="44" y="92" font-size="54" font-weight="800" fill="#16181c">욥기</text><text x="46" y="130" font-size="18" font-weight="600" fill="#0b7f78">하나님이 끝내 이유를 말하지 않은 책</text><rect x="44" y="180" width="400" height="43" rx="14" fill="#fff" stroke="#0b7f78" stroke-width="1.5"/><rect x="44" y="180" width="8" height="43" rx="4" fill="#0b7f78"/><text x="68" y="208" font-size="15" font-weight="700" fill="#0b7f78">1–2장</text><text x="160" y="208" font-size="16" font-weight="700" fill="#16181c">하늘과 땅의 시험</text><rect x="44" y="235" width="400" height="43" rx="14" fill="#fff" stroke="#8a2f73" stroke-width="1.5"/><rect x="44" y="235" width="8" height="43" rx="4" fill="#8a2f73"/><text x="68" y="262" font-size="15" font-weight="700" fill="#8a2f73">3–31장</text><text x="160" y="262" font-size="16" font-weight="700" fill="#16181c">욥과 세 친구의 논쟁</text><rect x="44" y="290" width="400" height="43" rx="14" fill="#fff" stroke="#b8862b" stroke-width="1.5"/><rect x="44" y="290" width="8" height="43" rx="4" fill="#b8862b"/><text x="68" y="318" font-size="15" font-weight="700" fill="#b8862b">32–37장</text><text x="160" y="318" font-size="16" font-weight="700" fill="#16181c">젊은 엘리후의 말</text><rect x="44" y="345" width="400" height="43" rx="14" fill="#fff" stroke="#2f5fa8" stroke-width="1.5"/><rect x="44" y="345" width="8" height="43" rx="4" fill="#2f5fa8"/><text x="68" y="372" font-size="15" font-weight="700" fill="#2f5fa8">38–42장</text><text x="160" y="372" font-size="16" font-weight="700" fill="#16181c">폭풍 속의 하나님과 회복</text></g></svg></div><figcaption>욥기의 큰 흐름</figcaption></figure>
+ </div>
+</header>
+
+<div class="intro-page">
+  <div class="video-intro" id="videos">
+    <h1>먼저 영상으로 욥기 한눈에 보기</h1>
+    <p class="video-lead">욥기의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
+    <div class="video-grid">
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/SoOSMWGuDxk" title="바이블프로젝트 욥기" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">욥기</span></div>
+    </div>
+    </div>
+  </div>
+  <h1>욥기 전체 서론</h1>
+  <p class="intro-lead">"내가 주께 대하여 귀로 듣기만 하였사오나 이제는 눈으로 주를 뵈옵나이다"</p>
+
+  <div class="intro-block">
+    <h3>저자와 기록 시기</h3>
+    <p>누가 언제 썼는지는 알 수 없다. 유대 전통(탈무드)은 모세가 썼다고 전하기도 한다. 욥은 제사장 없이 직접 제사를 드리고, 재산을 가축으로 세며, 백사십 년을 더 산다. 그래서 이야기의 배경은 <b class="hl-term">족장 시대</b>로 보지만, 지금의 시 형태는 훨씬 뒤에 다듬어졌다는 견해도 있다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>책의 구조</h3>
+    <p>1–2장과 42:7-17은 <b class="hl-term">산문 이야기</b>이고, 그 사이 3:1–42:6은 모두 <b class="hl-term">시</b>다. 이야기의 액자 속에 긴 시의 대화가 들어 있다. 욥과 세 친구(엘리바스, 빌닷, 소발)의 대화가 세 번 돌고, 젊은 엘리후가 끼어든 뒤, 마지막으로 하나님이 폭풍 가운데서 말씀하신다.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>핵심 신학 주제</h3>
+    <p>욥기는 <b class="hl-term">"의인이 왜 고난을 받는가"</b>를 묻는다. 친구들은 "고난은 죄의 벌"이라는 공식으로 답하지만 하나님은 그들이 옳지 않다고 하신다(42:7). 하나님은 끝내 고난의 이유를 설명하지 않으시고, 대신 <b class="hl-term">자기 자신을 보여 주신다.</b> 욥기는 또한 사탄이 던진 질문, <b class="hl-term">"욥이 어찌 까닭 없이 하나님을 경외하리이까"</b>(1:9)에 답하는 책이다. 복 때문이 아니라 하나님 때문에 하나님을 사랑할 수 있는가.</p>
+  </div>
+
+  <div class="intro-block">
+    <h3>전체 구조 개관</h3>
+    <p>욥기는 <b class="hl-term">하늘과 땅의 시험</b>(1–2장), <b class="hl-term">욥과 세 친구의 논쟁</b>(3–31장), <b class="hl-term">엘리후의 말</b>(32–37장), <b class="hl-term">폭풍 속의 하나님과 회복</b>(38–42장)으로 나뉜다. 독자는 1–2장의 하늘 장면을 알지만 욥은 끝까지 모른다. 그 차이가 욥기를 읽는 열쇠다.</p>
+    <svg class="tab-svg" viewBox="0 0 640 132" role="img" aria-label="욥기 전체 구조: 1–2장 하늘과 땅의 시험, 3–31장 욥과 세 친구의 논쟁, 32–37장 젊은 엘리후의 말, 38–42장 폭풍 속의 하나님과 회복"><g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle"><rect x="12.0" y="18" width="25.5" height="58" rx="12" fill="#e3f4f2" stroke="#0b7f78" stroke-width="1.5"/><text x="24.8" y="104" font-size="14" font-weight="600" fill="#16181c">시험</text><rect x="41.5" y="18" width="424.1" height="58" rx="12" fill="#f7e9f3" stroke="#8a2f73" stroke-width="1.5"/><text x="253.6" y="53" font-size="15" font-weight="700" fill="#8a2f73">3–31장</text><text x="253.6" y="104" font-size="14" font-weight="600" fill="#16181c">세 친구</text><rect x="469.6" y="18" width="84.6" height="58" rx="12" fill="#f8f0e0" stroke="#b8862b" stroke-width="1.5"/><text x="511.9" y="53" font-size="15" font-weight="700" fill="#b8862b">32–37장</text><text x="511.9" y="104" font-size="14" font-weight="600" fill="#16181c">엘리후</text><rect x="558.2" y="18" width="69.8" height="58" rx="12" fill="#e7eef9" stroke="#2f5fa8" stroke-width="1.5"/><text x="593.1" y="53" font-size="15" font-weight="700" fill="#2f5fa8">38–42장</text><text x="587.0" y="104" font-size="14" font-weight="600" fill="#16181c">폭풍 속 응답</text></g></svg>
+    <div class="intro-outline">
+      <div class="oi">
+        <div class="oi-tag">1&ndash;2장</div>
+        <div class="oi-title">하늘과 땅의 시험</div>
+        <div class="oi-body">하늘 회의, 모든 것을 잃은 욥, "주신 이도 여호와시요 거두신 이도 여호와시오니".</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">3&ndash;31장</div>
+        <div class="oi-title">욥과 세 친구의 논쟁</div>
+        <div class="oi-body">태어난 날을 저주한 욥, 세 번 돌아가는 친구들과의 논쟁, 대속자에 대한 소망, 지혜의 노래, 욥의 마지막 변론.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">32&ndash;37장</div>
+        <div class="oi-title">젊은 엘리후의 말</div>
+        <div class="oi-body">고난은 사람을 가르치고 건지는 길일 수 있다고 말한 엘리후.</div>
+      </div>
+      <div class="oi">
+        <div class="oi-tag">38&ndash;42장</div>
+        <div class="oi-title">폭풍 속의 하나님과 회복</div>
+        <div class="oi-body">대답 대신 질문하신 하나님, <b class="hl-term has-tip" data-tip="욥기 40장에 나오는 거대한 짐승. 하마나 코끼리로 보기도 하고, 혼돈의 상징으로 보기도 한다.">베헤못</b>과 <b class="hl-term has-tip" data-tip="구약에 나오는 거대한 바다 괴물. 혼돈과 악의 세력을 상징하기도 한다.">리워야단</b>, 눈으로 주를 본 욥, 갑절의 회복.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-block">
+    <h3>함께 읽으면 좋은 자료</h3>
+    <div class="read-more"><a href="../hidden-stories/18.%20%EC%9A%A5%EA%B8%B0%20%ED%95%98%EB%82%98%EB%8B%98%EC%9D%B4%20%EB%81%9D%EB%82%B4%20%EC%9D%B4%EC%9C%A0%EB%A5%BC%20%EB%A7%90%ED%95%98%EC%A7%80%20%EC%95%8A%EC%9D%80%20%EC%B1%85.html">숨은 이야기 · 욥기 ›</a><a href="%EC%8B%9C%ED%8E%B8.html">권별 공부 · 시편 ›</a><a href="%EC%A0%84%EB%8F%84%EC%84%9C.html">권별 공부 · 전도서 ›</a><a href="%EC%9E%A0%EC%96%B8.html">권별 공부 · 잠언 ›</a></div>
+  </div>
+
+  <div class="intro-block">
+    <h3>이 책의 사용법</h3>
+    <p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
+  </div>
+</div>
+
+<div class="toc-page" id="toc">
+  <h1>목차</h1>
+  <div class="toc-part p1"><div class="toc-part-h"><span>1 &ndash; 2장</span><b>하늘과 땅의 시험</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
+      <span class="toc-num">01</span>
+      <span class="toc-title">까닭 없이 하나님을 경외하겠는가</span>
+      <span class="toc-sub">우스 땅의 의인, 하늘 회의, 하루에 잃은 모든 것</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')">
+      <span class="toc-num">02</span>
+      <span class="toc-title">칠 일 동안의 침묵</span>
+      <span class="toc-sub">몸까지 치신 시험, 아내의 말, 함께 앉은 친구들</span>
+    </a></div></div>
+<div class="toc-part p2"><div class="toc-part-h"><span>3 &ndash; 31장</span><b>욥과 세 친구의 논쟁</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')">
+      <span class="toc-num">03</span>
+      <span class="toc-title">태어난 날을 저주하다</span>
+      <span class="toc-sub">"어찌하여 내가 태에서 죽어 나오지 아니하였던가"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')">
+      <span class="toc-num">04</span>
+      <span class="toc-title">엘리바스의 첫 말</span>
+      <span class="toc-sub">"죄 없이 망한 자가 누구인가", 밤에 들은 영의 소리</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')">
+      <span class="toc-num">05</span>
+      <span class="toc-title">엘리바스: 하나님을 찾으라</span>
+      <span class="toc-sub">"사람은 고생을 위하여 났나니", 징계를 업신여기지 말라</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')">
+      <span class="toc-num">06</span>
+      <span class="toc-title">욥의 대답: 시내 같은 친구들</span>
+      <span class="toc-sub">"나의 괴로움을 달아 보라", 마른 시내</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')">
+      <span class="toc-num">07</span>
+      <span class="toc-title">욥: 하나님께 직접 말하다</span>
+      <span class="toc-sub">베틀의 북보다 빠른 날, "사람이 무엇이관대"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')">
+      <span class="toc-num">08</span>
+      <span class="toc-title">빌닷: 조상들에게 물어보라</span>
+      <span class="toc-sub">"네 시작은 미약하였으나", 갈대와 거미줄</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')">
+      <span class="toc-num">09</span>
+      <span class="toc-title">욥: 우리 사이에 판결자가 없구나</span>
+      <span class="toc-sub">하나님과 다툴 수 없는 사람, 중재자를 향한 갈망</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')">
+      <span class="toc-num">10</span>
+      <span class="toc-title">욥: 주께서 나를 지으셨는데</span>
+      <span class="toc-sub">토기장이의 손, "어찌하여 나를 태에서 나오게 하셨나이까"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')">
+      <span class="toc-num">11</span>
+      <span class="toc-title">소발: 네 죄보다 덜 받았다</span>
+      <span class="toc-sub">"하나님의 오묘함을 네가 능히 측량하겠느냐"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')">
+      <span class="toc-num">12</span>
+      <span class="toc-title">욥: 짐승에게 물어보라</span>
+      <span class="toc-sub">"너희만 참으로 백성이로구나", 하나님 손에 있는 생명</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')">
+      <span class="toc-num">13</span>
+      <span class="toc-title">욥: 그가 나를 죽이실지라도</span>
+      <span class="toc-sub">"너희는 쓸모없는 의원이니라", 하나님 앞에 서기를 원함</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')">
+      <span class="toc-num">14</span>
+      <span class="toc-title">욥: 사람이 죽으면 다시 살겠습니까</span>
+      <span class="toc-sub">"나무는 소망이 있나니", 부활을 향한 물음</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')">
+      <span class="toc-num">15</span>
+      <span class="toc-title">엘리바스의 두 번째 말</span>
+      <span class="toc-sub">"네 입이 너를 정죄하고", 악인의 끝</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')">
+      <span class="toc-num">16</span>
+      <span class="toc-title">욥: 하늘에 계신 나의 증인</span>
+      <span class="toc-sub">"너희는 다 재난을 주는 위로자들이로구나"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')">
+      <span class="toc-num">17</span>
+      <span class="toc-title">욥: 나의 소망이 어디 있느냐</span>
+      <span class="toc-sub">기운이 쇠하고 무덤이 나를 기다리니</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')">
+      <span class="toc-num">18</span>
+      <span class="toc-title">빌닷: 악인의 등불은 꺼지리라</span>
+      <span class="toc-sub">덫에 걸리는 악인, 기억되지 않는 이름</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')">
+      <span class="toc-num">19</span>
+      <span class="toc-title">나의 대속자가 살아 계시니</span>
+      <span class="toc-sub">버림받은 욥의 외침과 가장 깊은 고백</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')">
+      <span class="toc-num">20</span>
+      <span class="toc-title">소발: 악인의 이김은 잠깐이다</span>
+      <span class="toc-sub">"악인이 이긴다는 자랑도 잠시요"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')">
+      <span class="toc-num">21</span>
+      <span class="toc-title">욥: 악인이 형통한 현실을 보라</span>
+      <span class="toc-sub">"어찌하여 악인이 생존하고 장수하며"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')">
+      <span class="toc-num">22</span>
+      <span class="toc-title">엘리바스: 하나님과 화목하라</span>
+      <span class="toc-sub">근거 없는 고발, 그래도 진실한 초대</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')">
+      <span class="toc-num">23</span>
+      <span class="toc-title">욥: 그가 나를 단련하신 후에는</span>
+      <span class="toc-sub">"내가 어찌하면 하나님을 발견할까"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')">
+      <span class="toc-num">24</span>
+      <span class="toc-title">욥: 하나님은 왜 정한 날을 보이지 않으시나</span>
+      <span class="toc-sub">짓밟히는 가난한 사람들</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')">
+      <span class="toc-num">25</span>
+      <span class="toc-title">빌닷의 마지막 말</span>
+      <span class="toc-sub">여섯 절, 벌레 같은 사람</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')">
+      <span class="toc-num">26</span>
+      <span class="toc-title">욥: 그의 길의 가장자리일 뿐</span>
+      <span class="toc-sub">"우리가 그에게서 들은 것은 속삭이는 소리뿐"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')">
+      <span class="toc-num">27</span>
+      <span class="toc-title">욥: 나의 온전함을 버리지 않으리라</span>
+      <span class="toc-sub">"내가 죽기 전에는"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')">
+      <span class="toc-num">28</span>
+      <span class="toc-title">지혜는 어디서 찾을까</span>
+      <span class="toc-sub">광산보다 깊은 곳, "주를 경외함이 곧 지혜요"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')">
+      <span class="toc-num">29</span>
+      <span class="toc-title">욥: 지난날의 기억</span>
+      <span class="toc-sub">하나님의 등불이 내 머리에 비치던 때</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')">
+      <span class="toc-num">30</span>
+      <span class="toc-title">욥: 지금은 조롱거리가 되었다</span>
+      <span class="toc-sub">"이제는 그들이 나를 조롱하는구나"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')">
+      <span class="toc-num">31</span>
+      <span class="toc-title">욥의 마지막 맹세</span>
+      <span class="toc-sub">눈과 언약을 맺다, "전능자가 내게 대답하시기를 바라노라"</span>
+    </a></div></div>
+<div class="toc-part p3"><div class="toc-part-h"><span>32 &ndash; 37장</span><b>젊은 엘리후의 말</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch32')" onkeydown="if(event.key==='Enter')goTo(event,'ch32')">
+      <span class="toc-num">32</span>
+      <span class="toc-title">엘리후가 나서다</span>
+      <span class="toc-sub">나이 어린 사람의 분노, "사람 속에는 영이 있고"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch33')" onkeydown="if(event.key==='Enter')goTo(event,'ch33')">
+      <span class="toc-num">33</span>
+      <span class="toc-title">엘리후: 하나님은 여러 방법으로 말씀하신다</span>
+      <span class="toc-sub">꿈과 고통과 중보자</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch34')" onkeydown="if(event.key==='Enter')goTo(event,'ch34')">
+      <span class="toc-num">34</span>
+      <span class="toc-title">엘리후: 하나님은 결코 불의를 행하지 않으신다</span>
+      <span class="toc-sub">"하나님은 사람의 행위를 따라 갚으시며"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch35')" onkeydown="if(event.key==='Enter')goTo(event,'ch35')">
+      <span class="toc-num">35</span>
+      <span class="toc-title">엘리후: 밤에 노래를 주시는 하나님</span>
+      <span class="toc-sub">"나를 지으신 하나님은 어디 계시냐"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch36')" onkeydown="if(event.key==='Enter')goTo(event,'ch36')">
+      <span class="toc-num">36</span>
+      <span class="toc-title">엘리후: 고난으로 귀를 여시는 하나님</span>
+      <span class="toc-sub">"하나님은 곤고한 자를 그 곤고에서 구원하시며"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch37')" onkeydown="if(event.key==='Enter')goTo(event,'ch37')">
+      <span class="toc-num">37</span>
+      <span class="toc-title">엘리후: 폭풍이 다가오다</span>
+      <span class="toc-sub">"번개를 보내시며", 북쪽에서 오는 금빛</span>
+    </a></div></div>
+<div class="toc-part p4"><div class="toc-part-h"><span>38 &ndash; 42장</span><b>폭풍 속의 하나님과 회복</b></div><div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch38')" onkeydown="if(event.key==='Enter')goTo(event,'ch38')">
+      <span class="toc-num">38</span>
+      <span class="toc-title">폭풍 속의 하나님</span>
+      <span class="toc-sub">"내가 땅의 기초를 놓을 때에 네가 어디 있었느냐"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch39')" onkeydown="if(event.key==='Enter')goTo(event,'ch39')">
+      <span class="toc-num">39</span>
+      <span class="toc-title">들짐승을 돌보시는 하나님</span>
+      <span class="toc-sub">산 염소, 들나귀, 들소, 타조, 말, 매</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch40')" onkeydown="if(event.key==='Enter')goTo(event,'ch40')">
+      <span class="toc-num">40</span>
+      <span class="toc-title">손으로 입을 가리다</span>
+      <span class="toc-sub">욥의 첫 대답, 베헤못</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch41')" onkeydown="if(event.key==='Enter')goTo(event,'ch41')">
+      <span class="toc-num">41</span>
+      <span class="toc-title">리워야단</span>
+      <span class="toc-sub">"갈고리로 리워야단을 끌어낼 수 있겠느냐"</span>
+    </a><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch42')" onkeydown="if(event.key==='Enter')goTo(event,'ch42')">
+      <span class="toc-num">42</span>
+      <span class="toc-title">이제는 눈으로 주를 뵈옵나이다</span>
+      <span class="toc-sub">욥의 회개, 친구들을 위한 기도, 갑절의 회복</span>
+    </a></div></div>
+</div>
+
+<section class="chapter part1" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>1장 · 까닭 없이 하나님을 경외하겠는가</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 1:1-22</span><span class="ref-item">1:9 · 1:21</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-5절</div>
+        <div>
+          <div class="flow-title">온전하고 정직한 사람</div>
+          <div class="flow-body">우스 땅에 <b class="hl-term">욥</b>이라는 사람이 있었다. <b class="hl-quote">"그 사람은 온전하고 정직하여 하나님을 경외하며 악에서 떠난 자더라"</b>. 아들 일곱과 딸 셋, 양 칠천, 낙타 삼천을 가진 동방에서 가장 큰 자였다. 자녀들이 잔치를 하면 혹시 죄를 지었을까 하여 아침 일찍 번제를 드렸다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-12절</div>
+        <div>
+          <div class="flow-title">하늘 회의</div>
+          <div class="flow-body">하나님의 아들들이 여호와 앞에 섰을 때 사탄도 왔다. 하나님이 "내 종 욥을 주의하여 보았느냐" 하시자 사탄이 답한다. <b class="hl-quote">"욥이 어찌 까닭 없이 하나님을 경외하리이까"</b>. 주께서 울타리로 두르시고 복을 주셨으니, 그 소유를 치시면 주를 향하여 욕하리이다. 하나님은 그의 몸에는 손대지 말라 하시고 허락하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-22절</div>
+        <div>
+          <div class="flow-title">하루에 들려온 네 소식</div>
+          <div class="flow-body">스바 사람들이 소와 나귀를 빼앗고, 하늘에서 불이 떨어져 양과 종들을 사르고, <b class="hl-term has-tip" data-tip="바벨론 남부의 민족 이름. 신바빌로니아 제국을 세운 사람들이라 바벨론을 가리키는 말로 쓰인다.">갈대아</b> 사람들이 낙타를 빼앗고, 큰 바람이 집을 무너뜨려 자녀들이 다 죽었다. 욥은 겉옷을 찢고 머리털을 밀고 땅에 엎드려 예배한다. <b class="hl-quote">"주신 이도 여호와시요 거두신 이도 여호와시오니 여호와의 이름이 찬송을 받으실지니이다"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하늘의 장면을 땅은 모른다</div>
+        <div class="teach-body">욥은 하늘에서 무슨 일이 있었는지 끝까지 몰랐다. 우리 고난에도 우리가 모르는 하늘의 이야기가 있을 수 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 복 때문인가, 하나님 때문인가</div>
+        <div class="teach-body">사탄의 질문은 우리 모두에게 묻는다. 복을 빼면 남는 것이 무엇인가.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 고난 속의 예배</div>
+        <div class="teach-body">욥은 모든 것을 잃은 날 땅에 엎드려 예배했다. 예배는 형편이 좋을 때만 드리는 것이 아니다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 사탄도 하나님의 허락 아래 있다</div>
+        <div class="teach-body">사탄은 하나님이 정하신 선을 넘을 수 없었다. 시험에도 하나님이 정하신 한계가 있다(고전 10:13).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">독자는 하늘의 장면을 알지만 욥은 끝까지 몰라요. 그 차이를 기억하며 읽으면 욥기가 새롭게 보여요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"사탄"은 누구인가?</div>
+        <div class="deep-body">히브리어 "하사탄"은 "그 고발자, 대적하는 자"라는 뜻이다. 욥기에서 그는 하나님 앞에서 사람을 고발하는 역할로 나온다(슥 3:1-2 참고). 신약은 그를 "우리 형제들을 참소하던 자"(계 12:10)라 부른다. 욥기는 악의 존재를 인정하면서도, 그가 하나님의 주권 아래에서만 움직인다는 것을 분명히 보여 준다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>우스 땅은 어디일까?</div>
+        <div class="deep-body">우스는 예레미야애가 4:21에서 에돔과 연결되고, 창세기 36:28에는 에돔 사람 가운데 우스라는 이름이 나온다. 그래서 사해 동남쪽 에돔 지역이나 그 동쪽 아라비아 북부로 본다. 욥은 이스라엘 사람이 아니었을 가능성이 크다. 하나님은 이스라엘 밖에서도 자신을 경외하는 사람을 보셨다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>다음 장</small>2장 · 칠 일 동안의 침묵</a></nav>
+</section>
+
+<section class="chapter part1" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>2장 · 칠 일 동안의 침묵</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 2:1-13</span><span class="ref-item">2:10 · 2:13</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">두 번째 하늘 회의</div>
+          <div class="flow-body">사탄은 다시 말한다. "가죽으로 가죽을 바꾸오니 사람이 그의 모든 소유물로 자기의 생명을 바꾸올지라." 그의 뼈와 살을 치시면 주를 향하여 욕하리이다. 하나님은 그의 생명만은 해하지 말라 하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-10절</div>
+        <div>
+          <div class="flow-title">재 가운데 앉은 욥</div>
+          <div class="flow-body">사탄이 욥의 발바닥에서 정수리까지 악성 종기가 나게 한다. 욥은 재 가운데 앉아 질그릇 조각으로 몸을 긁는다. 아내가 "당신이 그래도 자기의 온전함을 굳게 지키느냐 하나님을 욕하고 죽으라" 한다. 욥은 답한다. <b class="hl-quote">"우리가 하나님께 복을 받았은즉 화도 받지 아니하겠느냐"</b>. 이 모든 일에 욥이 입술로 범죄하지 아니하였다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-13절</div>
+        <div>
+          <div class="flow-title">칠 일 동안 함께 앉다</div>
+          <div class="flow-body">데만 사람 <b class="hl-term">엘리바스</b>, 수아 사람 <b class="hl-term">빌닷</b>, 나아마 사람 <b class="hl-term">소발</b>이 위로하러 온다. 멀리서 그를 알아보지 못할 정도였다. 그들은 소리 질러 울며 겉옷을 찢고 티끌을 날린다. <b class="hl-quote">"밤낮 칠 일 동안 그와 함께 땅에 앉았으나 욥의 고통이 심함을 보므로 그에게 한마디도 말하는 자가 없었더라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 복도 화도 하나님께 받는다</div>
+        <div class="teach-body">욥은 하나님을 복을 주는 도구로 보지 않았다. 좋은 날과 어려운 날 모두 하나님 손에 있다고 믿었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 가장 가까운 사람의 말도 시험이 된다</div>
+        <div class="teach-body">아내의 말은 고통 속에서 나온 말이었다. 욥은 그녀를 정죄하기보다 "어리석은 여자의 말"이라 했다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 친구들이 가장 잘한 일</div>
+        <div class="teach-body">칠 일 동안의 침묵이 친구들이 가장 잘한 일이었다. 고통받는 사람 곁에 말없이 함께 있는 것이 가장 큰 위로일 수 있다(롬 12:15).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">친구들이 가장 잘한 건 칠 일 동안 아무 말 없이 곁에 앉아 있었던 거예요. 말을 시작하면서부터 일이 틀어졌어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"욕하다"를 "축복하다"로 쓴 히브리어</div>
+        <div class="deep-body">1:5, 11과 2:5, 9의 "욕하다"는 히브리어로 "바라크(축복하다)"다. 옛 히브리 사람들은 "하나님을 저주한다"는 말을 차마 입에 올리지 못해서 반대말로 돌려 썼다. 사탄은 욥이 하나님을 "축복할"(곧 저주할) 것이라 했지만, 욥은 정말로 하나님의 이름을 찬송했다(1:21). 같은 단어가 정반대로 쓰이는 말놀이다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>칠 일은 무슨 뜻일까?</div>
+        <div class="deep-body">칠 일은 죽은 사람을 애도하는 기간이었다(창 50:10; 삼상 31:13). 친구들은 욥을 이미 죽은 사람처럼 애도한 셈이다. 지금도 유대인은 장례 후 칠 일 동안 "시바"라고 하여 바닥에 앉아 애도하며, 찾아온 사람들은 상주가 먼저 말하기 전에는 말하지 않는 관습이 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')"><small>이전 장</small>1장 · 까닭 없이 하나님을 경외하겠는가</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>다음 장</small>3장 · 태어난 날을 저주하다</a></nav>
+</section>
+
+<section class="chapter part2" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>3장 · 태어난 날을 저주하다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 3:1-26</span><span class="ref-item">3:25-26</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-10절</div>
+        <div>
+          <div class="flow-title">그 날이 어두웠더라면</div>
+          <div class="flow-body">칠 일 뒤 욥이 입을 열어 자기 생일을 저주한다. <b class="hl-quote">"내가 난 날이 멸망하였더라면, 사내 아이를 배었다 하던 그 밤도 그러하였더라면"</b>. 그 날이 어둠이 되고 빛도 비추지 않았으면 좋았겠다고 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-19절</div>
+        <div>
+          <div class="flow-title">어찌하여</div>
+          <div class="flow-body">"어찌하여 내가 태에서 죽어 나오지 아니하였던가." 그랬다면 지금 누워서 쉬고 있을 것이다. 거기서는 악한 자가 소요를 그치고 피곤한 자가 쉬며, 종이 상전에게서 놓인다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-26절</div>
+        <div>
+          <div class="flow-title">두려워하던 것이 내게 임하고</div>
+          <div class="flow-body">어찌하여 고난당하는 자에게 빛을 주시는가. <b class="hl-quote">"나의 두려워하는 그것이 내게 임하고 나의 무서워하는 그것이 내 몸에 미쳤구나 나에게는 평온도 없고 안일도 없고 휴식도 없고 다만 불안만이 있구나"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 탄식도 받으신다</div>
+        <div class="teach-body">욥은 하나님을 욕하지 않았지만 자기 삶을 깊이 탄식했다. 성경은 이런 탄식을 숨기지 않는다. 시편의 많은 기도도 그렇다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② "왜"라고 물어도 된다</div>
+        <div class="teach-body">욥은 "어찌하여"를 다섯 번 묻는다. 믿음은 질문이 없는 것이 아니라 질문을 하나님께 가져가는 것이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 정직한 고통의 언어</div>
+        <div class="teach-body">욥의 말은 날것 그대로다. 하나님 앞에서는 정직해도 괜찮다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>욥은 죽기를 원했지만 스스로 생명을 끊지 않았다</div>
+        <div class="deep-body">욥은 태어나지 않았으면, 혹은 태어나자마자 죽었으면 좋았겠다고 말한다. 그러나 스스로 생명을 끊으려 하지 않았고, 그 고통을 하나님께 쏟아 놓았다. 예레미야도 비슷한 말을 했다(렘 20:14-18). 고통이 너무 커서 이런 마음이 들 때는 혼자 견디지 말고 하나님께, 그리고 믿을 만한 사람에게 말해야 한다. 우리 교회도 함께 기도하며 곁에 있겠다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch2')" onkeydown="if(event.key==='Enter')goTo(event,'ch2')"><small>이전 장</small>2장 · 칠 일 동안의 침묵</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>다음 장</small>4장 · 엘리바스의 첫 말</a></nav>
+</section>
+
+<section class="chapter part2" id="ch4">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>4장 · 엘리바스의 첫 말</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 4:1-21</span><span class="ref-item">4:7-8</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">"네가 남을 가르쳤는데"</div>
+          <div class="flow-body">엘리바스가 말한다. 네가 전에 많은 사람을 가르치고 넘어지는 자를 붙들어 주었는데, 이제 이 일이 네게 이르매 네가 힘들어하는구나. 하나님을 경외함이 네 자신감이 아니냐.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-11절</div>
+        <div>
+          <div class="flow-title">뿌린 대로 거둔다</div>
+          <div class="flow-body"><b class="hl-quote">"생각하여 보라 죄 없이 망한 자가 누구인가 정직한 자의 끊어짐이 어디 있는가 내가 보건대 악을 밭 갈고 독을 뿌리는 자는 그대로 거두나니"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-21절</div>
+        <div>
+          <div class="flow-title">밤에 들은 소리</div>
+          <div class="flow-body">엘리바스는 밤에 한 영이 지나가며 "사람이 어찌 하나님보다 의롭겠느냐" 하는 소리를 들었다고 한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 맞는 말이 틀린 위로가 될 수 있다</div>
+        <div class="teach-body">"뿌린 대로 거둔다"는 일반적으로 맞는 말이다(갈 6:7). 그러나 그것을 모든 고난에 적용하면 고통받는 사람을 정죄하게 된다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 경험이 진리의 기준은 아니다</div>
+        <div class="teach-body">엘리바스는 "내가 보건대", "내가 들었다"며 자기 경험과 체험을 근거로 삼았다. 개인의 체험보다 하나님의 말씀이 기준이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 위로하러 와서 가르치다</div>
+        <div class="teach-body">친구들은 위로하러 왔지만 곧 욥을 가르치려 했다. 아픈 사람에게는 정답보다 공감이 먼저다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>친구들의 공식, "인과응보"</div>
+        <div class="deep-body">세 친구는 모두 같은 공식을 가지고 있었다. 의인은 복을 받고 악인은 벌을 받는다. 그러니 욥이 고난을 받는다면 죄가 있다는 것이다. 이 생각은 잠언의 여러 말씀처럼 일반적인 원리로는 맞지만, 예외 없는 법칙으로 만들면 틀린다. 예수님도 "이 사람이 맹인으로 난 것이 누구의 죄 때문입니까"라는 질문에 "자기 죄나 그 부모의 죄로 인한 것이 아니라 그에게서 하나님이 하시는 일을 나타내고자 하심이라"고 답하셨다(요 9:2-3). 하나님은 마지막에 친구들이 옳지 않았다고 하셨다(42:7).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch3')" onkeydown="if(event.key==='Enter')goTo(event,'ch3')"><small>이전 장</small>3장 · 태어난 날을 저주하다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>다음 장</small>5장 · 엘리바스: 하나님을 찾으라</a></nav>
+</section>
+
+<section class="chapter part2" id="ch5">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>5장 · 엘리바스: 하나님을 찾으라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 5:1-27</span><span class="ref-item">5:17-18</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">불꽃이 위로 날아가는 것같이</div>
+          <div class="flow-body">어리석은 자는 분노로 죽는다. <b class="hl-quote">"사람은 고생을 위하여 났으니 불꽃이 위로 날아가는 것 같으니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-16절</div>
+        <div>
+          <div class="flow-title">나라면 하나님을 찾겠다</div>
+          <div class="flow-body"><b class="hl-quote">"나라면 하나님을 찾겠고 내 일을 하나님께 의탁하리라"</b>. 하나님은 헤아릴 수 없는 큰일을 행하시고 낮은 자를 높이시며 간교한 자의 계교를 꺾으신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">17-27절</div>
+        <div>
+          <div class="flow-title">하나님의 징계</div>
+          <div class="flow-body"><b class="hl-quote">"볼지어다 하나님께 징계 받는 자에게는 복이 있나니 그런즉 너는 전능자의 징계를 업신여기지 말지니라 하나님은 아프게 하시다가 싸매시며 상하게 하시다가 그 손으로 고치시나니"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 바른 말도 때와 사람을 가려야 한다</div>
+        <div class="teach-body">"나라면 하나님을 찾겠다"는 좋은 말이지만, 이미 하나님을 찾고 있는 사람에게는 상처가 된다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 징계와 고난은 다르다</div>
+        <div class="teach-body">하나님의 징계는 실제로 있다(히 12:5-11). 그러나 모든 고난이 징계는 아니다. 욥의 고난은 징계가 아니었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 아프게 하시다가 싸매시는 하나님</div>
+        <div class="teach-body">엘리바스의 이 말은 결국 욥의 이야기 끝에서 사실이 된다. 다만 그 이유는 엘리바스의 생각과 달랐다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>신약이 인용한 엘리바스의 말</div>
+        <div class="deep-body">바울은 고린도전서 3:19에서 욥기 5:13 "지혜로운 자로 하여금 자기 꾀에 빠지게 하시며"를 인용한다. 하나님이 친구들의 결론을 틀렸다고 하셨는데도 그 말을 인용한 것은, 친구들의 말 가운데에도 하나님에 대한 참된 진술이 많았다는 뜻이다. 문제는 그 진리를 욥에게 잘못 적용한 데 있었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch4')" onkeydown="if(event.key==='Enter')goTo(event,'ch4')"><small>이전 장</small>4장 · 엘리바스의 첫 말</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>다음 장</small>6장 · 욥의 대답: 시내 같은 친구들</a></nav>
+</section>
+
+<section class="chapter part2" id="ch6">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>6장 · 욥의 대답: 시내 같은 친구들</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 6:1-30</span><span class="ref-item">6:14-15</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-13절</div>
+        <div>
+          <div class="flow-title">모래보다 무거운 괴로움</div>
+          <div class="flow-body"><b class="hl-quote">"나의 괴로움을 달아 보며 나의 파멸을 저울 위에 모두 놓을 수 있다면 바다의 모래보다도 무거울 것이라"</b>. 차라리 하나님이 나를 멸하셨으면 좋겠다. 그러면 거룩하신 이의 말씀을 거역하지 않았다는 것이 내 위로가 되리라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-21절</div>
+        <div>
+          <div class="flow-title">물 없는 시내 같은 친구들</div>
+          <div class="flow-body"><b class="hl-quote">"낙심한 자가 비록 전능자를 경외하기를 저버릴지라도 그의 친구로부터 동정을 받느니라 내 형제들은 개울과 같이 변덕스럽고"</b>. 겨울엔 얼음이 넘치지만 더울 때는 말라 버리는 시내 같다. 대상들이 물을 찾아 왔다가 부끄러워 돌아가는 시내처럼 너희가 그렇다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">22-30절</div>
+        <div>
+          <div class="flow-title">"내게 가르치라"</div>
+          <div class="flow-body">내가 무엇을 잘못했는지 가르쳐 달라, 내가 잠잠하리라. 옳은 말이 어찌 그리 고통스러운가.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 고통의 무게를 인정해 주라</div>
+        <div class="teach-body">욥은 자기 괴로움을 저울에 달아 달라고 했다. 고통받는 사람은 해결보다 먼저 그 무게를 알아 주기를 바란다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 필요할 때 마르는 친구</div>
+        <div class="teach-body">친구들은 가장 필요할 때 마른 시내가 되었다. 진짜 친구는 어려운 때에 곁에 있다(잠 17:17).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 낙심한 사람에게 필요한 것</div>
+        <div class="teach-body">"낙심한 자가 비록 전능자를 경외하기를 저버릴지라도 친구로부터 동정을 받느니라." 흔들리는 사람에게는 먼저 따뜻함이 필요하다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"와디"라는 시내</div>
+        <div class="deep-body">6:15의 "개울"은 히브리어로 "나할", 아랍어로 "와디"라고 부르는 마른 골짜기다. 중동의 와디는 우기에 갑자기 물이 넘쳐 홍수가 나지만, 여름에는 바닥이 완전히 말라 버린다. 사막을 지나는 대상들이 물을 기대하고 왔다가 마른 바닥을 보고 실망하는 장면은 당시 사람들에게 아주 생생한 그림이었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch5')" onkeydown="if(event.key==='Enter')goTo(event,'ch5')"><small>이전 장</small>5장 · 엘리바스: 하나님을 찾으라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>다음 장</small>7장 · 욥: 하나님께 직접 말하다</a></nav>
+</section>
+
+<section class="chapter part2" id="ch7">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>7장 · 욥: 하나님께 직접 말하다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 7:1-21</span><span class="ref-item">7:17-18</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-10절</div>
+        <div>
+          <div class="flow-title">희망 없이 지나가는 날</div>
+          <div class="flow-body">사람에게는 이 땅에 힘든 노동이 있다. <b class="hl-quote">"나의 날은 베틀의 북보다 빠르니 희망 없이 보내는구나"</b>. 누우면 언제 일어날까 하고, 밤이 길어 새벽까지 뒤척인다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">11-16절</div>
+        <div>
+          <div class="flow-title">입을 막지 않으리라</div>
+          <div class="flow-body"><b class="hl-quote">"그런즉 내가 내 입을 금하지 아니하고 내 영혼의 아픔 때문에 말하며 내 마음의 괴로움 때문에 불평하리이다"</b>. 잠자리에서도 꿈으로 놀라게 하시니 차라리 죽기를 원한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">17-21절</div>
+        <div>
+          <div class="flow-title">사람이 무엇이관대</div>
+          <div class="flow-body"><b class="hl-quote">"사람이 무엇이기에 주께서 그를 크게 만드사 그에게 마음을 두시고 아침마다 권징하시며 순간마다 단련하시나이까"</b>. 어찌하여 나를 과녁으로 삼으셨나이까.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 친구에게서 하나님께로</div>
+        <div class="teach-body">욥은 친구들에게 말하다가 하나님께 직접 말하기 시작한다. 고통을 사람에게만 쏟지 말고 하나님께 가져가라.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님께 불평할 수 있는 관계</div>
+        <div class="teach-body">욥은 하나님을 떠나지 않고 하나님께 불평했다. 하나님께 말하는 것 자체가 믿음이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 같은 질문, 다른 마음</div>
+        <div class="teach-body">"사람이 무엇이관대"는 시편 8편의 찬양과 같은 질문이지만, 욥은 고통 속에서 묻는다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>시편 8편을 뒤집은 욥의 말</div>
+        <div class="deep-body">시편 8:4 "사람이 무엇이기에 주께서 그를 생각하시며"는 하나님이 사람을 귀하게 여기신다는 감사의 찬양이다. 욥 7:17은 같은 질문을 던지지만 "왜 저를 이렇게 계속 지켜보시며 괴롭히십니까"라는 탄식으로 쓴다. 욥은 하나님의 관심이 오히려 감시처럼 느껴졌다. 히브리서 2:6-9는 시편 8편을 예수 그리스도께 적용한다. 고난받는 인간의 자리로 내려오신 분이 결국 영광의 자리에 서신다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch6')" onkeydown="if(event.key==='Enter')goTo(event,'ch6')"><small>이전 장</small>6장 · 욥의 대답: 시내 같은 친구들</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>다음 장</small>8장 · 빌닷: 조상들에게 물어보라</a></nav>
+</section>
+
+<section class="chapter part2" id="ch8">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>8장 · 빌닷: 조상들에게 물어보라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 8:1-22</span><span class="ref-item">8:7</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">"하나님이 어찌 정의를 굽게 하시겠느냐"</div>
+          <div class="flow-body">수아 사람 빌닷이 말한다. 네 자녀들이 죄를 지었으므로 그 죄에 버려두셨다. 네가 청결하고 정직하면 하나님이 너를 돌보실 것이다. <b class="hl-quote">"네 시작은 미약하였으나 네 나중은 심히 창대하리라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-19절</div>
+        <div>
+          <div class="flow-title">옛 사람들에게 물어보라</div>
+          <div class="flow-body">우리는 어제부터 있었을 뿐이니 조상들의 지혜를 들으라. 물 없는 갈대는 자라지 못하고, 하나님을 잊는 자의 소망은 거미줄 같다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-22절</div>
+        <div>
+          <div class="flow-title">하나님은 온전한 사람을 버리지 않으신다</div>
+          <div class="flow-body">하나님은 순전한 사람을 버리지 아니하시고 악한 자를 붙들어 주지 아니하신다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 자녀의 죽음을 죄로 설명하지 말라</div>
+        <div class="teach-body">빌닷은 욥의 자녀들이 죄 때문에 죽었다고 했다. 가장 깊은 상처에 소금을 뿌린 말이었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 좋은 성구도 문맥이 있다</div>
+        <div class="teach-body">"네 시작은 미약하였으나 네 나중은 창대하리라"는 많이 사랑받는 말씀이지만, 원래는 "네가 회개하면"이라는 조건을 단 빌닷의 말이다. 다만 하나님은 실제로 욥의 나중을 처음보다 더 복되게 하셨다(42:12).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 전통도 하나님의 뜻을 다 담지 못한다</div>
+        <div class="teach-body">빌닷은 조상들의 지혜를 근거로 삼았다. 전통은 소중하지만 하나님의 살아 있는 일하심을 다 설명하지 못한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>개업 축하 액자의 그 말씀</div>
+        <div class="deep-body">"네 시작은 미약하였으나 네 나중은 심히 창대하리라"는 한국 교회에서 개업 축하 액자에 가장 많이 쓰이는 말씀 가운데 하나다. 그런데 이 말은 욥의 자녀가 죄로 죽었다고 말한 빌닷의 조건부 약속이다. 하나님은 마지막에 친구들의 말이 옳지 않다고 하셨다(42:7). 그렇다고 이 말씀을 쓰면 안 된다는 뜻은 아니다. 42:12에서 하나님은 실제로 욥의 나중을 처음보다 더 복되게 하셨기 때문이다. 다만 성경을 읽을 때 누가, 누구에게, 어떤 상황에서 한 말인지 함께 보는 습관이 필요하다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch7')" onkeydown="if(event.key==='Enter')goTo(event,'ch7')"><small>이전 장</small>7장 · 욥: 하나님께 직접 말하다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>다음 장</small>9장 · 욥: 우리 사이에 판결자가 없구나</a></nav>
+</section>
+
+<section class="chapter part2" id="ch9">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>9장 · 욥: 우리 사이에 판결자가 없구나</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 9:1-35</span><span class="ref-item">9:32-33</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-13절</div>
+        <div>
+          <div class="flow-title">누가 하나님 앞에 의롭겠는가</div>
+          <div class="flow-body">욥은 친구들의 말에 동의한다. 사람이 어찌 하나님 앞에 의로우랴. 하나님은 산을 옮기시고 땅을 흔드시며 북두성과 삼성과 묘성을 만드셨다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-24절</div>
+        <div>
+          <div class="flow-title">하나님과 재판할 수 없다</div>
+          <div class="flow-body">내가 의로울지라도 대답하지 못하겠고 나를 심판하실 그에게 간구할 뿐이다. 그는 폭풍으로 나를 치시고 까닭 없이 내 상처를 깊게 하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">25-35절</div>
+        <div>
+          <div class="flow-title">판결자가 있다면</div>
+          <div class="flow-body"><b class="hl-quote">"하나님은 나처럼 사람이 아니신즉 내가 그에게 대답할 수 없으며 함께 들어가 재판을 할 수도 없고 우리 사이에 손을 얹을 판결자도 없구나"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님의 크심 앞에 선 인간</div>
+        <div class="teach-body">욥은 하나님의 능력을 잘 알았다. 그래서 더 두려웠다. 하나님은 너무 크시고 사람은 너무 작다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 중재자를 향한 갈망</div>
+        <div class="teach-body">욥은 하나님과 자신 사이에 서 줄 누군가를 원했다. 이 갈망은 신약에서 응답된다. "하나님과 사람 사이에 중보자도 한 분이시니 곧 사람이신 그리스도 예수라"(딤전 2:5).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 정직한 혼란도 믿음의 일부</div>
+        <div class="teach-body">욥은 하나님을 부정하지 않으면서도 이해할 수 없다고 말한다. 이 정직함이 결국 하나님을 만나는 길이 된다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>욥이 말한 별자리들</div>
+        <div class="deep-body">9:9의 "북두성과 삼성과 묘성"은 히브리어로 아쉬, 케실, 키마다. 학자들은 이를 큰곰자리, 오리온자리, 플레이아데스 성단으로 본다. 38:31-32에서 하나님은 욥에게 다시 묻는다. "네가 묘성을 매어 묶을 수 있으며 삼성의 띠를 풀 수 있겠느냐." 욥이 말한 하나님의 크심을 하나님이 직접 다시 보여 주신다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch8')" onkeydown="if(event.key==='Enter')goTo(event,'ch8')"><small>이전 장</small>8장 · 빌닷: 조상들에게 물어보라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>다음 장</small>10장 · 욥: 주께서 나를 지으셨는데</a></nav>
+</section>
+
+<section class="chapter part2" id="ch10">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>10장 · 욥: 주께서 나를 지으셨는데</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 10:1-22</span><span class="ref-item">10:8-12</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">"무슨 까닭으로 나와 더불어 변론하시는지"</div>
+          <div class="flow-body">욥은 하나님께 말한다. 나를 정죄하지 마시옵고 무슨 까닭으로 나와 더불어 변론하시는지 알게 하옵소서. 주께서 나의 악하지 않음을 아시나이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-17절</div>
+        <div>
+          <div class="flow-title">주의 손이 나를 빚으셨는데</div>
+          <div class="flow-body"><b class="hl-quote">"주의 손으로 나를 빚으셨으며 만드셨는데 이제 나를 멸하시나이다 기억하옵소서 주께서 내 몸 지으시기를 흙을 뭉치듯 하셨거늘"</b>. 젖처럼 쏟으시고 엉긴 젖처럼 엉기게 하시고, 가죽과 살로 입히시며 뼈와 힘줄로 엮으셨나이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">18-22절</div>
+        <div>
+          <div class="flow-title">잠시라도 평안을</div>
+          <div class="flow-body">어찌하여 나를 태에서 나오게 하셨나이까. 내 날은 적지 아니하니이까. 그만두시고 나를 버려두사 잠시나마 평안하게 하옵소서.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 창조주에게 호소하다</div>
+        <div class="teach-body">욥은 하나님이 자신을 정성껏 지으셨다는 것을 근거로 호소한다. 하나님이 지으신 것을 하나님이 왜 부수시는가.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 모태에서부터 하나님의 손</div>
+        <div class="teach-body">욥의 말은 시편 139:13-16처럼 태아를 빚으시는 하나님을 그린다. 하나님은 우리가 태어나기 전부터 우리를 아셨다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 이해되지 않아도 하나님께</div>
+        <div class="teach-body">욥은 하나님을 떠나지 않고 계속 하나님께 묻는다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"젖처럼 쏟고 엉긴 젖처럼"</div>
+        <div class="deep-body">10:10의 표현은 고대 사람들이 태아가 생기는 과정을 우유가 엉겨 치즈가 되는 것에 비유한 것이다. 이어서 가죽과 살, 뼈와 힘줄로 사람을 짜듯 엮으신다고 한다(10:11). 현대 과학 언어는 아니지만, 생명이 만들어지는 신비 전체를 하나님의 정성스러운 손길로 고백한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch9')" onkeydown="if(event.key==='Enter')goTo(event,'ch9')"><small>이전 장</small>9장 · 욥: 우리 사이에 판결자가 없구나</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>다음 장</small>11장 · 소발: 네 죄보다 덜 받았다</a></nav>
+</section>
+
+<section class="chapter part2" id="ch11">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>11장 · 소발: 네 죄보다 덜 받았다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 11:1-20</span><span class="ref-item">11:6-7</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">가장 날카로운 말</div>
+          <div class="flow-body">나아마 사람 소발이 말한다. 말이 많은 사람이 어찌 의롭다 함을 얻겠느냐. <b class="hl-quote">"하나님께서 너로 하여금 너의 죄를 잊게 하여 주셨음을 알라"</b>, 네가 받은 벌이 네 죄보다 가볍다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-12절</div>
+        <div>
+          <div class="flow-title">하나님의 오묘함</div>
+          <div class="flow-body"><b class="hl-quote">"네가 하나님의 오묘함을 어찌 능히 측량하며 전능자를 어찌 능히 완전히 알겠느냐"</b>. 하늘보다 높고 <b class="hl-term has-tip" data-tip="구약에서 죽은 사람이 가는 곳을 가리키는 말. &quot;음부&quot;, &quot;무덤&quot;으로도 옮긴다.">스올</b>보다 깊다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-20절</div>
+        <div>
+          <div class="flow-title">손을 내밀면 회복되리라</div>
+          <div class="flow-body">네가 마음을 바로 정하고 하나님을 향하여 손을 들고 죄악을 멀리하면 고난을 잊고 밝은 아침 같이 되리라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님의 깊이를 말하면서 자기는 다 안다고</div>
+        <div class="teach-body">소발은 하나님을 측량할 수 없다고 하면서 욥이 왜 고난을 받는지는 다 안다고 했다. 겸손한 말을 하면서 교만할 수 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② "네 죄보다 덜 받았다"</div>
+        <div class="teach-body">이 말은 소발이 한 말 중 가장 잔인했다. 고통받는 사람에게 더 고통받아야 한다고 말하지 말라.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님의 깊이는 참으로 크다</div>
+        <div class="teach-body">소발의 말 자체는 바르다. 바울도 "깊도다 하나님의 지혜와 지식의 부요함이여"라고 고백했다(롬 11:33). 이 진리는 38–41장에서 하나님이 직접 보여 주신다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>세 친구의 말투가 점점 거칠어진다</div>
+        <div class="deep-body">엘리바스는 정중하게 시작했고(4:2), 빌닷은 더 단호했으며(8:2-4), 소발은 처음부터 욥을 말 많은 자, 거짓말하는 자로 몰아세운다(11:2-3). 논쟁이 세 번 돌면서 친구들의 말은 점점 짧아지고 거칠어진다. 3차에서 빌닷은 겨우 여섯 절만 말하고, 소발은 아예 말하지 않는다. 자기 공식으로 설명이 안 되자 할 말을 잃은 것이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch10')" onkeydown="if(event.key==='Enter')goTo(event,'ch10')"><small>이전 장</small>10장 · 욥: 주께서 나를 지으셨는데</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>다음 장</small>12장 · 욥: 짐승에게 물어보라</a></nav>
+</section>
+
+<section class="chapter part2" id="ch12">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>12장 · 욥: 짐승에게 물어보라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 12:1-25</span><span class="ref-item">12:10</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">너희만 지혜 있느냐</div>
+          <div class="flow-body"><b class="hl-quote">"너희만 참으로 백성이로구나 너희가 죽으면 지혜도 죽겠구나"</b>. 나도 너희만 못하지 아니하니라. 하나님을 불러 응답을 받던 내가 이웃에게 웃음거리가 되었구나.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-12절</div>
+        <div>
+          <div class="flow-title">짐승과 새에게 물어보라</div>
+          <div class="flow-body">이제 짐승에게 물어보라 그것들이 네게 가르치리라. <b class="hl-quote">"모든 생물의 생명과 모든 사람의 육신의 목숨이 다 그의 손에 있느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-25절</div>
+        <div>
+          <div class="flow-title">하나님의 주권</div>
+          <div class="flow-body">지혜와 권능이 하나님께 있다. 그가 헐면 다시 세울 수 없고, 사람을 가두면 놓아 주지 못한다. 그는 모사를 벌거벗겨 끌어가시고 왕들의 띠를 푸신다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님의 주권은 친구들만의 신학이 아니다</div>
+        <div class="teach-body">욥도 하나님의 크심과 주권을 잘 알았다. 문제는 그 주권 아래서 왜 이런 일이 일어나는지였다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 모든 생명이 하나님 손에</div>
+        <div class="teach-body">하나님은 높은 사람과 낮은 사람, 지혜자와 어리석은 자를 모두 다스리신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 조롱받는 의인</div>
+        <div class="teach-body">"의롭고 온전한 자가 조롱거리가 되었구나"(12:4). 의인이 고난받을 때 세상은 쉽게 비웃는다. 예수님도 그러셨다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>욥기의 시는 어떤 히브리어인가</div>
+        <div class="deep-body">욥기의 시 부분은 구약에서 가장 어렵고 아름다운 히브리어로 꼽힌다. 다른 곳에서 한 번밖에 나오지 않는 단어가 백 개가 넘고, 아람어와 아랍어 계통의 낱말도 많다. 그래서 번역마다 차이가 크다. 이 어려움 자체가 욥의 고통과 질문의 깊이를 보여 준다는 해석도 있다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch11')" onkeydown="if(event.key==='Enter')goTo(event,'ch11')"><small>이전 장</small>11장 · 소발: 네 죄보다 덜 받았다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>다음 장</small>13장 · 욥: 그가 나를 죽이실지라도</a></nav>
+</section>
+
+<section class="chapter part2" id="ch13">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>13장 · 욥: 그가 나를 죽이실지라도</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 13:1-28</span><span class="ref-item">13:15</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">거짓을 지어내는 자들</div>
+          <div class="flow-body">너희는 거짓말을 지어내는 자요 다 쓸모없는 의원이니라. <b class="hl-quote">"너희가 잠잠하고 잠잠하면 그것이 너희의 지혜일 것이니라"</b>. 너희가 하나님을 위하여 불의를 말하려느냐.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-19절</div>
+        <div>
+          <div class="flow-title">그래도 그를 바라리라</div>
+          <div class="flow-body"><b class="hl-quote">"그가 나를 죽이시리니 내가 희망이 없노라 그러나 그의 앞에서 내 행위를 아뢰리라"</b>(개역개정). 다른 번역은 "그가 나를 죽이실지라도 나는 그를 의뢰하리니"로 옮긴다. 경건하지 않은 자는 그 앞에 이르지 못하나니 이것이 나의 구원이 되리라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">20-28절</div>
+        <div>
+          <div class="flow-title">두 가지만 허락하소서</div>
+          <div class="flow-body">주의 손을 내게서 멀리하시고 주의 위엄으로 나를 두렵게 하지 마소서. 그리고 부르시면 내가 대답하리이다. 나의 죄가 얼마나 되는지 알게 하옵소서.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님을 변호하려고 거짓말하지 말라</div>
+        <div class="teach-body">친구들은 하나님 편을 든다면서 사실이 아닌 말을 했다. 하나님은 우리 거짓 변호가 필요하지 않으시다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 침묵이 지혜일 때가 있다</div>
+        <div class="teach-body">"너희가 잠잠하면 그것이 지혜일 것이라." 고통받는 사람 앞에서 말을 아끼는 것이 지혜다(잠 17:28).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님 앞에 직접 서고 싶다</div>
+        <div class="teach-body">욥은 친구들이 아니라 하나님께 직접 듣고 싶어 했다. 그 소원은 38장에서 이루어진다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>13:15는 왜 번역이 둘로 갈릴까?</div>
+        <div class="deep-body">히브리어 원문(케티브)은 "로(아니다)"로 적혀 있어 "그가 나를 죽이시리니 내가 희망이 없다"로 읽힌다. 그런데 유대 학자들이 읽을 때 고쳐 읽으라고 표시한 난외 읽기(케레)는 "로(그에게)"로, "그가 나를 죽이실지라도 나는 그를 바라리라"가 된다. 두 단어는 소리가 같고 철자만 다르다. 개역개정은 앞의 것을, 개역한글과 킹제임스 등은 뒤의 것을 따랐다. 두 읽기 모두 욥의 마음을 보여 준다. 소망이 없다고 느끼면서도 끝내 하나님 앞을 떠나지 않는 것이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch12')" onkeydown="if(event.key==='Enter')goTo(event,'ch12')"><small>이전 장</small>12장 · 욥: 짐승에게 물어보라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>다음 장</small>14장 · 욥: 사람이 죽으면 다시 살겠습니까</a></nav>
+</section>
+
+<section class="chapter part2" id="ch14">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>14장 · 욥: 사람이 죽으면 다시 살겠습니까</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 14:1-22</span><span class="ref-item">14:7 · 14:14</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">여인에게서 난 사람은</div>
+          <div class="flow-body"><b class="hl-quote">"여인에게서 난 사람은 사는 날이 짧고 걱정이 가득하며 그는 꽃과 같이 자라나서 시들며 그림자 같이 지나가며 머물지 아니하거늘"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-12절</div>
+        <div>
+          <div class="flow-title">나무는 다시 움이 나지만</div>
+          <div class="flow-body"><b class="hl-quote">"나무는 희망이 있나니 찍힐지라도 다시 움이 나서 연한 가지가 끊이지 아니하며"</b>. 물 기운에 다시 움이 돋는다. 그러나 사람은 죽으면 소멸되나니 숨이 끊어지면 그가 어디 있느냐.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-22절</div>
+        <div>
+          <div class="flow-title">"사람이 죽으면 어찌 다시 살리이까"</div>
+          <div class="flow-body">주는 나를 스올에 감추시고 주의 진노를 돌이키실 때까지 숨기시고 나를 위하여 규례를 정하시고 나를 기억하옵소서. <b class="hl-quote">"장정이라도 죽으면 어찌 다시 살리이까 나는 나의 모든 고난의 날 동안을 참고 풀려나기를 기다리겠나이다"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 인생의 짧음을 기억하라</div>
+        <div class="teach-body">사람은 꽃처럼 피었다 지고 그림자처럼 지나간다. 이것을 아는 것이 지혜의 시작이다(시 90:12).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 나무만도 못한가</div>
+        <div class="teach-body">찍힌 그루터기에도 새 순이 나는데, 사람은 죽으면 끝인가. 욥의 질문은 이사야 11:1의 "이새의 줄기에서 한 싹이 나며"로 이어진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 부활을 향한 질문</div>
+        <div class="teach-body">"사람이 죽으면 다시 살리이까." 구약에서 가장 깊은 질문 가운데 하나다. 이 질문의 대답은 빈 무덤에서 주어졌다(요 11:25).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">"나무는 찍혀도 다시 움이 나는데, 사람은 죽으면 다시 살 수 있을까요?" 욥의 이 질문에 대한 답은 부활의 아침에 주어졌어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>구약 사람들은 죽음 뒤를 어떻게 생각했을까?</div>
+        <div class="deep-body">구약의 많은 본문은 죽은 사람이 "스올"이라는 어두운 곳으로 내려간다고 말한다. 부활에 대한 분명한 소망은 구약 후반에 가서야 뚜렷해진다(사 26:19; 단 12:2). 욥은 그 소망이 아직 분명하지 않던 때에 "다시 살 수 있다면"이라고 물으며, 19:25-27에서 더 나아간다. 욥의 질문은 부활 신앙을 향해 손을 뻗는 질문이었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch13')" onkeydown="if(event.key==='Enter')goTo(event,'ch13')"><small>이전 장</small>13장 · 욥: 그가 나를 죽이실지라도</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>다음 장</small>15장 · 엘리바스의 두 번째 말</a></nav>
+</section>
+
+<section class="chapter part2" id="ch15">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>15장 · 엘리바스의 두 번째 말</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 15:1-35</span><span class="ref-item">15:6</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-16절</div>
+        <div>
+          <div class="flow-title">네 입이 너를 정죄한다</div>
+          <div class="flow-body">엘리바스는 더 강하게 말한다. 지혜로운 자가 어찌 헛된 지식으로 대답하겠느냐. <b class="hl-quote">"너를 정죄한 것은 내가 아니요 네 입이라"</b>. 네가 하나님을 경외하는 일을 그만두게 하는구나.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">17-35절</div>
+        <div>
+          <div class="flow-title">악인은 평생 고통을 받는다</div>
+          <div class="flow-body">악인은 그의 일평생에 고통을 당하며, 두려운 소리가 그의 귀에 들리고, 칼날이 그를 노린다. 그는 포도나무의 익지 못한 열매가 떨어짐 같이 될 것이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 정죄는 쉽고 공감은 어렵다</div>
+        <div class="teach-body">엘리바스는 처음보다 훨씬 날카로워졌다. 논쟁이 길어질수록 상대를 이기려는 마음이 커진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 악인의 끝에 대한 그림</div>
+        <div class="teach-body">엘리바스의 그림 자체는 성경 곳곳에 나오는 진리다(시 1편). 그러나 그것을 욥에게 덧씌운 것이 잘못이었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>2차 논쟁의 주제, 악인의 운명</div>
+        <div class="deep-body">두 번째 논쟁에서 세 친구는 모두 "악인의 끝"을 길게 묘사한다(15장, 18장, 20장). 욥을 직접 악인이라 부르지는 않지만, 그 그림을 보여 주며 욥이 거기에 해당한다고 암시한다. 욥은 21장에서 현실을 보라고 반박한다. 실제로는 악인이 잘사는 경우도 많지 않으냐.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch14')" onkeydown="if(event.key==='Enter')goTo(event,'ch14')"><small>이전 장</small>14장 · 욥: 사람이 죽으면 다시 살겠습니까</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>다음 장</small>16장 · 욥: 하늘에 계신 나의 증인</a></nav>
+</section>
+
+<section class="chapter part2" id="ch16">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>16장 · 욥: 하늘에 계신 나의 증인</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 16:1-22</span><span class="ref-item">16:19</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">재난을 주는 위로자들</div>
+          <div class="flow-body"><b class="hl-quote">"이런 말은 내가 많이 들었나니 너희는 다 재난을 주는 위로자들이로구나"</b>. 너희가 내 처지라면 나도 너희처럼 말할 수 있으나, 나는 입으로 너희를 강하게 하고 입술의 위로로 너희의 근심을 풀었으리라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-17절</div>
+        <div>
+          <div class="flow-title">하나님이 나를 치셨다</div>
+          <div class="flow-body">하나님이 나를 지치게 하시고 나를 찢으시며 과녁으로 세우셨다. 내 얼굴은 울음으로 붉었고 눈꺼풀에는 죽음의 그늘이 있다. 그러나 내 손에는 포악이 없고 나의 기도는 정결하니라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">18-22절</div>
+        <div>
+          <div class="flow-title">하늘의 증인</div>
+          <div class="flow-body"><b class="hl-quote">"지금 나의 증인이 하늘에 계시고 나의 중보자가 높은 데 계시니라"</b>. 나의 친구는 나를 조롱하고 내 눈은 하나님을 향하여 눈물을 흘리니, 사람과 하나님 사이에 중재하시기를 원하노라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 위로가 재난이 될 때</div>
+        <div class="teach-body">친구들의 말은 위로가 아니라 또 하나의 재난이 되었다. 위로하는 사람은 자기 말이 어떻게 들리는지 살펴야 한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님을 피해 하나님께로</div>
+        <div class="teach-body">욥은 하나님이 자신을 치신다고 느끼면서도 하늘의 증인, 곧 하나님께 호소한다. 하나님 외에는 갈 곳이 없었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하늘의 중보자</div>
+        <div class="teach-body">9장에서 "판결자가 없다"고 했던 욥이 이제 "하늘에 증인이 계신다"고 말한다. 고난 속에서 욥의 소망이 자라고 있다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>9장 → 16장 → 19장, 자라는 소망</div>
+        <div class="deep-body">욥의 소망은 단계적으로 자란다. 9:33에서는 "우리 사이에 손을 얹을 판결자가 없다"고 탄식했다. 16:19에서는 "나의 증인이 하늘에 계시다"고 말한다. 19:25에서는 "나의 대속자가 살아 계시니 마침내 그가 땅 위에 서실 것이라"고 고백한다. 고난이 깊어질수록 욥의 눈은 자신을 변호해 주실 분을 향해 더 분명해진다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch15')" onkeydown="if(event.key==='Enter')goTo(event,'ch15')"><small>이전 장</small>15장 · 엘리바스의 두 번째 말</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>다음 장</small>17장 · 욥: 나의 소망이 어디 있느냐</a></nav>
+</section>
+
+<section class="chapter part2" id="ch17">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>17장 · 욥: 나의 소망이 어디 있느냐</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 17:1-16</span><span class="ref-item">17:15</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-9절</div>
+        <div>
+          <div class="flow-title">무덤이 나를 위하여 준비되었구나</div>
+          <div class="flow-body">나의 기운이 쇠하였으며 나의 날이 다하였고 무덤이 나를 위하여 준비되었구나. 조롱하는 자들이 나와 함께 있다. 그러나 <b class="hl-quote">"의인은 그 길을 꾸준히 가고 손이 깨끗한 자는 점점 힘을 얻느니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-16절</div>
+        <div>
+          <div class="flow-title">나의 소망은 어디 있느냐</div>
+          <div class="flow-body">내가 스올이 내 집이 되기를 바라면, 무덤에게 너는 내 아버지라 하면, <b class="hl-quote">"나의 희망이 어디 있으며 나의 희망을 누가 보겠느냐"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 의인은 그 길을 계속 간다</div>
+        <div class="teach-body">욥은 바닥까지 내려간 순간에도 의인은 그 길을 꾸준히 간다고 고백했다. 포기하지 않는 것이 믿음이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 소망이 보이지 않을 때</div>
+        <div class="teach-body">욥은 소망이 어디 있느냐고 물었다. 소망이 보이지 않을 때에도 그 질문을 하나님께 하는 것 자체가 소망의 끈이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>가장 어두운 장 뒤에 오는 고백</div>
+        <div class="deep-body">17장은 욥기에서 가장 어두운 장 가운데 하나다. 그런데 바로 두 장 뒤인 19장에서 욥은 "나의 대속자가 살아 계시니"라고 고백한다. 성경은 신앙이 직선으로만 올라가지 않는다는 것을 숨기지 않는다. 깊은 골짜기와 빛나는 고백이 번갈아 나온다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch16')" onkeydown="if(event.key==='Enter')goTo(event,'ch16')"><small>이전 장</small>16장 · 욥: 하늘에 계신 나의 증인</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>다음 장</small>18장 · 빌닷: 악인의 등불은 꺼지리라</a></nav>
+</section>
+
+<section class="chapter part2" id="ch18">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>18장 · 빌닷: 악인의 등불은 꺼지리라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 18:1-21</span><span class="ref-item">18:5</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">우리를 짐승으로 여기느냐</div>
+          <div class="flow-body">빌닷은 욥의 말에 화가 났다. 너는 우리를 짐승으로 여기며 부정하게 보느냐. 너 때문에 땅이 버림을 받겠느냐.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-21절</div>
+        <div>
+          <div class="flow-title">악인의 운명</div>
+          <div class="flow-body"><b class="hl-quote">"악인의 빛은 꺼지고 그의 불꽃은 빛나지 않을 것이요"</b>. 그 발은 그물에 걸리고 덫이 그를 잡는다. 질병이 그 피부를 먹고, 그의 기억은 땅에서 사라지고 이름이 거리에 남지 않는다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 묘사가 그대로 욥을 가리키다</div>
+        <div class="teach-body">빌닷이 묘사한 악인의 운명, 곧 집이 무너지고 자녀가 없고 피부병에 걸리는 것은 그대로 욥의 상황이었다. 그는 욥을 악인이라 부르지 않고 그림으로 그려 보였다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 겉모습으로 사람을 판단하지 말라</div>
+        <div class="teach-body">고난의 모양이 같다고 원인이 같은 것은 아니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>빌닷의 말이 틀린 것으로 드러나다</div>
+        <div class="deep-body">빌닷은 악인의 이름이 기억되지 않는다고 했다(18:17). 그런데 욥은 오늘날까지 "인내의 사람"으로 기억된다(약 5:11). 반면 빌닷이라는 이름은 욥기 밖에서는 거의 기억되지 않는다. 하나님은 사람의 공식과 다르게 일하신다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch17')" onkeydown="if(event.key==='Enter')goTo(event,'ch17')"><small>이전 장</small>17장 · 욥: 나의 소망이 어디 있느냐</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>다음 장</small>19장 · 나의 대속자가 살아 계시니</a></nav>
+</section>
+
+<section class="chapter part2" id="ch19">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>19장 · 나의 대속자가 살아 계시니</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 19:1-29</span><span class="ref-item">19:25-27</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">하나님이 나를 에워싸셨다</div>
+          <div class="flow-body">너희가 내 마음을 괴롭히며 말로 나를 짓부수기를 어느 때까지 하겠느냐. 하나님이 내 길을 막아 지나가지 못하게 하시고 내 영광을 거두시며 나를 사방으로 허셨다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-22절</div>
+        <div>
+          <div class="flow-title">모두에게 버림받다</div>
+          <div class="flow-body">형제들은 멀리 떠나고 친척은 나를 버렸으며, 종도 대답하지 않고 아내도 내 숨결을 싫어한다. <b class="hl-quote">"나의 친구야 너희는 나를 불쌍히 여겨다오 나를 불쌍히 여겨다오 하나님의 손이 나를 치셨구나"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">23-29절</div>
+        <div>
+          <div class="flow-title">나의 대속자가 살아 계시니</div>
+          <div class="flow-body">나의 말이 기록되었으면, 철필과 납으로 영원히 돌에 새겨졌으면 좋겠노라. <b class="hl-quote">"내가 알기에는 나의 대속자가 살아 계시니 마침내 그가 땅 위에 서실 것이라 내 가죽이 벗김을 당한 뒤에도 내가 육체 밖에서 하나님을 보리라 내가 그를 보리니 내 눈으로 그를 보기를 낯선 사람처럼 하지 않을 것이라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 가장 어두운 곳에서 가장 밝은 고백</div>
+        <div class="teach-body">모든 사람에게 버림받은 바로 그 장에서 욥은 가장 깊은 소망을 고백했다. 소망은 상황이 아니라 하나님을 아는 데서 온다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 대속자는 살아 계신다</div>
+        <div class="teach-body">욥은 자신을 변호하고 되찾아 줄 분이 살아 계신다고 믿었다. 교회는 이 고백이 부활하신 그리스도 안에서 이루어졌다고 고백한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ "내 눈으로 그를 보리라"</div>
+        <div class="teach-body">욥은 결국 하나님을 직접 보기를 소망했다. 이 소망은 42:5 "이제는 눈으로 주를 뵈옵나이다"에서 이루어진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 불쌍히 여겨 달라는 외침</div>
+        <div class="teach-body">욥이 친구들에게 원한 것은 설명이 아니라 긍휼이었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">모든 사람에게 버림받은 바로 그 장에서 욥은 "나의 대속자가 살아 계시니"라고 고백해요. 소망은 상황이 아니라 하나님을 아는 데서 와요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"대속자(고엘)"는 누구인가?</div>
+        <div class="deep-body">"대속자"는 히브리어 "고엘"이다. 고엘은 가난해서 땅을 판 친척의 땅을 다시 사 주고(레 25:25), 억울하게 죽은 친척의 원수를 갚고(민 35:19), 대가 끊긴 집안의 이름을 이어 주는(룻 3:9; 4:1-10) 가장 가까운 친족이었다. 룻기의 보아스가 대표적인 고엘이다. 욥은 모든 친척에게 버림받은 상황에서, 하나님 자신이 자신의 고엘이 되어 억울함을 풀어 주시리라고 믿었다. 19:25-27은 히브리어가 어려워 번역이 여러 갈래로 나뉘지만, 헨델의 「메시아」는 이 구절을 "나는 나의 구속자가 살아 계심을 아노라"라는 아리아로 불러 부활 신앙의 노래로 만들었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch18')" onkeydown="if(event.key==='Enter')goTo(event,'ch18')"><small>이전 장</small>18장 · 빌닷: 악인의 등불은 꺼지리라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>다음 장</small>20장 · 소발: 악인의 이김은 잠깐이다</a></nav>
+</section>
+
+<section class="chapter part2" id="ch20">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>20장 · 소발: 악인의 이김은 잠깐이다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 20:1-29</span><span class="ref-item">20:5</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">악인의 기쁨은 잠시</div>
+          <div class="flow-body">소발은 마음이 조급하여 말한다. <b class="hl-quote">"악인이 이긴다는 자랑도 잠시요 경건하지 못한 자의 즐거움도 잠깐이니라"</b>. 그 높이가 하늘에 닿을지라도 자기의 똥처럼 영원히 망할 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-29절</div>
+        <div>
+          <div class="flow-title">삼킨 재물을 토하리라</div>
+          <div class="flow-body">악은 입에 달아도 배 속에서 독사의 쓸개가 된다. 그는 삼킨 재물을 토하리니 하나님이 그의 배에서 도로 나오게 하실 것이다. 이것이 악인이 하나님께 받을 분깃이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 악의 단맛은 결국 쓰다</div>
+        <div class="teach-body">죄는 입에는 달지만 결국 독이 된다(잠 20:17). 이것은 참된 진리다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 소발의 마지막 말</div>
+        <div class="teach-body">소발은 이 장 이후로 다시 말하지 않는다. 3차 논쟁에서 그의 차례는 오지 않는다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>소발은 왜 세 번째 말을 하지 않았을까?</div>
+        <div class="deep-body">첫 번째와 두 번째 논쟁에서는 엘리바스, 빌닷, 소발이 차례로 말했다. 세 번째 논쟁에서는 엘리바스(22장)와 빌닷(25장, 겨우 여섯 절)만 말하고 소발의 차례가 없다. 친구들이 더 이상 할 말이 없어졌다는 표시로 본다. 일부 학자는 27장의 일부를 소발의 말로 보기도 하지만, 본문 그대로는 욥의 말이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch19')" onkeydown="if(event.key==='Enter')goTo(event,'ch19')"><small>이전 장</small>19장 · 나의 대속자가 살아 계시니</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>다음 장</small>21장 · 욥: 악인이 형통한 현실을 보라</a></nav>
+</section>
+
+<section class="chapter part2" id="ch21">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>21장 · 욥: 악인이 형통한 현실을 보라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 21:1-34</span><span class="ref-item">21:7</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">내 말을 자세히 들으라</div>
+          <div class="flow-body">욥은 친구들에게 부탁한다. 너희는 내 말을 자세히 들으라. 이것이 너희의 위로가 될 것이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-26절</div>
+        <div>
+          <div class="flow-title">악인도 잘산다</div>
+          <div class="flow-body"><b class="hl-quote">"어찌하여 악인이 생존하고 장수하며 세력이 강하냐"</b>. 그들의 집이 평안하고, 자녀들은 춤추고, 형통하게 살다가 잠깐 사이에 스올에 내려간다. 그들은 하나님께 "우리를 떠나소서" 한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">27-34절</div>
+        <div>
+          <div class="flow-title">너희 위로는 헛되다</div>
+          <div class="flow-body">너희가 나를 위로하려는 것이 헛되도다. 너희 대답은 거짓일 뿐이니라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 현실을 정직하게 보라</div>
+        <div class="teach-body">친구들은 공식을 말했지만 욥은 현실을 보라고 했다. 실제로 악인이 잘사는 경우도 많다. 시편 73편의 아삽도 같은 질문을 했다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 형통이 하나님의 인정은 아니다</div>
+        <div class="teach-body">악인이 형통하다고 하나님이 그를 인정하시는 것은 아니다. 하나님의 판단은 끝에 드러난다(시 73:17).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 공식으로 사람을 위로할 수 없다</div>
+        <div class="teach-body">욥의 마지막 말은 "너희 위로는 거짓"이었다. 삶의 복잡함을 무시한 위로는 힘이 없다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>욥과 아삽과 예레미야</div>
+        <div class="deep-body">"악인이 왜 형통한가"는 구약에서 여러 번 나오는 질문이다. 시편 73편의 아삽은 성소에 들어가서야 악인의 종말을 깨달았고, 예레미야 12:1도 "악한 자의 길이 형통하며 반역한 자가 다 평안함은 무슨 까닭이니이까"라고 묻는다. 하박국 1장도 같은 질문으로 시작한다. 성경은 이 질문을 숨기지 않고 정직하게 던진다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch20')" onkeydown="if(event.key==='Enter')goTo(event,'ch20')"><small>이전 장</small>20장 · 소발: 악인의 이김은 잠깐이다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>다음 장</small>22장 · 엘리바스: 하나님과 화목하라</a></nav>
+</section>
+
+<section class="chapter part2" id="ch22">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12" /><path d="M24 16v8l6 4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>22장 · 엘리바스: 하나님과 화목하라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 22:1-30</span><span class="ref-item">22:21</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">네 죄가 크지 아니하냐</div>
+          <div class="flow-body">엘리바스는 이제 욥을 직접 고발한다. 네 악이 크지 아니하냐. 네가 까닭 없이 형제의 물건을 볼모로 잡으며 헐벗은 자의 의복을 벗기며, 목마른 자에게 물을 주지 아니하고 과부를 빈손으로 돌려보냈다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-20절</div>
+        <div>
+          <div class="flow-title">하나님이 어찌 알랴 하느냐</div>
+          <div class="flow-body">네가 말하기를 하나님이 무엇을 아시며 흑암 중에서 어찌 심판하실 수 있으랴 하는구나.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">21-30절</div>
+        <div>
+          <div class="flow-title">하나님과 화목하라</div>
+          <div class="flow-body"><b class="hl-quote">"너는 하나님과 화목하고 평안하라 그리하면 복이 네게 임하리라"</b>. 네가 전능자에게로 돌아가면 다시 지음을 받으리라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 증거 없는 고발</div>
+        <div class="teach-body">엘리바스는 욥이 지었다고 상상한 죄들을 나열했다. 자기 공식을 지키려고 사실을 만들어 냈다. 29장과 31장에서 욥은 그 반대로 살았다고 증언한다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 좋은 초대, 잘못된 전제</div>
+        <div class="teach-body">"하나님과 화목하라"는 귀한 초대다(고후 5:20). 그러나 욥이 죄를 지었다는 잘못된 전제 위에 있었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>엘리바스가 결국 받은 일</div>
+        <div class="deep-body">엘리바스는 욥에게 회개하면 "무죄하지 아니한 자라도 건지시리니 네 손이 깨끗함으로 말미암아 건지심을 받으리라"(22:30)고 말했다. 그런데 42:8에서 이 말이 뒤집혀 이루어진다. 하나님은 엘리바스와 친구들에게 욥에게 가서 번제를 드리라고 하시고, 욥이 그들을 위해 기도할 때 그들이 용서받는다. 깨끗한 손으로 남을 건진 사람은 욥이었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch21')" onkeydown="if(event.key==='Enter')goTo(event,'ch21')"><small>이전 장</small>21장 · 욥: 악인이 형통한 현실을 보라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>다음 장</small>23장 · 욥: 그가 나를 단련하신 후에는</a></nav>
+</section>
+
+<section class="chapter part2" id="ch23">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v10M18 16l6 6 6-6" /><path d="M10 34q14-8 28 0" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>23장 · 욥: 그가 나를 단련하신 후에는</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 23:1-17</span><span class="ref-item">23:10</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-7절</div>
+        <div>
+          <div class="flow-title">그의 처소에 나아갈 수 있다면</div>
+          <div class="flow-body"><b class="hl-quote">"내가 어찌하면 하나님을 발견하고 그의 처소에 나아가랴"</b>. 그 앞에서 내가 호소하며 변론할 말을 입에 채우리라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">8-12절</div>
+        <div>
+          <div class="flow-title">숨으신 하나님, 그래도 아시는 하나님</div>
+          <div class="flow-body">앞으로 가도 계시지 아니하고 뒤로 가도 보이지 아니하며. <b class="hl-quote">"그러나 내가 가는 길을 그가 아시나니 그가 나를 단련하신 후에는 내가 순금 같이 되어 나오리라"</b>. 내가 그의 입술의 명령을 일정한 음식보다 귀히 여겼도다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-17절</div>
+        <div>
+          <div class="flow-title">두려운 하나님</div>
+          <div class="flow-body">그는 뜻이 일정하시니 누가 능히 돌이킬 수 있으랴. 그러므로 내가 그 앞에서 떨며 그를 생각하고 두려워하는구나.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 보이지 않아도 아신다</div>
+        <div class="teach-body">욥은 하나님이 보이지 않는다고 말하면서도 "그가 나의 길을 아신다"고 고백했다. 내가 하나님을 못 찾을 때에도 하나님은 나를 아신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 단련 뒤의 순금</div>
+        <div class="teach-body">고난은 불처럼 우리를 녹이지만, 하나님은 그 불로 우리를 순금 되게 하신다(벧전 1:7).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 말씀을 일용할 양식보다 귀히</div>
+        <div class="teach-body">욥은 고난 속에서도 하나님의 말씀을 음식보다 귀히 여겼다고 고백했다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">"내가 가는 길을 그가 아시나니 그가 나를 단련하신 후에는 내가 순금 같이 되어 나오리라." 하나님이 보이지 않을 때 붙들 수 있는 말씀이에요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"순금 같이 되어 나오리라"</div>
+        <div class="deep-body">금을 정련할 때는 도가니에 넣고 높은 열로 녹여 찌꺼기를 걸러 낸다. 금은 아무리 뜨거운 불에 들어가도 타서 없어지지 않고, 오히려 불순물이 빠져 더 순수해진다. 욥은 하나님이 자신을 "단련하신다(바한, 시험하다)"고 말한다. 1장에서 사탄은 욥이 불 속에서 타 버리리라 했지만, 하나님은 그가 금처럼 나오리라는 것을 아셨다. 말라기 3:3도 하나님을 "은을 연단하는 자"로 그린다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch22')" onkeydown="if(event.key==='Enter')goTo(event,'ch22')"><small>이전 장</small>22장 · 엘리바스: 하나님과 화목하라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>다음 장</small>24장 · 욥: 하나님은 왜 정한 날을 보이지 않으시나</a></nav>
+</section>
+
+<section class="chapter part2" id="ch24">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>24장 · 욥: 하나님은 왜 정한 날을 보이지 않으시나</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 24:1-25</span><span class="ref-item">24:1</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">가난한 자들의 고통</div>
+          <div class="flow-body"><b class="hl-quote">"어찌하여 전능자는 때를 정해 놓지 아니하셨는고 그를 아는 자들이 그의 날을 보지 못하는고"</b>. 어떤 사람은 땅의 경계표를 옮기고 고아의 나귀를 몰아 가며, 가난한 자들은 벗은 몸으로 밤을 지내고 추위에 덮을 것이 없다. 성 중에서 죽어 가는 사람들이 신음하나 하나님이 그들의 참상을 보지 아니하시는도다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-25절</div>
+        <div>
+          <div class="flow-title">어둠을 좋아하는 자들</div>
+          <div class="flow-body">빛을 배반하는 자들, 곧 살인자와 간음자와 도둑은 어둠을 좋아한다. 그러나 결국 그들도 잠깐 높아졌다가 낮아진다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 나만이 아니라 이웃의 고통</div>
+        <div class="teach-body">욥은 자기 고통에서 눈을 돌려 세상의 가난한 사람들의 고통을 본다. 고난은 다른 사람의 고통을 보는 눈을 열어 준다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 정의가 늦어질 때</div>
+        <div class="teach-body">욥은 하나님이 정의를 바로 실행하지 않으시는 것처럼 보인다고 탄식한다. 성경은 이 탄식도 기록한다. 마지막 심판의 날이 있다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>땅의 경계표를 옮기는 죄</div>
+        <div class="deep-body">24:2의 "경계표를 옮기는" 일은 고대 사회에서 가장 비열한 죄 가운데 하나였다. 측량 기록이 없던 시대에 경계석은 가난한 사람의 땅을 지키는 유일한 표시였다. 율법은 이를 엄하게 금했다(신 19:14; 27:17; 잠 22:28; 23:10). 욥은 그런 불의가 버젓이 일어나는 현실을 고발한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch23')" onkeydown="if(event.key==='Enter')goTo(event,'ch23')"><small>이전 장</small>23장 · 욥: 그가 나를 단련하신 후에는</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')"><small>다음 장</small>25장 · 빌닷의 마지막 말</a></nav>
+</section>
+
+<section class="chapter part2" id="ch25">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>25장 · 빌닷의 마지막 말</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 25:1-6</span><span class="ref-item">25:4-6</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">하나님의 권세</div>
+          <div class="flow-body">하나님은 권세와 위엄을 가지시고 높은 곳에서 화평을 베푸신다. 그의 군대를 어찌 계수할 수 있으랴.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-6절</div>
+        <div>
+          <div class="flow-title">사람이 어찌 의로울 수 있으랴</div>
+          <div class="flow-body"><b class="hl-quote">"그런즉 하나님 앞에서 사람이 어찌 의롭다 하며 여자에게서 난 자가 어찌 깨끗하다 하랴"</b>. 그의 눈에는 달이라도 빛을 발하지 못하고 별도 빛나지 못하거든, 하물며 구더기 같은 사람, 벌레 같은 인생이랴.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 사람의 연약함은 사실이다</div>
+        <div class="teach-body">하나님 앞에서 누구도 스스로 의로울 수 없다(롬 3:23). 빌닷의 말 자체는 바르다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 그러나 할 말이 바닥났다</div>
+        <div class="teach-body">빌닷의 마지막 말은 여섯 절에 불과하다. 새로운 말 없이 엘리바스의 말(4:17; 15:14)을 되풀이했다. 공식이 현실을 설명하지 못하자 말이 줄었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"벌레 같은 사람"과 "벌레 같은 너 야곱아"</div>
+        <div class="deep-body">빌닷은 사람을 "구더기, 벌레"라 부르며 하나님 앞에서 가치 없는 존재로 말했다. 이사야 41:14도 "버러지 같은 너 야곱아"라고 부르지만, 바로 이어서 "두려워하지 말라… 내가 너를 도우리라"고 약속한다. 같은 연약함을 말해도, 정죄하는 말과 구원하는 말은 다르다. 시편 22:6에서 십자가의 고난을 노래한 시인은 "나는 벌레요 사람이 아니라"고 말한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch24')" onkeydown="if(event.key==='Enter')goTo(event,'ch24')"><small>이전 장</small>24장 · 욥: 하나님은 왜 정한 날을 보이지 않으시나</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')"><small>다음 장</small>26장 · 욥: 그의 길의 가장자리일 뿐</a></nav>
+</section>
+
+<section class="chapter part2" id="ch26">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>26장 · 욥: 그의 길의 가장자리일 뿐</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 26:1-14</span><span class="ref-item">26:14</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-4절</div>
+        <div>
+          <div class="flow-title">네가 누구를 도왔느냐</div>
+          <div class="flow-body">욥은 빌닷을 비꼰다. 힘없는 자를 네가 어떻게 도와주었느냐. 지혜 없는 자를 어떻게 가르쳤느냐.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">5-14절</div>
+        <div>
+          <div class="flow-title">하나님의 크심</div>
+          <div class="flow-body">하나님은 북쪽을 허공에 펴시며 <b class="hl-quote">"땅을 아무것도 없는 곳에 매다시며"</b> 구름 속에 물을 싸시나 구름이 찢어지지 아니하느니라. 바다를 잠잠하게 하시고 라합을 깨뜨리신다. <b class="hl-quote">"보라 이런 것들은 그의 행사의 단편일 뿐이요 우리가 그에게서 들은 것은 속삭이는 소리일 뿐이니 그의 큰 능력의 우렛소리를 누가 능히 헤아리랴"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님의 크심은 우리가 아는 것보다 크다</div>
+        <div class="teach-body">우리가 아는 하나님의 일은 가장자리일 뿐이다. 우리가 이해하지 못한다고 하나님이 일하지 않으시는 것이 아니다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 창조주의 능력</div>
+        <div class="teach-body">땅을 아무것도 없는 곳에 매다신 하나님. 욥은 고난 속에서도 창조의 하나님을 찬양했다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"땅을 아무것도 없는 곳에 매다시며"</div>
+        <div class="deep-body">26:7은 땅이 허공에 떠 있다고 말한다. 고대의 많은 민족은 땅이 거대한 거북이나 코끼리, 기둥 위에 놓여 있다고 생각했다. 욥기가 과학책은 아니지만, 이 표현은 하나님이 아무것에도 의지하지 않고 세상을 붙들고 계신다는 고백이다. 히브리서 1:3은 그리스도가 "그의 능력의 말씀으로 만물을 붙드신다"고 말한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch25')" onkeydown="if(event.key==='Enter')goTo(event,'ch25')"><small>이전 장</small>25장 · 빌닷의 마지막 말</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')"><small>다음 장</small>27장 · 욥: 나의 온전함을 버리지 않으리라</a></nav>
+</section>
+
+<section class="chapter part2" id="ch27">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>27장 · 욥: 나의 온전함을 버리지 않으리라</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 27:1-23</span><span class="ref-item">27:5-6</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">끝까지 지킬 온전함</div>
+          <div class="flow-body"><b class="hl-quote">"나의 정당함을 물리치신 하나님, 나의 영혼을 괴롭게 하신 전능자의 사심을 두고 맹세하노니"</b> 내 입술이 결코 불의를 말하지 아니하리라. <b class="hl-quote">"내가 죽기 전에는 나의 온전함을 버리지 아니할 것이라 내가 내 공의를 굳게 잡고 놓지 아니하리니"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-23절</div>
+        <div>
+          <div class="flow-title">악인의 분깃</div>
+          <div class="flow-body">욥도 악인의 결국을 말한다. 경건하지 아니한 자가 이익을 얻었으나 하나님이 그의 영혼을 거두실 때에 무슨 희망이 있으랴.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 양심을 지키는 용기</div>
+        <div class="teach-body">욥은 친구들에게 동의하면 편해졌을 것이다. 그러나 거짓으로 죄를 인정하지 않았다. 정직은 쉽지 않은 길이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님을 원망하면서도 하나님께 맹세한다</div>
+        <div class="teach-body">욥은 하나님이 자신을 괴롭게 하셨다고 느끼면서도 그 하나님의 살아 계심을 두고 맹세한다. 하나님을 떠나지 않는 고통스러운 믿음이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>2:3의 "온전함"과 27:5의 "온전함"</div>
+        <div class="deep-body">2:3에서 하나님은 "그가 여전히 자기의 온전함을 굳게 지켰느니라"고 하셨고, 2:9에서 아내는 "당신이 그래도 자기의 온전함을 굳게 지키느냐"고 했다. 27:5에서 욥은 "내가 죽기 전에는 나의 온전함을 버리지 아니할 것"이라고 맹세한다. 같은 단어 "툼마(온전함)"가 하늘과 땅, 하나님과 아내와 욥의 입에서 되풀이된다. 사탄의 질문에 대한 욥의 대답이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch26')" onkeydown="if(event.key==='Enter')goTo(event,'ch26')"><small>이전 장</small>26장 · 욥: 그의 길의 가장자리일 뿐</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')"><small>다음 장</small>28장 · 지혜는 어디서 찾을까</a></nav>
+</section>
+
+<section class="chapter part2" id="ch28">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>28장 · 지혜는 어디서 찾을까</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 28:1-28</span><span class="ref-item">28:28</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">사람은 땅속까지 파 들어가지만</div>
+          <div class="flow-body">은이 나는 곳이 있고 금을 제련하는 곳이 있다. 사람은 흑암을 뚫고 들어가고, 사람이 사는 곳에서 멀리 떨어진 곳에 갱도를 깊이 뚫고, 발길이 끊어진 곳에 매달려 흔들린다. 솔개도 보지 못한 길을 간다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-22절</div>
+        <div>
+          <div class="flow-title">그러나 지혜는 어디서</div>
+          <div class="flow-body"><b class="hl-quote">"그러나 지혜는 어디서 얻으며 명철이 있는 곳은 어디인고"</b>. 깊은 물도 "내 속에 있지 아니하다" 하고 바다도 "나와 함께 있지 아니하다" 한다. 순금으로도 바꿀 수 없고 진주와 산호로도 값을 매길 수 없다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">23-28절</div>
+        <div>
+          <div class="flow-title">하나님이 그 길을 아신다</div>
+          <div class="flow-body"><b class="hl-quote">"하나님이 그 길을 깨달으시며 있는 곳을 아시나니"</b>. 그리고 사람에게 말씀하신다. <b class="hl-quote">"보라 주를 경외함이 지혜요 악을 떠남이 명철이니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 사람의 기술로는 지혜에 이를 수 없다</div>
+        <div class="teach-body">사람은 땅속 깊은 곳의 보석도 캐내지만, 참된 지혜는 캐낼 수 없다. 과학과 기술이 발달해도 삶의 의미는 하나님께 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 지혜는 하나님을 경외하는 것</div>
+        <div class="teach-body">지혜의 시작은 하나님을 경외하는 것이다(잠 1:7; 9:10). 욥기 1:1에서 욥은 바로 그런 사람이었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 논쟁 한가운데의 쉼표</div>
+        <div class="teach-body">28장은 시끄러운 논쟁 한가운데 놓인 조용한 노래다. 모두가 답을 안다고 다투던 사람들에게, 지혜는 하나님께만 있다고 말한다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">땅속 깊이 광산을 파는 사람도 찾지 못한 것이 있어요. 지혜는 하나님을 경외하는 데 있대요. 욥기 1장 1절에서 욥이 바로 그런 사람이었어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>고대의 광산</div>
+        <div class="deep-body">28:1-11은 고대의 광산 모습을 생생하게 그린다. 이집트와 시내 반도, 아라바 골짜기(팀나)에는 구리와 터키석을 캐던 고대 광산이 남아 있다. 광부들은 줄에 매달려 좁은 갱도를 내려갔고, 등불 하나로 어둠을 밝혔다. 욥기는 이 놀라운 인간의 노력을 칭찬하면서, 그래도 지혜는 그렇게 찾을 수 없다고 말한다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>28:28과 1:1이 짝을 이룬다</div>
+        <div class="deep-body">1:1에서 욥은 "하나님을 경외하며 악에서 떠난 자"였다. 28:28은 "주를 경외함이 지혜요 악을 떠남이 명철"이라고 한다. 같은 표현이다. 욥은 처음부터 이미 참된 지혜를 가진 사람이었다. 친구들이 그를 가르칠 필요가 없었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch27')" onkeydown="if(event.key==='Enter')goTo(event,'ch27')"><small>이전 장</small>27장 · 욥: 나의 온전함을 버리지 않으리라</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')"><small>다음 장</small>29장 · 욥: 지난날의 기억</a></nav>
+</section>
+
+<section class="chapter part2" id="ch29">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>29장 · 욥: 지난날의 기억</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 29:1-25</span><span class="ref-item">29:15-16</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">하나님이 나를 지키시던 날</div>
+          <div class="flow-body"><b class="hl-quote">"나는 지난 세월과 하나님이 나를 보호하시던 때가 다시 오기를 원하노라 그 때에는 그의 등불이 내 머리에 비치었고"</b> 하나님이 나와 함께 계셨고 나의 자녀들이 나를 둘러 있었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-17절</div>
+        <div>
+          <div class="flow-title">성문에 앉았던 사람</div>
+          <div class="flow-body">성문에 나가 자리에 앉으면 젊은이들은 나를 보고 숨고 노인들은 일어나 섰다. <b class="hl-quote">"나는 맹인의 눈도 되고 다리 저는 사람의 발도 되고 빈궁한 자의 아버지도 되며"</b> 불의한 자의 턱뼈를 부수고 노획한 물건을 그 잇새에서 빼내었느니라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">18-25절</div>
+        <div>
+          <div class="flow-title">위로하는 자 같았다</div>
+          <div class="flow-body">나는 그들의 길을 택하여 주고 왕이 군대 중에 있는 것처럼 살았으며 애곡하는 자를 위로하는 사람과 같았다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님과 친밀했던 날</div>
+        <div class="teach-body">욥이 가장 그리워한 것은 재산이 아니라 하나님과의 친밀함이었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 약한 사람의 눈과 발이 되다</div>
+        <div class="teach-body">욥은 맹인의 눈, 다리 저는 사람의 발, 가난한 사람의 아버지였다. 엘리바스가 22장에서 고발한 것과 정반대다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 정의를 위해 싸우다</div>
+        <div class="teach-body">욥은 약자를 착취하는 사람과 맞섰다. 참된 경건은 사회적 정의로 드러난다(약 1:27).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>성문에 앉는다는 것</div>
+        <div class="deep-body">고대 이스라엘과 근동의 성문은 단순한 출입구가 아니라 재판과 회의가 열리는 공공장소였다. 장로들은 성문에 앉아 소송을 듣고 판결했다(신 21:19; 룻 4:1-11; 잠 31:23). 욥이 성문에 앉으면 모두가 일어섰다는 것은 그가 존경받는 재판관이자 지도자였다는 뜻이다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch28')" onkeydown="if(event.key==='Enter')goTo(event,'ch28')"><small>이전 장</small>28장 · 지혜는 어디서 찾을까</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')"><small>다음 장</small>30장 · 욥: 지금은 조롱거리가 되었다</a></nav>
+</section>
+
+<section class="chapter part2" id="ch30">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>30장 · 욥: 지금은 조롱거리가 되었다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 30:1-31</span><span class="ref-item">30:20</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-15절</div>
+        <div>
+          <div class="flow-title">멸시받던 자들의 조롱</div>
+          <div class="flow-body">그러나 이제는 나보다 젊은 자들이 나를 비웃는구나. 그들의 아비들은 내가 양 떼를 지키는 개 중에도 두지 않을 자들이었다. 이제는 그들이 나를 노래로 조롱한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-23절</div>
+        <div>
+          <div class="flow-title">대답하지 않으시는 하나님</div>
+          <div class="flow-body"><b class="hl-quote">"내가 주께 부르짖으나 주께서 대답하지 아니하시오며 내가 섰사오나 주께서 나를 굽어보기만 하시나이다"</b>. 주께서 돌이켜 내게 잔혹하게 하시나이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">24-31절</div>
+        <div>
+          <div class="flow-title">수금이 통곡이 되고</div>
+          <div class="flow-body">내가 선을 바랐더니 악이 왔고 광명을 기다렸더니 흑암이 왔구나. <b class="hl-quote">"내 수금은 통곡이 되었고 내 피리는 애곡이 되었구나"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 추락의 고통</div>
+        <div class="teach-body">가장 높은 곳에서 가장 낮은 곳으로 떨어진 사람의 고통이다. 예수님도 모든 영광을 내려놓고 조롱받는 자리까지 내려오셨다(빌 2:7-8).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 대답 없는 기도</div>
+        <div class="teach-body">욥은 부르짖어도 하나님이 대답하지 않으신다고 탄식했다. 이 침묵은 38장에서 깨진다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>29장 → 30장 → 31장</div>
+        <div class="deep-body">욥의 마지막 변론은 세 부분이다. 29장은 과거의 영광("그때는"), 30장은 현재의 비참("그러나 이제는"), 31장은 자신의 무죄를 맹세하는 선언이다. 법정에서 최후 진술을 하는 사람처럼 욥은 자기 이야기를 정리하고 하나님의 판결을 요청한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch29')" onkeydown="if(event.key==='Enter')goTo(event,'ch29')"><small>이전 장</small>29장 · 욥: 지난날의 기억</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')"><small>다음 장</small>31장 · 욥의 마지막 맹세</a></nav>
+</section>
+
+<section class="chapter part2" id="ch31">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30q14-14 28 0" /><circle cx="24" cy="12" r="2.5" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>31장 · 욥의 마지막 맹세</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 31:1-40</span><span class="ref-item">31:1 · 31:35</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">눈과 언약을 맺었다</div>
+          <div class="flow-body"><b class="hl-quote">"내가 내 눈과 약속하였나니 어찌 처녀에게 주목하랴"</b>. 내가 허위와 함께 동행하고 내 발이 속임수에 빨랐다면, 하나님께서 나를 공평한 저울에 달아 보시고 나의 온전함을 아시기를 바라노라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-34절</div>
+        <div>
+          <div class="flow-title">만약 내가</div>
+          <div class="flow-body">종들의 호소를 멸시했다면, 가난한 자의 소원을 막고 과부의 눈을 실망하게 했다면, 금을 내 소망으로 삼았다면, 해와 달을 보고 마음이 유혹되었다면, 원수가 망하는 것을 기뻐했다면, 나그네를 거리에서 자게 했다면, 벌을 받아도 마땅하다고 맹세한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">35-40절</div>
+        <div>
+          <div class="flow-title">나의 서명이 여기 있으니</div>
+          <div class="flow-body"><b class="hl-quote">"누구든지 나의 변명을 들어다오 나의 서명이 여기 있으니 전능자가 내게 대답하시기를 바라노라"</b>. 욥의 말이 그치니라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 마음과 눈의 정결</div>
+        <div class="teach-body">욥은 행동만이 아니라 눈과 마음까지 지켰다. 예수님도 마음의 음욕을 말씀하셨다(마 5:28).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 사회적 약자를 향한 책임</div>
+        <div class="teach-body">욥은 종, 가난한 자, 과부, 고아, 나그네를 어떻게 대했는지 돌아본다. 하나님 앞의 의로움은 이웃을 대하는 태도에서 드러난다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 원수가 망하는 것을 기뻐하지 않는다</div>
+        <div class="teach-body">욥은 원수의 불행도 기뻐하지 않았다. 원수를 사랑하라는 예수님의 말씀을 미리 살아낸 것이다(마 5:44).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 하나님의 대답을 기다리며</div>
+        <div class="teach-body">욥은 모든 말을 마치고 서명한 뒤 하나님의 대답을 기다렸다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">욥은 마지막에 "나의 서명이 여기 있으니 전능자가 대답하시기를 바라노라"라고 말하고 입을 닫아요. 이제 하나님의 대답을 기다리는 거예요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"나의 서명이 여기 있으니"</div>
+        <div class="deep-body">31:35의 "서명"은 히브리어 "타우", 히브리어 알파벳의 마지막 글자다. 고대 히브리 문자에서 타우는 X자 모양이었고, 글을 모르는 사람이 문서에 서명할 때 쓰는 표시이기도 했다. 욥은 법정에 낸 진술서에 마지막 서명을 하듯 자기 변론을 마친다. 에스겔 9:4의 "이마에 표를 그리라"의 "표"도 같은 단어다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch30')" onkeydown="if(event.key==='Enter')goTo(event,'ch30')"><small>이전 장</small>30장 · 욥: 지금은 조롱거리가 되었다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch32')" onkeydown="if(event.key==='Enter')goTo(event,'ch32')"><small>다음 장</small>32장 · 엘리후가 나서다</a></nav>
+</section>
+
+<section class="chapter part3" id="ch32">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>32장 · 엘리후가 나서다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 32:1-22</span><span class="ref-item">32:8</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-5절</div>
+        <div>
+          <div class="flow-title">화가 난 젊은이</div>
+          <div class="flow-body">세 사람이 욥이 스스로 의인이라 하므로 대답하지 아니하였다. 그때 부스 사람 바라겔의 아들 <b class="hl-term">엘리후</b>가 화를 낸다. 욥이 하나님보다 자기가 의롭다 하므로 욥에게 화를 내고, 세 친구가 능히 대답하지 못하면서 욥을 정죄했으므로 그들에게도 화를 낸다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-14절</div>
+        <div>
+          <div class="flow-title">나이가 지혜를 주는 것은 아니다</div>
+          <div class="flow-body">나는 나이가 젊고 당신들은 연로하므로 참고 내 의견을 감히 내놓지 못하였노라. <b class="hl-quote">"그러나 사람의 속에는 영이 있고 전능자의 숨결이 사람에게 깨달음을 주시나니"</b> 어른이라고 지혜롭지 아니하다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-22절</div>
+        <div>
+          <div class="flow-title">말이 가득하니</div>
+          <div class="flow-body">내 속에는 말이 가득하니 새 가죽 부대가 터지려 함 같구나. 나는 사람의 낯을 보지 아니하며 아첨하지 아니하리라.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 나이보다 영이 지혜를 준다</div>
+        <div class="teach-body">지혜는 나이가 아니라 하나님의 영이 주신다. 젊은이도 하나님께 쓰임받을 수 있다(딤전 4:12).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 기다릴 줄 아는 젊은이</div>
+        <div class="teach-body">엘리후는 어른들이 말을 마칠 때까지 기다렸다. 예의와 용기가 함께 있었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 양쪽 모두에게 화를 내다</div>
+        <div class="teach-body">엘리후는 욥과 친구들 모두에게 문제가 있다고 보았다. 새로운 시각이 논쟁에 들어온다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>엘리후는 누구인가?</div>
+        <div class="deep-body">엘리후는 2장에 소개되지 않다가 32장에 갑자기 등장하고, 42장에서도 언급되지 않는다. 하나님은 세 친구는 책망하셨지만 엘리후에 대해서는 아무 말씀도 하지 않으셨다. 그래서 엘리후를 하나님의 말씀을 준비하는 길잡이로 보는 해석과, 세 친구와 크게 다르지 않은 젊은 논객으로 보는 해석이 있다. 그의 이름은 "그는 나의 하나님이시다"라는 뜻이다. 엘리후의 말은 37장 끝에서 폭풍과 하나님의 위엄으로 이어지며 38장의 하나님 말씀을 준비한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch31')" onkeydown="if(event.key==='Enter')goTo(event,'ch31')"><small>이전 장</small>31장 · 욥의 마지막 맹세</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch33')" onkeydown="if(event.key==='Enter')goTo(event,'ch33')"><small>다음 장</small>33장 · 엘리후: 하나님은 여러 방법으로 말씀하신다</a></nav>
+</section>
+
+<section class="chapter part3" id="ch33">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>33장 · 엘리후: 하나님은 여러 방법으로 말씀하신다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 33:1-33</span><span class="ref-item">33:14 · 33:23-24</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-13절</div>
+        <div>
+          <div class="flow-title">하나님은 사람보다 크시다</div>
+          <div class="flow-body">엘리후는 욥이 "나는 깨끗하나 하나님이 나를 원수로 여기신다"고 한 말을 인용하며, 하나님은 사람보다 크시니 모든 일을 설명하실 필요가 없다고 말한다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-22절</div>
+        <div>
+          <div class="flow-title">꿈과 고통으로</div>
+          <div class="flow-body"><b class="hl-quote">"하나님은 한 번 말씀하시고 다시 말씀하시되 사람은 관심이 없도다"</b>. 사람이 깊이 잠들 때 꿈과 밤의 환상으로 귀를 여시고, 병상의 고통으로 징계하사 사람이 교만에서 떠나게 하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">23-33절</div>
+        <div>
+          <div class="flow-title">천사 중 하나가 중보자로</div>
+          <div class="flow-body"><b class="hl-quote">"만일 일천 천사 가운데 하나가 그 사람의 중보자로 함께 있어서 그의 정당함을 보일진대 하나님이 그 사람을 불쌍히 여기사 그를 건져서 구덩이에 내려가지 않게 하라 내가 대속물을 얻었다 하시리라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 침묵하지 않으신다</div>
+        <div class="teach-body">욥은 하나님이 대답하지 않으신다고 했지만, 엘리후는 하나님이 여러 방법으로 말씀하신다고 했다. 우리가 듣지 못할 뿐이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 고난은 사람을 건지는 길이 될 수 있다</div>
+        <div class="teach-body">엘리후는 고난이 벌이 아니라 사람을 구덩이에서 건지려는 하나님의 교육일 수 있다고 말한다. 친구들과 다른 관점이다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 중보자와 대속물</div>
+        <div class="teach-body">엘리후는 사람을 위해 변호하는 중보자와 대속물을 말한다. 이 그림은 그리스도 안에서 완성되었다(막 10:45).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>엘리후는 친구들과 무엇이 다른가?</div>
+        <div class="deep-body">세 친구는 고난을 과거의 죄에 대한 "벌"로 보았다. 엘리후는 고난이 앞날을 위한 "교육과 경고"일 수 있다고 말한다(33:16-18; 36:10, 15). 고난을 통해 교만을 꺾고 생명을 건지신다는 것이다. 이 관점은 친구들보다 한 걸음 나아갔다. 그러나 엘리후도 욥의 고난이 하늘 회의에서 시작되었다는 것은 알지 못했다. 그 역시 욥에게 교만이 있을 것이라고 전제했다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch32')" onkeydown="if(event.key==='Enter')goTo(event,'ch32')"><small>이전 장</small>32장 · 엘리후가 나서다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch34')" onkeydown="if(event.key==='Enter')goTo(event,'ch34')"><small>다음 장</small>34장 · 엘리후: 하나님은 결코 불의를 행하지 않으신다</a></nav>
+</section>
+
+<section class="chapter part3" id="ch34">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>34장 · 엘리후: 하나님은 결코 불의를 행하지 않으신다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 34:1-37</span><span class="ref-item">34:10-12</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-15절</div>
+        <div>
+          <div class="flow-title">하나님은 공의로우시다</div>
+          <div class="flow-body"><b class="hl-quote">"하나님은 악을 행하지 아니하시며 전능자는 결코 불의를 행하지 아니하시고"</b> 사람의 행위를 따라 갚으신다. 하나님이 만일 그의 영과 목숨을 거두실진대 모든 육체가 다 함께 죽으리라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-37절</div>
+        <div>
+          <div class="flow-title">왕들도 판단하시는 하나님</div>
+          <div class="flow-body">하나님은 고관을 외모로 대하지 아니하시며 가난한 자보다 부자를 더 생각하지 아니하신다. 욥이 무식하게 말하니 끝까지 시험받기를 원한다고 엘리후는 말한다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님의 공의를 의심하지 말라</div>
+        <div class="teach-body">엘리후는 욥이 하나님의 공의를 의심하는 말을 했다고 지적한다. 고난 중에도 하나님은 공의로우시다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 외모로 판단하지 않으시는 하나님</div>
+        <div class="teach-body">하나님은 왕이나 거지를 똑같이 대하신다(행 10:34).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>엘리후의 한계</div>
+        <div class="deep-body">엘리후는 하나님의 공의를 바르게 변호했지만, "욥이 끝까지 시험받기를 원한다"(34:36)는 그의 말은 친구들처럼 지나치다. 하나님은 이미 욥을 "온전하고 정직한 자"라고 하셨다(1:8; 2:3). 사람이 하나님을 변호할 때도 지나친 정죄는 조심해야 한다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch33')" onkeydown="if(event.key==='Enter')goTo(event,'ch33')"><small>이전 장</small>33장 · 엘리후: 하나님은 여러 방법으로 말씀하신다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch35')" onkeydown="if(event.key==='Enter')goTo(event,'ch35')"><small>다음 장</small>35장 · 엘리후: 밤에 노래를 주시는 하나님</a></nav>
+</section>
+
+<section class="chapter part3" id="ch35">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>35장 · 엘리후: 밤에 노래를 주시는 하나님</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 35:1-16</span><span class="ref-item">35:10</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-8절</div>
+        <div>
+          <div class="flow-title">하나님께 무슨 유익이 되랴</div>
+          <div class="flow-body">네가 의로운들 하나님께 무엇을 드리겠으며, 네가 범죄한들 하나님께 무슨 손해가 있겠느냐. 사람의 의와 악은 사람에게 영향을 줄 뿐이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">9-16절</div>
+        <div>
+          <div class="flow-title">밤에 노래를 주시는 이</div>
+          <div class="flow-body">사람들은 압제가 많으므로 부르짖지만 <b class="hl-quote">"나를 지으신 하나님은 어디 계시냐 밤에 노래를 주시는 자가 누구냐 하고 말하는 자가 없구나"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 고난 속에서 하나님을 찾으라</div>
+        <div class="teach-body">사람들은 고통 때문에 부르짖지만 정작 하나님을 찾지는 않는다. 고통을 피하는 것보다 하나님을 찾는 것이 먼저다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 밤에 노래를 주시는 하나님</div>
+        <div class="teach-body">가장 어두운 밤에도 하나님은 노래를 주신다. 바울과 실라는 감옥에서 밤중에 찬송했다(행 16:25).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>"밤에 노래를"</div>
+        <div class="deep-body">35:10의 "밤에 노래를 주시는 자"는 시편 42:8 "밤에는 그의 찬송이 내게 있어"와 77:6 "밤에 부른 노래를 내가 기억하여"와 같은 그림이다. 고대에 밤은 위험과 고통의 시간이었다. 그 밤에도 하나님은 찬송을 주신다. 고난 속의 노래는 상황이 바뀌어서가 아니라 하나님이 함께하시기 때문에 나온다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch34')" onkeydown="if(event.key==='Enter')goTo(event,'ch34')"><small>이전 장</small>34장 · 엘리후: 하나님은 결코 불의를 행하지 않으신다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch36')" onkeydown="if(event.key==='Enter')goTo(event,'ch36')"><small>다음 장</small>36장 · 엘리후: 고난으로 귀를 여시는 하나님</a></nav>
+</section>
+
+<section class="chapter part3" id="ch36">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="20" rx="2" /><path d="M10 14l14 10 14-10" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>36장 · 엘리후: 고난으로 귀를 여시는 하나님</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 36:1-33</span><span class="ref-item">36:15</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-15절</div>
+        <div>
+          <div class="flow-title">곤고를 통해 귀를 여신다</div>
+          <div class="flow-body">하나님은 능하시나 아무도 멸시하지 아니하신다. 그들이 쇠사슬에 매이면 그들이 지은 죄를 알게 하시고 그들의 귀를 열어 교훈을 듣게 하신다. <b class="hl-quote">"하나님은 곤고한 자를 그 곤고에서 구원하시며 학대 당할 즈음에 그의 귀를 여시나니"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">16-33절</div>
+        <div>
+          <div class="flow-title">하나님의 위대하심</div>
+          <div class="flow-body">하나님은 높으시고 우리는 그를 알지 못하며 그의 햇수를 헤아릴 수 없다. 그는 물방울을 끌어올리시고 그것이 안개 되어 비를 내리신다. 구름의 펴짐과 그 장막의 우렛소리를 누가 깨달으랴.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 고난은 귀를 연다</div>
+        <div class="teach-body">평안할 때 듣지 못한 하나님의 음성을 고난 속에서 듣게 된다(시 119:67, 71).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 비와 구름을 다스리시는 하나님</div>
+        <div class="teach-body">엘리후는 하나님의 크심을 자연에서 보여 준다. 그리고 그 자연 속에서 실제로 폭풍이 다가오고 있었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>물의 순환</div>
+        <div class="deep-body">36:27-28 "그가 물방울을 가늘게 하시며 빗방울이 증발하여 안개가 되게 하시도다 그것이 구름에서 내려 많은 사람에게 쏟아지느니라"는 물이 증발하여 구름이 되고 다시 비가 되는 과정을 노래한다. 전도서 1:7과 아모스 9:6에도 비슷한 표현이 있다. 고대 사람들은 하늘의 비를 하나님의 직접적인 선물로 보았다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch35')" onkeydown="if(event.key==='Enter')goTo(event,'ch35')"><small>이전 장</small>35장 · 엘리후: 밤에 노래를 주시는 하나님</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch37')" onkeydown="if(event.key==='Enter')goTo(event,'ch37')"><small>다음 장</small>37장 · 엘리후: 폭풍이 다가오다</a></nav>
+</section>
+
+<section class="chapter part3" id="ch37">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="5" /><path d="M14 38c0-8 6-12 10-12s10 4 10 12" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>37장 · 엘리후: 폭풍이 다가오다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 37:1-24</span><span class="ref-item">37:22</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-13절</div>
+        <div>
+          <div class="flow-title">우렛소리 같은 음성</div>
+          <div class="flow-body"><b class="hl-quote">"이로 말미암아 내 마음이 떨며 그 자리에서 흔들렸도다"</b>. 하나님의 음성, 그 입에서 나오는 소리를 똑똑히 들으라. 그 소리를 천하에 펼치시며 번개 빛을 땅 끝까지 이르게 하신다. 눈에게 땅에 내리라 하시고 큰 비에게 쏟아지라 하신다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">14-24절</div>
+        <div>
+          <div class="flow-title">욥이여 들으라</div>
+          <div class="flow-body"><b class="hl-quote">"욥이여 이것을 듣고 가만히 서서 하나님의 오묘한 일을 깨달으라"</b>. 북쪽에서는 황금 같은 빛이 나오고 하나님께는 두려운 위엄이 있느니라. 전능자를 우리가 찾을 수 없나니 그는 권능이 지극히 크시다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 가만히 서서 깨달으라</div>
+        <div class="teach-body">엘리후의 마지막 말은 "가만히 서서 하나님의 오묘한 일을 깨달으라"였다. 말을 멈추고 하나님을 바라볼 때다(시 46:10).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 폭풍이 오고 있다</div>
+        <div class="teach-body">엘리후가 말하는 동안 실제로 폭풍이 다가오는 것 같다. 그리고 다음 장에서 하나님이 그 폭풍 가운데서 말씀하신다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>엘리후의 말에서 하나님의 말씀으로</div>
+        <div class="deep-body">37장에서 엘리후는 번개와 천둥, 눈과 비, 북쪽의 금빛을 묘사한다. 바로 이어서 38:1은 "그때에 여호와께서 폭풍우 가운데에서 욥에게 말씀하여 이르시되"라고 한다. 엘리후의 묘사가 실제 장면이 되는 것이다. 엘리후는 하나님의 위엄을 말로 그렸고, 하나님은 직접 나타나셨다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch36')" onkeydown="if(event.key==='Enter')goTo(event,'ch36')"><small>이전 장</small>36장 · 엘리후: 고난으로 귀를 여시는 하나님</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch38')" onkeydown="if(event.key==='Enter')goTo(event,'ch38')"><small>다음 장</small>38장 · 폭풍 속의 하나님</a></nav>
+</section>
+
+<section class="chapter part4" id="ch38">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="20" height="28" rx="2" /><path d="M14 20h20M14 28h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>38장 · 폭풍 속의 하나님</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 38:1-41</span><span class="ref-item">38:4 · 38:7</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-3절</div>
+        <div>
+          <div class="flow-title">폭풍 가운데서</div>
+          <div class="flow-body"><b class="hl-quote">"그 때에 여호와께서 폭풍우 가운데에서 욥에게 말씀하여 이르시되"</b> 무지한 말로 생각을 어둡게 하는 자가 누구냐. 너는 대장부처럼 허리를 묶고 내가 네게 묻는 것을 대답할지니라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">4-21절</div>
+        <div>
+          <div class="flow-title">땅과 바다와 새벽</div>
+          <div class="flow-body"><b class="hl-quote">"내가 땅의 기초를 놓을 때에 네가 어디 있었느냐"</b> 그 때에 새벽 별들이 기뻐 노래하며 하나님의 아들들이 다 기뻐 소리를 질렀느니라. 바다가 넘쳐 나올 때 문으로 그것을 가둔 자가 누구냐. 네가 너의 날에 아침에게 명령하였느냐.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">22-41절</div>
+        <div>
+          <div class="flow-title">눈 창고와 별자리와 짐승의 먹이</div>
+          <div class="flow-body">네가 눈 곳간에 들어갔었느냐. 네가 묘성을 매어 묶을 수 있으며 삼성의 띠를 풀 수 있겠느냐. 네가 사자를 위하여 먹이를 사냥하겠느냐. 까마귀 새끼가 하나님을 향하여 부르짖으며 먹을 것이 없어서 허우적거릴 때에 그것을 위하여 먹이를 마련하는 이가 누구냐.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님은 오신다</div>
+        <div class="teach-body">욥이 그토록 바라던 하나님이 드디어 말씀하셨다. 하나님은 침묵하시는 것 같아도 결국 찾아오신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 대답 대신 질문</div>
+        <div class="teach-body">하나님은 고난의 이유를 설명하지 않으시고 질문으로 대답하셨다. 하나님을 알면 모든 이유를 몰라도 견딜 수 있다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 까마귀 새끼까지 먹이시는 하나님</div>
+        <div class="teach-body">하나님은 우주의 질서뿐 아니라 까마귀 새끼의 먹이까지 돌보신다. 하물며 욥을 잊으셨겠는가(마 6:26).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 창조의 기쁨</div>
+        <div class="teach-body">하나님이 땅을 지으실 때 새벽 별들이 노래했다. 세상은 하나님의 기쁨으로 시작되었다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">욥은 끝까지 "왜"라고 물었지만, 하나님은 이유 대신 별과 바다와 까마귀 새끼를 보여 주셨어요. 이유를 몰라도 하나님을 알면 견딜 수 있어요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>하나님이 던지신 일흔 개가 넘는 질문</div>
+        <div class="deep-body">38–41장에는 하나님의 질문이 일흔 개 넘게 이어진다. 땅의 기초, 바다의 문, 새벽, 죽음의 문, 빛과 어둠의 집, 눈과 우박의 곳간, 별자리, 구름과 번개, 사자와 까마귀, 산 염소와 들나귀, 들소와 타조, 말과 매와 독수리. 하나님은 고난의 이유를 묻는 욥에게 한 번도 그 이유를 말씀하지 않으셨다. 1–2장의 하늘 회의 이야기도 끝까지 하지 않으셨다. 대신 욥이 알 수 없는 세상을 하나님이 다스리고 돌보신다는 것을 보여 주셨다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>"폭풍우" 가운데서</div>
+        <div class="deep-body">하나님은 시내산에서 우레와 번개와 빽빽한 구름 가운데 나타나셨다(출 19:16). 엘리야에게는 폭풍과 지진과 불 뒤의 세미한 소리로 나타나셨다(왕상 19:11-12). 욥에게는 폭풍우 가운데서 나타나셨다. 1:19에서 욥의 자녀들을 앗아 간 것도 "큰 바람"이었다. 욥을 무너뜨린 바람 속에서 하나님이 말씀하신다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch37')" onkeydown="if(event.key==='Enter')goTo(event,'ch37')"><small>이전 장</small>37장 · 엘리후: 폭풍이 다가오다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch39')" onkeydown="if(event.key==='Enter')goTo(event,'ch39')"><small>다음 장</small>39장 · 들짐승을 돌보시는 하나님</a></nav>
+</section>
+
+<section class="chapter part4" id="ch39">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1Z" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>39장 · 들짐승을 돌보시는 하나님</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 39:1-30</span><span class="ref-item">39:1</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-12절</div>
+        <div>
+          <div class="flow-title">사람이 모르는 생명</div>
+          <div class="flow-body">산 염소가 새끼 치는 때를 네가 아느냐. 누가 들나귀를 놓아 자유롭게 하였느냐. 들소가 어찌 기꺼이 너를 위하여 일하겠으며 네 외양간에 머물겠느냐.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">13-25절</div>
+        <div>
+          <div class="flow-title">타조와 군마</div>
+          <div class="flow-body">타조는 즐거이 날개를 치나 알을 땅에 버려 두고 잊어버린다. 이는 하나님이 지혜를 베풀지 아니하셨음이라. 그러나 일어나 뛰면 말과 그 위에 탄 자를 우습게 여긴다. 말의 힘을 네가 주었느냐. 그것이 나팔 소리 날 때마다 히힝 울며 멀리서 싸움 냄새를 맡는다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">26-30절</div>
+        <div>
+          <div class="flow-title">매와 독수리</div>
+          <div class="flow-body">매가 떠올라서 날개를 펼쳐 남쪽으로 향하는 것이 어찌 네 지혜로 말미암음이냐. 독수리가 공중에 떠서 높은 곳에 보금자리를 만드는 것이 어찌 네 명령을 따름이냐.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 사람이 길들일 수 없는 세상</div>
+        <div class="teach-body">하나님이 보여 주신 짐승들은 대부분 사람이 다스리지 못하는 야생 동물이다. 세상은 사람을 중심으로 돌아가지 않는다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님은 아무도 보지 않는 곳에서도 일하신다</div>
+        <div class="teach-body">사람이 보지 못하는 산에서 염소가 새끼를 낳는다. 하나님은 아무도 보지 않는 곳에서도 생명을 돌보신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 타조에게도 웃음을</div>
+        <div class="teach-body">하나님은 어리석어 보이는 타조도 빠르게 하셨다. 하나님의 세상에는 유머와 다양함이 있다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>타조는 정말 알을 버릴까?</div>
+        <div class="deep-body">타조는 모래 구덩이에 알을 낳고, 여러 암컷이 한 둥지를 함께 쓴다. 둥지 밖에 굴러 나온 알은 돌보지 않기도 하고, 위험이 오면 둥지를 떠나 달아나기도 한다. 이런 모습이 고대 사람들에게는 알을 버리는 것처럼 보였다. 그러나 타조는 시속 70km로 달릴 수 있어 말보다 빠르다(39:18). 하나님은 지혜가 부족해 보이는 짐승에게도 다른 장점을 주셨다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch38')" onkeydown="if(event.key==='Enter')goTo(event,'ch38')"><small>이전 장</small>38장 · 폭풍 속의 하나님</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch40')" onkeydown="if(event.key==='Enter')goTo(event,'ch40')"><small>다음 장</small>40장 · 손으로 입을 가리다</a></nav>
+</section>
+
+<section class="chapter part4" id="ch40">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40V22a12 12 0 0 1 24 0v18" /><path d="M12 40h24" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>40장 · 손으로 입을 가리다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 40:1-24</span><span class="ref-item">40:4 · 40:15</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-5절</div>
+        <div>
+          <div class="flow-title">"나는 비천하오니"</div>
+          <div class="flow-body">여호와께서 욥에게 말씀하신다. 트집 잡는 자가 전능자와 다투겠느냐. 욥이 대답한다. <b class="hl-quote">"보소서 나는 비천하오니 무엇이라 주께 대답하리이까 손으로 내 입을 가릴 뿐이로소이다"</b> 내가 한 번 말하였사온즉 다시는 더 대답하지 아니하겠나이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">6-14절</div>
+        <div>
+          <div class="flow-title">두 번째 말씀</div>
+          <div class="flow-body">하나님이 다시 폭풍 가운데서 말씀하신다. <b class="hl-quote">"네가 내 공의를 부인하려느냐 네 의를 세우려고 나를 악하다 하겠느냐"</b>. 네가 하나님처럼 교만한 자를 낮추고 악인을 짓밟을 수 있느냐.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">15-24절</div>
+        <div>
+          <div class="flow-title">베헤못</div>
+          <div class="flow-body"><b class="hl-quote">"이제 소 같이 풀을 먹는 베헤못을 볼지어다 내가 너를 지은 것 같이 그것도 지었느니라"</b>. 그 힘은 허리에 있고, 뼈는 놋관 같고 뼈대는 쇠막대기 같다. 그것은 하나님이 지으신 것 중에 으뜸이다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 하나님 앞에서 입을 다물다</div>
+        <div class="teach-body">욥은 하나님을 만나자 할 말을 잃었다. 하나님을 만나면 질문이 사라지는 것이 아니라 질문이 작아진다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 나를 의롭게 하려고 하나님을 악하다 하지 말라</div>
+        <div class="teach-body">욥은 자기 무죄를 지키려다 하나님의 공의를 의심했다. 하나님은 그것을 지적하셨다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님은 사람과 짐승을 함께 지으셨다</div>
+        <div class="teach-body">"내가 너를 지은 것 같이 그것도 지었느니라." 욥도 베헤못도 하나님의 손으로 지어진 피조물이다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>베헤못은 무엇일까?</div>
+        <div class="deep-body">베헤못은 히브리어 "베헤마(짐승)"의 복수형으로 "짐승 중의 짐승", 곧 가장 큰 짐승이라는 뜻이다. 많은 학자는 하마나 코끼리로 본다. 강가에 살고 연꽃 아래 눕고 요단강이 넘쳐도 놀라지 않는다는 묘사(40:21-23)는 하마와 잘 맞는다. 고대 근동 문학에서 이런 거대한 짐승은 혼돈의 힘을 상징하기도 했다. 하나님은 사람이 감당할 수 없는 그 힘도 하나님이 지으신 것이고, 하나님은 그것을 다스리신다고 말씀하신다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch39')" onkeydown="if(event.key==='Enter')goTo(event,'ch39')"><small>이전 장</small>39장 · 들짐승을 돌보시는 하나님</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch41')" onkeydown="if(event.key==='Enter')goTo(event,'ch41')"><small>다음 장</small>41장 · 리워야단</a></nav>
+</section>
+
+<section class="chapter part4" id="ch41">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16" /><path d="M24 10v4M24 34v4M10 24h4M34 24h4" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>41장 · 리워야단</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 41:1-34</span><span class="ref-item">41:1 · 41:11</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-11절</div>
+        <div>
+          <div class="flow-title">누가 그를 대적하랴</div>
+          <div class="flow-body"><b class="hl-quote">"네가 낚시로 리워야단을 끌어낼 수 있겠느냐"</b>. 그것이 네게 간청하겠느냐. 네가 그것을 새를 가지고 놀 듯 하겠느냐. 아무도 그것을 격동시킬 만큼 담대하지 못하거든 누가 내게 감히 대항할 수 있겠느냐. <b class="hl-quote">"누가 먼저 내게 주고 나로 하여금 갚게 하겠느냐 온 천하에 있는 것이 다 내 것이니라"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">12-34절</div>
+        <div>
+          <div class="flow-title">리워야단의 모습</div>
+          <div class="flow-body">그 비늘은 방패를 줄지어 놓은 것 같고, 재채기를 하면 빛을 발하고, 입에서는 횃불이 나오고 불꽃이 튀어 나온다. 칼로 찔러도 소용없고 쇠를 지푸라기 같이 여긴다. 세상에는 그것과 비할 것이 없으니 <b class="hl-quote">"그것은 모든 교만한 자들에게 군림하는 왕이니라"</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 사람이 다스릴 수 없는 힘</div>
+        <div class="teach-body">리워야단은 사람이 길들일 수 없는 힘이다. 하나님은 그것까지 다스리신다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 온 천하가 하나님의 것</div>
+        <div class="teach-body">하나님은 아무에게도 빚지지 않으신다. 바울은 이 말씀을 인용해 하나님의 지혜를 찬양했다(롬 11:35).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 하나님의 질서 안의 혼돈</div>
+        <div class="teach-body">세상에는 이해할 수 없는 혼돈과 악이 있다. 그러나 그것도 하나님의 손 밖에 있지 않다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>리워야단은 무엇일까?</div>
+        <div class="deep-body">리워야단은 악어로 보는 견해가 많다. 단단한 비늘, 날카로운 이빨, 물속에서 사는 모습이 악어와 맞는다. 그러나 입에서 불을 뿜는다는 묘사(41:19-21)는 실제 동물을 넘어선 신화적인 바다 괴물을 떠올리게 한다. 우가릿 신화에는 "로탄"이라는 일곱 머리 바다 괴물이 나온다. 성경은 이 이미지를 빌려와 리워야단을 혼돈과 악의 상징으로 쓰기도 한다(시 74:14; 사 27:1). 하나님은 그 리워야단도 지으셨고 다스리신다(시 104:26에서는 바다에서 노는 짐승으로 나온다).</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch40')" onkeydown="if(event.key==='Enter')goTo(event,'ch40')"><small>이전 장</small>40장 · 손으로 입을 가리다</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'ch42')" onkeydown="if(event.key==='Enter')goTo(event,'ch42')"><small>다음 장</small>42장 · 이제는 눈으로 주를 뵈옵나이다</a></nav>
+</section>
+
+<section class="chapter part4" id="ch42">
+  <div class="chapter-head">
+    <div class="chapter-icon-badge"><svg class="chapter-icon" viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 8 6 14 0 20-6-6-6-12 0-20Z" /><path d="M14 40h20" /></svg></div>
+    <div class="chapter-head-text">
+      <h1>42장 · 이제는 눈으로 주를 뵈옵나이다</h1>
+      <div class="ref-strip">
+        <span class="ref-item">욥 42:1-17</span><span class="ref-item">42:5-6 · 42:10</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-range">1-6절</div>
+        <div>
+          <div class="flow-title">눈으로 주를 보다</div>
+          <div class="flow-body">욥이 대답한다. 주께서는 못 하실 일이 없사오며 무슨 계획이든지 못 이루실 것이 없는 줄 아오니. 내가 깨닫지도 못한 일을 말하였고 스스로 알 수도 없고 헤아리기도 어려운 일을 말하였나이다. <b class="hl-quote">"내가 주께 대하여 귀로 듣기만 하였사오나 이제는 눈으로 주를 뵈옵나이다 그러므로 내가 스스로 거두어들이고 티끌과 재 가운데에서 회개하나이다"</b>.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">7-9절</div>
+        <div>
+          <div class="flow-title">친구들을 위한 욥의 기도</div>
+          <div class="flow-body">여호와께서 엘리바스에게 말씀하신다. <b class="hl-quote">"너희가 나를 가리켜 말한 것이 내 종 욥의 말 같이 옳지 못함이니라"</b>. 수소 일곱과 숫양 일곱을 가지고 욥에게 가서 번제를 드리라. 내 종 욥이 너희를 위하여 기도할 것인즉 내가 그를 기쁘게 받으리라.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-range">10-17절</div>
+        <div>
+          <div class="flow-title">갑절의 회복</div>
+          <div class="flow-body"><b class="hl-quote">"욥이 그의 친구들을 위하여 기도할 때에 여호와께서 욥의 곤경을 돌이키시고 여호와께서 욥에게 이전 모든 소유보다 갑절이나 주신지라"</b>. 양 만 사천, 낙타 육천, 소 천 겨리, 암나귀 천. 또 아들 일곱과 딸 셋을 두었고, 딸들의 이름은 여미마, 긋시아, 게렌합북이었다. 욥은 그 후에 백사십 년을 살며 아들과 손자 사 대를 보았다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+    <div class="teach-grid">
+      <div class="teach-card">
+        <div class="teach-title">① 들은 신앙에서 본 신앙으로</div>
+        <div class="teach-body">욥은 하나님에 대해 듣던 사람에서 하나님을 만난 사람이 되었다. 고난이 그 만남의 길이었다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">② 하나님은 욥이 옳다고 하셨다</div>
+        <div class="teach-body">하나님은 욥의 거친 질문보다 친구들의 그럴듯한 공식을 더 책망하셨다. 하나님께 정직하게 따진 욥이 하나님을 대신해 틀린 말을 한 친구들보다 옳았다.</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">③ 용서의 기도가 회복을 열다</div>
+        <div class="teach-body">욥의 곤경이 돌이켜진 것은 그가 자기를 아프게 한 친구들을 위해 기도할 때였다(42:10).</div>
+      </div>
+      <div class="teach-card">
+        <div class="teach-title">④ 끝까지 설명은 없었다</div>
+        <div class="teach-body">욥은 끝까지 하늘 회의를 몰랐다. 우리의 고난에도 설명되지 않는 부분이 남을 것이다. 그러나 하나님을 만난 사람은 그것을 견딜 수 있다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="speech-bubble">
+    <div class="sb-avatar">&#10077;</div>
+    <div class="sb-text">욥은 끝까지 하늘 회의를 몰랐어요. 그래도 "이제는 눈으로 주를 뵈옵나이다"라고 고백했어요. 이유를 아는 것보다 하나님을 만나는 게 더 컸던 거예요.</div>
+  </div>
+
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">1</span>재산은 갑절, 자녀는 그대로 열 명</div>
+        <div class="deep-body">양과 낙타와 소와 나귀는 모두 처음의 정확히 두 배다(1:3과 42:12 비교). 그런데 자녀는 처음과 같은 열 명이다. 유대 해석자들은 처음 자녀들이 사라진 것이 아니라 하나님 안에 여전히 살아 있기에, 자녀도 사실은 갑절(이 땅의 열 명과 하나님 곁의 열 명)이 된 것이라고 읽었다.</div>
+      </div>
+      <div class="deep-item">
+        <div class="deep-title"><span class="deep-num">2</span>딸들의 예쁜 이름</div>
+        <div class="deep-body">욥은 아들들의 이름은 적지 않고 딸들의 이름만 적었다. 여미마는 "비둘기", 긋시아는 "계피(향기)", 게렌합북은 "화장품 병(아름다움의 뿔)"이라는 뜻이다. 그리고 욥은 딸들에게도 오라비들처럼 유산을 주었다(42:15). 고대 사회에서 아주 드문 일이었다. 고난을 지난 욥은 이전보다 더 깊은 사랑과 아름다움을 아는 사람이 되었다.</div>
+      </div>
+    </div>
+  </section>
+  <nav class="pager"><a class="pn prev" role="button" tabindex="0" onclick="goTo(event,'ch41')" onkeydown="if(event.key==='Enter')goTo(event,'ch41')"><small>이전 장</small>41장 · 리워야단</a><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
+</section>
+<script>
+var INSIGHTS_DATA = [];
+
+function goTo(e, id){
+  if(e) e.preventDefault();
+  var el = document.getElementById(id);
+  if(el){
+    var nav = document.querySelector('.quick-nav');
+    var navH = nav ? nav.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - navH - 12;
+    window.scrollTo({top: top, behavior:'smooth'});
+  }
+  return false;
+}
+
+document.addEventListener('click', function(e){
+  var tip = document.getElementById('termTip');
+  var insTerm = e.target.closest('.has-insight');
+  if(insTerm){
+    var idx = insTerm.getAttribute('data-insight');
+    var data = INSIGHTS_DATA[idx];
+    if(data){
+      document.getElementById('insightTitle').textContent = data.title;
+      document.getElementById('insightBody').textContent = data.body;
+      document.getElementById('insightOverlay').classList.add('open');
+    }
+    e.stopPropagation();
+    return;
+  }
+  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  if(e.target.closest('#insightCard')){ return; }
+
+  if(!tip) return;
+  if(e.target.closest('.tip-close')){
+    tip.style.display = 'none';
+    return;
+  }
+  var term = e.target.closest('.has-tip');
+  if(term){
+    tip.textContent = term.getAttribute('data-tip');
+    var closeBtn = document.createElement('span');
+    closeBtn.className = 'tip-close';
+    closeBtn.textContent = '\u2715';
+    tip.appendChild(closeBtn);
+
+    var rect = term.getBoundingClientRect();
+    var tipWidth = 280;
+    var left = rect.left + window.pageXOffset;
+    var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
+    if(left > maxLeft) left = Math.max(12, maxLeft);
+    tip.style.left = left + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.display = 'block';
+    e.stopPropagation();
+  } else if(!e.target.closest('#termTip')){
+    tip.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    var ov = document.getElementById('insightOverlay');
+    if(ov) ov.classList.remove('open');
+  }
+});
+</script>
+ <script>
+(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
+<script src="/assets/back-home.js"></script>
+</body></html>
