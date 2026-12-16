@@ -4,494 +4,101 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>침례 교육자료 | 은혜교회</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --navy:#152a4a;
-    --navy-deep:#0d1c33;
-    --navy-soft:#2c4368;
-    --cream:#faf6ed;
-    --cream-deep:#f0e9d8;
-    --gold:#b8925a;
-    --gold-soft:#d8bd8e;
-    --ink:#26313f;
-    --line:#e2d9c4;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    font-family:'Noto Sans KR',sans-serif;
-    background:var(--cream);
-    color:var(--ink);
-    line-height:1.9;
-    letter-spacing:-0.01em;
-  }
-  ::selection{background:var(--gold-soft);}
 
-  /* Hero */
-  .hero{
-    background:linear-gradient(160deg,#2a1a42 0%,#3d2359 55%,#553277 100%);
-    color:var(--cream);
-    padding:90px 24px 70px;
-    text-align:center;
-    position:relative;
-    overflow:hidden;
-  }
-  .hero::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:radial-gradient(circle at 50% 0%, rgba(184,146,90,0.22), transparent 60%);
-  }
-  .hero-eyebrow{
-    font-size:13px;
-    letter-spacing:0.35em;
-    color:var(--gold-soft);
-    text-transform:uppercase;
-    margin-bottom:22px;
-    position:relative;
-  }
-  .hero h1{
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-weight:700;
-    font-size:44px;
-    line-height:1.35;
-    position:relative;
-  }
-  .hero h1 span{display:block;font-size:20px;font-weight:400;color:var(--gold-soft);margin-top:16px;letter-spacing:0.02em;}
-  .hero-verse{
-    max-width:520px;
-    margin:34px auto 0;
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-size:16px;
-    color:#e6dcc4;
-    line-height:1.85;
-    position:relative;
-  }
-  .hero-verse::before,.hero-verse::after{content:"";display:block;width:36px;height:1px;background:var(--gold);margin:18px auto;}
-  .hero-meta{
-    margin-top:26px;
-    font-size:12.5px;
-    color:#9fb0c8;
-    letter-spacing:0.05em;
-    position:relative;
-  }
-
-  /* Water motif divider */
-  .wave{
-    height:44px;
-    background:var(--cream);
-  }
-
-  /* TOC */
-  .toc{
-    max-width:720px;
-    margin:-30px auto 60px;
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:4px;
-    padding:34px 30px;
-    box-shadow:0 18px 40px -20px rgba(21,42,74,0.25);
-    position:relative;
-    z-index:5;
-  }
-  .toc h2{
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-size:14px;
-    letter-spacing:0.2em;
-    color:var(--navy);
-    text-transform:uppercase;
-    margin-bottom:18px;
-    text-align:center;
-  }
-  .toc-list{list-style:none;display:grid;gap:2px;}
-  .toc-list a{
-    display:flex;
-    align-items:baseline;
-    gap:14px;
-    padding:11px 10px;
-    text-decoration:none;
-    color:var(--ink);
-    border-radius:3px;
-    font-size:15px;
-    transition:background .15s;
-  }
-  .toc-list a:hover{background:var(--cream-deep);}
-  .toc-num{
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    color:var(--gold);
-    font-size:13px;
-    min-width:20px;
-  }
-
-  /* Section */
-  main{max-width:720px;margin:0 auto;padding:0 24px 100px;}
-  section.part{
-    margin-bottom:8px;
-    padding-top:70px;
-    scroll-margin-top:20px;
-  }
-  .part-head{margin-bottom:34px;}
-  .part-eyebrow{
-    font-size:12.5px;
-    letter-spacing:0.28em;
-    color:var(--gold);
-    text-transform:uppercase;
-    margin-bottom:10px;
-  }
-  .part-title{
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-weight:700;
-    font-size:30px;
-    color:var(--navy);
-    line-height:1.4;
-  }
-  .part-rule{width:52px;height:3px;background:var(--gold);margin-top:18px;}
-
-  .part p{
-    font-size:16.5px;
-    color:var(--ink);
-    margin-bottom:20px;
-  }
-  .part p strong{color:var(--navy);font-weight:600;}
-
-  .verse-block{
-    background:var(--navy);
-    color:var(--cream);
-    border-radius:4px;
-    padding:26px 28px;
-    margin:28px 0;
-    position:relative;
-  }
-  .verse-block::before{
-    content:"”";
-    position:absolute;
-    top:-6px;
-    left:18px;
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-size:64px;
-    color:var(--gold);
-    opacity:.5;
-  }
-  .verse-block p{
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-size:16px;
-    line-height:1.85;
-    color:#f2ead9;
-    margin-bottom:8px;
-    position:relative;
-  }
-  .verse-ref{font-size:13px;color:var(--gold-soft);letter-spacing:0.05em;}
-
-  /* click-to-reveal */
-  .pop{
-    border:1px solid var(--line);
-    background:#fff;
-    border-radius:4px;
-    margin:22px 0;
-    overflow:hidden;
-  }
-  .pop-trigger{
-    width:100%;
-    text-align:left;
-    background:var(--cream-deep);
-    border:none;
-    padding:15px 20px;
-    font-family:'Noto Sans KR',sans-serif;
-    font-size:14.5px;
-    font-weight:600;
-    color:var(--navy);
-    cursor:pointer;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-  }
-  .pop-trigger:hover{background:#ece1c8;}
-  .pop-trigger .icon{color:var(--gold);font-size:18px;transition:transform .2s;}
-  .pop.open .pop-trigger .icon{transform:rotate(45deg);}
-  .pop-body{
-    max-height:0;
-    overflow:hidden;
-    transition:max-height .35s ease, padding .35s ease;
-    padding:0 20px;
-  }
-  .pop.open .pop-body{max-height:600px;padding:18px 20px 22px;}
-  .pop-body p{font-size:15px;color:#4a5566;margin-bottom:12px;}
-  .pop-body p:last-child{margin-bottom:0;}
-
-  /* 하이라이트: 중요 내용(골드) / 심화 내용(네이비, 클릭 시 팝업) */
-  .hl-key{
-    background:linear-gradient(to bottom, transparent 62%, rgba(184,146,90,0.38) 62%);
-    font-weight:600;
-    color:var(--navy);
-    padding:0 1px;
-  }
-  .hl-deep{
-    background:linear-gradient(to bottom, transparent 62%, rgba(44,67,104,0.22) 62%);
-    color:var(--navy-soft);
-    font-weight:600;
-    cursor:pointer;
-    padding:0 1px;
-    border-bottom:1px dotted var(--navy-soft);
-  }
-  .hl-deep:hover{background:linear-gradient(to bottom, transparent 62%, rgba(44,67,104,0.34) 62%);}
-  .inline-note{
-    display:none;
-    background:var(--cream-deep);
-    border-left:3px solid var(--navy-soft);
-    padding:14px 18px;
-    margin:14px 0;
-    border-radius:0 4px 4px 0;
-    font-size:14.5px;
-    color:#3d4a5c;
-    line-height:1.75;
-  }
-  .inline-note.open{display:block;}
-  .inline-note::before{content:"＋ 심화 ";font-size:11.5px;letter-spacing:0.1em;color:var(--navy-soft);font-weight:700;display:block;margin-bottom:6px;}
-
-  .callout{
-    border-left:3px solid var(--gold);
-    background:var(--cream-deep);
-    padding:18px 22px;
-    margin:24px 0;
-    border-radius:0 4px 4px 0;
-  }
-  .callout p{font-size:15px;color:#3d4a5c;margin-bottom:0;}
-  .callout .callout-label{font-size:12px;letter-spacing:0.15em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;font-weight:600;}
-
-  .youth-note{
-    border:1px dashed var(--gold);
-    background:#fff;
-    padding:18px 22px;
-    margin:24px 0;
-    border-radius:4px;
-  }
-  .youth-note .yn-label{
-    font-size:12px;letter-spacing:0.1em;color:var(--navy);font-weight:700;margin-bottom:8px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .youth-note .yn-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;}
-  .youth-note p{font-size:14.5px;color:#4a5566;margin-bottom:0;}
-
-  /* checklist */
-  .checklist{list-style:none;display:grid;gap:12px;margin:22px 0 8px;}
-  .checklist li{
-    display:flex;
-    align-items:flex-start;
-    gap:12px;
-    font-size:15.5px;
-    color:var(--ink);
-    padding:14px 16px;
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:4px;
-    cursor:pointer;
-    transition:border-color .15s, background .15s;
-  }
-  .checklist li:hover{border-color:var(--gold-soft);}
-  .checklist li.checked{background:var(--cream-deep);border-color:var(--gold);}
-  .checklist .box{
-    width:20px;height:20px;border-radius:4px;border:1.5px solid var(--gold);
-    flex-shrink:0;margin-top:1px;position:relative;
-  }
-  .checklist li.checked .box::after{
-    content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    color:var(--gold);font-size:13px;font-weight:700;
-  }
-
-  /* pledge */
-  .pledge{
-    background:var(--navy);
-    color:var(--cream);
-    border-radius:6px;
-    padding:40px 34px;
-    margin-top:40px;
-  }
-  .pledge h3{
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-size:22px;
-    text-align:center;
-    margin-bottom:24px;
-    color:#fff;
-  }
-  .pledge p{
-    font-size:15.5px;
-    color:#dfe6f0;
-    margin-bottom:16px;
-  }
-  .pledge-field{
-    margin-top:26px;
-  }
-  .pledge-field label{
-    display:block;
-    font-size:12.5px;
-    letter-spacing:0.1em;
-    color:var(--gold-soft);
-    margin-bottom:10px;
-  }
-  .pledge-field input[type="text"]{
-    width:100%;
-    padding:12px 14px;
-    border-radius:4px;
-    border:1px solid rgba(255,255,255,0.25);
-    background:rgba(255,255,255,0.06);
-    color:#fff;
-    font-family:'Noto Sans KR',sans-serif;
-    font-size:15px;
-    outline:none;
-  }
-  .pledge-field input[type="text"]::placeholder{color:rgba(255,255,255,0.4);}
-  .pledge-field input[type="text"]:focus{border-color:var(--gold);}
-
-  .sig-wrap{position:relative;}
-  #sigPad{
-    width:100%;
-    height:160px;
-    background:#fff;
-    border-radius:4px;
-    display:block;
-    touch-action:none;
-    cursor:crosshair;
-  }
-  .sig-clear{
-    position:absolute;
-    top:10px;
-    right:10px;
-    background:rgba(21,42,74,0.85);
-    color:#fff;
-    border:none;
-    border-radius:3px;
-    padding:6px 12px;
-    font-size:12px;
-    cursor:pointer;
-  }
-  .sig-clear:hover{background:var(--navy);}
-  .sig-hint{font-size:12px;color:#9fb0c8;margin-top:8px;}
-
-  .pledge-sign{
-    margin-top:26px;
-    padding-top:20px;
-    border-top:1px solid rgba(255,255,255,0.15);
-    font-size:13px;
-    color:var(--gold-soft);
-    letter-spacing:0.05em;
-  }
-
-  .send-btn{
-    width:100%;
-    margin-top:26px;
-    padding:15px;
-    border:none;
-    border-radius:4px;
-    background:var(--gold);
-    color:var(--navy-deep);
-    font-family:'Noto Sans KR',sans-serif;
-    font-weight:700;
-    font-size:15.5px;
-    letter-spacing:0.03em;
-    cursor:pointer;
-    transition:background .15s, transform .15s;
-  }
-  .send-btn:hover{background:var(--gold-soft);transform:translateY(-1px);}
-  .send-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
-  .send-status{
-    margin-top:14px;
-    font-size:13px;
-    color:#dfe6f0;
-    text-align:center;
-    min-height:18px;
-    line-height:1.6;
-  }
-  .pledge.capturing .sig-clear,
-  .pledge.capturing .send-btn,
-  .pledge.capturing .send-status,
-  .pledge.capturing .sig-hint{display:none;}
-  .pledge.capturing input[type="text"]{border-color:transparent;background:transparent;}
-
-  /* divider */
-  .divider{
-    display:flex;align-items:center;gap:14px;margin:60px 0 0;
-  }
-  .divider span{flex:1;height:1px;background:var(--line);}
-  .divider .mark{color:var(--gold);font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;font-size:14px;}
-
-  footer{
-    text-align:center;
-    padding:60px 24px 80px;
-    color:#8a93a0;
-    font-size:13px;
-    letter-spacing:0.03em;
-  }
-  footer .fchurch{color:var(--navy);font-weight:600;font-size:14px;margin-bottom:6px;}
-
-  /* floating buttons */
-  .float-btns{
-    position:fixed;
-    right:22px;
-    bottom:26px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    z-index:50;
-  }
-  .fbtn{
-    width:48px;height:48px;
-    border-radius:50%;
-    background:var(--navy);
-    color:var(--cream);
-    border:none;
-    display:flex;align-items:center;justify-content:center;
-    font-size:18px;
-    cursor:pointer;
-    box-shadow:0 8px 20px -6px rgba(21,42,74,0.5);
-    transition:background .15s, transform .15s;
-  }
-  .fbtn:hover{background:var(--gold);transform:translateY(-2px);}
-
-  @media (max-width:600px){
-    .hero h1{font-size:32px;}
-    .hero-verse{font-size:14.5px;}
-    .part-title{font-size:24px;}
-    .toc{margin-top:-24px;padding:26px 20px;}
-  }
-</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/faith.css">
+<style>
+main.doc{max-width:860px;margin:0 auto;padding:0 max(5vw,16px) 40px}
+.part{padding:clamp(44px,5vw,70px) 0 6px}
+.part-head{margin-bottom:22px}
+.part-title{font-size:clamp(26px,3.4vw,36px)}
+.part p{font-size:17px;line-height:1.9}
+.verse-block{margin:24px 0;padding:18px 22px;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;font:600 17px/1.75 "IBM Plex Sans KR","Pretendard Variable",sans-serif}
+.verse-block p{margin:0 0 6px!important;font-size:17px!important}
+.verse-ref{font:600 13.5px/1.4 "Pretendard Variable",sans-serif;color:var(--gold)}
+.pop{border:1px solid var(--line);border-radius:14px;margin:22px 0;overflow:hidden;background:var(--bg)}
+.pop-trigger{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--soft);border:0;padding:15px 20px;font:600 16px/1.5 "Pretendard Variable",sans-serif;color:var(--ink);cursor:pointer}
+.pop-trigger:hover{background:var(--tealS)}
+.pop-trigger .icon{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .25s}
+.pop.open .pop-trigger .icon{transform:rotate(45deg)}
+.pop-body{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;padding:0 20px}
+.pop.open .pop-body{max-height:1400px;padding:16px 20px 20px}
+.pop-body p{font-size:15.5px!important;color:#3d4450;margin-bottom:12px}
+.pop-body p:last-child{margin-bottom:0}
+.hl-key{color:var(--plum);font-weight:700;background:linear-gradient(transparent 65%,var(--plumS) 65%)}
+.hl-deep{color:var(--teal);font-weight:600;cursor:pointer;border-bottom:1.5px dotted var(--teal)}
+.hl-deep:hover{background:var(--tealS)}
+.inline-note{display:none;background:var(--tealS);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:15px;line-height:1.75;color:#2c3a3a}
+.inline-note.open{display:block}
+.inline-note::before{content:"더 알아보기";display:block;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.callout{background:var(--goldS);border-radius:14px;padding:18px 20px;margin:22px 0;font-size:15.5px}
+.callout p{font-size:15.5px!important;margin-bottom:8px}.callout p:last-child{margin-bottom:0}
+.callout-label{font-size:13.5px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.checklist{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+.checklist li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15.5px;line-height:1.7;transition:border-color .2s,background .2s}
+.checklist li:hover{border-color:var(--teal)}
+.checklist li .box{flex:none;width:24px;height:24px;margin:2px 0 0;padding:0;border-radius:7px;border:2px solid #b9c0c8;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.checklist li.checked{background:var(--tealS);border-color:var(--teal)}
+.checklist li.checked .box{background:var(--teal);border-color:var(--teal)}
+.checklist li.checked .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.youth-note{background:var(--plumS);border-radius:14px;padding:18px 20px;margin:22px 0}
+.youth-note p{font-size:15.5px!important;margin-bottom:8px}.youth-note p:last-child{margin-bottom:0}
+.yn-label{font-size:13.5px;font-weight:700;color:var(--plum);margin-bottom:6px}
+.divider{display:flex;align-items:center;gap:14px;margin:34px auto 0;max-width:240px;color:var(--gold)}
+.divider span:not(.mark){flex:1;height:1px;background:var(--line)}
+.divider .mark{font-size:14px}
+.meanfig{max-width:480px;margin:32px auto 0}.meanfig a{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.meanfig img{display:block;width:100%;height:auto}
+.meanfig figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
+.pledge{border:2px solid var(--ink);border-radius:20px;padding:clamp(24px,4vw,40px);margin-top:44px;background:var(--bg)}
+.pledge h3{font-size:clamp(22px,2.6vw,28px);text-align:center;margin-bottom:20px}
+.pledge p{font-size:16px!important;line-height:1.85;margin-bottom:14px}
+.pledge-field{margin-top:22px}
+.pledge-field label{display:block;font-size:14px;font-weight:700;color:var(--teal);margin-bottom:8px}
+.pledge-field input[type="text"]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #cfd5db;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Pretendard Variable",sans-serif;outline:none}
+.pledge-field input[type="text"]:focus{border-color:var(--teal)}
+.sig-wrap{position:relative}
+#sigPad{width:100%;height:170px;background:#fff;border:1px dashed #b9c0c8;border-radius:12px;display:block;touch-action:none;cursor:crosshair}
+.sig-clear{position:absolute;top:10px;right:10px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+.sig-hint{font-size:13px;color:var(--mut);margin-top:8px}
+.pledge-sign{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.send-btn{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:700 16px/1.4 "Pretendard Variable",sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.send-btn:hover{background:#086a64;transform:translateY(-1px)}
+.send-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.send-status{margin-top:12px;font-size:14px;color:var(--mut);text-align:center;min-height:18px;line-height:1.6}
+.pledge.capturing .sig-clear,.pledge.capturing .send-btn,.pledge.capturing .send-status,.pledge.capturing .sig-hint{display:none}
+.pledge.capturing input[type="text"]{border-color:transparent}
+footer.foot{text-align:center;padding:36px 16px 90px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+footer.foot .fchurch{font-weight:700;color:var(--ink);margin-bottom:4px}
+.float-btns{position:fixed;right:16px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:40}
+.fbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:0 8px 20px -12px rgba(0,0,0,.4)}
+.fbtn:hover{border-color:var(--teal);color:var(--teal)}
+</style>
 </head>
 <body>
 
-<div class="hero">
-  <div class="hero-eyebrow">은혜교회 침례 교육</div>
-  <h1>물 위에 쓰는 고백<span>침례 받기 전에 반드시 알아야 할 것들</span></h1>
-  <div class="hero-verse">
-    "우리가 그의 죽으심과 합하여 침례를 받음으로 그와 함께 장사되었나니 이는 아버지의 영광으로 말미암아 그리스도를 죽은 자 가운데서 살리심과 같이 우리로 또한 새 생명 가운데서 행하게 하려 함이라"
-    <div class="verse-ref" style="text-align:center;margin-top:10px;">— 로마서 6장 4절</div>
-  </div>
-  <div class="hero-meta">기독교한국침례회 · 은혜교회 침례 후보자 교육</div>
-</div>
-<div class="wave"></div>
-
-<div class="toc">
-  <h2>목차</h2>
-  <ul class="toc-list">
-    <li><span class="toc-num">01</span><a href="#p1">침례란 무엇인가 — 의미와 상징</a></li>
-    <li><span class="toc-num">02</span><a href="#p2">성경이 보여주는 침례</a></li>
-    <li><span class="toc-num">03</span><a href="#p3">침례교회가 믿는 침례</a></li>
-    <li><span class="toc-num">04</span><a href="#p4">침례를 받기 전에 — 나의 신앙 점검</a></li>
-    <li><span class="toc-num">05</span><a href="#p5">침례식과 그 이후의 삶</a></li>
-  </ul>
-</div>
-
-<main>
+<nav class="nav" aria-label="이 글 안에서 이동">
+<a href="https://sejonggrace.com/archive.html?room=room-base&open=baptism_training" class="navback" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-base&open=baptism_training'}}catch(x){}">← 자료실로 돌아가기</a>
+<a href="#toc">차례</a>
+<a href="#pledgeBox">침례 서약</a>
+</nav>
+<header class="hero"><div class="wrap hero2">
+<div><h1>물 위에 쓰는 고백</h1>
+<p class="lead">침례 받기 전에 꼭 알아야 할 것들을 다섯 걸음으로 함께 살펴봅니다. 끝에서는 침례 서약에 이름을 쓰고 서명할 수 있습니다.</p>
+<div class="verse" style="margin-top:22px">"우리가 그의 죽으심과 합하여 침례를 받음으로 그와 함께 장사되었나니 이는 아버지의 영광으로 말미암아 그리스도를 죽은 자 가운데서 살리심과 같이 우리로 또한 새 생명 가운데서 행하게 하려 함이라"<cite>로마서 6장 4절</cite></div></div>
+<figure style="margin:0"><div class="pclip"><div class="pimg" role="img" aria-label="물속에서 두 팔을 벌린 사람과 십자가" style="background-image:url('/assets/img/baptism-hero.jpg');background-position:center 35%"></div></div><figcaption class="pcap">물속에서 두 팔을 벌린 사람과 십자가</figcaption></figure>
+</div></header>
+<section class="band toc" id="toc"><div class="wrap"><h2>차례</h2><div class="toc2"><a href="#p1"><i>1</i>침례란 무엇인가</a><a href="#p2"><i>2</i>성경이 보여주는 침례</a><a href="#p3"><i>3</i>침례교회가 믿는 침례</a><a href="#p4"><i>4</i>침례를 받기 전에</a><a href="#p5"><i>5</i>침례식과 그 이후의 삶</a><a href="#pledgeBox"><i>✓</i>침례 서약</a></div></div></section>
+<main class="doc">
 
   <!-- PART 1 -->
   <section class="part" id="p1">
-    <div class="part-head">
-      <div class="part-eyebrow">Part 01</div>
-      <div class="part-title">침례란 무엇인가<br>— 의미와 상징</div>
-      <div class="part-rule"></div>
-    </div>
+    <div class="part-head"><span class="no">1</span><h2 class="part-title">침례란 무엇인가<br>의미와 상징</h2></div>
 
     <p>누군가 여러분에게 "왜 침례를 받으려고 하세요?"라고 묻는다면, 어떻게 대답하시겠습니까. 어떤 사람은 "교회 다니면 다 받는 거니까요"라고 답할지 모릅니다. 하지만 침례는 통과의례가 아닙니다. 침례는 이미 여러분 안에서 일어난 일, 곧 예수 그리스도를 구주로 믿고 새로운 사람이 된 그 일을 몸으로 선포하는 사건입니다.</p>
 
@@ -513,17 +120,15 @@
     </div>
 
     <p>정리하면, 침례는 구원을 얻기 위한 조건이 아니라 <strong>이미 얻은 구원에 대한 순종의 응답</strong>입니다. 예수님을 믿는 것이 먼저이고, 침례는 그 믿음의 고백을 몸으로 표현하는 것입니다. 여러분이 오늘 이 교육을 받는 이유도 여기에 있습니다 — <span class="hl-key">이미 여러분 안에서 일어난 은혜의 사건을 정직하고 분명하게 세상 앞에 드러내기 위해서입니다.</span></p>
+  
+    <figure class="meanfig"><a href="%EC%B9%A8%EB%A1%80%EC%9D%98%20%EC%9D%98%EB%AF%B8%20%EC%9D%B4%EB%AF%B8%EC%A7%80.png" target="_blank" rel="noopener"><img src="%EC%B9%A8%EB%A1%80%EC%9D%98%20%EC%9D%98%EB%AF%B8%20%EC%9D%B4%EB%AF%B8%EC%A7%80.png" alt="침례의 의미를 한 장에 담은 그림: 죽음과 연합, 부활과 새 생명" loading="lazy" width="1024" height="1536"></a><figcaption>침례의 의미를 한 장에 담은 그림입니다. 누르면 크게 볼 수 있습니다.</figcaption></figure>
   </section>
 
   <div class="divider"><span></span><span class="mark">✦</span><span></span></div>
 
   <!-- PART 2 -->
   <section class="part" id="p2">
-    <div class="part-head">
-      <div class="part-eyebrow">Part 02</div>
-      <div class="part-title">성경이 보여주는<br>침례</div>
-      <div class="part-rule"></div>
-    </div>
+    <div class="part-head"><span class="no">2</span><h2 class="part-title">성경이 보여주는<br>침례</h2></div>
 
     <p>침례는 신약성경 곳곳에서 등장합니다. 그 시작은 침례 요한입니다. 그는 요단강에서 사람들에게 "<span class="hl-deep" onclick="toggleNoteById('note-1')">회개에 합당한 열매</span>를 맺으라"고 외치며 침례를 베풀었습니다(마 3:8). 요한의 침례는 아직 예수님의 십자가와 부활 이전이었기에, 죄를 자백하고 돌이키는 회개의 의미가 중심이었습니다.
     <span class="inline-note" id="note-1">'회개'로 번역된 헬라어 '메타노이아(μετάνοια)'는 단순한 후회의 감정이 아니라 생각과 방향이 완전히 바뀌는 것을 뜻합니다. 요한은 회개가 말뿐 아니라 삶으로 증명되어야 한다고 강조했습니다. 실제로 누가복음 3장에서는 세리에게는 정직한 세금 징수를, 군인에게는 강탈하지 말 것을 구체적으로 요구합니다 — 회개는 언제나 삶의 열매로 확인됩니다.</span></p>
@@ -556,11 +161,7 @@
 
   <!-- PART 3 -->
   <section class="part" id="p3">
-    <div class="part-head">
-      <div class="part-eyebrow">Part 03</div>
-      <div class="part-title">침례교회가 믿는<br>침례</div>
-      <div class="part-rule"></div>
-    </div>
+    <div class="part-head"><span class="no">3</span><h2 class="part-title">침례교회가 믿는<br>침례</h2></div>
 
     <p>한국의 여러 교단은 침례에 대해 조금씩 다른 이해를 갖고 있습니다. 은혜교회가 속한 기독교한국침례회는 다음 두 가지를 분명히 지켜온 전통이 있습니다.</p>
 
@@ -588,11 +189,7 @@
 
   <!-- PART 4 -->
   <section class="part" id="p4">
-    <div class="part-head">
-      <div class="part-eyebrow">Part 04</div>
-      <div class="part-title">침례를 받기 전에<br>— 나의 신앙 점검</div>
-      <div class="part-rule"></div>
-    </div>
+    <div class="part-head"><span class="no">4</span><h2 class="part-title">침례를 받기 전에<br>나의 신앙 점검</h2></div>
 
     <p>침례를 준비하는 가장 중요한 일은 화려한 예식을 준비하는 것이 아니라, 내 신앙이 진짜인지를 스스로 정직하게 점검하는 것입니다. 아래 세 가지 질문 앞에 잠시 멈춰 서 보시기 바랍니다.</p>
 
@@ -625,11 +222,7 @@
 
   <!-- PART 5 -->
   <section class="part" id="p5">
-    <div class="part-head">
-      <div class="part-eyebrow">Part 05</div>
-      <div class="part-title">침례식과<br>그 이후의 삶</div>
-      <div class="part-rule"></div>
-    </div>
+    <div class="part-head"><span class="no">5</span><h2 class="part-title">침례식과<br>그 이후의 삶</h2></div>
 
     <p>침례식 당일의 순서는 크게 복잡하지 않습니다. 담임목사님이 침례 후보자의 이름을 부르고 짧은 신앙고백을 확인한 뒤, "성부와 성자와 성령의 이름으로 그대에게 침례를 베푸노라"는 선언과 함께 물속에 잠겼다가 다시 올라오는 순서로 진행됩니다. 온 회중은 이 순간을 지켜보며 함께 기뻐하고 기도합니다.</p>
 
@@ -640,7 +233,7 @@
       </div>
     </div>
 
-    <p>하지만 침례는 그날 하루로 끝나는 사건이 아닙니다. 침례를 받았다는 것은 이제부터 그리스도의 몸 된 교회의 정식 지체로서 살아가겠다는 약속이기도 합니다. 은혜교회에서 이 약속은 구체적으로 <strong>목장 생활</strong>로 이어집니다. 부부목장, 남자 목장, 여자 목장 등으로 구성된 목장은 열두 명 안팎의 지체들이 매주 함께 말씀을 나누고 삶을 나누는 신앙의 실제 자리입니다. 침례는 그 공동체 안에서 함께 자라가겠다는 결단이기도 합니다.</p>
+    <p>하지만 침례는 그날 하루로 끝나는 사건이 아닙니다. 침례를 받았다는 것은 이제부터 그리스도의 몸 된 교회의 정식 지체로서 살아가겠다는 약속이기도 합니다. 은혜교회에서 이 약속은 구체적으로 <strong>목장 생활</strong>로 이어집니다. 남자 장년, 여자 장년, 청장년, 청년, 청소년 목장과 주일학교로 이어지는 목장은 열두 명 안팎의 지체들이 매주 함께 말씀을 나누고 삶을 나누는 신앙의 실제 자리입니다. 침례는 그 공동체 안에서 함께 자라가겠다는 결단이기도 합니다.</p>
 
     <div class="callout">
       <div class="callout-label">침례 이후, 이렇게 자라갑니다</div>
@@ -681,13 +274,13 @@
 
 </main>
 
-<footer>
+<footer class="foot">
   <div class="fchurch">기독교한국침례회 은혜교회</div>
   담임목사 박동준 · 침례 후보자 교육자료
 </footer>
 
 <div class="float-btns">
-  <button class="fbtn" onclick="location.href='#top'" title="처음으로">↑</button>
+  <button class="fbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="처음으로">↑</button>
   <button class="fbtn" onclick="toggleTocScroll()" title="목차로">≡</button>
 </div>
 <a id="top"></a>
@@ -727,7 +320,7 @@
     ctx.scale(ratio, ratio);
     ctx.lineWidth = 2.2;
     ctx.lineCap = 'round';
-    ctx.strokeStyle = '#152a4a';
+    ctx.strokeStyle = '#16181c';
   }
   window.addEventListener('resize', function(){
     var data = hasSignature ? canvas.toDataURL() : null;
@@ -800,7 +393,7 @@
     var pledgeBox = document.getElementById('pledgeBox');
     pledgeBox.classList.add('capturing');
 
-    html2canvas(pledgeBox, {backgroundColor:'#152a4a', scale:2}).then(function(canvasImg){
+    html2canvas(pledgeBox, {backgroundColor:'#ffffff', scale:2}).then(function(canvasImg){
       pledgeBox.classList.remove('capturing');
 
       var imgData = canvasImg.toDataURL('image/png');

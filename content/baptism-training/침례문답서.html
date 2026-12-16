@@ -4,498 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>침례문답서 | 은혜교회</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/faith.css">
 <style>
-  :root{
-    --navy:#1b2a4a;
-    --navy-deep:#101a30;
-    --cream:#faf6ee;
-    --cream-deep:#f1ead9;
-    --gold:#b8933f;
-    --gold-soft:#e7d5a8;
-    --ink:#2b2b2b;
-    --line:#e4dcc9;
-    --danger:#b3462c;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:var(--cream);
-    color:var(--ink);
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    line-height:1.85;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.pretendard{
-    font-family:'Pretendard', sans-serif;
-  }
-
-  /* ---------- Hero ---------- */
-  .hero{
-    background:linear-gradient(150deg, var(--navy-deep), var(--navy) 55%, #22355c);
-    color:var(--cream);
-    padding:72px 24px 56px;
-    text-align:center;
-  }
-  .hero .eyebrow{
-    font-family:'Pretendard', sans-serif;
-    letter-spacing:.35em;
-    font-size:12px;
-    color:var(--gold-soft);
-    margin-bottom:18px;
-  }
-  .hero h1{
-    font-size:34px;
-    font-weight:700;
-    margin:0 0 14px;
-    letter-spacing:.02em;
-  }
-  .hero p{
-    font-size:15px;
-    color:#d9def0;
-    max-width:480px;
-    margin:0 auto;
-  }
-  .hero .meta{
-    margin-top:28px;
-    font-size:13px;
-    color:var(--gold-soft);
-    font-family:'Pretendard', sans-serif;
-  }
-
-  /* ---------- Layout ---------- */
-  .wrap{
-    max-width:720px;
-    margin:0 auto;
-    padding:0 24px;
-  }
-  .intro{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:26px 28px;
-    margin:-30px auto 40px;
-    max-width:672px;
-    font-size:15px;
-    color:#4a4638;
-  }
-
-  /* ---------- TOC ---------- */
-  .toc{
-    display:flex;
-    gap:10px;
-    justify-content:center;
-    flex-wrap:wrap;
-    margin:0 0 56px;
-  }
-  .toc a{
-    font-family:'Pretendard', sans-serif;
-    font-size:13px;
-    color:var(--navy);
-    text-decoration:none;
-    border:1px solid var(--line);
-    background:#fff;
-    padding:9px 18px;
-    border-radius:999px;
-    transition:all .15s ease;
-  }
-  .toc a:hover{
-    border-color:var(--gold);
-    color:var(--gold);
-  }
-
-  /* ---------- Section ---------- */
-  section{
-    margin-bottom:64px;
-    scroll-margin-top:24px;
-  }
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    gap:14px;
-    margin-bottom:8px;
-  }
-  .section-num{
-    font-family:'Pretendard', sans-serif;
-    font-size:13px;
-    color:var(--gold);
-    letter-spacing:.15em;
-  }
-  section h2{
-    font-size:23px;
-    color:var(--navy);
-    margin:0;
-    font-weight:700;
-  }
-  .section-desc{
-    font-size:14px;
-    color:#6b6656;
-    border-left:3px solid var(--gold-soft);
-    padding-left:14px;
-    margin:18px 0 30px;
-  }
-
-  /* ---------- Candidate info ---------- */
-  .who-box{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:20px 22px;
-    margin-bottom:24px;
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
-  }
-  .who-field{
-    flex:1;
-    min-width:140px;
-  }
-  .who-field label{
-    display:block;
-    font-family:'Pretendard', sans-serif;
-    font-size:12px;
-    color:var(--gold);
-    margin-bottom:6px;
-  }
-  .who-field input{
-    width:100%;
-    border:none;
-    border-bottom:1px solid var(--line);
-    padding:6px 2px;
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-size:15px;
-    background:transparent;
-    color:var(--ink);
-  }
-  .who-field input:focus{
-    outline:none;
-    border-bottom-color:var(--gold);
-  }
-
-  /* ---------- Question cards ---------- */
-  .q-item{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:22px 24px;
-    margin-bottom:16px;
-    transition:border-color .15s ease, box-shadow .15s ease;
-  }
-  .q-item.checked{
-    border-color:var(--gold-soft);
-    box-shadow:0 0 0 1px var(--gold-soft) inset;
-  }
-  .q-head{
-    display:flex;
-    align-items:flex-start;
-    gap:10px;
-  }
-  .q-num{
-    font-family:'Pretendard', sans-serif;
-    font-size:12px;
-    color:#fff;
-    background:var(--navy);
-    width:24px;height:24px;
-    border-radius:50%;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    flex:none;
-    position:relative;
-    top:1px;
-  }
-  .q-text{
-    font-size:16px;
-    color:var(--ink);
-    font-weight:500;
-    flex:1;
-  }
-  .q-confirm{
-    flex:none;
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-family:'Pretendard', sans-serif;
-    font-size:12px;
-    color:#8a836c;
-    cursor:pointer;
-    white-space:nowrap;
-    padding-top:1px;
-  }
-  .q-confirm input{
-    width:16px;height:16px;
-    accent-color:var(--navy);
-    cursor:pointer;
-  }
-  .q-note{
-    margin-top:10px;
-    margin-left:34px;
-    font-size:13.5px;
-    color:#8a836c;
-  }
-  .ans-input, .ans-area{
-    display:block;
-    width:calc(100% - 34px);
-    margin:14px 0 0 34px;
-    border:none;
-    border-bottom:1px solid var(--line);
-    padding:6px 2px;
-    font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-    font-size:15px;
-    color:var(--ink);
-    background:transparent;
-    resize:none;
-  }
-  .ans-input:focus, .ans-area:focus{
-    outline:none;
-    border-bottom-color:var(--gold);
-  }
-  .ans-area{ min-height:52px; line-height:1.6; }
-
-  /* ---------- Call & response ---------- */
-  .cr-block{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:4px 0;
-    margin-bottom:18px;
-    overflow:hidden;
-  }
-  .cr-row{
-    display:flex;
-    gap:16px;
-    padding:16px 22px;
-  }
-  .cr-row + .cr-row{
-    border-top:1px dashed var(--line);
-  }
-  .cr-label{
-    font-family:'Pretendard', sans-serif;
-    font-size:12px;
-    font-weight:600;
-    white-space:nowrap;
-    padding:4px 10px;
-    border-radius:6px;
-    height:fit-content;
-  }
-  .cr-label.pastor{ background:var(--navy); color:var(--cream); }
-  .cr-label.candidate{ background:var(--gold-soft); color:var(--navy-deep); }
-  .cr-label.congregation{ background:var(--cream-deep); color:#7a6d47; border:1px solid var(--gold-soft); }
-  .cr-text{
-    font-size:15.5px;
-    color:var(--ink);
-    padding-top:2px;
-  }
-  .cr-text b{ color:var(--navy); }
-
-  .rite-line{
-    text-align:center;
-    font-size:17px;
-    font-weight:600;
-    color:var(--navy);
-    background:var(--cream-deep);
-    border:1px solid var(--gold-soft);
-    border-radius:12px;
-    padding:22px;
-    margin:24px 0;
-  }
-
-  /* ---------- Appendix ---------- */
-  .youth-box{
-    background:linear-gradient(135deg, #fff, var(--cream-deep));
-    border:1px solid var(--gold-soft);
-    border-radius:14px;
-    padding:24px 26px;
-  }
-  .youth-box h3{
-    font-size:16px;
-    color:var(--gold);
-    margin:0 0 14px;
-  }
-  .youth-pair{
-    margin-bottom:16px;
-    font-size:15px;
-  }
-  .youth-pair .orig{
-    color:#9a927a;
-    font-size:13px;
-    margin-bottom:4px;
-  }
-  .youth-pair .easy{
-    color:var(--navy);
-    font-weight:500;
-  }
-
-  /* ---------- Submit box ---------- */
-  .submit-box{
-    background:#fff;
-    border:1px solid var(--gold-soft);
-    border-radius:14px;
-    padding:26px 26px 24px;
-    margin-top:8px;
-  }
-  .submit-box h3{
-    font-size:17px;
-    color:var(--navy);
-    margin:0 0 8px;
-  }
-  .submit-note{
-    font-size:13.5px;
-    color:#8a836c;
-    margin:0 0 18px;
-  }
-  .progress-line{
-    font-family:'Pretendard', sans-serif;
-    font-size:12.5px;
-    color:var(--gold);
-    margin-bottom:18px;
-  }
-  .sig-label{
-    font-family:'Pretendard', sans-serif;
-    font-size:12px;
-    color:var(--gold);
-    margin-bottom:8px;
-    display:block;
-  }
-  .sig-wrap{
-    border:1px dashed var(--line);
-    border-radius:10px;
-    background:var(--cream);
-    position:relative;
-    touch-action:none;
-  }
-  #sigPad{
-    display:block;
-    width:100%;
-    height:140px;
-    border-radius:10px;
-  }
-  .sig-placeholder{
-    position:absolute;
-    top:50%; left:50%;
-    transform:translate(-50%,-50%);
-    font-family:'Pretendard', sans-serif;
-    font-size:12.5px;
-    color:#bcb49a;
-    pointer-events:none;
-  }
-  .sig-actions{
-    display:flex;
-    justify-content:flex-end;
-    margin-top:8px;
-  }
-  .sig-actions button{
-    font-family:'Pretendard', sans-serif;
-    font-size:12px;
-    color:#8a836c;
-    background:none;
-    border:none;
-    cursor:pointer;
-    text-decoration:underline;
-    padding:4px;
-  }
-  .confirm-final{
-    display:flex;
-    align-items:flex-start;
-    gap:8px;
-    margin:20px 0 8px;
-    font-size:14px;
-  }
-  .confirm-final input{
-    width:17px;height:17px;
-    margin-top:2px;
-    accent-color:var(--navy);
-    flex:none;
-  }
-  .send-btn{
-    width:100%;
-    font-family:'Pretendard', sans-serif;
-    font-size:15px;
-    font-weight:600;
-    color:#fff;
-    background:linear-gradient(135deg, var(--navy), var(--navy-deep));
-    border:none;
-    border-radius:10px;
-    padding:15px;
-    cursor:pointer;
-    margin-top:6px;
-    transition:opacity .15s ease;
-  }
-  .send-btn:disabled{
-    opacity:.45;
-    cursor:not-allowed;
-  }
-  .status-msg{
-    font-family:'Pretendard', sans-serif;
-    font-size:13px;
-    text-align:center;
-    margin-top:12px;
-    min-height:18px;
-  }
-  .status-msg.error{ color:var(--danger); }
-  .status-msg.ok{ color:#3d6b4a; }
-  .status-msg.busy{ color:#8a836c; }
-  .fallback-link{
-    display:none;
-    text-align:center;
-    margin-top:10px;
-  }
-  .fallback-link a{
-    font-family:'Pretendard', sans-serif;
-    font-size:13px;
-    color:var(--navy);
-    text-decoration:underline;
-  }
-  .no-capture{ }
-
-  footer{
-    text-align:center;
-    padding:40px 24px 60px;
-    font-family:'Pretendard', sans-serif;
-    font-size:12.5px;
-    color:#9a937d;
-  }
-
-  @media(max-width:480px){
-    .hero{padding:56px 20px 48px;}
-    .hero h1{font-size:27px;}
-    .intro{padding:22px;margin-top:-24px;}
-    .cr-row{flex-direction:column; gap:6px;}
-    .q-note,.ans-input,.ans-area{margin-left:0; width:100%;}
-    .q-head{flex-wrap:wrap;}
-    .q-confirm{margin-left:34px;}
-  }
+main.doc{max-width:860px;margin:0 auto;padding:0 max(5vw,16px) 30px}
+main.doc>section{padding-top:clamp(44px,5vw,70px);scroll-margin-top:70px}
+.section-head{margin-bottom:12px}
+.section-head h2{font-size:clamp(26px,3.4vw,36px)}
+.section-desc{font-size:16px;color:#3d4450;background:var(--soft);border-radius:14px;padding:16px 20px;margin:16px 0 26px}
+.who-box{display:grid;grid-template-columns:1fr 1fr;gap:16px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.who-field label{display:block;font-size:13.5px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.who-field input{width:100%;border:0;border-bottom:1.5px solid var(--line);padding:6px 2px;font:500 16px/1.5 "Pretendard Variable",sans-serif;color:var(--ink);background:transparent;outline:none}
+.who-field input:focus{border-bottom-color:var(--teal)}
+.progress-line{display:inline-block;font-size:14px;font-weight:700;color:var(--teal);background:var(--tealS);border-radius:99px;padding:4px 14px;margin:4px 0 18px}
+.q-item{border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px;transition:border-color .2s,background .2s}
+.q-item.checked{border-color:var(--teal);background:linear-gradient(180deg,var(--tealS),var(--bg) 70%)}
+.q-head{display:flex;align-items:flex-start;gap:12px}
+.q-num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:700 14px/1 "IBM Plex Sans KR",sans-serif}
+.q-item.checked .q-num{background:var(--teal)}
+.q-text{flex:1;font:600 17px/1.6 "IBM Plex Sans KR","Pretendard Variable",sans-serif;letter-spacing:-.01em;padding-top:2px}
+.q-confirm{flex:none;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;padding:4px 10px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+.q-confirm input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer;margin:0}
+.q-item.checked .q-confirm{color:var(--teal);border-color:var(--teal)}
+.q-note{margin:10px 0 0 42px;font-size:14.5px;color:var(--mut);line-height:1.7}
+.ans-input,.ans-area{display:block;width:calc(100% - 42px);margin:14px 0 0 42px;border:0;border-bottom:1.5px solid var(--line);padding:8px 2px;font:500 16px/1.6 "Pretendard Variable",sans-serif;color:var(--ink);background:transparent;outline:none;resize:vertical}
+.ans-input:focus,.ans-area:focus{border-bottom-color:var(--teal)}
+.submit-box{border:2px solid var(--ink);border-radius:20px;padding:clamp(20px,3.5vw,32px);margin-top:20px;background:var(--bg)}
+.submit-box h3{font-size:22px;margin-bottom:6px}
+.submit-note{font-size:15px;color:var(--mut);margin:0 0 18px}
+.sig-label{display:block;font-size:13.5px;font-weight:700;color:var(--teal);margin-bottom:6px}
+.sig-wrap{position:relative;border:1px dashed #b9c0c8;border-radius:12px;background:#fff;touch-action:none}
+#sigPad{display:block;width:100%;height:160px;border-radius:12px}
+.sig-placeholder{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;color:#a6adb5;pointer-events:none}
+.sig-actions{text-align:right;margin-top:8px}
+.sig-actions button{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.confirm-final{display:flex;align-items:flex-start;gap:10px;margin:20px 0 6px;font-size:15px;line-height:1.6;cursor:pointer}
+.confirm-final input{width:19px;height:19px;margin-top:2px;accent-color:var(--teal);flex:none}
+.send-btn{width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:700 16px/1.4 "Pretendard Variable",sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.send-btn:hover{background:#086a64;transform:translateY(-1px)}
+.send-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.status-msg{font-size:14px;text-align:center;margin-top:12px;min-height:18px}
+.status-msg.error{color:#b3462c}.status-msg.ok{color:var(--teal)}.status-msg.busy{color:var(--mut)}
+.fallback-link{display:none;text-align:center;margin-top:10px}
+.fallback-link a{font-size:14px;color:var(--teal)}
+.cr-block{border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.cr-row{display:flex;gap:16px;padding:16px 20px;align-items:flex-start}
+.cr-row+.cr-row{border-top:1px dashed var(--line);background:var(--soft)}
+.cr-label{flex:none;font-size:13.5px;font-weight:700;padding:4px 12px;border-radius:99px;min-width:4.6em;text-align:center}
+.cr-label.pastor{background:var(--ink);color:#fff}
+.cr-label.candidate{background:var(--tealS);color:var(--teal)}
+.cr-label.congregation{background:var(--plumS);color:var(--plum)}
+.cr-text{font-size:16.5px;line-height:1.75;padding-top:1px}
+.rite-line{text-align:center;margin:28px 0;border:2px solid var(--ink);border-radius:18px;padding:24px 20px;font:700 clamp(19px,2.4vw,23px)/1.6 "IBM Plex Sans KR",sans-serif;letter-spacing:-.02em}
+.youth-box{background:var(--goldS);border-radius:18px;padding:22px 24px}
+.youth-box h3{font-size:19px;margin-bottom:12px}
+.youth-pair{background:var(--bg);border-radius:12px;padding:14px 16px;margin-top:10px}
+.youth-pair .orig{font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.youth-pair .easy{font-size:16px;line-height:1.75}
+footer.foot{text-align:center;padding:36px 16px 60px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:50px}
+@media(max-width:640px){.who-box{grid-template-columns:1fr}.q-head{flex-wrap:wrap}.q-confirm{margin-left:42px}.q-note,.ans-input,.ans-area{margin-left:0;width:100%}.cr-row{flex-direction:column;gap:8px}}
 </style>
 </head>
 <body>
 
-<div class="hero">
-  <div class="eyebrow">BAPTISM CATECHISM</div>
-  <h1>침례문답서</h1>
-  <p>침례를 앞둔 성도가 담임목사와 나누는 신앙의 확인과,<br>침례식 날 회중 앞에서 함께 나누는 고백을 담았습니다.</p>
-  <div class="meta">은혜교회 · 담임목사 박동준</div>
-</div>
+<nav class="nav" aria-label="이 글 안에서 이동">
+<a href="https://sejonggrace.com/archive.html?room=room-base&open=baptism_training" class="navback" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-base&open=baptism_training'}}catch(x){}">← 자료실로 돌아가기</a>
+<a href="#part1">신앙 문답</a>
+<a href="#part2">침례식 문답</a>
+<a href="#appendix">청소년 안내</a>
+</nav>
+<header class="hero"><div class="wrap hero2">
+<div><h1>침례문답서</h1>
+<p class="lead">침례를 앞둔 성도가 담임목사와 나누는 신앙의 확인과, 침례식 날 회중 앞에서 함께 나누는 고백을 담았습니다.</p></div>
+<figure style="margin:0"><div class="pclip"><div class="pimg" role="img" aria-label="엔게디 폭포 · 위키미디어 공용" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/En_Gedi_Waterfall.jpg?width=1100');background-position:center 30%"></div></div><figcaption class="pcap">엔게디 폭포 · 위키미디어 공용</figcaption></figure>
+</div></header>
+<section class="band alt"><div class="wrap n"><p style="font-size:16.5px;margin:0">이 문답서는 두 부분으로 이루어져 있습니다. <b>1부</b>는 침례식 전, 담임목사와 후보자가 조용히 마주 앉아 나누는 개인 신앙 문답입니다. 아래에서 직접 답을 적고 확인 체크를 한 뒤, 서명하여 담임목사님께 카카오톡으로 보내주시면 됩니다. <b>2부</b>는 침례식 당일, 회중 앞에서 담임목사와 후보자가 주고받는 공적 문답으로, 침례식 순서 중 그대로 낭독하시면 됩니다.</p><div class="toc2"><a href="#part1"><i>1</i>침례 전 신앙 문답</a><a href="#part2"><i>2</i>침례식 공적 문답</a><a href="#appendix"><i>3</i>청소년 후보자를 위한 쉬운 안내</a></div></div></section>
+<main class="doc">
 
-<div class="wrap">
-
-  <div class="intro">
-    이 문답서는 두 부분으로 이루어져 있습니다. <b>1부</b>는 침례식 전, 담임목사와 후보자가 조용히 마주 앉아 나누는 개인 신앙 문답입니다. 아래에서 직접 답을 적고 확인 체크를 한 뒤, 서명하여 담임목사님께 카카오톡으로 보내주시면 됩니다. <b>2부</b>는 침례식 당일, 회중 앞에서 담임목사와 후보자가 주고받는 공적 문답으로, 침례식 순서 중 그대로 낭독하시면 됩니다.
-  </div>
-
-  <div class="toc">
-    <a href="#part1">1부 · 개인 신앙 문답</a>
-    <a href="#part2">2부 · 침례식 공적 문답</a>
-    <a href="#appendix">부록 · 청소년 안내</a>
-  </div>
-
-  <!-- ===================== PART 1 ===================== -->
   <section id="part1">
-    <div class="section-head">
-      <span class="section-num">PART 1</span>
-      <h2>침례 전 신앙 문답 — 개인 면담용</h2>
-    </div>
+    <div class="section-head"><span class="no">1</span><h2>침례 전 신앙 문답</h2></div>
     <p class="section-desc">
       담임목사와 후보자가 개인적으로 만나 나누는 문답입니다. 정답을 맞히는 자리가 아니라, 지금까지의 믿음을 스스로 정리하고 목사님과 함께 확인하는 자리입니다. 편안한 마음으로, 솔직한 자신의 말로 답해주시고, 각 질문을 확인하셨으면 오른쪽 체크박스에 표시해주세요.
     </p>
@@ -638,12 +228,9 @@
     </div>
   </section>
 
-  <!-- ===================== PART 2 ===================== -->
+  
   <section id="part2">
-    <div class="section-head">
-      <span class="section-num">PART 2</span>
-      <h2>침례식 공적 문답</h2>
-    </div>
+    <div class="section-head"><span class="no">2</span><h2>침례식 공적 문답</h2></div>
     <p class="section-desc">
       침례식 순서 중, 후보자가 물 앞에 섰을 때 담임목사와 주고받는 문답입니다. 이름 부분(OOO)은 후보자의 이름으로 바꾸어 낭독합니다.
     </p>
@@ -699,10 +286,7 @@
 
   <!-- ===================== APPENDIX ===================== -->
   <section id="appendix">
-    <div class="section-head">
-      <span class="section-num">부록</span>
-      <h2>청소년 후보자를 위한 쉬운 안내</h2>
-    </div>
+    <div class="section-head"><span class="no">+</span><h2>청소년 후보자를 위한 쉬운 안내</h2></div>
     <p class="section-desc">
       1부의 질문을 어린 후보자가 이해하기 쉬운 말로 풀어 놓았습니다. 문답 자체는 동일하게 진행하되, 필요할 때 이 표현으로 다시 설명해 주세요.
     </p>
@@ -711,35 +295,35 @@
       <h3>쉽게 풀어 쓴 질문들</h3>
 
       <div class="youth-pair">
-        <div class="orig">Q1 — 자신이 죄인임을 인정하는가</div>
+        <div class="orig">1번 질문 · 자신이 죄인임을 인정하는가</div>
         <div class="easy">나는 완벽하지 않고, 잘못한 것도 많다는 걸 스스로 알고 있나요?</div>
       </div>
 
       <div class="youth-pair">
-        <div class="orig">Q2·3 — 예수님을 구주로 믿고 영접했는가</div>
+        <div class="orig">2·3번 질문 · 예수님을 구주로 믿고 영접했는가</div>
         <div class="easy">예수님이 나 대신 십자가에서 돌아가시고 다시 살아나신 것을 믿고, 예수님을 내 마음에 주인으로 모신 적이 있나요? 언제였는지 이야기해 볼까요?</div>
       </div>
 
       <div class="youth-pair">
-        <div class="orig">Q5·6 — 침례의 의미</div>
+        <div class="orig">5·6번 질문 · 침례의 의미</div>
         <div class="easy">침례는 물에 들어갔다가 나오는 것으로, "예전의 나는 죽고 예수님과 함께 새 사람으로 다시 태어났어요"라고 사람들 앞에서 보여주는 거예요.</div>
       </div>
 
       <div class="youth-pair">
-        <div class="orig">Q7 — 침례 후 신앙생활</div>
+        <div class="orig">7번 질문 · 침례 후 신앙생활</div>
         <div class="easy">침례를 받은 다음에도 계속 교회에 나오고, 목장 친구들과 함께 신앙생활을 이어갈 수 있나요?</div>
       </div>
 
       <div class="youth-pair">
-        <div class="orig">Q9 — 부모님과의 대화</div>
+        <div class="orig">9번 질문 · 부모님과의 대화</div>
         <div class="easy">침례받는다는 것을 부모님도 알고 계시고, 응원해 주시나요?</div>
       </div>
     </div>
   </section>
 
-</div>
+</main>
 
-<footer>은혜교회 · 침례문답서 · 담임목사 박동준</footer>
+<footer class="foot">은혜교회 · 침례문답서 · 담임목사 박동준</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
@@ -765,7 +349,7 @@
     ctx.scale(ratio, ratio);
     ctx.lineWidth = 2.2;
     ctx.lineCap = 'round';
-    ctx.strokeStyle = '#1b2a4a';
+    ctx.strokeStyle = '#16181c';
   }
   resizeCanvas();
   window.addEventListener('resize', function(){
@@ -895,7 +479,7 @@
     var hideEls = target.querySelectorAll('.no-capture');
     hideEls.forEach(function(el){ el.style.visibility = 'hidden'; });
 
-    html2canvas(target, {scale:2, backgroundColor:'#faf6ee', useCORS:true}).then(function(canvasImg){
+    html2canvas(target, {scale:2, backgroundColor:'#ffffff', useCORS:true}).then(function(canvasImg){
       hideEls.forEach(function(el){ el.style.visibility = ''; });
 
       var imgData = canvasImg.toDataURL('image/png');
