@@ -468,6 +468,19 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .is-playing .bs-dock .bs-play::after{animation:none;opacity:0}
 @keyframes bsPulse{0%{transform:scale(.92);opacity:.9}80%,100%{transform:scale(1.35);opacity:0}}
 @media (max-width:700px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}.bs-din{height:72px;gap:12px}.bs-djk{width:50px;height:50px;border-radius:11px}.bs-dmeta b{font-size:16px}.bs-dmeta span{font-size:12px}.bs-dock .bs-play{width:48px;height:48px}.bs-dock .bs-play svg{width:18px;height:18px}}
+/* 바만 진한 색으로: 파랑→보라 바탕, 흰 글씨, 흰 재생 버튼 */
+.bs-dock{background:linear-gradient(100deg,#0360C2 0%,#2D55D6 50%,#5B45C9 100%);border-top:0;box-shadow:0 -10px 30px rgba(3,50,130,.3)}
+.bs-dmeta b{color:#FFFFFF}
+.bs-dmeta span{color:rgba(255,255,255,.82)}
+.bs-time{color:rgba(255,255,255,.85)}.bs-time em{color:rgba(255,255,255,.45)}
+.bs-bar .tr{background:rgba(255,255,255,.22)}
+.bs-bar .tr div{background:#FFD45C}
+.bs-djk{border-color:rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(0,20,70,.35)}
+.bs-dock .bs-eq i{background:#FFD45C}
+.bs-dock .bs-play{background:#FFFFFF;color:#0360C2;box-shadow:0 8px 20px rgba(0,20,70,.35)}
+.bs-dock .bs-play:hover{background:#FFD45C;color:#023265}
+.bs-dock .bs-play::after{border-color:rgba(255,255,255,.85)}
+.bs-dock-in:focus-visible,.bs-dock .bs-play:focus-visible{outline-color:#FFD45C}
 @media (prefers-reduced-motion:reduce){.bs-dock,.bs-dock .bs-play::after{animation:none}}
 /* 전체 화면 플레이어 */
 .bs-full{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:#FFFFFF;transform:translateY(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s;overscroll-behavior:contain}
