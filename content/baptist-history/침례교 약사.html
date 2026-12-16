@@ -4,62 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>침례교, 짧고 핵심적으로</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/faith.css">
 <style>
-:root{
-  --bg:#FBF8F1; --paper:#FFFFFF; --ink:#1F2A44; --ink-soft:#4A5470; --muted:#7A8196;
-  --gold:#B08A3E; --gold-soft:#EFE3C8; --line:#E6E0D2;
-  --hl-y:#FFF0A8; --hl-b:#D6ECFA; --hl-b-ink:#1D5B85; --hl-p:#FBDDE8; --hl-p-ink:#9A2F5A;
+:root{--bg:#ffffff; --paper:#ffffff; --ink:#16181c; --ink-soft:#3d434c; --muted:#5d6470;
+  --gold:#b8862b; --gold-soft:#f1e3c4; --line:#e3e6ea;
+  --hl-y:#f8e9b8; --hl-b:#e3f4f2; --hl-b-ink:#0b7f78; --hl-p:#f7e9f3; --hl-p-ink:#8a2f73;
   --hero-a:#EDE6F7; --hero-b:#F8E7EC; --hero-c:#E2F2EE; --hero-d:#E3EDF9;
   box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#141926; --paper:#1B2233; --ink:#EDEAE2; --ink-soft:#C3C7D3; --muted:#8C93A6;
-    --gold:#D6B46A; --gold-soft:#3A331F; --line:#2C3448;
-    --hl-y:#5A4E14; --hl-b:#1E3B52; --hl-b-ink:#A9D6F5; --hl-p:#4A2334; --hl-p-ink:#F4B6CD;
-    --hero-a:#2A2540; --hero-b:#3A2632; --hero-c:#1F3634; --hero-d:#1F2C44;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#141926; --paper:#1B2233; --ink:#EDEAE2; --ink-soft:#C3C7D3; --muted:#8C93A6;
-  --gold:#D6B46A; --gold-soft:#3A331F; --line:#2C3448;
-  --hl-y:#5A4E14; --hl-b:#1E3B52; --hl-b-ink:#A9D6F5; --hl-p:#4A2334; --hl-p-ink:#F4B6CD;
-  --hero-a:#2A2540; --hero-b:#3A2632; --hero-c:#1F3634; --hero-d:#1F2C44;
-}
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;font-size:17px;line-height:1.9;word-break:keep-all}
 .sans,h1,h2,h3,.year,.tag,.chip{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
-
-/* hero */
-.hero{position:relative;overflow:hidden;padding:88px 24px 72px;text-align:center;
-  background:
-    radial-gradient(60% 80% at 15% 20%,var(--hero-a),transparent 70%),
-    radial-gradient(55% 70% at 85% 25%,var(--hero-b),transparent 70%),
-    radial-gradient(60% 80% at 30% 95%,var(--hero-c),transparent 70%),
-    radial-gradient(50% 70% at 80% 90%,var(--hero-d),transparent 70%),
-    var(--bg)}
-.hero svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:60px;opacity:.55}
-.hero .from{font-size:14px;color:var(--muted);letter-spacing:.02em;margin:0 0 18px}
-.hero h1{font-size:clamp(36px,7vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:0}
-.hero p.lead{max-width:30em;margin:20px auto 0;color:var(--ink-soft);font-size:17px}
-
 main{max-width:760px;margin:0 auto;padding:0 22px 40px}
 section{padding-top:64px}
 h2{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
 h2 .n{color:var(--gold);font-size:18px;font-weight:700}
 .sub{color:var(--muted);margin:0 0 30px;font-size:15px}
-
-/* highlights */
 mark{background:linear-gradient(transparent 45%,var(--hl-y) 45%);color:inherit;padding:0 1px}
 .who{background:var(--hl-b);color:var(--hl-b-ink);border:0;border-radius:4px;padding:0 5px;font:inherit;font-weight:600;cursor:pointer}
 .who:hover,.who:focus-visible{outline:2px solid var(--hl-b-ink);outline-offset:1px}
 .term{background:var(--hl-p);color:var(--hl-p-ink);border-radius:4px;padding:0 5px;font-weight:600}
-
-/* timeline */
 .era{font-family:"Pretendard",system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--gold);
   margin:34px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .era:first-of-type{margin-top:0}
@@ -71,25 +40,19 @@ mark{background:linear-gradient(transparent 45%,var(--hl-y) 45%);color:inherit;p
 .year{font-weight:800;font-size:17px;color:var(--ink);text-align:right;padding-top:2px}
 .tl h3{font-size:18px;font-weight:700;margin:0 0 2px;letter-spacing:-.01em}
 .tl p{margin:0;color:var(--ink-soft)}
-
-/* features */
 .feats{display:grid;gap:0;border-top:1px solid var(--line)}
 .feat{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
 .feat h3{font-size:18px;font-weight:700;margin:0;line-height:1.5}
 .feat p{margin:0;color:var(--ink-soft)}
-
 .closing{margin-top:64px;padding:40px 28px;text-align:center;background:var(--paper);
   border:1px solid var(--line);border-radius:18px}
 .closing .q{font-family:"Pretendard",system-ui,sans-serif;font-size:clamp(22px,4.2vw,30px);font-weight:800;
   letter-spacing:-.02em;line-height:1.45;margin:0}
 .closing .q span{color:var(--gold)}
 .closing p.s{color:var(--muted);margin:14px 0 0;font-size:15px}
-
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:26px 0 0;font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
-
-/* eight beliefs, in prose */
 .beliefs{list-style:none;margin:0;padding:0;counter-reset:b}
 .beliefs li{counter-increment:b;position:relative;padding:22px 0 22px 52px;border-bottom:1px solid var(--line)}
 .beliefs li:first-child{border-top:1px solid var(--line)}
@@ -100,17 +63,13 @@ mark{background:linear-gradient(transparent 45%,var(--hl-y) 45%);color:inherit;p
 .beliefs p{margin:0;color:var(--ink-soft)}
 .beliefs .ref{display:inline-block;margin-top:10px;font-family:"Pretendard",system-ui,sans-serif;font-size:13px;
   font-weight:600;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:2px 12px}
-@media (max-width:600px){.beliefs li{padding-left:46px}.beliefs li::before{width:30px;height:30px;font-size:14px}}
-
-/* related video */
+@media (max-width:600px){.beliefs li{padding-left:46px}
+.beliefs li::before{width:30px;height:30px;font-size:14px}}
 .video-wrap{margin-top:20px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
 .video-wrap video{display:block;width:100%;border-radius:12px;background:#000}
 .video-wrap p.s{margin:14px 0 0;color:var(--muted);font-size:14px;text-align:center}
-
 footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 20px 56px;font-family:"Pretendard",system-ui,sans-serif}
 footer strong{color:var(--ink);font-weight:700}
-
-/* popup */
 .pop{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;
   background:rgba(20,25,38,.35);padding:20px;z-index:10}
 .pop.open{display:flex}
@@ -119,24 +78,19 @@ footer strong{color:var(--ink);font-weight:700}
   animation:up .22s ease-out}
 @media (min-width:640px){.pop{align-items:center}}
 @keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.card{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}
+html{scroll-behavior:auto}}
 .card h4{font-family:"Pretendard",system-ui,sans-serif;font-size:21px;font-weight:800;margin:0}
 .card .life{font-family:"Pretendard",system-ui,sans-serif;color:var(--gold);font-size:14px;font-weight:600;margin:2px 0 12px}
 .card p{margin:0;color:var(--ink-soft);font-size:16px}
 .card button{margin-top:18px;font-family:"Pretendard",system-ui,sans-serif;font-size:15px;font-weight:600;
   background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;width:100%}
-
-@media (max-width:600px){
-  body{font-size:16px}
-  .hero{padding:68px 20px 60px}
-  .feat{grid-template-columns:1fr;gap:6px}
-  .tl::before{left:50px}
-  .tl li{grid-template-columns:42px 1fr;gap:22px}
-  .tl li::after{left:45px}
-  .year{font-size:15px}
-}
-
-/* high church / low church */
+@media (max-width:600px){body{font-size:16px}
+.feat{grid-template-columns:1fr;gap:6px}
+.tl::before{left:50px}
+.tl li{grid-template-columns:42px 1fr;gap:22px}
+.tl li::after{left:45px}
+.year{font-size:15px}}
 .intro{margin:0 0 30px;color:var(--ink-soft)}
 .cmp{border-top:1px solid var(--line);margin:0 0 40px}
 .cmp-row{display:grid;grid-template-columns:96px 1fr 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -146,10 +100,12 @@ footer strong{color:var(--ink);font-weight:700}
 .cmp-head .hi{color:var(--gold)}
 .cmp-head .lo{color:var(--hl-b-ink)}
 .cmp .lbl{display:none;font-family:"Pretendard",system-ui,sans-serif;font-size:12px;font-weight:700;margin-right:6px}
-.cmp .lbl.hi{color:var(--gold)} .cmp .lbl.lo{color:var(--hl-b-ink)}
+.cmp .lbl.hi{color:var(--gold)}
+.cmp .lbl.lo{color:var(--hl-b-ink)}
 .spec{margin:0 0 40px;padding:26px 24px 22px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
 .spec-ends{display:flex;justify-content:space-between;font-family:"Pretendard",system-ui,sans-serif;font-size:13px;font-weight:700;margin:0 0 10px}
-.spec-ends .hi{color:var(--gold)} .spec-ends .lo{color:var(--hl-b-ink)}
+.spec-ends .hi{color:var(--gold)}
+.spec-ends .lo{color:var(--hl-b-ink)}
 .spec-bar{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-soft) 50%,var(--hl-b))}
 .spec-list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-family:"Pretendard",system-ui,sans-serif}
 .spec-list li{font-size:14.5px;line-height:1.5;color:var(--ink-soft);padding:10px 6px;border-radius:12px}
@@ -161,33 +117,71 @@ footer strong{color:var(--ink);font-weight:700}
 .callout h3{font-size:19px;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
 .callout p{margin:0;color:var(--ink-soft)}
 .callout p+p{margin-top:12px}
-@media (max-width:600px){
-  .cmp-head{display:none}
-  .cmp .lbl{display:inline-block}
-  .cmp-row{grid-template-columns:1fr;gap:6px}
-  .spec{padding:22px 18px 18px}
-  .spec-list{grid-template-columns:repeat(2,1fr)}
-  .callout{padding:22px 20px}
-}
+@media (max-width:600px){.cmp-head{display:none}
+.cmp .lbl{display:inline-block}
+.cmp-row{grid-template-columns:1fr;gap:6px}
+.spec{padding:22px 18px 18px}
+.spec-list{grid-template-columns:repeat(2,1fr)}
+.callout{padding:22px 20px}}
+h1,h2,h3,h4,.card h4{font-family:"IBM Plex Sans KR","Pretendard Variable",sans-serif}
+body{background:#fff}
+.hero .lead{color:var(--mut,#5d6470)}
+.pclip svg{display:block;width:100%;height:auto}
+@media print{.nav{display:none}.hero{margin-top:0}}
+main{max-width:820px}
+section{scroll-margin-top:70px}
+h2{font-size:clamp(26px,3.4vw,34px);align-items:center;margin-bottom:10px}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:99px;background:var(--ink);color:#fff;font:700 15px/1 "IBM Plex Sans KR",sans-serif}
+#marks h2 .n{background:var(--teal)} #high-low h2 .n{background:var(--plum)} #eight-beliefs h2 .n{background:var(--gold)}
+.era{font:700 15px/1.4 "IBM Plex Sans KR",sans-serif;color:var(--teal)}
+.tl li::after{border-color:var(--teal)}
+.tl::before{background:var(--tealS)}
+.year{font-family:"IBM Plex Sans KR",sans-serif;color:var(--teal)}
+.feat h3{color:var(--ink)}
+.feats .feat:nth-child(3n+1) h3{color:var(--teal)}.feats .feat:nth-child(3n+2) h3{color:var(--plum)}.feats .feat:nth-child(3n) h3{color:var(--gold)}
+.closing{background:linear-gradient(180deg,var(--soft),var(--tealS));border:0}
+.closing .q{font-family:"IBM Plex Sans KR",sans-serif}
+.closing .q span{color:var(--teal)}
+.beliefs li::before{background:var(--goldS);color:var(--gold);font-family:"IBM Plex Sans KR",sans-serif}
+.callout{border-left-color:var(--plum);background:var(--plumS);border-color:transparent}
+.card button{background:var(--teal)}
+footer{border-top:1px solid var(--line);margin-top:60px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 </head>
 <body>
 
-<header class="hero">
-  <p class="from sans">기독교한국침례회 은혜교회</p>
-  <h1>침례교,<br>짧고 핵심적으로</h1>
-  <p class="lead">성경대로 믿고, 스스로 고백하고, 자유롭게 모인 교회. 400년 침례교의 걸음과 믿음을 한눈에 살펴봅니다.</p>
-  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 34 C 150 10, 300 58, 450 34 S 750 10, 900 34 S 1100 56, 1200 30 L1200 60 L0 60Z" fill="var(--bg)"/>
-  </svg>
-</header>
+<nav class="nav" aria-label="이 글 안에서 이동">
+<a href="https://sejonggrace.com/archive.html?room=room-base&open=baptist_history" class="navback" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-base&open=baptist_history'}}catch(x){}">← 자료실로 돌아가기</a>
+<a href="#history">역사</a><a href="#marks">특징</a><a href="#high-low">하이·로우</a><a href="#eight-beliefs">8가지 신앙</a><a href="#related-video">영상</a></nav>
+<header class="hero"><div class="wrap hero2">
+<div><h1>침례교,<br>짧고 핵심적으로</h1>
+<p class="lead">성경대로 믿고, 스스로 고백하고, 자유롭게 모인 교회. 400년 침례교의 걸음과 믿음을 한눈에 살펴봅니다.</p><div class="kpis"><div class="kpi"><b>1609</b><span>첫 침례교회</span></div><div class="kpi"><b>400년</b><span>이어 온 걸음</span></div><div class="kpi"><b>8가지</b><span>핵심 신앙</span></div></div></div>
+<figure style="margin:0"><div class="pclip" style="background:#fff"><svg viewBox="0 0 600 440" role="img" aria-label="1609년부터 오늘까지 이어진 침례교의 길">
+<defs><linearGradient id="yw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f4f2"/><stop offset="1" stop-color="#c7e8e4"/></linearGradient></defs>
+<rect width="600" height="440" fill="#fbfcfc"/>
+<g fill="none" stroke="#e3e6ea" stroke-width="1"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="120" x2="600" y2="120"/><line x1="0" y1="160" x2="600" y2="160"/><line x1="0" y1="200" x2="600" y2="200"/><line x1="0" y1="240" x2="600" y2="240"/><line x1="0" y1="280" x2="600" y2="280"/><line x1="0" y1="320" x2="600" y2="320"/><line x1="0" y1="360" x2="600" y2="360"/><line x1="0" y1="400" x2="600" y2="400"/></g>
+<path d="M0 352 C 90 330 170 372 260 350 S 430 326 600 348 L600 440 L0 440Z" fill="url(#yw)"/>
+<path d="M0 378 C 110 362 200 394 300 376 S 480 360 600 380 L600 440 L0 440Z" fill="#9fd5ce" opacity=".55"/>
+<path d="M40 320 C 120 300 150 230 220 220 S 330 250 360 180 S 470 110 560 86" fill="none" stroke="#b8862b" stroke-width="3" stroke-linecap="round"/>
+<g font-family="IBM Plex Sans KR,Pretendard,sans-serif" font-weight="700">
+<g transform="translate(40 320)"><circle r="9" fill="#fff" stroke="#0b7f78" stroke-width="3"/><text x="0" y="-20" font-size="17" fill="#16181c" text-anchor="middle">1609</text><text x="0" y="30" font-size="12" fill="#5d6470" font-weight="600" text-anchor="middle">암스테르담</text></g>
+<g transform="translate(150 246)"><circle r="8" fill="#fff" stroke="#0b7f78" stroke-width="3"/><text x="-4" y="-18" font-size="16" fill="#16181c" text-anchor="middle">1612</text><text x="0" y="28" font-size="12" fill="#5d6470" font-weight="600" text-anchor="middle">런던</text></g>
+<g transform="translate(248 224)"><circle r="8" fill="#fff" stroke="#8a2f73" stroke-width="3"/><text x="0" y="-18" font-size="16" fill="#16181c" text-anchor="middle">1638</text><text x="0" y="28" font-size="12" fill="#5d6470" font-weight="600" text-anchor="middle">프로비던스</text></g>
+<g transform="translate(352 194)"><circle r="8" fill="#fff" stroke="#8a2f73" stroke-width="3"/><text x="20" y="-12" font-size="16" fill="#16181c">1689</text><text x="20" y="8" font-size="12" fill="#5d6470" font-weight="600">신앙고백</text></g>
+<g transform="translate(450 118)"><circle r="8" fill="#fff" stroke="#b8862b" stroke-width="3"/><text x="-8" y="-18" font-size="16" fill="#16181c" text-anchor="middle">1792</text><text x="6" y="28" font-size="12" fill="#5d6470" font-weight="600" text-anchor="middle">세계 선교</text></g>
+<g transform="translate(560 86)"><circle r="11" fill="#0b7f78"/><text x="0" y="-22" font-size="17" fill="#0b7f78" text-anchor="end">1889 한국</text></g>
+</g>
+<g transform="translate(76 70)" stroke="#16181c" stroke-width="5" stroke-linecap="round"><line x1="0" y1="-26" x2="0" y2="34"/><line x1="-18" y1="-6" x2="18" y2="-6"/></g>
+<g fill="#0b7f78" opacity=".85"><path d="M520 250c0 0-16 20-16 31a16 16 0 0 0 32 0c0-11-16-31-16-31z"/><path d="M552 284c0 0-9 11-9 17a9 9 0 0 0 18 0c0-6-9-17-9-17z" opacity=".6"/></g>
+</svg></div><figcaption class="pcap">1609년 암스테르담에서 시작된 침례교의 걸음이 1889년 한국까지 이어졌습니다.</figcaption></figure>
+</div></header>
 
 <main>
 
 <section id="history">
   <h2><span class="n">1</span>침례교의 역사</h2>
-  <p class="sub">파란색 이름을 누르면 인물 설명이 열립니다.</p>
+  <p class="sub">청록색 이름을 누르면 인물 설명이 열립니다.</p>
 
   <div class="era">영국에서의 시작</div>
   <ol class="tl">

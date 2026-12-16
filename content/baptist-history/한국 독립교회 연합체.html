@@ -4,75 +4,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>한국 독립교회 연합체</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/faith.css">
 <style>
-/* 레이아웃: 한 줄 읽기 폭의 단일 칼럼, 단체별 명함형 블록 + 비교표 */
-:root{
-  --bg:#faf7f0; --surface:#ffffff; --fg:#2a2d35; --muted:#6b7080;
-  --line:#e7e1d3; --accent:#1d2b4f; --accent-soft:#f3e7cc; --gold:#b8923a;
-  --serif:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
-  --sans:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;
-}
-*{box-sizing:border-box}
-body{margin:0;word-break:keep-all;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.75}
-.wrap{max-width:720px;margin:0 auto;padding-inline:20px;padding-block:48px 72px;display:flex;flex-direction:column;gap:48px}
-h1,h2,h3{font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;text-wrap:balance;margin:0;line-height:1.35}
-h1{font-size:clamp(1.8rem,5vw,2.4rem)}
-h2{font-size:1.35rem;padding-bottom:10px;border-bottom:1px solid var(--line)}
-h3{font-size:1.2rem}
-p{margin:0}
-.eyebrow{font-size:.78rem;letter-spacing:.12em;color:var(--gold);font-weight:700}
-.lead{color:var(--muted);margin-top:14px}
-section{display:flex;flex-direction:column;gap:20px}
-.org{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
-.names{display:flex;flex-direction:column;gap:4px}
-.abbr{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:.82rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:999px;font-weight:500}
-.en{font-size:.88rem;color:var(--muted)}
-dl{margin:0;display:grid;grid-template-columns:5.5em 1fr;gap:8px 14px;font-size:.95rem}
-dt{color:var(--muted)}
-dd{margin:0;min-width:0}
-ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
-.table-box{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:540px;font-size:.92rem}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:700;color:var(--muted);font-size:.82rem;background:var(--accent-soft)}
-tr:last-child td{border-bottom:0}
-td:first-child{color:var(--muted);white-space:nowrap}
-.terms{display:grid;gap:14px}
-.term{display:grid;grid-template-columns:7em 1fr;gap:14px}
-.term b{font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;color:var(--accent)}
-.note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
-@media (max-width:480px){.term{grid-template-columns:1fr;gap:2px} dl{grid-template-columns:1fr;gap:2px} dt{margin-top:8px}}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.term{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.term b{display:block;font:700 19px/1.3 "IBM Plex Sans KR",sans-serif;color:var(--teal);margin-bottom:6px}
+.term:nth-child(2) b{color:var(--plum)}.term:nth-child(3) b{color:var(--gold)}.term:nth-child(4) b{color:var(--ink)}
+.term p{margin:0;color:#3d434c}
+.orgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;align-items:start}
+.org{background:#fff;border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px}
+.org.p{border-top-color:var(--plum)}.org.g{border-top-color:var(--gold)}
+.org .yr{font:700 30px/1 "IBM Plex Sans KR",sans-serif;color:var(--teal)}
+.org.p .yr{color:var(--plum)}.org.g .yr{color:var(--gold)}
+.org h3{font-size:20px;margin:6px 0 2px}
+.abbr{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;background:var(--tealS);color:var(--teal);padding:3px 10px;border-radius:99px}
+.org.p .chip{background:var(--plumS);color:var(--plum)}.org.g .chip{background:var(--goldS);color:#8a6418}
+.en{font-size:13.5px;color:var(--mut);margin:0;line-height:1.5}
+.org dl{margin:0;display:grid;grid-template-columns:4.6em 1fr;gap:6px 12px;font-size:14.5px;border-top:1px solid var(--line);padding-top:14px}
+.org dt{color:var(--mut);font-weight:600}.org dd{margin:0}
+.org ul{margin:0;padding-left:18px;font-size:14.5px;display:flex;flex-direction:column;gap:5px;color:#3d434c}
+.table-box{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:4px 8px}
+.table-box table{min-width:560px}
+.table-box th:nth-child(2){color:var(--teal)}.table-box th:nth-child(3){color:var(--plum)}.table-box th:nth-child(4){color:var(--gold)}
+@media(max-width:980px){.orgs{grid-template-columns:1fr}}
+@media(max-width:620px){.terms{grid-template-columns:1fr}}
+.pclip svg{display:block;width:100%;height:auto}
 </style>
 </head>
-<body><div class="wrap">
-  <header>
-    <div class="eyebrow">교단 밖의 교회들</div>
-    <h1 style="margin-top:8px">한국 독립교회 연합체</h1>
-    <p class="lead">교단 총회에 속하지 않고 개교회 자율을 지키면서도, 목사 안수와 교회 가입을 위해 함께 모인 대표적인 세 연합체를 정리했습니다.</p>
-  </header>
-
-  <section>
-    <h2>먼저, 용어부터</h2>
-    <div class="terms">
-      <div class="term"><b>독립교회</b><p>특정 교단(총회·노회·연회)에 소속되지 않고 스스로 운영하는 교회.</p></div>
-      <div class="term"><b>연합회</b><p>독립교회들이 느슨하게 모인 협의체. 교단처럼 치리하지 않고 안수와 신분 보장 등을 돕습니다.</p></div>
-      <div class="term"><b>독립교단</b><p>독립교회 연합체를 흔히 부르는 말. 공식 분류명은 아니며, KUPA처럼 스스로 '교단'이라 칭하는 곳도 있습니다.</p></div>
-      <div class="term"><b>초교파</b><p>특정 교파에 묶이지 않는다는 뜻. 독립교회 연합체는 대부분 초교파 성격입니다.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>세 연합체</h2>
-
-    <article class="org">
+<body>
+<nav class="nav" aria-label="이 글 안에서 이동">
+<a href="https://sejonggrace.com/archive.html?room=room-base&open=baptist_history" class="navback" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-base&open=baptist_history'}}catch(x){}">← 자료실로 돌아가기</a>
+<a href="#terms">용어</a><a href="#orgs">세 연합체</a><a href="#cmp">한눈에 비교</a></nav>
+<header class="hero"><div class="wrap hero2">
+<div><h1>한국 독립교회 연합체</h1>
+<p class="lead">교단 총회에 속하지 않고 개교회 자율을 지키면서도, 목사 안수와 교회 가입을 위해 함께 모인 대표적인 세 연합체를 정리했습니다.</p><div class="kpis"><div class="kpi"><b>3곳</b><span>대표 연합체</span></div><div class="kpi"><b>1998</b><span>카이캄 창립</span></div><div class="kpi"><b>2017</b><span>KUPA 분리</span></div></div></div>
+<figure style="margin:0"><div class="pclip" style="background:#fff"><svg viewBox="0 0 600 440" role="img" aria-label="세 연합체의 관계">
+<rect width="600" height="440" fill="#fbfcfc"/>
+<g stroke="#e3e6ea"><circle cx="300" cy="220" r="190" fill="none"/><circle cx="300" cy="220" r="130" fill="none"/></g>
+<g stroke-width="3" fill="none" stroke-linecap="round"><path d="M300 170 C 240 140 190 120 150 112" stroke="#8a2f73"/><path d="M300 170 C 360 140 410 120 450 112" stroke="#b8862b" stroke-dasharray="2 8"/></g>
+<g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle">
+<circle cx="300" cy="230" r="78" fill="#e3f4f2" stroke="#0b7f78" stroke-width="3"/>
+<text x="300" y="222" font-size="26" font-weight="700" fill="#0b7f78">카이캄</text><text x="300" y="250" font-size="15" font-weight="600" fill="#16181c">1998</text>
+<circle cx="132" cy="112" r="58" fill="#f7e9f3" stroke="#8a2f73" stroke-width="3"/>
+<text x="132" y="108" font-size="21" font-weight="700" fill="#8a2f73">국독연</text><text x="132" y="132" font-size="13" font-weight="600" fill="#16181c">초대회장이 설립</text>
+<circle cx="468" cy="112" r="58" fill="#f8f0e0" stroke="#b8862b" stroke-width="3"/>
+<text x="468" y="108" font-size="21" font-weight="700" fill="#b8862b">KUPA</text><text x="468" y="132" font-size="13" font-weight="600" fill="#16181c">2017 분리</text>
+<g font-size="14" font-weight="600" fill="#5d6470"><text x="300" y="356">개교회 자율 · 목사 안수 · 교회 가입</text></g>
+</g>
+<g fill="#16181c" opacity=".8"><rect x="150" y="390" width="14" height="12" rx="2"/><path d="M148 390 l9 -8 l9 8z"/><rect x="196" y="400" width="14" height="12" rx="2"/><path d="M194 400 l9 -8 l9 8z"/><rect x="250" y="394" width="14" height="12" rx="2"/><path d="M248 394 l9 -8 l9 8z"/><rect x="300" y="402" width="14" height="12" rx="2"/><path d="M298 402 l9 -8 l9 8z"/><rect x="350" y="394" width="14" height="12" rx="2"/><path d="M348 394 l9 -8 l9 8z"/><rect x="404" y="400" width="14" height="12" rx="2"/><path d="M402 400 l9 -8 l9 8z"/><rect x="450" y="390" width="14" height="12" rx="2"/><path d="M448 390 l9 -8 l9 8z"/></g>
+</svg></div><figcaption class="pcap">카이캄을 뿌리로 국독연과 KUPA가 이어져 나왔습니다.</figcaption></figure>
+</div></header>
+<section class="band" id="terms"><div class="wrap">
+<span class="no">1</span>
+<h2>먼저, 용어부터</h2>
+<div class="terms">
+<div class="term"><b>독립교회</b><p>특정 교단(총회·노회·연회)에 소속되지 않고 스스로 운영하는 교회.</p></div><div class="term"><b>연합회</b><p>독립교회들이 느슨하게 모인 협의체. 교단처럼 치리하지 않고 안수와 신분 보장 등을 돕습니다.</p></div><div class="term"><b>독립교단</b><p>독립교회 연합체를 흔히 부르는 말. 공식 분류명은 아니며, KUPA처럼 스스로 '교단'이라 칭하는 곳도 있습니다.</p></div><div class="term"><b>초교파</b><p>특정 교파에 묶이지 않는다는 뜻. 독립교회 연합체는 대부분 초교파 성격입니다.</p></div>
+</div>
+</div></section>
+<section class="band alt" id="orgs"><div class="wrap">
+<span class="no" style="background:var(--teal)">2</span>
+<h2>세 연합체</h2>
+<div class="orgs">
+<article class="org t"><div class="yr">1998</div>
       <div class="names">
         <div class="abbr"><span class="chip">카이캄</span><span class="chip">KAICAM</span><span class="chip">한독선연</span></div>
         <h3>한국독립교회선교단체연합회</h3>
-        <span class="en">Korea Association of Independent Churches and Missions · 사단법인</span>
+        <p class="en">사단법인 · 2003년 법인 등록</p>
       </div>
       <dl>
         <dt>설립</dt><dd>1998년 3월 창립총회 (1997년 가칭 모임), 2003년 사단법인</dd>
@@ -87,12 +88,11 @@ td:first-child{color:var(--muted);white-space:nowrap}
         <li>장로·권사 추대 여부도 개교회 자율</li>
       </ul>
     </article>
-
-    <article class="org">
+<article class="org p"><div class="yr">1995 · 2005</div>
       <div class="names">
         <div class="abbr"><span class="chip">국독연</span><span class="chip">WAIC · 웨이크</span></div>
         <h3>국제독립교회연합회</h3>
-        <span class="en">영문 약칭 WAIC, '웨이크'로 읽음 (연계 신학교도 웨이크신학원) · 흔히 '국독연'으로 부름</span>
+        <p class="en">흔히 ‘국독연’으로 부르고, 약칭 WAIC는 ‘웨이크’로 읽음</p>
       </div>
       <dl>
         <dt>설립</dt><dd>자료에 따라 1995년, 또는 카이캄에서 나온 2005년으로 기록</dd>
@@ -104,12 +104,11 @@ td:first-child{color:var(--muted);white-space:nowrap}
         <li>카이캄과 뿌리가 같고, 함께 기존 교단 밖 목사 안수 기관으로 꼽힘</li>
       </ul>
     </article>
-
-    <article class="org">
+<article class="org g"><div class="yr">2017</div>
       <div class="names">
         <div class="abbr"><span class="chip">KUPA · 쿠파</span><span class="chip">미래연합</span></div>
         <h3>한국개신교미래연합총회</h3>
-        <span class="en">Korea United Protestant Association, '쿠파'로 읽음 (공식 표기는 확인되지 않아 기사에선 주로 영문 그대로 씀) · 정식 명칭 '대한예수교독립교단 한국개신교미래연합총회'</span>
+        <p class="en">‘쿠파’로 읽음 · 정식 명칭 ‘대한예수교독립교단 한국개신교미래연합총회’</p>
       </div>
       <dl>
         <dt>설립</dt><dd>2017년, 카이캄에서 분리</dd>
@@ -120,12 +119,12 @@ td:first-child{color:var(--muted);white-space:nowrap}
         <li>교단 업무(목사 안수, 교회 가입)와 법인 사업을 나눠 운영한다고 밝힘</li>
       </ul>
     </article>
-  </section>
-
-  <section>
-    <h2>한눈에 비교</h2>
-    <div class="table-box">
-      <table>
+</div>
+</div></section>
+<section class="band" id="cmp"><div class="wrap">
+<span class="no" style="background:var(--plum)">3</span>
+<h2>한눈에 비교</h2>
+<div class="table-box"><table>
         <thead><tr><th></th><th>카이캄</th><th>국독연</th><th>KUPA</th></tr></thead>
         <tbody>
           <tr><td>우리말 이름</td><td>한국독립교회선교단체연합회</td><td>국제독립교회연합회</td><td>한국개신교미래연합총회</td></tr>
@@ -136,11 +135,8 @@ td:first-child{color:var(--muted);white-space:nowrap}
           <tr><td>관계</td><td>원조 격</td><td>카이캄 초대회장이 설립</td><td>카이캄에서 분리</td></tr>
           <tr><td>연계 학교</td><td>횃불트리니티</td><td>웨이크신학원</td><td>—</td></tr>
         </tbody>
-      </table>
-    </div>
-  </section>
-
-  <p class="note">출처: 위키백과·나무위키 '한국독립교회선교단체연합회'·'초교파', 국민일보 카이캄 인터뷰, 크리스천투데이 KUPA 기사, 각 단체 홈페이지. 회장·규모·안수 요건은 바뀔 수 있으니 실제 가입이나 안수 문의는 각 단체에 직접 확인하세요.</p>
-</div>
+      </table></div>
+<div class="box w" style="margin-top:22px"><p>출처: 위키백과·나무위키 '한국독립교회선교단체연합회'·'초교파', 국민일보 카이캄 인터뷰, 크리스천투데이 KUPA 기사, 각 단체 홈페이지. 회장·규모·안수 요건은 바뀔 수 있으니 실제 가입이나 안수 문의는 각 단체에 직접 확인하세요.</p></div>
+</div></section>
 </body>
 </html>
