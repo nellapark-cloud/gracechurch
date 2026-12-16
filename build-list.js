@@ -53,7 +53,8 @@ const categories = [
   { key: 'newcomers', dir: 'content/newcomers', pin: ['함께 걷는 믿음의 첫걸음'], hide: ['새가족 양육 교재(english)', '新しい家族 養育教材(JA)'] },
   { key: 'baptism_training', dir: 'content/baptism-training' },
   { key: 'mokjang', dir: 'content/mokjang' },
-  { key: 'baptist_history', dir: 'content/baptist-history' },
+  { key: 'baptist_history', dir: 'content/baptist-history', pin: ['침례교회사 입문 20강', '침례교 약사', '침례교 약사 관련 영상', '개신교의 역사와 교단', '한국 독립교회 연합체'],
+    hide: ['침례교회사chapter01', '침례교회사chapter02', '침례교회사chapter03', '침례교회사chapter04', '침례교회사chapter05', '침례교회사chapter06', '침례교회사chapter07', '침례교회사chapter08', '침례교회사chapter09', '침례교회사chapter10', '침례교회사chapter11', '침례교회사chapter12', '침례교회사chapter13', '침례교회사chapter14', '침례교회사chapter15', '침례교회사chapter16', '침례교회사chapter17', '침례교회사chapter18', '침례교회사chapter19', '침례교회사chapter20'] }, // 20강은 한 페이지로 묶음(옛 주소는 그 강으로 이어짐)
   { key: 'worship_training', dir: 'content/worship-training' },
   { key: 'events', dir: 'content/events', desc: true },
   { key: 'admin_forms', dir: 'content/admin-forms' },

@@ -37,8 +37,11 @@ const docs = [];
 for (const f of walk('content', [])) {
   let html = '';
   try { html = fs.readFileSync(f, 'utf8'); } catch (e) { continue; }
+  // 옮겨 간 옛 주소(이어 주는 페이지)는 색인에서 빼고, 여러 편을 한데 묶은 페이지는 끝까지 색인
+  if (/<meta[^>]+name="gc-moved"/i.test(html)) continue;
+  const full = /<meta[^>]+name="gc-search-full"/i.test(html);
   let text = toText(html);
-  if (text.length > MAX) text = text.slice(0, MAX);
+  if (text.length > (full ? MAX * 6 : MAX)) text = text.slice(0, full ? MAX * 6 : MAX);
   docs.push({ p: f.normalize('NFC'), t: text.normalize('NFC') });
 }
 fs.mkdirSync('data', { recursive: true });
