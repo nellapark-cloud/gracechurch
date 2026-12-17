@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>축복송 플레이어 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,'Noto Sans KR',sans-serif;background:#F5F8FC;color:#14213D;-webkit-font-smoothing:antialiased;padding:56px 20px 80px}
+.top{max-width:1040px;margin:0 auto 40px;text-align:center}
+.top h1{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.top p{margin-top:10px;color:#6A7891;font-size:15px}
+.opt{max-width:1040px;margin:0 auto 34px;background:#fff;border-radius:28px;padding:30px;box-shadow:0 10px 40px rgba(20,40,80,.06)}
+.opt h2{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:22px}
+.opt h2 i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:#fff;background:#14213D}
+.stage{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:center}
+.full{border-radius:26px;padding:22px 22px 26px;overflow:hidden;position:relative}
+.jk{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(20,30,70,.18)}
+.jk img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;color:#fff;z-index:1}
+.cap b{display:block;font-weight:800;letter-spacing:-.03em}
+.cap em{font-style:normal;display:block;font-size:12px;font-weight:600;margin-top:5px;opacity:.9}
+.meta{margin-top:20px}
+.meta b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.meta span{display:block;font-size:13px;margin-top:4px}
+.prog{margin-top:18px;height:4px;border-radius:4px;overflow:hidden}
+.prog div{height:100%;width:0;border-radius:4px;transition:width .3s linear}
+.times{display:flex;justify-content:space-between;font-size:11.5px;margin-top:7px;font-variant-numeric:tabular-nums}
+.ctrl{display:flex;justify-content:center;margin-top:12px}
+.pb{border:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;transition:transform .2s}
+.pb:hover{transform:scale(1.06)}
+.ctrl .pb{width:62px;height:62px}
+.pb svg{width:22px;height:22px}
+.pb .ps{display:none}.is-playing .pb .pl{display:none}.is-playing .pb .ps{display:block}
+.scene{border-radius:22px;min-height:230px;position:relative;overflow:hidden;display:flex;align-items:flex-end;background:linear-gradient(180deg,#EAF3FF,#F7FAFF);border:1px solid #E6EDF7}
+.scene::before{content:"";position:absolute;left:28px;right:28px;top:28px;height:96px;border-radius:14px;background:repeating-linear-gradient(180deg,#DCE7F5 0 12px,transparent 12px 26px);opacity:.7}
+.bar{position:relative;width:100%;height:76px;display:flex;align-items:center;gap:14px;padding:0 20px}
+.bar .mj{width:52px;height:52px;border-radius:11px;overflow:hidden;flex:none;position:relative}
+.bar .mj img{width:100%;height:100%;object-fit:cover;display:block}
+.bar .mm{flex:1;min-width:0}
+.bar .mm b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.bar .mm span{display:block;font-size:12px;margin-top:2px}
+.bar .pb{width:46px;height:46px}.bar .pb svg{width:17px;height:17px}
+.bar .ln{position:absolute;left:0;right:0;top:0;height:3px}
+.bar .ln div{height:100%;width:0;transition:width .3s linear}
+
+/* 1 하늘빛 */
+.o1 .full{background:linear-gradient(180deg,#F3F8FF,#E2EEFF)}
+.o1 .cap{left:20px;top:18px}.o1 .cap b{font-size:26px;text-shadow:0 2px 14px rgba(30,60,130,.35)}
+.o1 .meta b{color:#12305C}.o1 .meta span,.o1 .times{color:#6A86AE}
+.o1 .prog{background:#CFE0F7}.o1 .prog div{background:#2F7BE8}
+.o1 .pb{background:#2F7BE8;color:#fff;box-shadow:0 10px 24px rgba(47,123,232,.35)}
+.o1 .bar{background:rgba(255,255,255,.95);border-top:1px solid #D7E6FA;box-shadow:0 -8px 24px rgba(47,123,232,.08)}
+.o1 .bar .mm b{color:#12305C}.o1 .bar .mm span{color:#6A86AE}
+.o1 .bar .ln{background:#E3EEFC}.o1 .bar .ln div{background:linear-gradient(90deg,#7DB5FF,#2F7BE8)}
+
+/* 2 흰 유리 */
+.o2 .full{background:#FFFFFF;border:1px solid #F1E6EA}
+.o2 .full::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 20%,rgba(255,196,214,.45),transparent 45%),radial-gradient(circle at 80% 80%,rgba(255,226,236,.6),transparent 50%);z-index:0}
+.o2 .full>*{position:relative;z-index:1}
+.o2 .cap{left:0;right:0;bottom:18px;text-align:center}.o2 .cap b{font-size:24px;text-shadow:0 2px 16px rgba(120,30,60,.4)}
+.o2 .meta{text-align:center}.o2 .meta b{color:#2B1D24}.o2 .meta span,.o2 .times{color:#A07888}
+.o2 .prog{background:#F5E1E8}.o2 .prog div{background:#E2557A}
+.o2 .pb{background:#E2557A;color:#fff;box-shadow:0 10px 24px rgba(226,85,122,.35)}
+.o2 .scene{background:linear-gradient(135deg,#FFE9F0,#EAF3FF 60%,#FFF4E8)}
+.o2 .bar{margin:0 16px 16px;width:calc(100% - 32px);border-radius:20px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 30px rgba(120,60,90,.12)}
+.o2 .bar .mm b{color:#2B1D24}.o2 .bar .mm span{color:#A07888}
+.o2 .bar .ln{left:20px;right:20px;top:auto;bottom:7px;border-radius:3px;background:rgba(226,85,122,.15);overflow:hidden}.o2 .bar .ln div{background:#E2557A}
+
+/* 3 크림·살구 */
+.o3 .full{background:linear-gradient(180deg,#FFF8EF,#FFE8D6)}
+.o3 .cap{left:20px;right:20px;bottom:18px}.o3 .cap b{font-size:34px;line-height:1.05;text-shadow:0 2px 18px rgba(120,50,10,.45)}.o3 .cap em{color:#FFE3C4}
+.o3 .meta b{color:#4A2E22}.o3 .meta span,.o3 .times{color:#A9775C}
+.o3 .prog{background:#F6D9C4}.o3 .prog div{background:#E9784C}
+.o3 .pb{background:#E9784C;color:#fff;box-shadow:0 10px 24px rgba(233,120,76,.35)}
+.o3 .scene{background:linear-gradient(180deg,#FFF9F2,#FFF1E4);border-color:#F6E4D4}
+.o3 .scene::before{background:repeating-linear-gradient(180deg,#F4E1CF 0 12px,transparent 12px 26px)}
+.o3 .bar{background:linear-gradient(90deg,#FFF3E6,#FFE2CC);border-top:1px solid #F4D3B8}
+.o3 .bar .mm b{color:#4A2E22}.o3 .bar .mm span{color:#A9775C}
+.o3 .bar .ln{background:#F6D9C4}.o3 .bar .ln div{background:#E9784C}
+
+/* 4 자켓 색 따라가기 */
+.o4 .full{color:#fff}
+.o4 .full::before,.o4 .bar::before{content:"";position:absolute;inset:-30px;background:url(https://images.unsplash.com/photo-1605003179269-c446bb939f00?auto=format&fit=crop&w=400&q=60) center/cover;filter:blur(28px) saturate(1.3);z-index:0}
+.o4 .full::after,.o4 .bar::after{content:"";position:absolute;inset:0;background:rgba(120,60,110,.18);z-index:0}
+.o4 .full>*,.o4 .bar>*{position:relative;z-index:1}
+.o4 .bar>.ln{position:absolute}
+.o4 .cap{left:22px;top:20px;right:22px}.o4 .cap b{font-size:46px;line-height:1.02;letter-spacing:-.05em}.o4 .cap em{margin-top:10px;font-size:12.5px}
+.o4 .meta span,.o4 .times{color:rgba(255,255,255,.82)}
+.o4 .prog{background:rgba(255,255,255,.35)}.o4 .prog div{background:#fff}
+.o4 .pb{background:#fff;color:#B44C7E;box-shadow:0 10px 24px rgba(90,30,70,.25)}
+.o4 .bar{overflow:hidden;color:#fff}.o4 .bar .mm span{color:rgba(255,255,255,.85)}
+.o4 .bar .ln{background:rgba(255,255,255,.3);z-index:2}.o4 .bar .ln div{background:#fff}
+.o4 .bar .mj{border:2px solid rgba(255,255,255,.8)}
+
+
+/* 메탈 공통 */
+.m1 .full,.m2 .full,.m1 .bar,.m2 .bar{border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.08),0 18px 40px rgba(40,50,70,.16)}
+.m1 .full::after,.m2 .full::after,.m1 .bar::after,.m2 .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite;pointer-events:none;z-index:2}
+@keyframes sheen{0%,40%{background-position:120% 0}70%,100%{background-position:-60% 0}}
+.m1 .full>*,.m2 .full>*{position:relative;z-index:1}
+.m1 .bar,.m2 .bar{overflow:hidden}
+.m1 .pb,.m2 .pb{border:1px solid rgba(255,255,255,.9)}
+/* 1 실버 */
+.m1 .full{background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,rgba(0,0,0,.025) 1px 2px),linear-gradient(145deg,#F5F7FA 0%,#D6DCE4 22%,#FFFFFF 40%,#C5CCD6 58%,#EEF1F5 76%,#B3BCC8 100%)}
+.m1 .meta b{color:#262C36}.m1 .meta span,.m1 .times{color:#68717E}
+.m1 .prog{background:rgba(40,50,65,.12)}.m1 .prog div{background:linear-gradient(90deg,#9AA4B2,#3E4756)}
+.m1 .pb{color:#2A313C;background:radial-gradient(circle at 32% 26%,#FFFFFF 0%,#E6EAF0 30%,#B5BDC8 68%,#8C95A2 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 6px rgba(0,0,0,.18),0 10px 22px rgba(40,50,70,.28)}
+.mt{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,rgba(0,0,0,.03) 1px 2px),linear-gradient(160deg,#E9EDF2 0%,#BFC7D2 30%,#F7F9FB 48%,#A9B3C0 70%,#D9DFE6 100%)}
+.mt .crs{position:absolute;right:26px;top:24px;width:40px;height:60px;fill:#C9D0DA;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 rgba(0,0,0,.25))}
+.mt b{font-size:44px;line-height:1.04;font-weight:800;letter-spacing:-.05em;color:#BCC4CF;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(40,50,65,.45)}
+.mt em{font-style:normal;margin-top:10px;font-size:12.5px;font-weight:700;color:#5D6673;letter-spacing:.04em}
+.mt.sm{padding:0;justify-content:center;align-items:center}.mt.sm .crs{position:static;width:16px;height:24px}
+.m1 .scene{background:linear-gradient(180deg,#F1F4F8,#FAFBFD)}
+.m1 .bar{background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,rgba(0,0,0,.025) 1px 2px),linear-gradient(180deg,#FBFCFD 0%,#DCE1E8 48%,#C7CED8 52%,#E9EDF2 100%)}
+.m1 .bar .mm b{color:#262C36}.m1 .bar .mm span{color:#68717E}
+.m1 .bar .ln{background:rgba(40,50,65,.1)}.m1 .bar .ln div{background:linear-gradient(90deg,#9AA4B2,#3E4756)}
+.m1 .bar .mj{border:1px solid rgba(255,255,255,.9);box-shadow:0 3px 8px rgba(40,50,70,.2)}
+/* 2 샴페인 골드 */
+.m2 .full{background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,rgba(80,50,0,.025) 1px 2px),linear-gradient(145deg,#FCF5E7 0%,#E6CFA4 24%,#FFF9EC 42%,#D6B98A 60%,#F4E6C9 78%,#C6A26A 100%)}
+.m2 .cap{left:20px;right:20px;bottom:18px}.m2 .cap b{font-size:36px;line-height:1.04;background:linear-gradient(180deg,#FFF8E6,#F3D9A4 55%,#E2BC7A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(70,40,0,.5))}.m2 .cap em{color:#FBE9C6}
+.m2 .meta b{color:#4A3820}.m2 .meta span,.m2 .times{color:#8C6E45}
+.m2 .prog{background:rgba(90,60,20,.13)}.m2 .prog div{background:linear-gradient(90deg,#E6C78E,#9C7A44)}
+.m2 .pb{color:#4A3820;background:radial-gradient(circle at 32% 26%,#FFFBEF 0%,#F2DFB6 30%,#D2B07A 66%,#A9874F 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 6px rgba(90,60,10,.22),0 10px 22px rgba(120,85,30,.3)}
+.m2 .scene{background:linear-gradient(180deg,#FBF6EC,#FFFCF6);border-color:#F1E6D2}
+.m2 .scene::before{background:repeating-linear-gradient(180deg,#EFE3CB 0 12px,transparent 12px 26px)}
+.m2 .bar{background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,rgba(80,50,0,.025) 1px 2px),linear-gradient(180deg,#FFFBF1 0%,#EEDDB8 48%,#E0C695 52%,#F6EAD0 100%)}
+.m2 .bar .mm b{color:#4A3820}.m2 .bar .mm span{color:#8C6E45}
+.m2 .bar .ln{background:rgba(90,60,20,.1)}.m2 .bar .ln div{background:linear-gradient(90deg,#E6C78E,#9C7A44)}
+.m2 .bar .mj{border:1px solid rgba(255,255,255,.9);box-shadow:0 3px 8px rgba(90,60,20,.25)}
+.m1 .bar>*,.m2 .bar>*{position:relative;z-index:1}.m1 .bar>.ln,.m2 .bar>.ln{position:absolute;z-index:3}
+@media (prefers-reduced-motion:reduce){.m1 .full::after,.m2 .full::after,.m1 .bar::after,.m2 .bar::after{animation:none}}
+.src{margin-top:16px;font-size:12px;color:#9AA6B8}
+@media (max-width:760px){.stage{grid-template-columns:1fr}.opt{padding:22px}.full{max-width:340px;margin:0 auto;width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><h1>축복송 플레이어 시안</h1><p>마음에 드는 번호를 말씀해 주세요. 재생 버튼을 누르면 노래가 나옵니다.</p></div>
+
+<section class="opt m1" data-o>
+<h2><i>1</i>실버 메탈</h2>
+<div class="stage">
+<div class="full"><div class="jk"><div class="mt"><svg class="crs" viewBox="0 0 40 60" aria-hidden="true"><path d="M17 0h6v18h17v6H23v36h-6V24H0v-6h17z"/></svg><b>너를<br>축복해</b><em>은혜교회 축복송</em></div></div>
+<div class="meta"><b>너를 축복해</b><span>은혜교회 축복송</span></div><div class="prog"><div></div></div><div class="times"><span class="c">0:00</span><span>1:48</span></div>
+<div class="ctrl"><button class="pb" aria-label="재생"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+<div class="scene"><div class="bar"><div class="ln"><div></div></div><span class="mj"><div class="mt sm"><svg class="crs" viewBox="0 0 40 60" aria-hidden="true"><path d="M17 0h6v18h17v6H23v36h-6V24H0v-6h17z"/></svg></div></span><span class="mm"><b>너를 축복해</b><span>은혜교회 축복송</span></span><button class="pb" aria-label="재생"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+</div>
+
+</section>
+
+<section class="opt m2" data-o>
+<h2><i>2</i>샴페인 골드</h2>
+<div class="stage">
+<div class="full"><div class="jk"><img src="https://images.unsplash.com/photo-1714626350528-4ba7563925a3?auto=format&fit=crop&w=700&h=700&q=75" alt=""><span class="cap"><b>너를<br>축복해</b><em>은혜교회 축복송</em></span></div>
+<div class="meta"><b>너를 축복해</b><span>은혜교회 축복송</span></div><div class="prog"><div></div></div><div class="times"><span class="c">0:00</span><span>1:48</span></div>
+<div class="ctrl"><button class="pb" aria-label="재생"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+<div class="scene"><div class="bar"><div class="ln"><div></div></div><span class="mj"><img src="https://images.unsplash.com/photo-1714626350528-4ba7563925a3?auto=format&fit=crop&w=160&h=160&q=70" alt=""></span><span class="mm"><b>너를 축복해</b><span>은혜교회 축복송</span></span><button class="pb" aria-label="재생"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+</div>
+<p class="src">사진: Mahdi Dastmard · Unsplash</p>
+</section>
+
+<section class="opt o1" data-o>
+<h2><i>3</i>하늘빛</h2>
+<div class="stage">
+<div class="full"><div class="jk"><img src="https://images.unsplash.com/photo-1732298476570-b350f05541f4?auto=format&fit=crop&w=700&h=700&q=75" alt=""><span class="cap"><b>너를 축복해</b><em>은혜교회 축복송</em></span></div>
+<div class="meta"><b>너를 축복해</b><span>은혜교회 축복송</span></div><div class="prog"><div></div></div><div class="times"><span class="c">0:00</span><span>1:48</span></div>
+<div class="ctrl"><button class="pb" aria-label="재생"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+<div class="scene"><div class="bar"><div class="ln"><div></div></div><span class="mj"><img src="https://images.unsplash.com/photo-1732298476570-b350f05541f4?auto=format&fit=crop&w=160&h=160&q=70" alt=""></span><span class="mm"><b>너를 축복해</b><span>은혜교회 축복송</span></span><button class="pb" aria-label="재생"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+</div>
+<p class="src">사진: Dave Hoefler · Unsplash</p>
+</section>
+
+<section class="opt o2" data-o>
+<h2><i>4</i>흰 유리</h2>
+<div class="stage">
+<div class="full"><div class="jk"><img src="https://images.unsplash.com/photo-1589595937370-6af0e8023d28?auto=format&fit=crop&w=700&h=700&q=75" alt=""><span class="cap"><b>너를 축복해</b></span></div>
+<div class="meta"><b>너를 축복해</b><span>은혜교회 축복송</span></div><div class="prog"><div></div></div><div class="times"><span class="c">0:00</span><span>1:48</span></div>
+<div class="ctrl"><button class="pb" aria-label="재생"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+<div class="scene"><div class="bar"><div class="ln"><div></div></div><span class="mj"><img src="https://images.unsplash.com/photo-1589595937370-6af0e8023d28?auto=format&fit=crop&w=160&h=160&q=70" alt=""></span><span class="mm"><b>너를 축복해</b><span>은혜교회 축복송</span></span><button class="pb" aria-label="재생"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+</div>
+<p class="src">사진: Joshua Kantarges · Unsplash</p>
+</section>
+
+<section class="opt o4" data-o>
+<h2><i>5</i>자켓 색 따라가기</h2>
+<div class="stage">
+<div class="full"><div class="jk"><img src="https://images.unsplash.com/photo-1605003179269-c446bb939f00?auto=format&fit=crop&w=700&h=700&q=75" alt=""><span class="cap"><b>너를<br>축복해</b><em>은혜교회 축복송</em></span></div>
+<div class="meta"><b>너를 축복해</b><span>은혜교회 축복송</span></div><div class="prog"><div></div></div><div class="times"><span class="c">0:00</span><span>1:48</span></div>
+<div class="ctrl"><button class="pb" aria-label="재생"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+<div class="scene"><div class="bar"><div class="ln"><div></div></div><span class="mj"><img src="https://images.unsplash.com/photo-1605003179269-c446bb939f00?auto=format&fit=crop&w=160&h=160&q=70" alt=""></span><span class="mm"><b>너를 축복해</b><span>은혜교회 축복송</span></span><button class="pb" aria-label="재생"><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="ps" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+</div>
+<p class="src">사진: Jei Lee · Unsplash</p>
+</section>
+
+<audio id="au" preload="none" src="../assets/audio/blessing-song.mp3"></audio>
+<script>
+(function(){
+var au=document.getElementById("au"),cur=null,opts=[].slice.call(document.querySelectorAll("[data-o]"));
+function fmt(t){t=Math.floor(t||0);return Math.floor(t/60)+":"+("0"+t%60).slice(-2)}
+opts.forEach(function(o){o.querySelectorAll(".pb").forEach(function(b){b.addEventListener("click",function(){
+ if(cur===o&&!au.paused){au.pause();return}
+ if(cur!==o){opts.forEach(function(x){x.classList.remove("is-playing")});cur=o}
+ au.play().catch(function(){});
+})})});
+au.addEventListener("play",function(){if(cur)cur.classList.add("is-playing")});
+au.addEventListener("pause",function(){opts.forEach(function(x){x.classList.remove("is-playing")})});
+au.addEventListener("timeupdate",function(){var p=au.duration?au.currentTime/au.duration*100:0;opts.forEach(function(o){var on=o===cur;o.querySelectorAll(".prog div,.ln div").forEach(function(d){d.style.width=(on?p:0)+"%"});o.querySelector(".c").textContent=on?fmt(au.currentTime):"0:00"})});
+})();
+</script>
+</body>
+</html>
