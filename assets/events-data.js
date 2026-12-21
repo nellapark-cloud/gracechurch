@@ -16,7 +16,7 @@ window.GRACE_EVENTS = [
   {date:"2026-12-26", title:"청년부 모임 · 머더미스터리 & 보드게임", time:"", desc:"함께 추리하고 웃으며 한 해를 마무리해요", tag:"youth", href:"dept.html#youth"},
   {date:"2026-12-31", title:"송구영신예배", time:"", desc:"한 해를 감사로 닫고 새해를 기도로 여는 예배"},
   {date:"2027-01-07", title:"사도행전 시작", group:"목요말씀코이노니아", time:"밤 10시 · 구글 미트(온라인)", desc:"목요말씀코이노니아 · 사도행전 매주 한 장씩", href:"education.html#koinonia-thu"},
-  {date:"2027-01-19", title:"화요말씀코이노니아 책걸이", time:"오후 7:30", desc:"빌립보서·골로새서를 마치며 함께 감사해요", href:"education.html#koinonia"},
+  {date:"2027-02-02", title:"화요말씀코이노니아 책걸이", time:"오후 7:30", desc:"빌립보서·골로새서를 마치며 함께 감사해요", href:"education.html#koinonia"},
   {date:"2027-01-15", end:"2027-01-16", title:"청청부 엠티 & 바비큐", time:"1박 2일", desc:"함께 떠나 고기 굽고 마음 나눠요", tag:"youth", href:"dept.html#youth"},
   {date:"2027-01-29", end:"2027-01-30", title:"세종옹달샘 청년·청소년 연합 캠프", time:"금 저녁 ~ 토 저녁 · 세종생명샘교회", desc:"강사 김관성 목사 · 콘서트 히노디버 · 세종 9개 교회 연합", tag:"youth", href:"dept.html#youth"},
   {date:"2027-02-20", end:"2027-02-21", title:"청청부 수련회", time:"1박 2일", desc:"말씀과 찬양으로 새해를 단단히 세워요", tag:"youth", href:"dept.html#youth"},
