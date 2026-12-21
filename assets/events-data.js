@@ -12,6 +12,7 @@ window.GRACE_EVENTS = [
   {date:"2026-12-22", title:"골로새서 1장", group:"화요말씀코이노니아", time:"오후 7:30 · 교제실", desc:"화요말씀코이노니아 · 매주 한 장씩", href:"education.html#koinonia"},
   {date:"2026-12-20", title:"연합예배(익산)", time:"주일 · 익산 푸른나무교회", desc:"이번 주일은 익산 푸른나무교회에서 함께 예배드려요"},
   {date:"2026-12-24", title:"크리스마스이브 예배", time:"", desc:"아기 예수님 오심을 함께 기뻐하며 드리는 예배"},
+  {date:"2026-12-25", title:"성탄감사예배", time:"오전 11시", desc:"아기 예수님 오심을 감사하며 드리는 예배"},
   {date:"2026-12-26", title:"청년부 모임 · 머더미스터리 & 보드게임", time:"", desc:"함께 추리하고 웃으며 한 해를 마무리해요", tag:"youth", href:"dept.html#youth"},
   {date:"2026-12-31", title:"송구영신예배", time:"", desc:"한 해를 감사로 닫고 새해를 기도로 여는 예배"},
   {date:"2027-01-07", title:"사도행전 시작", group:"목요말씀코이노니아", time:"밤 10시 · 구글 미트(온라인)", desc:"목요말씀코이노니아 · 사도행전 매주 한 장씩", href:"education.html#koinonia-thu"},

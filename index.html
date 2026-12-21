@@ -280,7 +280,13 @@ a.ev-item:hover .ev-t{color:#0360C2}
 </div>
 </div>
 </div>
+<a class="hs-slide hs-promo" data-until="2026-12-25T23:59:59+09:00" data-label="성탄감사예배 안내" href="events.html" aria-label="2026년 12월 25일 금요일 오전 11시 성탄감사예배 — 일정 보기">
+<span class="hs-promo-bg" aria-hidden="true" style="background-image:url(assets/home/christmas-2026-blur.jpg)"></span>
+<img src="assets/home/christmas-2026.jpg" alt="성탄감사예배 · 2026년 12월 25일(금) 오전 11:00 · 기독교한국침례회 은혜교회">
+<span class="hs-cap"><b>성탄감사예배</b><span>2026년 12월 25일(금) 오전 11시</span><span class="hs-cap-d">아기 예수님의 오심을 함께 기뻐하며 감사하는 예배에 초대합니다.</span></span>
+</a>
 </div>
+<div class="hs-dots" role="tablist" aria-label="첫 화면 넘기기"><button type="button" class="on" aria-label="첫 번째 화면"></button><button type="button" aria-label="성탄감사예배 안내"></button></div>
 </section>
 
 <!-- 예배 시간 -->
@@ -381,13 +387,20 @@ window.addEventListener('scroll',f,{passive:true});document.body.addEventListene
 /* 첫 화면: 몇 초마다 옆으로 밀어내며 바뀌기 */
 (function(){
   var track = document.getElementById('hs-track'); if (!track) return;
+  // 날짜가 지난 카드는 점과 함께 자동으로 내림
+  Array.prototype.slice.call(track.querySelectorAll('[data-until]')).forEach(function(el){
+    if (Date.now() <= Date.parse(el.getAttribute('data-until'))) return;
+    var btn = document.querySelector('.hs-dots button[aria-label="' + el.getAttribute('data-label') + '"]');
+    if (btn) btn.remove();
+    el.remove();
+  });
   var dots = Array.prototype.slice.call(document.querySelectorAll('.hs-dots button'));
   var slides = Array.prototype.slice.call(track.children); // 원래 순서
   var cur = 0, busy = false, timer, DELAY = 2000;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mark(){ dots.forEach(function(d, i){ d.classList.toggle('on', i === cur); }); }
   function go(next){
-    if (busy || next === cur) return;
+    if (busy || next === cur || !slides[next]) return;
     busy = true;
     // 다음 화면을 현재 화면 바로 오른쪽에 둔 뒤, 왼쪽으로 밀어낸다
     track.appendChild(slides[next]);
@@ -406,7 +419,7 @@ window.addEventListener('scroll',f,{passive:true});document.body.addEventListene
     track.addEventListener('transitionend', done);
     track.style.transform = 'translateX(-100%)';
   }
-  function start(){ stop(); timer = setInterval(function(){ go((cur + 1) % slides.length); }, DELAY); }
+  function start(){ stop(); if (slides.length < 2) return; timer = setInterval(function(){ go((cur + 1) % slides.length); }, DELAY); }
   function stop(){ clearInterval(timer); }
   dots.forEach(function(d, i){ d.addEventListener('click', function(){ go(i); start(); }); });
   var top = document.getElementById('top');
@@ -416,7 +429,7 @@ window.addEventListener('scroll',f,{passive:true});document.body.addEventListene
   // 휴대폰: 손가락으로 밀기
   var x0 = null;
   top.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; stop(); }, { passive: true });
-  top.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) go((cur + 1) % slides.length); start(); });
+  top.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (slides.length > 1 && Math.abs(dx) > 50) go((cur + 1) % slides.length); start(); });
   start();
 })();
 </script>
