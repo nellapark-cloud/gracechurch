@@ -78,9 +78,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 
 /* 히어로 슬라이드 */
 #top{position:relative;overflow:hidden;margin-top:0;background:var(--ink)}
-.hs-track{display:flex;width:100%;will-change:transform}
-.hs-track.anim{transition:transform .7s cubic-bezier(.65,0,.35,1)}
-.hs-slide{position:relative;flex:0 0 100%;min-width:0;overflow:hidden}
+.hs-slide{position:relative;overflow:hidden}
 .hs-main{min-height:720px;display:flex;align-items:center}
 /* 사진은 오른쪽 — 청년 얼굴 위에는 그늘·글씨가 겹치지 않게 */
 .hero-img{position:absolute;top:0;right:0;width:60%;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 20%);mask-image:linear-gradient(90deg,transparent 0%,#000 20%)}@media (min-width:701px){section#top{background:#FFFFFF!important}#top .hero-glow{display:none}#top .hero-txt .en-light{color:#0360C2}#top .hero-txt h1{color:#0B2A55}#top .hero-txt h1 em{background:linear-gradient(90deg,#0360C2 0%,#2F86E6 55%,#5FA8F2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}#top .hero-txt p{color:#46546B}#top .hero-txt .btn-gold{background:#0B2A55;color:#fff;box-shadow:0 10px 24px rgba(11,42,85,.25)}#top .hero-txt .btn-line{border-color:rgba(11,42,85,.35);color:#0B2A55}}.hero-img{position:absolute;top:0;right:0;width:max(62%,calc(100% - 640px));height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 68%,transparent 96%);mask-image:linear-gradient(90deg,transparent 0%,#000 26%,#000 68%,transparent 96%)}.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:14% 30%}.hero-img .ha-bg{transform-origin:70% 40%;animation:haBg 28s ease-in-out infinite alternate}.hero-img .ha-p{transform-origin:50% 90%;animation:haFloat 16s ease-in-out infinite;will-change:transform}@keyframes haBg{0%{transform:scale(1.05) translate(-1%,0)}100%{transform:scale(1.08) translate(1%,-.6%)}}@keyframes haFloat{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(3px,-4px) rotate(.25deg)}40%{transform:translate(-2px,-6px) rotate(-.2deg)}60%{transform:translate(-4px,-2px) rotate(-.3deg)}80%{transform:translate(2px,-3px) rotate(.15deg)}}@media (prefers-reduced-motion:reduce){.hero-img .ha-bg,.hero-img .ha-p{animation:none}}@media (min-width:701px){.hero-txt{padding-left:36px}}
@@ -96,10 +94,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .btn-gold:hover{background:var(--gold-soft)}
 .btn-line{border:1px solid rgba(255,255,255,.55);color:#FFFFFF}
 .btn-line:hover{background:rgba(255,255,255,.08)}
-.hs-promo{display:block;background:#EAF3FD}
-.hs-promo-bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(18px) brightness(1.02);opacity:.9}
-.hs-promo img{position:absolute;left:0;right:0;top:96px;bottom:150px;width:100%;height:calc(100% - 246px);object-fit:contain;display:block;filter:drop-shadow(0 16px 36px rgba(11,42,85,.22))}
-.hs-cap{display:none}
+/* 배경이 천천히 바뀌기: 청년 사진 ↔ 성탄 카드 (글씨·문패·버튼은 고정) */
+.hero-img,.hero-xmas{transition:opacity 2s ease}
+.hero-xmas{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none}
+#top.xmas .hero-xmas{opacity:1}
+#top.xmas .hero-img{opacity:0}
+.hx-fill{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(20px);-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 62%);mask-image:linear-gradient(90deg,transparent 22%,#000 62%)}
+.hx-card{position:absolute;top:76px;right:0;width:min(900px,calc(100% - 440px));aspect-ratio:3/2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%),linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%),linear-gradient(180deg,#000 82%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hx-card img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:52% 34%;animation:hxMove 14s ease-in-out infinite alternate}
+@keyframes hxMove{from{transform:scale(1)}to{transform:scale(1.07) translate(-.8%,.6%)}}
+@media (prefers-reduced-motion:reduce){.hx-card img{animation:none}}
 .hs-dots{position:absolute;left:0;right:0;bottom:104px;display:flex;justify-content:center;gap:8px;z-index:3}
 .hs-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(11,42,85,.22);cursor:pointer;transition:width .3s ease,background .3s ease}
 .hs-dots button.on{width:26px;background:var(--gold)}
@@ -108,13 +112,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
  .hero-img img{object-position:24% 22%}.hero-img{width:100%;height:460px;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
  .hero-glow{background:linear-gradient(180deg,rgba(0,36,75,.3) 0,rgba(0,36,75,0) 110px)}
  .hero-in{padding:440px 20px 150px}
- .hs-promo{display:flex;flex-direction:column;align-items:stretch;padding:100px 20px 150px;gap:18px}
- .hs-promo img{position:relative;inset:auto;height:auto;width:100%;border-radius:6px;object-fit:cover}
- .hs-cap{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:6px;background:#FFFFFF;color:var(--ink)}
- .hs-cap b{font-family:var(--serif);font-size:20px}
- .hs-cap span{font-size:14px;color:var(--gold-text)}
- .hs-cap .hs-cap-d{color:var(--muted);line-height:1.6}
- .hs-cap .hs-cap-btn{align-self:flex-start;margin-top:6px;padding:9px 16px;border-radius:4px;background:var(--ink);color:#FFFFFF;font-weight:500}
+ .hx-fill{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 75%);mask-image:linear-gradient(180deg,#000 55%,transparent 75%)}
+ .hx-card{top:76px;width:100%;height:360px;aspect-ratio:auto;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
  .hs-dots{bottom:100px}
         }
 
@@ -265,8 +264,9 @@ a.ev-item:hover .ev-t{color:#0360C2}
 
 <!-- 히어로 (슬라이드) -->
 <section id="top">
-<div class="hs-track" id="hs-track">
+<div class="hs-track">
 <div class="hs-slide hs-main">
+<div class="hero-xmas" data-until="2026-12-25T23:59:59+09:00" aria-hidden="true"><span class="hx-fill" style="background-image:url(assets/home/christmas-2026-blur.jpg)"></span><span class="hx-card"><img src="assets/home/christmas-2026.jpg" alt="성탄감사예배 · 2026년 12월 25일(금) 오전 11시"></span></div>
 <div class="hero-img"><img class="ha-bg" src="assets/home/hero-bg.jpg" fetchpriority="high" alt=""><img class="ha-p" src="assets/home/hero-person.webp" fetchpriority="high" alt="도심 한가운데에서 성경을 품고 하늘을 바라보는 청년"></div>
 <div class="hero-glow" aria-hidden="true"></div>
 <div class="signwrap" aria-label="12.13 주일 말씀: 말씀대로 내게 이루어지이다, 누가복음 1:26–38"><svg class="cord" viewBox="0 0 120 38" aria-hidden="true"><path d="M14 38 L60 6 L106 38" fill="none" stroke="#E7F0F9" stroke-width="1.8"/><circle cx="60" cy="6" r="4.5" fill="#FFFFFF" stroke="#519CEC" stroke-width="1.5"/></svg><div class="plate"><i class="l"></i><i class="r"></i><small>12.13</small><strong>말씀대로 내게 이루어지이다</strong><span>누가복음 1:26–38</span><em>대림절 셋째 주일</em></div></div>
@@ -280,11 +280,6 @@ a.ev-item:hover .ev-t{color:#0360C2}
 </div>
 </div>
 </div>
-<a class="hs-slide hs-promo" data-until="2026-12-25T23:59:59+09:00" data-label="성탄감사예배 안내" href="events.html" aria-label="2026년 12월 25일 금요일 오전 11시 성탄감사예배 — 일정 보기">
-<span class="hs-promo-bg" aria-hidden="true" style="background-image:url(assets/home/christmas-2026-blur.jpg)"></span>
-<img src="assets/home/christmas-2026.jpg" alt="성탄감사예배 · 2026년 12월 25일(금) 오전 11:00 · 기독교한국침례회 은혜교회">
-<span class="hs-cap"><b>성탄감사예배</b><span>2026년 12월 25일(금) 오전 11시</span><span class="hs-cap-d">아기 예수님의 오심을 함께 기뻐하며 감사하는 예배에 초대합니다.</span></span>
-</a>
 </div>
 <div class="hs-dots" role="tablist" aria-label="첫 화면 넘기기"><button type="button" class="on" aria-label="첫 번째 화면"></button><button type="button" aria-label="성탄감사예배 안내"></button></div>
 </section>
@@ -384,52 +379,23 @@ window.addEventListener('scroll',f,{passive:true});document.body.addEventListene
 <script src="assets/svc-notes.js"></script>
 <script src="assets/events-data.js"></script>
 <script>
-/* 첫 화면: 몇 초마다 옆으로 밀어내며 바뀌기 */
+/* 첫 화면 배경만 7초마다 천천히 겹쳐 바꾸기 */
 (function(){
-  var track = document.getElementById('hs-track'); if (!track) return;
-  // 날짜가 지난 카드는 점과 함께 자동으로 내림
-  Array.prototype.slice.call(track.querySelectorAll('[data-until]')).forEach(function(el){
-    if (Date.now() <= Date.parse(el.getAttribute('data-until'))) return;
-    var btn = document.querySelector('.hs-dots button[aria-label="' + el.getAttribute('data-label') + '"]');
-    if (btn) btn.remove();
-    el.remove();
-  });
-  var dots = Array.prototype.slice.call(document.querySelectorAll('.hs-dots button'));
-  var slides = Array.prototype.slice.call(track.children); // 원래 순서
-  var cur = 0, busy = false, timer, DELAY = 2000;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function mark(){ dots.forEach(function(d, i){ d.classList.toggle('on', i === cur); }); }
-  function go(next){
-    if (busy || next === cur || !slides[next]) return;
-    busy = true;
-    // 다음 화면을 현재 화면 바로 오른쪽에 둔 뒤, 왼쪽으로 밀어낸다
-    track.appendChild(slides[next]);
-    track.insertBefore(slides[cur], slides[next]);
-    track.classList.remove('anim'); track.style.transform = 'translateX(0)';
-    void track.offsetWidth;
-    var done = function(){
-      track.removeEventListener('transitionend', done);
-      track.classList.remove('anim');
-      track.insertBefore(slides[next], track.firstChild);
-      track.style.transform = 'translateX(0)';
-      cur = next; mark(); busy = false;
-    };
-    if (reduce) { done(); return; }
-    track.classList.add('anim');
-    track.addEventListener('transitionend', done);
-    track.style.transform = 'translateX(-100%)';
-  }
-  function start(){ stop(); if (slides.length < 2) return; timer = setInterval(function(){ go((cur + 1) % slides.length); }, DELAY); }
+  var top = document.getElementById('top'), xmas = top && top.querySelector('.hero-xmas');
+  var bar = top && top.querySelector('.hs-dots');
+  if (!xmas) return;
+  // 날짜가 지나면 성탄 배경과 점을 자동으로 내림
+  if (Date.now() > Date.parse(xmas.getAttribute('data-until'))) { xmas.remove(); if (bar) bar.remove(); return; }
+  var dots = Array.prototype.slice.call(bar.querySelectorAll('button'));
+  var cur = 0, timer, DELAY = 7000;
+  function go(i){ cur = i; top.classList.toggle('xmas', i === 1); dots.forEach(function(d, k){ d.classList.toggle('on', k === i); }); }
   function stop(){ clearInterval(timer); }
+  function start(){ stop(); timer = setInterval(function(){ go(1 - cur); }, DELAY); }
   dots.forEach(function(d, i){ d.addEventListener('click', function(){ go(i); start(); }); });
-  var top = document.getElementById('top');
-  top.addEventListener('mouseenter', stop); top.addEventListener('mouseleave', start);
-  top.addEventListener('focusin', stop); top.addEventListener('focusout', start);
   document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
-  // 휴대폰: 손가락으로 밀기
   var x0 = null;
-  top.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; stop(); }, { passive: true });
-  top.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (slides.length > 1 && Math.abs(dx) > 50) go((cur + 1) % slides.length); start(); });
+  top.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive: true });
+  top.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { go(1 - cur); start(); } });
   start();
 })();
 </script>
