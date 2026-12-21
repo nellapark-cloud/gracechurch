@@ -8,8 +8,8 @@
 window.SVC_NOTES = [
   { svc: 'tue', date: '2026-12-15', text: '오늘 휴강' },
   { svc: 'sun', date: '2026-12-20', from: '2026-12-14', text: '연합예배(익산)' },
-  { svc: 'tue', date: '2026-12-31', from: '2026-12-16', text: '12월 방학 · 1월 5일부터' },
-  { svc: 'thu', date: '2026-12-31', from: '2026-12-11', text: '12월 방학 · 1월 7일부터' }
+  { svc: 'tue', date: '2027-01-04', from: '2026-12-16', text: '방학 12.22 ~ 1.4' },
+  { svc: 'thu', date: '2027-01-06', from: '2026-12-11', text: '방학 12.17 ~ 1.6' }
 ];
 (function () {
   var today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);

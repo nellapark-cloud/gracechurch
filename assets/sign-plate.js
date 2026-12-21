@@ -43,7 +43,9 @@
     var target = n.day >= 5 ? iso(n.date + (7 - n.day) * D) : last;
     var by = {};
     list.forEach(function (e) { if (e && e.date && e.title && !by[e.date]) by[e.date] = e; });
-    var e = by[target] || by[last];
+    var today = iso(n.date), e = null;
+    list.forEach(function (x) { if (!e && x && x.from && x.title && x.from <= today && today <= x.date) e = x; });
+    e = e || by[target] || by[last];
     if (!e) { // 가장 가까운 지난 말씀
       var past = Object.keys(by).filter(function (d) { return d <= target; }).sort();
       e = past.length ? by[past[past.length - 1]] : null;
@@ -85,7 +87,7 @@
       plate.appendChild(el('strong', null, p.title));
       if (p.ref) plate.appendChild(el('span', null, p.ref));
       if (p.season) plate.appendChild(el('em', null, p.season));
-      wrap.setAttribute('aria-label', p.date + ' 주일 말씀: ' + p.title + (p.ref ? ', ' + p.ref : ''));
+      wrap.setAttribute('aria-label', p.date + ' 말씀: ' + p.title + (p.ref ? ', ' + p.ref : ''));
     }
   }
 
