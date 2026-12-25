@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='esther-detailed',
     key='esther', name='에스더', dir='esther-chapters', study='에스더.html',
     desc='하나님의 이름이 한 번도 나오지 않는 책 — 보이지 않는 섭리와 "이 때를 위함이 아닌지" 묻는 결단',
 )
