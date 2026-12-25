@@ -8,6 +8,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read()
 JS = open(os.path.join(HERE, 'script.js'), encoding='utf-8').read()
 B = {}  # book.json 설정 (main에서 채움)
+sys.path.insert(0, os.path.join(HERE, 'data'))  # 데이터 파일에서 'from h import *' 가능
+
+def V2():
+    return bool(B.get('v2'))
+
+def lab(s):
+    # v2(2026-12 이후 새 책): 영어 라벨 없이
+    if V2():
+        return ''
+    return f'<span class="section-label">{s}</span>'
 
 MARK = re.compile(r'\[\[([^|\]]+)\|(theo|greek|person|sin)(?:\|([^\]]*))?\]\]')
 
@@ -51,7 +61,7 @@ def table(t):
     return f'<div class="tbl-wrap"><table class="tbl"><tr>{head}</tr>{rows}</table></div>'
 
 def message(m):
-    return (f'<div class="message-box"><div class="mlabel">TODAY\'S MESSAGE · 오늘의 메시지</div>'
+    return (f'<div class="message-box"><div class="mlabel">{"오늘의 메시지" if V2() else "TODAY\'S MESSAGE · 오늘의 메시지"}</div>'
             f'<h4>{m[0]}</h4>{paras(m[1])}</div>')
 
 def pericope(i, p):
@@ -69,6 +79,22 @@ def pericope(i, p):
     out.append('</div>')
     return '\n'.join(out)
 
+def FONTS():
+    if V2():
+        return '<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">'
+    return '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">'
+
+V2CSS = """
+:root{--serif:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;}
+.ch-num{font-weight:800;letter-spacing:-.05em;}
+.cover h1,h2.title{font-weight:800;letter-spacing:-.03em;}
+.epigraph{font-family:'Gowun Dodum',var(--sans);}
+.cover{background:radial-gradient(1200px 380px at 50% -40px,rgba(47,74,59,.07),transparent 70%),var(--paper);}
+.morelinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px;}
+.morelinks a{padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;font-size:13.5px;text-decoration:none;color:var(--ink-2);background:#fff;}
+.morelinks a:hover{border-color:var(--accent);color:var(--accent);}
+"""
+
 def render(D):
     n = D['ch']
     title = D['title']
@@ -82,8 +108,8 @@ def render(D):
     nav.append('<button class="tog" id="toggleAll" type="button">노트 모두 펼치기</button>')
 
     cards = ''.join(f'<div class="icard"><span class="k">{k}</span><h4>{h}</h4><p>{mk(p)}</p></div>' for k, h, p in D.get('cards', []))
-    intro = (f'<div class="wrap" id="intro"><span class="section-label">Introduction · 들어가며</span>'
-             f'<h2 class="title">{n}장 들어가며</h2><div class="sub">{D["intro_sub"]}</div>'
+    intro = (f'<div class="wrap" id="intro">{lab("Introduction · 들어가며")}'
+             f'<h2 class="title">{n}장 들어가며</h2>{f'<div class="sub">{D["intro_sub"]}</div>' if D.get("intro_sub") else ''}'
              f'<div class="prose">{paras(D["intro"])}</div>'
              + (f'<div class="grid2">{cards}</div>' if cards else '')
              + (table(D['intro_table']) if D.get('intro_table') else '')
@@ -92,7 +118,7 @@ def render(D):
     guide = ''
     if D.get('trans'):
         rows = {'head': ['번역상 짚어 둘 곳', '무엇을 알아야 하나'], 'rows': D['trans']}
-        guide = (f'<div class="wrap" id="guide" style="padding-top:0;"><span class="section-label">Reading Guide · 읽기 안내</span>'
+        guide = (f'<div class="wrap" id="guide" style="padding-top:0;">{lab("Reading Guide · 읽기 안내")}'
                  f'<h2 class="title">이 장을 읽기 전에</h2><div class="sub">본문은 저작권이 만료된 『개역한글』입니다. 『개역개정』과 다른 표현은 노트에서 짚었습니다. 노트는 눌러서 펼치거나 위 메뉴의 "노트 모두 펼치기"로 한 번에 열 수 있습니다.</div>'
                  + table(rows) + '</div>')
 
@@ -111,19 +137,19 @@ def render(D):
     for s in D.get('sections', []):
         btn = f'<button class="insight-btn" data-insight="{s["insight"][0]}">{s["insight"][1]}</button>' if s.get('insight') else ''
         body = s.get('html', '')
-        secs.append(f'<div class="wrap" id="{s["id"]}"><span class="section-label">{s["label"]}</span>'
+        secs.append(f'<div class="wrap" id="{s["id"]}">{lab(s["label"])}'
                     f'<h2 class="title">{s["title"]}</h2><div class="sub">{s["sub"]}</div>{body}{btn}</div>')
 
     gl = ''
     if D.get('glossary'):
         items = ''.join(f'<div class="gi"><span class="w">{w}</span><span class="h">{h}</span><p>{p}</p></div>' for w, h, p in D['glossary'])
-        gl = (f'<div class="wrap" id="words" style="padding-top:0;"><span class="section-label">Glossary · 단어 사전</span>'
+        gl = (f'<div class="wrap" id="words" style="padding-top:0;">{lab("Glossary · 단어 사전")}'
               f'<h2 class="title">{n}장 어려운 단어 사전</h2><div class="sub">옛 한자어와 원어를 오늘의 말로 풀었습니다</div><div class="gl">{items}</div></div>')
 
     qs = ''
     if D.get('questions'):
         lis = ''.join(f'<li>{q}</li>' for q in D['questions'])
-        qs = (f'<div class="wrap" id="share" style="padding-top:0;"><span class="section-label">For Reflection · 묵상과 나눔</span>'
+        qs = (f'<div class="wrap" id="share" style="padding-top:0;">{lab("For Reflection · 묵상과 나눔")}'
               f'<h2 class="title">묵상과 나눔을 위한 질문</h2><ol class="qlist">{lis}</ol></div>')
 
     prev_l = f'<a class="cp prev" href="{n-1}장.html"><small>이전 장</small>{n-1}장</a>' if n > 1 else '<span class="cp"></span>'
@@ -131,6 +157,8 @@ def render(D):
     mid = (f'<a class="cp mid" href="{B["overview_href"]}"><small>전체 흐름</small>{B["overview_label"]}</a>'
            if B.get('overview_href') else '<span class="cp mid"></span>')
     chnav = f'<nav class="chnav">{prev_l}{mid}{next_l}</nav>'
+    if B.get('links'):
+        chnav += '<div class="morelinks">' + ''.join(f'<a href="{h}">{t} ›</a>' for h, t in B['links']) + '</div>'
 
     insights = {k: {'title': t, 'body': b} for k, (t, b) in D.get('insights', {}).items()}
     import json
@@ -157,21 +185,21 @@ def render(D):
 <meta name="twitter:description" content="{html.escape(desc.replace("<br>", " "))}">
 <meta name="twitter:image" content="{B['og']}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+{FONTS()}
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
-{CSS}
+{CSS}{V2CSS if V2() else ''}
 </style>
 </head>
 <body>
 
 <header class="cover">
   <div class="cover-in">
-    <div class="kicker">{B['name']} 세부 강해 · {B['en']}</div>
+    <div class="kicker">{B['name']} 세부 강해{'' if V2() else ' · ' + B['en']}</div>
     <div class="ch-num">{n}</div>
     <h1>{title}</h1>
     <p class="deck">{D["deck"]}</p>
-    <blockquote class="epigraph">{tv}<cite>{B['en'].upper()} {tref}</cite></blockquote>
+    <blockquote class="epigraph">{tv}<cite>{(B['name'] + ' ' + tref) if V2() else (B['en'].upper() + ' ' + tref)}</cite></blockquote>
     <div class="byline">기독교한국침례회 은혜교회 · 담임목사 박동준</div>
   </div>
 </header>
