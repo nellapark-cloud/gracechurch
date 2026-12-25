@@ -150,9 +150,13 @@ def head(title, ogt, ogd, url):
 """
 
 
-def links_more(book, prefix):
+def links_more(book, prefix, n=None):
     out = [f'<a href="{prefix}index.html">{esc(book["name"])} 개괄 강해 목차</a>' if prefix is not None else '']
-    if book.get('study'):
+    if book.get('study_parts'):
+        for a, b, f, label in book['study_parts']:
+            if n is None or a <= n <= b:
+                out.append(f'<a href="../{quote_url(f)}">권별 공부 · {esc(label)}</a>')
+    elif book.get('study'):
         out.append(f'<a href="../{quote_url(book["study"])}">권별 공부 · {esc(book["name"])}</a>')
     if book.get('detailed'):
         out.append(f'<a href="../{book["detailed"]}/1%EC%9E%A5.html">세부 강해 · {esc(book["name"])}</a>')
@@ -251,7 +255,7 @@ def render_chapter(book, ch, total):
     <h4>{esc(name)} 다른 {unit} 읽기</h4>
     <div class="nums">{nums}</div>
     {step}
-    <div class="more">{links_more(book, '')}</div>
+    <div class="more">{links_more(book, '', n)}</div>
   </div>
 </div>
 

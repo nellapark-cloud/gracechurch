@@ -112,7 +112,8 @@ def sync_archive(books):
 def sync_study(books):
     files = {nfc(f): f for f in os.listdir(OTDIR) if f.endswith('.html')}
     for name, key, b in books:
-        study = b.get('study')
+      studies = [x[2] for x in b['study_parts']] if b.get('study_parts') else [b.get('study')]
+      for study in studies:
         if not study or nfc(study) not in files:
             print('  권별 공부 페이지 없음:', name, file=sys.stderr)
             continue
