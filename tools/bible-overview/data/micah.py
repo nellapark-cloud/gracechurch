@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='micah-detailed',
     key='micah', name='미가', dir='micah-chapters', study='미가.html',
     desc='시골 선지자의 세 번의 "들으라" — 정의를 행하며 인자를 사랑하며 겸손히 하나님과 함께 행하라',
 )
