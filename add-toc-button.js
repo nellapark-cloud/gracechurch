@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const TAG = '<script src="/assets/back-home.js"></script>';
+const TAG = '<script src="/assets/back-home.js?v=20261225"></script>';
 // 뒤로가기 했을 때 눌렀던 자리로 돌아오게 하는 스크립트
 const RS_TAG = '<script src="/assets/return-scroll.js"></script>';
 

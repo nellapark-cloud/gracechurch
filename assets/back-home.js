@@ -123,7 +123,7 @@
     var top = el.getBoundingClientRect().top + window.pageYOffset - 16;
     // 위에 고정된 머리띠가 있으면 그만큼 더 띄움
     var bar = 0;
-    Array.prototype.forEach.call(document.querySelectorAll('header, nav, .topbar, .header'), function (h) {
+    Array.prototype.forEach.call(document.querySelectorAll('header, nav, .topbar, .header, .stickynav'), function (h) {
       var cs = getComputedStyle(h);
       if ((cs.position === 'fixed' || cs.position === 'sticky') && h.getBoundingClientRect().top <= 1 && !h.hasAttribute('data-gc-hidden')) {
         bar = Math.max(bar, h.getBoundingClientRect().height);
@@ -224,7 +224,60 @@
     goTo(el);
   });
 
-  function run() { hideOtherButtons(); addButton(); }
+  // 강해 페이지 위에 고정된 단락 목록(.stickynav): 평소에는 한 줄로 접어 두고, 누르면 펼쳐 봅니다.
+  function foldStickyNav() {
+    var navs = document.querySelectorAll('.stickynav');
+    if (!navs.length) return;
+    var st = document.createElement('style');
+    st.textContent = '' +
+      'html body .stickynav.gc-snav{display:block!important;padding:0!important;overflow:visible!important;flex-wrap:nowrap!important}' +
+      '.gc-snav .gc-snav-bar{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;max-width:880px;margin:0 auto;padding:9px 18px;cursor:pointer;' +
+      'font:600 14px/1.3 "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1c2b4a;-webkit-tap-highlight-color:transparent}' +
+      '.gc-snav .gc-snav-tag{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#1c2b4a;color:#fff;font-size:12.5px;font-weight:700}' +
+      '.gc-snav .gc-snav-tag svg{width:12px;height:12px;transition:transform .2s ease}' +
+      '.gc-snav.open .gc-snav-tag svg{transform:rotate(180deg)}' +
+      '.gc-snav .gc-snav-now{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;color:#4a556b}' +
+      'html body .gc-snav .gc-snav-list{display:none;flex-wrap:wrap;gap:8px;justify-content:center;max-width:880px;margin:0 auto;padding:2px 16px 12px;max-height:60vh;overflow:auto;-webkit-overflow-scrolling:touch}' +
+      'html body .gc-snav.open .gc-snav-list{display:flex}' +
+      '@media print{.gc-snav .gc-snav-bar{display:none}html body .gc-snav .gc-snav-list{display:flex}}';
+    document.head.appendChild(st);
+    var DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    Array.prototype.forEach.call(navs, function (nav) {
+      if (nav.classList.contains('gc-snav')) return;
+      var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+      if (!links.length) return;
+      var list = document.createElement('div'); list.className = 'gc-snav-list'; list.id = 'gc-snav-list-' + Math.random().toString(36).slice(2, 8);
+      while (nav.firstChild) list.appendChild(nav.firstChild);
+      var bar = document.createElement('button'); bar.type = 'button'; bar.className = 'gc-snav-bar';
+      bar.setAttribute('aria-expanded', 'false'); bar.setAttribute('aria-controls', list.id);
+      bar.innerHTML = '<span class="gc-snav-tag">' + DOWN + '<span></span></span><span class="gc-snav-now"></span>';
+      bar.querySelector('.gc-snav-tag span').textContent = lang()[0];
+      nav.appendChild(bar); nav.appendChild(list); nav.classList.add('gc-snav');
+      function setOpen(on) { nav.classList.toggle('open', on); bar.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+      bar.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+      list.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+      // 지금 읽는 단락 이름을 한 줄에 보여 줌
+      var targets = links.map(function (a) {
+        var h = a.getAttribute('href') || '';
+        if (h.charAt(0) !== '#') return null;
+        try { h = decodeURIComponent(h.slice(1)); } catch (err) { h = h.slice(1); }
+        return document.getElementById(h);
+      });
+      var now = bar.querySelector('.gc-snav-now'), last = -2;
+      function update() {
+        var line = nav.getBoundingClientRect().bottom + 24, idx = -1;
+        for (var i = 0; i < targets.length; i++) { if (targets[i] && targets[i].getBoundingClientRect().top <= line) idx = i; }
+        if (idx === last) return; last = idx;
+        now.textContent = idx >= 0 ? (links[idx].textContent || '').replace(/\s+/g, ' ').trim() : '';
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    });
+  }
+
+  function run() { foldStickyNav(); hideOtherButtons(); addButton(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
   // 스크롤해야 나타나거나 늦게 만들어지는 버튼도 숨기기
