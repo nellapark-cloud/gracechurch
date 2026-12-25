@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='daniel-detailed',
     key='daniel', name='다니엘', dir='daniel-chapters', study='다니엘.html',
     desc='제국 한복판에서 하나님의 사람으로 산 다니엘 — 지극히 높으신 이가 사람의 나라를 다스리신다',
 )
