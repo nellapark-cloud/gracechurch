@@ -91,6 +91,7 @@ const categories = [
   { key: 'john3_detailed', dir: 'content/bible-by-book/new-testament/3john-detailed' }, // 요한3서 세부 강해
   { key: 'jude_detailed', dir: 'content/bible-by-book/new-testament/jude-detailed' }, // 유다서 세부 강해
   { key: 'titus_detailed', dir: 'content/bible-by-book/new-testament/titus-detailed' }, // 디도서 세부 강해
+  { key: 'thessalonians2_detailed', dir: 'content/bible-by-book/new-testament/2thessalonians-detailed' }, // 데살로니가후서 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
