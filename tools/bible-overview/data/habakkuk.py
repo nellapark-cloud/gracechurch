@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='habakkuk-detailed',
     key='habakkuk', name='하박국', dir='habakkuk-chapters', study='하박국.html',
     desc='"어느 때까지니이까" 묻던 선지자가 "그럴지라도 나는 여호와로 말미암아 즐거워하리라" 노래하기까지',
 )
