@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='joel-detailed',
     key='joel', name='요엘', dir='joel-chapters', study='요엘.html',
     desc='메뚜기 떼가 휩쓴 땅에서 "마음을 찢고 돌아오라" 부르신 하나님, 그리고 만민에게 부어질 영의 약속',
 )
