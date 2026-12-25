@@ -230,14 +230,14 @@
     if (!navs.length) return;
     var st = document.createElement('style');
     st.textContent = '' +
-      'html body .stickynav.gc-snav{display:block!important;padding:0!important;overflow:visible!important;flex-wrap:nowrap!important}' +
+      'html body .stickynav.gc-snav{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;overflow:visible!important;flex-wrap:nowrap!important}' +
       '.gc-snav .gc-snav-bar{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;max-width:880px;margin:0 auto;padding:9px 18px;cursor:pointer;' +
       'font:600 14px/1.3 "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1c2b4a;-webkit-tap-highlight-color:transparent}' +
       '.gc-snav .gc-snav-tag{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#1c2b4a;color:#fff;font-size:12.5px;font-weight:700}' +
       '.gc-snav .gc-snav-tag svg{width:12px;height:12px;transition:transform .2s ease}' +
       '.gc-snav.open .gc-snav-tag svg{transform:rotate(180deg)}' +
       '.gc-snav .gc-snav-now{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;color:#4a556b}' +
-      'html body .gc-snav .gc-snav-list{display:none;flex-wrap:wrap;gap:8px;justify-content:center;max-width:880px;margin:0 auto;padding:2px 16px 12px;max-height:60vh;overflow:auto;-webkit-overflow-scrolling:touch}' +
+      'html body .gc-snav .gc-snav-list{display:none;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;max-width:880px;margin:0 auto;padding:2px 16px 12px;max-height:60vh;overflow:auto;-webkit-overflow-scrolling:touch}' +
       'html body .gc-snav.open .gc-snav-list{display:flex}' +
       '@media print{.gc-snav .gc-snav-bar{display:none}html body .gc-snav .gc-snav-list{display:flex}}';
     document.head.appendChild(st);
