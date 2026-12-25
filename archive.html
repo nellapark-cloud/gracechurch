@@ -1163,6 +1163,18 @@ html body .doclist.doclist--books a:hover{border-color:#519CEC !important;backgr
 @media (max-width:1023px){html body .doclist.doclist--books{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:719px){html body .doclist.doclist--books{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px !important}html body .doclist.doclist--books a{padding:11px 10px !important;gap:9px !important}.doclist--books .bnum{width:26px;height:26px;line-height:26px;font-size:12px}.doclist--books .title{font-size:14.5px !important}}
 @media (max-width:340px){html body .doclist.doclist--books{grid-template-columns:1fr}}
+/* 장 번호 목록 = 옆으로 나란히 놓인 번호 버튼 */
+html body .doclist.doclist--chips{display:flex !important;flex-wrap:wrap;gap:8px !important;border-top:0 !important;padding:4px 0 16px !important;margin:4px 0 6px !important}
+html body .doclist.doclist--chips li{border:0 !important;margin:0 !important}
+html body .doclist.doclist--chips a{display:flex !important;align-items:center !important;justify-content:center !important;min-width:46px;height:46px !important;padding:0 10px !important;background:#FFFFFF !important;border:1px solid #D3E1F1 !important;border-radius:12px !important;box-shadow:none !important;transform:none !important;transition:border-color .15s,background .15s,color .15s}
+html body .doclist.doclist--chips a::after{display:none !important}
+html body .doclist.doclist--chips a:hover{border-color:#519CEC !important;background:#EEF4FB !important;padding-left:10px !important}
+html body .doclist.doclist--chips a:active{background:#DCEAF8 !important}
+html body .doclist.doclist--chips .title{flex:none !important;font:700 15px/1 Pretendard,'Noto Sans KR',sans-serif !important;color:#0360C2 !important;font-variant-numeric:tabular-nums;text-align:center}
+html body .doclist.doclist--chips li.is-wide a{padding:0 16px !important}
+html body .doclist.doclist--chips li.is-wide .title{font-size:14px !important;color:#023265 !important}
+html body .doclist.doclist--chips a.is-returned{background:#E7F0F9 !important;border-color:#519CEC !important}
+@media (max-width:719px){html body .doclist.doclist--chips{gap:7px !important}html body .doclist.doclist--chips a{min-width:44px;height:44px !important}}
 </style>
 </head>
 <body>
@@ -1853,6 +1865,26 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
             const name = m ? `${m[1]}<small>${m[2]} · ${m[3]}</small>` : t;
             return `<li><a href="${it.file || '#'}"><span class="bnum">${n || ''}</span><span class="title">${name}</span></a></li>`;
           }).join('');
+          return;
+        }
+        // 장 번호 목록(개괄·세부 강해 등): 번호 버튼을 옆으로 나란히
+        const chNo = (t) => { const m = String(t || '').normalize('NFC').trim().match(/^(\d+)\s*장?$/); return m ? +m[1] : null; };
+        const numCount = items.filter((it) => chNo(it.title) !== null).length;
+        if (numCount >= 1 && numCount >= items.length / 2) {
+          list.classList.add('doclist--chips');
+          const extra = (t) => /^index$/i.test(t) ? '목차' : (/한눈에/.test(t) ? '한눈에 보기' : t.replace(/^\d+\.\s*/, ''));
+          const first = [], nums = [], last = [];
+          items.forEach((it) => {
+            const t = (it.title || '').normalize('NFC').trim(), n = chNo(t);
+            if (n !== null) nums.push([n, it]);
+            else if (/^0\./.test(t)) first.push(it);
+            else last.push(it);
+          });
+          nums.sort((a, b) => a[0] - b[0]);
+          const chip = (it, label, aria, wide) => `<li${wide ? ' class="is-wide"' : ''}><a href="${it.file || '#'}" aria-label="${aria}"><span class="title">${label}</span></a></li>`;
+          list.innerHTML = first.map((it) => chip(it, extra(it.title.normalize('NFC')), extra(it.title.normalize('NFC')), true)).join('')
+            + nums.map(([n, it]) => chip(it, n, n + '장', false)).join('')
+            + last.map((it) => chip(it, extra(it.title.normalize('NFC')), extra(it.title.normalize('NFC')), true)).join('');
           return;
         }
         list.innerHTML = items.map((it) => {
