@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='ezra-detailed',
     key='ezra', name='에스라', dir='ezra-chapters', study='에스라.html',
     desc='포로에서 돌아온 백성이 성전(예배)과 율법(말씀)으로 다시 세워지는 이야기',
 )
