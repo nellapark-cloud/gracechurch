@@ -125,8 +125,16 @@ def sync_study(books):
         if '<div class="read-more">' in s:
             s = s.replace('<div class="read-more">', '<div class="read-more">' + link, 1)
         else:
-            print('  read-more 없음, 수동 확인 필요:', name, file=sys.stderr)
-            continue
+            m = re.search(r'<div class="intro-block">\s*<h3>이 책의 사용법</h3>', s)
+            if not m:
+                print('  링크 넣을 자리 없음, 수동 확인 필요:', name, file=sys.stderr)
+                continue
+            sty = ('display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;'
+                   'border:1px solid rgba(0,0,0,.14);font-weight:600;font-size:14px;color:inherit;text-decoration:none')
+            box = ('<div class="intro-block">\n    <h3>함께 읽으면 좋은 자료</h3>\n'
+                   f'    <div class="read-more" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a style="{sty}" href="{href}">개괄 강해 · {name} ›</a></div>\n'
+                   '  </div>\n\n  ')
+            s = s[:m.start()] + box + s[m.start():]
         open(p, 'w', encoding='utf-8').write(s)
 
 
