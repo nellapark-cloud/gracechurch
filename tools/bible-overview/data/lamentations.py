@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='lamentations-detailed',
     key='lamentations', name='예레미야애가', dir='lamentations-chapters', study='예레미야애가.html',
     desc='무너진 예루살렘 위에서 부른 다섯 편의 슬픈 노래 — 그리고 그 한가운데 "아침마다 새로운" 주의 성실',
 )
