@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='ecclesiastes-detailed',
     key='ecclesiastes', name='전도서', dir='ecclesiastes-chapters', study='전도서.html',
     desc='해 아래 모든 것을 다 가져 본 왕의 고백 — 입김처럼 사라지는 인생 속에서 하나님을 경외하는 지혜',
 )
