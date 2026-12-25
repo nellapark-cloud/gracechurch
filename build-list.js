@@ -106,6 +106,7 @@ const categories = [
   { key: 'thessalonians1_detailed', dir: 'content/bible-by-book/new-testament/1thessalonians-detailed' }, // 데살로니가전서 세부 강해
   { key: 'james_detailed', dir: 'content/bible-by-book/new-testament/james-detailed' }, // 야고보서 세부 강해
   { key: 'peter1_detailed', dir: 'content/bible-by-book/new-testament/1peter-detailed' }, // 베드로전서 세부 강해
+  { key: 'john1_detailed', dir: 'content/bible-by-book/new-testament/1john-detailed' }, // 요한1서 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
