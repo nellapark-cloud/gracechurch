@@ -216,7 +216,7 @@ def render_chapter(book, ch, total):
             ins = ''
             if len(v) > 3 and v[3]:
                 ins = f'\n    <button class="insight-btn" data-insight="{v[3][0]}">💡 더 깊이 — {esc(v[3][1])}</button>'
-            ref = num if ':' in num else f'{n}:{num}' if unit == '장' else num
+            ref = num if ':' in num else f'{n}:{num}'
             cards.append(f"""
   <div class="verse-card{' key' if key else ''}">
     <div class="verse-head"><span class="verse-num">{ref}</span></div>
