@@ -34,6 +34,7 @@ const categories = [
   { key: 'ot_daniel_chapters', dir: 'content/bible-by-book/old-testament/daniel-chapters' }, // 다니엘 개괄 강해
   { key: 'ot_ecclesiastes_chapters', dir: 'content/bible-by-book/old-testament/ecclesiastes-chapters' }, // 전도서 개괄 강해
   { key: 'ot_hosea_chapters', dir: 'content/bible-by-book/old-testament/hosea-chapters' }, // 호세아 개괄 강해
+  { key: 'ot_zechariah_chapters', dir: 'content/bible-by-book/old-testament/zechariah-chapters' }, // 스가랴 개괄 강해
   { key: 'judges_detailed', dir: 'content/bible-by-book/old-testament/judges-detailed' },
   { key: 'haggai_detailed', dir: 'content/bible-by-book/old-testament/haggai-detailed' },
   { key: 'bible_by_book-new', dir: 'content/bible-by-book/new-testament', pin: ['마태복음','마가복음','누가복음','요한복음','사도행전','로마서','고린도전서','고린도후서','갈라디아서','에베소서','빌립보서','골로새서','데살로니가전서','데살로니가후서','디모데전서','디모데후서','디도서','빌레몬서','히브리서','야고보서','베드로전서','베드로후서','요한1서','요한2서','요한3서','유다서','요한계시록'] }, // 신약 성경 순서대로
