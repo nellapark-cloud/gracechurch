@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='hosea-detailed',
     key='hosea', name='호세아', dir='hosea-chapters', study='호세아.html',
     desc='떠난 아내를 다시 사 온 선지자의 이야기 — 배신당해도 놓지 않으시는 하나님의 인애',
 )
