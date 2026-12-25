@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='malachi-detailed',
     key='malachi', name='말라기', dir='malachi-chapters', study='말라기.html',
     desc='"내가 너희를 사랑하였노라" — 지친 백성과 나눈 여섯 번의 대화, 그리고 신약의 문을 여는 엘리야의 약속',
 )
