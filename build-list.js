@@ -96,6 +96,7 @@ const categories = [
   { key: 'joel_detailed', dir: 'content/bible-by-book/old-testament/joel-detailed' }, // 요엘 세부 강해
   { key: 'nahum_detailed', dir: 'content/bible-by-book/old-testament/nahum-detailed' }, // 나훔 세부 강해
   { key: 'habakkuk_detailed', dir: 'content/bible-by-book/old-testament/habakkuk-detailed' }, // 하박국 세부 강해
+  { key: 'zephaniah_detailed', dir: 'content/bible-by-book/old-testament/zephaniah-detailed' }, // 스바냐 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },

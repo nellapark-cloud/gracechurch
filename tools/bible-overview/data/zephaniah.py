@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='zephaniah-detailed',
     key='zephaniah', name='스바냐', dir='zephaniah-chapters', study='스바냐.html',
     desc='크고 두려운 여호와의 날, 겸손을 구하라는 부름, 그리고 너로 말미암아 기뻐 노래하시는 하나님',
 )
