@@ -101,6 +101,7 @@ const categories = [
   { key: 'jonah_detailed', dir: 'content/bible-by-book/old-testament/jonah-detailed' }, // 요나 세부 강해
   { key: 'malachi_detailed', dir: 'content/bible-by-book/old-testament/malachi-detailed' }, // 말라기 세부 강해
   { key: 'colossians_detailed', dir: 'content/bible-by-book/new-testament/colossians-detailed' }, // 골로새서 세부 강해
+  { key: 'timothy2_detailed', dir: 'content/bible-by-book/new-testament/2timothy-detailed' }, // 디모데후서 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
