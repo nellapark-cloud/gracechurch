@@ -117,6 +117,7 @@ const categories = [
   { key: 'daniel_detailed', dir: 'content/bible-by-book/old-testament/daniel-detailed' }, // 다니엘 세부 강해
   { key: 'ecclesiastes_detailed', dir: 'content/bible-by-book/old-testament/ecclesiastes-detailed' }, // 전도서 세부 강해
   { key: 'nehemiah_detailed', dir: 'content/bible-by-book/old-testament/nehemiah-detailed' }, // 느헤미야 세부 강해
+  { key: 'corinthians2_detailed', dir: 'content/bible-by-book/new-testament/2corinthians-detailed' }, // 고린도후서 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
