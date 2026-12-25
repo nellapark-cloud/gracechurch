@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='jonah-detailed',
     key='jonah', name='요나', dir='jonah-chapters', study='요나.html',
     desc='도망치는 선지자와 원수의 도시를 아끼시는 하나님 — 질문으로 끝나는 경계 너머의 긍휼',
 )

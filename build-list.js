@@ -98,6 +98,7 @@ const categories = [
   { key: 'habakkuk_detailed', dir: 'content/bible-by-book/old-testament/habakkuk-detailed' }, // 하박국 세부 강해
   { key: 'zephaniah_detailed', dir: 'content/bible-by-book/old-testament/zephaniah-detailed' }, // 스바냐 세부 강해
   { key: 'ruth_detailed', dir: 'content/bible-by-book/old-testament/ruth-detailed' }, // 룻기 세부 강해
+  { key: 'jonah_detailed', dir: 'content/bible-by-book/old-testament/jonah-detailed' }, // 요나 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
