@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='nahum-detailed',
     key='nahum', name='나훔', dir='nahum-chapters', study='나훔.html',
     desc='요나서의 속편 — 다시 악해진 니느웨를 향한 심판, 그리고 피하는 자에게 산성이 되시는 하나님',
 )
