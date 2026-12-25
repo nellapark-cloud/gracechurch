@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='songofsongs-detailed',
     key='songofsongs', name='아가', dir='songofsongs-chapters', study='아가.html',
     desc='노래 중의 노래 — 신랑과 신부의 사랑 노래에 담긴 결혼의 아름다움과 하나님의 변함없는 사랑',
 )
