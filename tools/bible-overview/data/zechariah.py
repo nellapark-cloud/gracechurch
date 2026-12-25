@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='zechariah-detailed',
     key='zechariah', name='스가랴', dir='zechariah-chapters', study='스가랴.html',
     desc='성전을 다시 세우는 백성을 환상과 약속으로 일으킨 선지자 — 나귀 타고 오실 왕을 미리 본 책',
 )
