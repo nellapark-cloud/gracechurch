@@ -85,6 +85,11 @@ const categories = [
   { key: 'john_chapters', dir: 'content/bible-by-book/new-testament/john-chapters' },
   { key: 'ephesians_detailed', dir: 'content/bible-by-book/new-testament/ephesians-detailed' },
   { key: 'philippians_detailed', dir: 'content/bible-by-book/new-testament/philippians-detailed' },
+  { key: 'obadiah_detailed', dir: 'content/bible-by-book/old-testament/obadiah-detailed' }, // 오바댜 세부 강해
+  { key: 'philemon_detailed', dir: 'content/bible-by-book/new-testament/philemon-detailed' }, // 빌레몬서 세부 강해
+  { key: 'john2_detailed', dir: 'content/bible-by-book/new-testament/2john-detailed' }, // 요한2서 세부 강해
+  { key: 'john3_detailed', dir: 'content/bible-by-book/new-testament/3john-detailed' }, // 요한3서 세부 강해
+  { key: 'jude_detailed', dir: 'content/bible-by-book/new-testament/jude-detailed' }, // 유다서 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },

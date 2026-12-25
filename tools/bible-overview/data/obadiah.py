@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='obadiah-detailed',
     key='obadiah', name='오바댜', dir='obadiah-chapters', study='오바댜.html',
     desc='구약에서 가장 짧은 책 — 형제의 재앙 날에 구경꾼이 된 에돔을 향한 심판과, 나라가 여호와께 속하리라는 소망',
 )
