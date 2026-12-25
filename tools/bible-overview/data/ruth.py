@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='ruth-detailed',
     key='ruth', name='룻기', dir='ruth-chapters', study='룻기.html',
     desc='사사 시대의 어둠 속에서 이어진 한 가정의 인애(헤세드), 그리고 다윗으로 이어지는 기업 무름의 이야기',
 )
