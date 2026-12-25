@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='amos-detailed',
     key='amos', name='아모스', dir='amos-chapters', study='아모스.html',
     desc='번영하던 북이스라엘에 선 드고아의 목자 — 공법을 물 같이, 정의를 하수 같이 흘릴지로다',
 )

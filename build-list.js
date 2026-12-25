@@ -111,6 +111,7 @@ const categories = [
   { key: 'timothy1_detailed', dir: 'content/bible-by-book/new-testament/1timothy-detailed' }, // 디모데전서 세부 강해
   { key: 'micah_detailed', dir: 'content/bible-by-book/old-testament/micah-detailed' }, // 미가 세부 강해
   { key: 'songofsongs_detailed', dir: 'content/bible-by-book/old-testament/songofsongs-detailed' }, // 아가 세부 강해
+  { key: 'amos_detailed', dir: 'content/bible-by-book/old-testament/amos-detailed' }, // 아모스 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
