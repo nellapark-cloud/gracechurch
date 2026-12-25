@@ -1,395 +1,461 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
+<html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>유다서 — 은혜교회 성경공부 시리즈</title>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap">
+<title>유다서 연구</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#16181c;--mut:#5d6470;--line:#e3e6ea;--soft:#f5f7f8;--teal:#0b7f78;--tealS:#e3f4f2;--plum:#8a2f73;--plumS:#f7e9f3;--gold:#b8862b;--goldS:#f8f0e0;--head:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--head);letter-spacing:-.03em;line-height:1.25;margin:0;text-wrap:balance}
-b,strong{font-weight:700}
-a{color:inherit}
-[role=button]{cursor:pointer}
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
 
-/* 위쪽 막대 */
-.quick-nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.qn-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px}
-.qn-back{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink)}
-.qn-toc-link{font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--tealS);color:var(--teal);text-decoration:none}
-.qn-bar{height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s linear}
-
-/* 첫 화면 */
-.hero{padding:96px 20px 56px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);border-bottom:1px solid var(--line)}
-.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
-.hero-lead{font-size:19px;color:var(--mut);margin:14px 0 26px}
-.kpis{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:2px solid var(--ink)}
-.kpi{padding:14px 26px 4px 0;margin-right:26px;border-right:1px solid var(--line)}
-.kpi:last-child{border-right:0;margin-right:0}
-.kpi b{display:block;font:700 40px/1.05 var(--head);letter-spacing:-.02em}
-.kpi b.sm{font-size:19px;line-height:2.2}
-.kpi span{font-size:13.5px;color:var(--mut)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.hero-fig{margin:0}
-.pclip{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
-.pimg{width:100%;height:100%;background-size:cover;background-position:center;animation:kb 26s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
-.hero-fig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
-
-/* 공통 폭 */
-.intro-page,.toc-page{max-width:880px;margin:0 auto;padding:64px 20px 24px}
-.intro-page>h1,.toc-page>h1,.video-intro>h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
-
-/* 영상 */
-.video-intro{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
-.video-lead{color:var(--mut);margin:0 0 20px}
-.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.video-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.video-frame{position:relative;padding-bottom:56.25%}
-.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-cap{padding:12px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
-.vc-num{font:700 13px var(--head);color:var(--teal);background:var(--tealS);border-radius:99px;padding:2px 9px}
-.vc-sub{color:var(--mut);font-weight:500}
-
-/* 서론 */
-.intro-lead{font:700 clamp(20px,2.4vw,24px)/1.5 var(--head);color:var(--ink);background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:18px 22px;margin:8px 0 28px}
-.intro-block{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:16px 0}
-.intro-block h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
-.intro-block h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
-.intro-block p{margin:0}
-.tab-svg{width:100%;height:auto;display:block;margin:6px 0 18px}
-.intro-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
-.oi{border-radius:18px;padding:18px;background:var(--tealS)}
-.oi:nth-child(2){background:var(--plumS)}.oi:nth-child(3){background:var(--goldS)}
-.oi-tag{font:700 13px var(--head);color:var(--teal)}
-.oi:nth-child(2) .oi-tag{color:var(--plum)}.oi:nth-child(3) .oi-tag{color:var(--gold)}
-.oi-title{font:700 18px/1.4 var(--head);margin:4px 0 8px}
-.oi-body{font-size:15px;color:#3b3f46;line-height:1.7}
-
-/* 목차 */
-.toc-part{margin:22px 0 30px}
-.toc-part-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
-.toc-part-h span{font:700 13px var(--head);padding:3px 10px;border-radius:99px;background:var(--tealS);color:var(--teal)}
-.toc-part.p2 .toc-part-h span{background:var(--plumS);color:var(--plum)}
-.toc-part.p3 .toc-part-h span{background:var(--goldS);color:var(--gold)}
-.toc-part-h b{font:700 20px var(--head)}
-.toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
-.toc-item{display:grid;grid-template-columns:44px 1fr;grid-template-areas:"n t" "n s";column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
-.toc-item:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 14px 28px -22px rgba(0,0,0,.5)}
-.toc-num{grid-area:n;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 16px var(--head);background:var(--tealS);color:var(--teal)}
-.toc-part.p2 .toc-num{background:var(--plumS);color:var(--plum)}
-.toc-part.p3 .toc-num{background:var(--goldS);color:var(--gold)}
-.toc-title{grid-area:t;font-weight:700;font-size:16px;line-height:1.35}
-.toc-sub{grid-area:s;font-size:13.5px;color:var(--mut)}
-
-/* 장 */
-.chapter{max-width:880px;margin:0 auto;padding:72px 20px 40px;border-top:1px solid var(--line);scroll-margin-top:60px}
-.chapter-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
-.chapter-icon-badge{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tealS);color:var(--teal)}
-.part2 .chapter-icon-badge{background:var(--plumS);color:var(--plum)}
-.part3 .chapter-icon-badge{background:var(--goldS);color:var(--gold)}
-.chapter-head h1{font-size:clamp(26px,3.6vw,36px)}
-.ref-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.ref-item{font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mut)}
-.ref-item:first-child{background:var(--ink);border-color:var(--ink);color:#fff}
-section.sub{margin:30px 0}
-.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.sec-num{font:700 13px var(--head);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;flex:none}
-h2{font-size:21px}
-
-/* 본문 흐름: 세로 타임라인 */
-.flow{position:relative;padding-left:22px}
-.flow::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--gold));border-radius:2px}
-.flow-item{position:relative;display:block;padding:0 0 18px 18px}
-.flow-item::before{content:"";position:absolute;left:-22px;top:7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
-.flow-range{display:inline-block;font:700 12.5px var(--head);color:var(--gold);background:var(--goldS);border-radius:99px;padding:2px 10px;margin-bottom:6px}
-.flow-title{font:700 18px/1.4 var(--head);margin-bottom:4px}
-.flow-body{color:#2c3036}
-
-/* 교훈: 가로로 넘기는 카드 */
-.teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
-.teach-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;border-top:4px solid var(--teal)}
-.part2 .teach-card{border-top-color:var(--plum)}.part3 .teach-card{border-top-color:var(--gold)}
-.teach-title{font:700 17px/1.4 var(--head);margin-bottom:6px}
-.teach-body{font-size:15.5px;color:#3b3f46;line-height:1.75}
-
-/* 한 줄 생각 */
-.speech-bubble{display:flex;gap:14px;align-items:flex-start;margin:30px 0;padding:22px 24px;border:2px solid var(--ink);border-radius:20px;background:#fff}
-.sb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--goldS);color:var(--gold);font-size:22px;font-weight:700}
-.sb-text{font:600 17.5px/1.7 var(--head);letter-spacing:-.01em}
-
-/* 깊이 생각해볼 문제 */
-.deep-wrap{background:var(--soft);border-radius:22px;padding:24px 24px 8px}
-.deep-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
-.deep-title{font:700 17px/1.45 var(--head);margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
-.deep-num{flex:none;font:700 13px var(--head);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--plumS);color:var(--plum)}
-.deep-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
-
-/* 강조 */
-b.hl-term{background:linear-gradient(transparent 60%,rgba(11,127,120,.18) 60%);padding:0 1px}
-b.hl-quote{color:var(--plum)}
-b.hl-greek{color:var(--teal)}
-b.has-tip{border-bottom:1.5px dotted var(--teal);cursor:help}
-b.has-insight{color:var(--teal);cursor:pointer;border-bottom:1.5px solid rgba(11,127,120,.4)}
-b.has-insight::after{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;margin-left:3px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;line-height:1;vertical-align:2px}
-
-/* 이전·다음 장 */
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
-.pn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
-.pn small{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
-.pn.next{text-align:right}
-.pn:hover{border-color:var(--teal);background:var(--tealS)}
-
-/* 더 알아보기 창 */
-#insightOverlay{position:fixed;inset:0;z-index:100;background:rgba(22,24,28,.35);display:none;align-items:flex-end;justify-content:center;padding:16px}
-#insightOverlay.open{display:flex}
-#insightCard{position:relative;max-width:620px;width:100%;max-height:80vh;overflow:auto;background:#fff;border-radius:22px;padding:26px 24px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:up .22s ease}
-@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
-@media(min-width:700px){#insightOverlay{align-items:center}}
-#insightCard .insight-eyebrow{font-size:13px;font-weight:700;color:var(--teal);margin-bottom:6px}
-#insightCard h3{font-size:21px;margin-bottom:10px}
-#insightCard .insight-body{white-space:pre-line;font-size:16px;line-height:1.85;color:#2c3036}
-#insightCard .insight-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);cursor:pointer;font-size:15px}
-#termTip{display:none;position:absolute;z-index:90;width:280px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;font-size:14px;line-height:1.7;border-radius:14px;padding:14px 34px 14px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
-#termTip .tip-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
-
-@media(max-width:820px){
- .hero-in{grid-template-columns:1fr;gap:28px}
- .hero{padding-top:84px}
- .intro-outline{grid-template-columns:1fr}
- .video-grid{grid-template-columns:1fr}
- .teach-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
- .teach-grid::-webkit-scrollbar{display:none}
- .teach-card{flex:0 0 80%;scroll-snap-align:start}
+:root{
+  --cream:#faf6ef;
+  --cream-deep:#f2ebdd;
+  --navy:#5c2a35;
+  --navy-soft:#7a4552;
+  --gold:#b0793e;
+  --gold-soft:#cc9a5f;
+  --ink:#2c2a25;
+  --ink-soft:#6b6459;
+  --line:#e6d9d2;
+  --white:#ffffff;
+  --insight:#4fa3d1;
 }
-@media(max-width:560px){
- body{font-size:16.5px}
- .kpi{padding-right:16px;margin-right:16px}
- .kpi b{font-size:32px}
- .chapter-icon-badge{width:48px;height:48px;border-radius:14px}
- .pager{grid-template-columns:1fr}
- .pn.next{text-align:left}
+
+body{
+  margin:0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family:"Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  word-break: keep-all;
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+b, strong{ font-weight:700; }
+.wrap{ max-width: 720px; margin: 0 auto; background: var(--white); min-height: 100vh; }
+
+/* ===== TOP BAR (sticky, solid bg - no blur, no fixed) ===== */
+.top-bar{
+  position: sticky; top: 0; z-index: 50;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 4vw;
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+}
+.top-bar .tb-title{
+  font-weight: 700; color: var(--navy); font-size: 14px; cursor: pointer;
+}
+/* ===== BOTTOM NAV (floating circular icon buttons, bottom-right, stacked) ===== */
+.bottom-nav{
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.bottom-nav button{
+  width: 46px; height: 46px; border-radius: 50%; border: none;
+  background: var(--navy); color: var(--gold-soft);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.28); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+  transition: transform 0.15s, background 0.15s;
+}
+.bottom-nav button svg{ width: 20px; height: 20px; }
+.bottom-nav button:active{ background: var(--navy-soft); transform: scale(0.94); }
+.bottom-nav-spacer{ height: 0; }
+
+/* ===== COVER (gradient + pearl sheen) ===== */
+.cover{
+  position: relative;
+  overflow: hidden;
+  padding: 70px 7vw 50px;
+  color: var(--white);
+  text-align: center;
+}
+.cover::before{
+  content:"";
+  position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(circle at 78% 12%, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.14) 22%, rgba(255,255,255,0) 46%),
+    radial-gradient(circle at 15% 92%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 40%);
+  pointer-events:none;
+}
+.cover-inner{ position:relative; z-index:1; }
+.cover .eyebrow{
+  font-size: 11px; letter-spacing: 0.24em; color: var(--gold-soft);
+  font-weight: 700; text-transform: uppercase; margin-bottom: 20px;
+}
+.cover h1{
+  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
+  font-size: 32px; font-weight: 700; margin: 0 0 14px; letter-spacing: -0.01em;
+  text-shadow: 0 1px 12px rgba(0,0,0,0.18);
+}
+.cover .cover-sub{ font-size: 14px; color:#f0e2e5; margin-bottom: 30px; line-height:1.7; }
+
+/* pearl divider: gold line + glossy pearl bead */
+.pearl-divider{ display:flex; align-items:center; justify-content:center; gap:9px; margin: 0 auto 30px; }
+.pearl-divider .pl-line{ width:34px; height:1.5px; background: linear-gradient(90deg, transparent, var(--gold-soft)); }
+.pearl-divider .pl-line.r{ background: linear-gradient(90deg, var(--gold-soft), transparent); }
+.pearl-divider .pl-bead{
+  width:11px; height:11px; border-radius:50%; flex-shrink:0;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f4eee2 26%, #d8c9b0 55%, #a9906f 100%);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25), inset 0 0 2px rgba(255,255,255,0.6);
+}
+
+.cover .cover-range{
+  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
+  font-size: 13px; color: var(--gold-soft); letter-spacing:0.04em;
+}
+.cover .cover-note{ margin-top: 40px; font-size: 12px; color:#e0c7cb; }
+
+/* ===== INTRO ===== */
+.intro-page{ padding: 34px 6vw 10px; }
+.page-label{ font-size: 11px; letter-spacing:0.2em; color:var(--gold); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+.intro-page h1{
+  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
+  font-size: 25px; color: var(--navy); font-weight:700; margin:0 0 6px;
+}
+.intro-lead{ font-size:15px; color:var(--ink-soft); margin-bottom: 26px; line-height:1.75; }
+.intro-block{ margin-bottom: 24px; }
+.intro-block h3{
+  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
+  font-size: 16px; color: var(--navy-soft); font-weight:700; margin:0 0 10px;
+  padding-left: 10px; border-left: 3px solid var(--gold-soft);
+}
+.intro-block p{ margin: 0 0 10px; text-align:left; font-size:15px; line-height:1.8; }
+.intro-block b{ color: var(--navy-soft); }
+.intro-outline{ display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+.intro-outline .oi{ background: var(--cream-deep); border-radius:8px; padding:14px 16px; border-top:3px solid var(--gold-soft); }
+.intro-outline .oi .oi-tag{ font-size:11px; color:var(--gold); font-weight:700; letter-spacing:0.05em; margin-bottom:5px; }
+.intro-outline .oi .oi-title{
+  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
+  font-weight:700; color:var(--navy); font-size:14.5px; margin-bottom:4px;
+}
+.intro-outline .oi .oi-body{ font-size:13px; color:var(--ink-soft); line-height:1.65; }
+
+/* ===== TOC ===== */
+.toc-page{ padding: 34px 6vw 20px; }
+.toc-page h1{
+  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
+  font-size: 25px; color: var(--navy); font-weight:700; margin:0 0 20px;
+}
+.toc-item{
+  display:flex; flex-wrap:wrap; align-items:baseline; color:var(--ink);
+  padding: 14px 0; border-bottom:1px solid var(--line); cursor:pointer;
+}
+.toc-num{
+  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
+  font-size:14px; font-weight:700; color:var(--gold); width:26px; flex-shrink:0;
+}
+.toc-title{
+  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
+  font-size:16px; font-weight:600; color:var(--navy);
+}
+.toc-sub{ font-size:12.5px; color:var(--ink-soft); margin-left:26px; flex-basis:100%; margin-top:3px; }
+
+/* ===== CHAPTER ===== */
+.chapter{ padding: 8px 6vw 10px; }
+.chapter-head{
+  margin: 18px 0 20px; padding-bottom:14px; border-bottom:2px solid var(--navy);
+  display:flex; align-items:flex-start; gap:12px;
+}
+.chapter-icon-badge{
+  flex-shrink:0; width:42px; height:42px; border-radius:50%;
+  background: var(--navy); color: var(--gold-soft);
+  display:flex; align-items:center; justify-content:center;
+}
+.chapter-icon-badge svg{ width:22px; height:22px; }
+.chapter-eyebrow{ font-size:11px; letter-spacing:0.16em; color:var(--gold); font-weight:700; text-transform:uppercase; margin-bottom:4px; }
+.chapter-head h2.chtitle{
+  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;
+  font-size:20px; font-weight:700; color:var(--navy); margin:0 0 4px;
+}
+.chapter-head .chapter-sub{ font-size:13px; color:var(--ink-soft); }
+.ref-strip{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.ref-item{ font-size:11.5px; color:var(--navy-soft); padding:2px 9px; background:var(--cream-deep); border-radius:10px; }
+
+section.sub{ margin-bottom: 30px; }
+.sec-head{ display:flex; align-items:baseline; gap:8px; margin-bottom:4px; }
+.sec-num{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:14px; color:var(--gold); font-weight:700; }
+h3.sech{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:18px; color:var(--navy); font-weight:700; margin:0; }
+.sec-desc{ color:var(--ink-soft); font-size:13px; margin:0 0 14px; }
+
+/* flow */
+.flow-item{ padding: 12px 0; border-top:1px solid var(--line); }
+.flow-item:last-child{ border-bottom:1px solid var(--line); }
+.flow-range{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:13px; color:var(--gold); font-weight:700; }
+.flow-title{ font-weight:700; color:var(--navy); font-size:16px; margin:2px 0 6px; }
+.flow-body{ color:var(--ink); font-size:15px; line-height:1.8; text-align:left; }
+
+/* teaching cards */
+.teach-card{
+  background: var(--cream-deep); border-radius:12px; padding:16px 17px; margin-bottom:14px;
+  border-left: 4px solid var(--gold-soft);
+}
+.teach-num{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:24px; height:24px; border-radius:50%; background:var(--navy); color:var(--gold-soft);
+  font-size:12px; font-weight:700; margin-right:8px;
+}
+.teach-title{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-weight:700; color:var(--navy); font-size:16px; }
+.teach-body{ color:var(--ink); font-size:15px; line-height:1.8; margin-top:8px; text-align:left; }
+
+.speech-bubble{
+  display:flex; gap:10px; align-items:flex-start;
+  background: var(--white); border:1px solid var(--line); border-radius:12px;
+  padding:13px 15px; margin-top:10px;
+}
+.sb-avatar{
+  width:28px; height:28px; min-width:28px; border-radius:50%;
+  background: var(--navy); color:var(--gold-soft);
+  display:flex; align-items:center; justify-content:center; font-size:13px;
+}
+.sb-text{ font-size:14px; color:var(--navy-soft); line-height:1.75; }
+.sb-text b{ color:var(--navy); }
+
+/* deep questions */
+.deep-wrap{ background: var(--navy); border-radius:14px; padding:18px 17px 8px; color:var(--white); }
+.deep-wrap .sec-num{ color: var(--gold-soft); }
+.deep-wrap h3.sech{ color:var(--white); }
+.deep-wrap .sec-desc{ color:#d9c3c8; }
+.deep-item{ margin-bottom:18px; }
+.deep-title{ font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-weight:700; color:var(--white); font-size:16px; margin-bottom:8px; display:flex; gap:8px; }
+.deep-num{
+  flex-shrink:0; width:22px; height:22px; border-radius:50%;
+  background: var(--gold-soft); color:var(--navy);
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;
+}
+.deep-body{ font-size:14.5px; color:#e9dde0; line-height:1.8; text-align:left; padding-left:30px; }
+.verse-box{
+  margin: 10px 0 4px 30px; background: rgba(255,255,255,0.07);
+  border-left:2px solid var(--gold-soft); padding:10px 13px; border-radius:0 8px 8px 0;
+}
+.verse-ref{ font-size:11.5px; color:var(--gold-soft); margin-bottom:4px; font-weight:700; }
+.verse-text{ font-size:14.5px; color:#f0e4e6; line-height:1.7; }
+
+/* highlight terms */
+b.hl-term{ background:#f1dfba; color:#7a5220; padding:1px 4px; border-radius:3px; font-weight:700; }
+b.hl-quote{ background:#f2dcd3; color:#9a4632; padding:1px 4px; border-radius:3px; font-weight:700; }
+b.hl-greek{ background:#d7ebe6; color:#235f56; padding:1px 4px; border-radius:3px; font-weight:700; }
+b.hl-insight{ background:#d7ebf7; color:#1c5f85; padding:1px 4px; border-radius:3px; font-weight:700; cursor:pointer; }
+b.hl-insight:after{ content:"\25C6"; font-size:0.55em; margin-left:2px; vertical-align:super; opacity:0.85; }
+
+.deep-body b.hl-term, .verse-text b.hl-term{ background: rgba(216,176,115,0.28); color:#f3dfb8; }
+.deep-body b.hl-quote, .verse-text b.hl-quote{ background: rgba(224,122,105,0.26); color:#f0b8a8; }
+.deep-body b.hl-greek, .verse-text b.hl-greek{ background: rgba(110,196,188,0.26); color:#a9e6dd; }
+.deep-body b.hl-insight, .verse-text b.hl-insight{ background: rgba(120,190,230,0.28); color:#bfe3f8; }
+
+/* ===== INSIGHT POPUP MODAL ===== */
+#insightOverlay{
+  display:none; position:fixed; inset:0; z-index:800;
+  background: rgba(40,20,25,0.55); align-items:center; justify-content:center; padding:20px;
+}
+#insightOverlay.open{ display:flex; }
+#insightCard{
+  background: var(--white); max-width:440px; width:100%; max-height:78vh; overflow-y:auto;
+  border-radius:14px; padding:22px 20px 18px; box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  position:relative; border-top:5px solid var(--insight);
+}
+#insightCard .insight-eyebrow{ font-size:11px; letter-spacing:0.12em; color:var(--insight); font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+#insightCard h4{
+  font-family:Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif; font-size:17px; color:var(--navy);
+  font-weight:700; margin:0 0 12px; line-height:1.4;
+}
+#insightCard .insight-body{ font-size:14px; line-height:1.82; color:var(--ink); white-space:pre-line; }
+#insightCard .insight-close{
+  position:absolute; top:12px; right:14px; width:26px; height:26px; border-radius:50%;
+  background: var(--cream-deep); color:var(--navy-soft);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px;
+}
+#insightCard .insight-close:active{ background: var(--line); }
+
+/* ===== TERM TOOLTIP ===== */
+#termTip{
+  display:none; position:absolute; z-index:500; max-width:260px;
+  background: var(--white); color:var(--ink); font-size:13px; line-height:1.6;
+  padding:11px 14px; border-radius:10px; border-top:4px solid var(--gold);
+  box-shadow:0 6px 24px rgba(0,0,0,0.22);
+}
+#termTip .tip-close{
+  position:absolute; top:5px; right:8px; width:18px; height:18px; border-radius:50%;
+  background: var(--cream-deep); display:flex; align-items:center; justify-content:center;
+  color:var(--navy-soft); font-size:11px; cursor:pointer;
+}
+b.has-tip{ cursor:pointer; }
+
+.footer-brand{
+  text-align:center; padding: 26px 6vw 6px; font-size:12px; color:var(--ink-soft);
+}
+
 @media print{
- .quick-nav,.hero-cta,.pager,.video-intro,#insightOverlay,#termTip{display:none!important}
- .hero{padding-top:20px}
- .chapter{break-before:page}
+  .top-bar, .bottom-nav, #insightOverlay, #termTip{ display:none !important; }
 }
 
-
-/* 추가: 네 번째 묶음 색, 목차 보조, 구조 막대, 숨은 이야기, 본문 상자 */
-:root{--navy:#2f5fa8;--navyS:#e7eef9}
-.toc-text{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
-.toc-item{cursor:pointer}
-.intro-outline{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
-.oi:nth-child(4){background:var(--navyS)}.oi:nth-child(4) .oi-tag{color:var(--navy)}
-.toc-part.p4 .toc-part-h span,.toc-part.p4 .toc-num{background:var(--navyS);color:var(--navy)}
-.part4 .chapter-icon-badge{background:var(--navyS);color:var(--navy)}
-.part4 .teach-card{border-top-color:var(--navy)}
-.pclip svg{width:100%;height:100%;display:block}
-.hidden-wrap{background:var(--goldS);border-radius:22px;padding:24px 24px 8px}
-.hidden-item{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
-.hidden-title{display:flex;gap:10px;align-items:baseline;font:700 17px/1.45 var(--head);margin-bottom:6px}
-.hidden-key{flex:none}
-.hidden-body{font-size:15.5px;color:#3b3f46;line-height:1.8}
-.hidden-note{font-size:13.5px;color:var(--mut);margin-top:8px}
-.verse-box{margin:16px 0;background:var(--goldS);border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px}
-.verse-ref{font:700 13px var(--head);color:var(--gold);margin-bottom:4px}
-.verse-text{font-size:16px;line-height:1.8}
-.verse-text .hinge{background:rgba(184,134,43,.2);font-weight:700;padding:0 4px;border-radius:4px}
-.split-table{margin:16px 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.split-col{padding:14px 16px}.split-col.a{background:var(--tealS)}.split-col.b{background:var(--plumS)}
-.split-label{font:700 12.5px var(--head);margin-bottom:4px}.split-col.a .split-label{color:var(--teal)}.split-col.b .split-label{color:var(--plum)}
-.split-event{font:700 16px/1.45 var(--head);margin-bottom:4px}
-.split-detail{font-size:14.5px;color:#3b3f46;line-height:1.75}
-.split-verse{font-size:12.5px;color:var(--mut);margin-top:6px}
-.hinge-note{margin:16px 0;font-size:15px;background:var(--soft);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 12px 12px 0}
-@media(max-width:560px){.split-table{grid-template-columns:1fr}}
-
-.read-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.read-more a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 14px var(--head);color:var(--ink);text-decoration:none}
-.read-more a:hover{border-color:var(--teal);color:var(--teal)}
-
-/* 신약 추가: 해석 견해 목록, 원어 표시, 다섯 번째 이후 묶음 색 */
-.view-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.view{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.75;color:#3b3f46}
-.greek-tag{display:inline-block;font:700 12px var(--head);color:var(--teal);background:var(--tealS);padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:1px}
-.oi:nth-child(4n+5){background:var(--tealS)}.oi:nth-child(4n+5) .oi-tag{color:var(--teal)}
-.oi:nth-child(4n+6){background:var(--plumS)}.oi:nth-child(4n+6) .oi-tag{color:var(--plum)}
+/* 개관 영상 */
+.video-intro{margin:0 0 12mm;padding-bottom:9mm;border-bottom:1px solid var(--line,#e2d9c6)}
+.video-intro .video-lead{color:var(--ink-soft,#6b6459);margin:0 0 5mm;line-height:1.7}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.video-card{background:#fff;border:1px solid var(--line,#e2d9c6);border-radius:12px;overflow:hidden}
+.video-frame{position:relative;padding-top:56.25%;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-cap{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:700;color:var(--navy,#20304d)}
+.video-cap .vc-num{font-size:.85em;color:var(--gold,#b8863b);letter-spacing:.1em}
+.video-cap .vc-sub{font-weight:400;color:var(--ink-soft,#6b6459);font-size:.9em}
+.video-next{margin-top:5mm;color:var(--ink-soft,#6b6459);text-align:center;font-size:.95em}
+@media print{.video-intro{display:none}}
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+</head><body>
+<div class="wrap">
 <div id="top"></div>
 <div id="termTip"></div>
-<div id="insightOverlay"><div id="insightCard"><div class="insight-close">✕</div><div class="insight-eyebrow">💬 더 알아보기</div><h3 id="insightTitle"></h3><div class="insight-body" id="insightBody"></div></div></div>
+<div id="insightOverlay"><div id="insightCard"><div class="insight-close">&#10005;</div><div class="insight-eyebrow">&#128172; 더 알아보기</div><h4 id="insightTitle"></h4><div class="insight-body" id="insightBody"></div></div></div>
 
-<div class="quick-nav"><div class="qn-in"><a class="qn-back" href="https://sejonggrace.com/archive.html?room=room-grow&open=bible_by_book-new" data-gc-keep onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back()}else if(location.hostname.indexOf('sejonggrace')>-1){this.href='/archive.html?room=room-grow&open=bible_by_book-new'}}catch(x){}">← 자료실로 돌아가기</a><a class="qn-toc-link" data-gc-keep role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">목차</a></div><div class="qn-bar" id="qnBar"></div></div>
+<div class="top-bar">
+  <div class="tb-title" onclick="goTo('top')">📖 유다서 연구</div>
+</div>
 
-<header class="hero">
- <div class="hero-in">
-  <div class="hero-txt">
-   <h1>유다서</h1>
-   <p class="hero-lead">믿음의 도를 위하여 힘써 싸우라 — 짧지만 강렬한 경고와 송영</p>
-   <div class="kpis">
-    <div class="kpi"><b>1</b><span>장</span></div>
-    <div class="kpi"><b>25</b><span>절</span></div>
-    <div class="kpi"><b class="sm">유 1:1 – 1:25</b><span>본문</span></div>
-   </div>
-   <div class="hero-cta"><a class="btn" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')">장별로 보기</a><a class="btn ghost" role="button" tabindex="0" onclick="goTo(event,'videos')" onkeydown="if(event.key==='Enter')goTo(event,'videos')">영상 먼저 보기</a></div>
+<div class="cover" style="background: linear-gradient(150deg, #2b1116 0%, #5c2233 100%);">
+  <div class="cover-inner">
+    <div class="eyebrow">BIBLE STUDY · JUDE</div>
+    <h1>유다서 연구</h1>
+    <div class="cover-sub">믿음의 도를 위하여 힘써 싸우라 — 짧지만 강렬한 경고와 송영</div>
+    <div class="pearl-divider"><span class="pl-line"></span><span class="pl-bead"></span><span class="pl-line r"></span></div>
+    <div class="cover-range">유 1:1-25 · 구조 · 교훈 · 심화 질문</div>
+    <div class="cover-note">전 1장 · 구조 · 신학적·목회적 교훈 · 심화 질문</div>
   </div>
-  <figure class="hero-fig"><div class="pclip"><div class="pimg" style="background-image:url(&quot;https://commons.wikimedia.org/wiki/Special:FilePath/Cave_in_Qumran_historical_place_bible_scrolls.jpg?width=900&quot;)" role="img" aria-label="쿰란 동굴"></div></div><figcaption>에녹서 사본도 나온 쿰란 동굴 · 유다서 14절이 인용한 책 · 위키미디어 공용</figcaption></figure>
- </div>
-</header>
+</div>
 
 <div class="intro-page">
   <div class="video-intro" id="videos">
+    <div class="page-label">Watch First</div>
     <h1>먼저 영상으로 유다서 한눈에 보기</h1>
     <p class="video-lead">유다서의 전체 흐름을 잡는 데 도움이 되는 영상입니다. 영상을 먼저 보시고 아래 서론과 장별 연구로 이어 가세요.</p>
     <div class="video-grid">
     <div class="video-card">
-<div class="video-frame"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/ggYH-spyKHY" title="바이블프로젝트 유다서"></iframe></div>
-<div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">유다서</span></div>
-</div>
-    <div class="video-card">
-<div class="video-frame"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/tu4IE2vm1hw" title="성경에센스 유다서"></iframe></div>
-<div class="video-cap"><span class="vc-num">02</span>성경에센스 <span class="vc-sub">유다서</span></div>
-</div>
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ggYH-spyKHY" title="바이블프로젝트 유다서" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">01</span>바이블프로젝트 <span class="vc-sub">유다서</span></div>
     </div>
+    <div class="video-card">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/tu4IE2vm1hw" title="성경에센스 유다서" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="video-cap"><span class="vc-num">02</span>성경에센스 <span class="vc-sub">유다서</span></div>
+    </div>
+    </div>
+    <div class="video-next">영상을 다 보셨다면, 아래 서론부터 차근차근 읽어 보세요 ↓</div>
   </div>
-  <h1>유다서 전체 서론</h1>
-  <p class="intro-lead">은밀히 들어온 거짓 가르침에 맞서, 단번에 주신 믿음의 도를 지키라.</p>
 
-  <div class="intro-block"><h3>저자와 기록 시기</h3><p>유다서는 자신을 '예수 그리스도의 종이요 야고보의 형제'라 소개하는 <b class="hl-term">유다</b>의 기록이다. 여기 언급된 야고보가 예루살렘 교회의 지도자였던 주의 형제 야고보라면, 이 유다 역시 <b class="hl-term">예수님의 육신의 형제</b>(마 13:55) 중 한 명일 가능성이 높다. 기록 시기는 베드로후서와의 밀접한 문학적 유사성(특히 2장)을 고려할 때 <b class="hl-term">AD 65–80년경</b>으로 추정된다.</p></div>
-<div class="intro-block"><h3>수신자와 정황</h3><p>구체적인 수신 교회는 명시되지 않으나, 유다가 다급하게 편지의 방향을 바꾸었다고 밝힌 것(3절)에서 알 수 있듯, <b class="hl-term">은밀히 들어온 거짓 교사들</b>이 하나님의 은혜를 방탕함으로 바꾸며 성도들을 위협하는 구체적이고 긴급한 상황이 배경이다. 이들은 도덕률 폐기론적(하나님의 은혜를 핑계로 방종한 삶을 정당화하는) 경향을 보였던 것으로 추정된다.</p></div>
-<div class="intro-block"><h3>문체적 특징</h3><p>짧은 분량에도 불구하고 <b class="hl-term">정교한 삼중 구조</b>(구약의 세 심판 선례, 가인·발람·고라의 세 유형, 거짓 교사를 묘사하는 여섯 개의 자연 이미지)를 촘촘히 사용하는 매우 수사적이고 응축된 문체를 지닌다. 정경 밖 유대 문헌(에녹서, 모세의 승천서로 추정되는 전승)을 인용하는 독특한 특징도 있다.</p></div>
-<div class="intro-block"><h3>핵심 신학 주제</h3><p>유다서의 핵심은 <b class="hl-term">단번에 주신 믿음의 도</b>를 위하여 힘써 싸우라는 부름과, 거짓 가르침에 맞서는 최선의 방어가 논쟁이 아니라 <b class="hl-term">견고한 영적 훈련과 분별 있는 사랑</b>이라는 가르침이다. 편지는 심판의 엄중한 경고로 시작하지만, 결국 하나님의 능하신 보호를 찬양하는 장엄한 송영으로 마무리된다.</p></div>
-<div class="intro-block">
-<h3>전체 구조 개관</h3>
-<svg aria-label="유다서 전체 구조: 1–16절 경고의 근거, 17–25절 권면과 송영" class="tab-svg" role="img" viewbox="0 0 640 132">
-<g font-family="IBM Plex Sans KR,Pretendard,sans-serif" text-anchor="middle">
-<rect fill="#e3f4f2" height="58" rx="12" stroke="#0b7f78" stroke-width="1.5" width="306.0" x="12.0" y="18"></rect>
-<text fill="#0b7f78" font-size="15" font-weight="700" x="165.0" y="53">1–16절</text>
-<text fill="#16181c" font-size="14" font-weight="600" x="165.0" y="102">경고의 근거</text>
-<rect fill="#f7e9f3" height="58" rx="12" stroke="#8a2f73" stroke-width="1.5" width="306.0" x="322.0" y="18"></rect>
-<text fill="#8a2f73" font-size="15" font-weight="700" x="475.0" y="53">17–25절</text>
-<text fill="#16181c" font-size="14" font-weight="600" x="475.0" y="102">권면과 송영</text>
-</g></svg>
-<div class="intro-outline"><div class="oi"><div class="oi-tag">1–16절</div><div class="oi-title">경고의 근거</div><div class="oi-body">편지를 쓴 이유, 구약의 심판 선례, 거짓 교사들의 정체와 특징</div></div><div class="oi"><div class="oi-tag">17–25절</div><div class="oi-title">권면과 송영</div><div class="oi-body">성도를 향한 실천적 권면, 분별 있는 긍휼, 하나님을 향한 송영</div></div></div>
-</div>
-<div class="intro-block">
-<h3>함께 읽으면 좋은 자료</h3>
-<div class="read-more"><a href="../hidden-stories/65.%20%EC%9C%A0%EB%8B%A4%EC%84%9C%20%EC%93%B0%EB%A0%A4%EB%8D%98%20%ED%8E%B8%EC%A7%80%EB%A5%BC%20%EB%B0%94%EA%BE%BC%20%EB%8F%99%EC%83%9D.html">숨은 이야기 · 유다서 ›</a><a href="jude-chapters/1.html">개괄 강해 · 유다서 ›</a><a href="%EB%B2%A0%EB%93%9C%EB%A1%9C%ED%9B%84%EC%84%9C.html">권별 공부 · 베드로후서 ›</a></div>
-</div>
-<div class="intro-block">
-<h3>이 책의 사용법</h3>
-<p>각 장은 세 부분으로 되어 있다. <b class="hl-term">①본문 구조와 핵심 내용</b>은 그 장의 흐름을 단락별로 정리하고, <b class="hl-term">②신학적·목회적 교훈</b>은 오늘의 신앙과 삶으로 이어지는 통찰을, <b class="hl-term">③깊이 생각해볼 문제</b>는 배경과 해석의 쟁점을 다룬다. 밑줄 친 단어를 누르면 더 깊은 설명이나 짧은 풀이가 열린다.</p>
-</div>
+  <div class="page-label">Introduction</div>
+  <h1>유다서 연구 서론</h1>
+  <p class="intro-lead">은밀히 들어온 거짓 가르침에 맞서, 단번에 주신 믿음의 도를 지키라.</p>
+  <div class="intro-block"><h3>저자와 기록 시기</h3><p>유다서는 자신을 '예수 그리스도의 종이요 야고보의 형제'라 소개하는 <b class='hl-term'>유다</b>의 기록이다. 여기 언급된 야고보가 예루살렘 교회의 지도자였던 주의 형제 야고보라면, 이 유다 역시 <b class='hl-term'>예수님의 육신의 형제</b>(마 13:55) 중 한 명일 가능성이 높다. 기록 시기는 베드로후서와의 밀접한 문학적 유사성(특히 2장)을 고려할 때 <b class='hl-term'>AD 65–80년경</b>으로 추정된다.</p></div><div class="intro-block"><h3>수신자와 정황</h3><p>구체적인 수신 교회는 명시되지 않으나, 유다가 다급하게 편지의 방향을 바꾸었다고 밝힌 것(3절)에서 알 수 있듯, <b class='hl-term'>은밀히 들어온 거짓 교사들</b>이 하나님의 은혜를 방탕함으로 바꾸며 성도들을 위협하는 구체적이고 긴급한 상황이 배경이다. 이들은 도덕률 폐기론적(하나님의 은혜를 핑계로 방종한 삶을 정당화하는) 경향을 보였던 것으로 추정된다.</p></div><div class="intro-block"><h3>문체적 특징</h3><p>짧은 분량에도 불구하고 <b class='hl-term'>정교한 삼중 구조</b>(구약의 세 심판 선례, 가인·발람·고라의 세 유형, 거짓 교사를 묘사하는 여섯 개의 자연 이미지)를 촘촘히 사용하는 매우 수사적이고 응축된 문체를 지닌다. 정경 밖 유대 문헌(에녹서, 모세의 승천서로 추정되는 전승)을 인용하는 독특한 특징도 있다.</p></div><div class="intro-block"><h3>핵심 신학 주제</h3><p>유다서의 핵심은 <b class='hl-term'>단번에 주신 믿음의 도</b>를 위하여 힘써 싸우라는 부름과, 거짓 가르침에 맞서는 최선의 방어가 논쟁이 아니라 <b class='hl-term'>견고한 영적 훈련과 분별 있는 사랑</b>이라는 가르침이다. 편지는 심판의 엄중한 경고로 시작하지만, 결국 하나님의 능하신 보호를 찬양하는 장엄한 송영으로 마무리된다.</p></div>
+  <div class="intro-outline"><div class="oi"><div class="oi-tag">PART 1</div><div class="oi-title">경고의 근거 (1-16절)</div><div class="oi-body">편지를 쓴 이유, 구약의 심판 선례, 거짓 교사들의 정체와 특징</div></div><div class="oi"><div class="oi-tag">PART 2</div><div class="oi-title">권면과 송영 (17-25절)</div><div class="oi-body">성도를 향한 실천적 권면, 분별 있는 긍휼, 하나님을 향한 송영</div></div></div>
 </div>
 
 <div class="toc-page" id="toc">
+  <div class="page-label">Contents</div>
   <h1>목차</h1>
-  <div class="toc-list"><a class="toc-item" role="button" tabindex="0" onclick="goTo(event,'ch1')" onkeydown="if(event.key==='Enter')goTo(event,'ch1')">
-      <span class="toc-num">01</span>
-      <span class="toc-title">믿음의 도를 위하여 힘써 싸우라</span>
-      <span class="toc-sub">거짓 교사들에 대한 경고와 하나님의 능하신 보호</span>
-    </a></div>
+  <div class="toc-item" onclick="goTo('ch1')"><span class="toc-num">01</span><span class="toc-title">믿음의 도를 위하여 힘써 싸우라</span><span class="toc-sub">거짓 교사들에 대한 경고와 하나님의 능하신 보호</span></div>
 </div>
 
-<section class="chapter" id="ch1">
+<div class="chapter" id="ch1">
   <div class="chapter-head">
-    <div class="chapter-icon-badge"><svg class="chapter-icon" fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="30"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"></path><line x1="8" x2="14" y1="9" y2="9"></line></svg></div>
-    <div class="chapter-head-text">
-      <h1>1장 · 믿음의 도를 위하여 힘써 싸우라</h1>
+    <div class="chapter-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"/><line x1="8" y1="9" x2="14" y2="9"/></svg></div>
+    <div>
+      <div class="chapter-eyebrow">CHAPTER 1</div>
+      <h2 class="chtitle">믿음의 도를 위하여 힘써 싸우라</h2>
+      <div class="chapter-sub">거짓 교사들에 대한 경고와 하나님의 능하신 보호</div>
       <div class="ref-strip"><span class="ref-item">유 1:1-25</span></div>
     </div>
   </div>
 
   <section class="sub">
-<div class="sec-head"><span class="sec-num">01</span><h2>본문 구조와 핵심 내용</h2></div>
+    <div class="sec-head"><span class="sec-num">01</span><h3 class="sech">본문 구조와 핵심 내용</h3></div>
+    <p class="sec-desc">본문의 흐름을 단락별로 따라간다.</p>
+    <div class="flow-item"><div class="flow-range">1-4절</div><div class="flow-title">편지의 목적 — 힘써 싸우라는 권면</div><div class="flow-body"><b class="hl-insight" data-insight="0">예수 그리스도의 종 유다</b>는 '부르심을 받은 자, 하나님 아버지 안에서 사랑을 얻고 예수 그리스도를 위하여 지키심을 받은 자'들에게 편지한다. 원래는 구원에 관해 쓰려 했으나, 은밀히 들어온 <b class='hl-term'>경건하지 않은 자들</b> 때문에 '성도에게 단번에 주신 믿음의 도를 위하여 힘써 싸우라'는 편지를 쓰게 되었다고 밝힌다. 이들은 하나님의 은혜를 방탕한 것으로 바꾸고 예수 그리스도를 부인하는 자들이다.</div></div><div class="flow-item"><div class="flow-range">5-7절</div><div class="flow-title">세 가지 심판의 선례</div><div class="flow-body">유다는 구약의 세 가지 심판 사례를 든다 — 애굽에서 구원받았으나 후에 믿지 않은 백성들을 멸하신 일, 자기 지위를 지키지 않고 자기 처소를 떠난 <b class='hl-term'>천사들</b>을 어둠에 가두신 일, 그리고 음란과 부자연한 정욕을 따라간 소돔과 고모라가 영원한 불의 형벌을 받은 일이다. 이는 거짓 교사들에게 임할 심판의 확실성을 예시한다.</div></div><div class="flow-item"><div class="flow-range">8-10절</div><div class="flow-title">미가엘과 마귀의 대조</div><div class="flow-body"><b class="hl-insight" data-insight="2">천사장 미가엘과 마귀의 다툼</b> 이야기를 통해, 강력한 천사장조차 감히 훼방하는 판결을 내리지 않고 심판을 하나님께 맡겼음을 보여준다. 반면 거짓 교사들은 육체를 더럽히고 권위를 업신여기며 <b class='hl-term'>영광 있는 자들을 비방</b>하니, 이는 짐승처럼 본능으로 아는 것으로 자신을 멸망시키는 것과 같다.</div></div><div class="flow-item"><div class="flow-range">11-13절</div><div class="flow-title">가인, 발람, 고라 — 세 가지 유형의 죄</div><div class="flow-body">거짓 교사들은 <b class='hl-term'>가인의 길</b>(형제를 미워함), <b class='hl-term'>발람의 어그러진 길</b>(삯을 위해 진리를 팔아넘김), <b class='hl-term'>고라의 패역</b>(하나님이 세우신 권위에 대한 반역)을 따라간다. 이들은 사랑의 잔치에 암초요, 자기 몸만 기르는 목자요, 바람에 밀려가는 물 없는 구름이요, 죽고 또 죽어 뿌리까지 뽑힌 열매 없는 나무요, 자기 수치의 거품을 뿜는 바다 물결이요, 영원히 예비된 캄캄한 흑암으로 가는 유리하는 별이다.</div></div><div class="flow-item"><div class="flow-range">14-16절</div><div class="flow-title">에녹의 예언</div><div class="flow-body"><b class="hl-insight" data-insight="1">아담의 칠대 손 에녹</b>의 예언이 인용된다 — 주께서 그 거룩한 자 수만 명과 함께 임하셔서 모든 사람을 심판하시고, 경건하지 않은 자들의 모든 경건하지 않은 일과 완악한 말을 정죄하실 것이다. 이들은 원망하는 자, 불만을 토하는 자, 정욕대로 행하는 자, 입으로 자랑하는 말을 하며 이익을 위하여 아첨하는 자들이다.</div></div><div class="flow-item"><div class="flow-range">17-23절</div><div class="flow-title">성도를 향한 실천적 권면</div><div class="flow-body">반면 사랑하는 자들에게는 사도들의 미리 한 말을 기억하고, <b class='hl-term'>지극히 거룩한 믿음 위에 자신을 세우며</b>, 성령으로 기도하고, 하나님의 사랑 안에서 자신을 지키며, 영생에 이르도록 예수 그리스도의 긍휼을 기다리라고 권면한다. 의심하는 자를 긍휼히 여기고, 불에서 끌어내듯 어떤 자를 구원하고, 또 어떤 자를 두려움으로 긍휼히 여기되 그 육체로 더럽힌 옷까지도 미워하며 긍휼히 여기라고 세밀하게 구분하여 가르친다.</div></div><div class="flow-item"><div class="flow-range">24-25절</div><div class="flow-title">송영 — 능히 지키실 이에게</div><div class="flow-body">편지는 신약성경에서 가장 장엄한 송영 중 하나로 마무리된다 — '너희를 능히 보호하사 거침이 없게 하시고 그 영광 앞에 흠이 없이 기쁨으로 서게 하실 이 곧 우리 구주 홀로 하나이신 하나님께 우리 주 예수 그리스도로 말미암아 영광과 위엄과 권력과 권세가 영원 전부터 이제와 영원토록 있을지어다 아멘.'</div></div>
+  </section>
 
-<div class="flow"><div class="flow-item"><div class="flow-range">1-4절</div><div><div class="flow-title">편지의 목적 — 힘써 싸우라는 권면</div><div class="flow-body"><b class="hl-insight has-insight" data-insight="0">예수 그리스도의 종 유다</b>는 '부르심을 받은 자, 하나님 아버지 안에서 사랑을 얻고 예수 그리스도를 위하여 지키심을 받은 자'들에게 편지한다. 원래는 구원에 관해 쓰려 했으나, 은밀히 들어온 <b class="hl-term">경건하지 않은 자들</b> 때문에 '성도에게 단번에 주신 믿음의 도를 위하여 힘써 싸우라'는 편지를 쓰게 되었다고 밝힌다. 이들은 하나님의 은혜를 방탕한 것으로 바꾸고 예수 그리스도를 부인하는 자들이다.</div></div></div><div class="flow-item"><div class="flow-range">5-7절</div><div><div class="flow-title">세 가지 심판의 선례</div><div class="flow-body">유다는 구약의 세 가지 심판 사례를 든다 — 애굽에서 구원받았으나 후에 믿지 않은 백성들을 멸하신 일, 자기 지위를 지키지 않고 자기 처소를 떠난 <b class="hl-term">천사들</b>을 어둠에 가두신 일, 그리고 음란과 부자연한 정욕을 따라간 소돔과 고모라가 영원한 불의 형벌을 받은 일이다. 이는 거짓 교사들에게 임할 심판의 확실성을 예시한다.</div></div></div><div class="flow-item"><div class="flow-range">8-10절</div><div><div class="flow-title">미가엘과 마귀의 대조</div><div class="flow-body"><b class="hl-insight has-insight" data-insight="2">천사장 미가엘과 마귀의 다툼</b> 이야기를 통해, 강력한 천사장조차 감히 훼방하는 판결을 내리지 않고 심판을 하나님께 맡겼음을 보여준다. 반면 거짓 교사들은 육체를 더럽히고 권위를 업신여기며 <b class="hl-term">영광 있는 자들을 비방</b>하니, 이는 짐승처럼 본능으로 아는 것으로 자신을 멸망시키는 것과 같다.</div></div></div><div class="flow-item"><div class="flow-range">11-13절</div><div><div class="flow-title">가인, 발람, 고라 — 세 가지 유형의 죄</div><div class="flow-body">거짓 교사들은 <b class="hl-term">가인의 길</b>(형제를 미워함), <b class="hl-term">발람의 어그러진 길</b>(삯을 위해 진리를 팔아넘김), <b class="hl-term">고라의 패역</b>(하나님이 세우신 권위에 대한 반역)을 따라간다. 이들은 사랑의 잔치에 암초요, 자기 몸만 기르는 목자요, 바람에 밀려가는 물 없는 구름이요, 죽고 또 죽어 뿌리까지 뽑힌 열매 없는 나무요, 자기 수치의 거품을 뿜는 바다 물결이요, 영원히 예비된 캄캄한 흑암으로 가는 유리하는 별이다.</div></div></div><div class="flow-item"><div class="flow-range">14-16절</div><div><div class="flow-title">에녹의 예언</div><div class="flow-body"><b class="hl-insight has-insight" data-insight="1">아담의 칠대 손 에녹</b>의 예언이 인용된다 — 주께서 그 거룩한 자 수만 명과 함께 임하셔서 모든 사람을 심판하시고, 경건하지 않은 자들의 모든 경건하지 않은 일과 완악한 말을 정죄하실 것이다. 이들은 원망하는 자, 불만을 토하는 자, 정욕대로 행하는 자, 입으로 자랑하는 말을 하며 이익을 위하여 아첨하는 자들이다.</div></div></div><div class="flow-item"><div class="flow-range">17-23절</div><div><div class="flow-title">성도를 향한 실천적 권면</div><div class="flow-body">반면 사랑하는 자들에게는 사도들의 미리 한 말을 기억하고, <b class="hl-term">지극히 거룩한 믿음 위에 자신을 세우며</b>, 성령으로 기도하고, 하나님의 사랑 안에서 자신을 지키며, 영생에 이르도록 예수 그리스도의 긍휼을 기다리라고 권면한다. 의심하는 자를 긍휼히 여기고, 불에서 끌어내듯 어떤 자를 구원하고, 또 어떤 자를 두려움으로 긍휼히 여기되 그 육체로 더럽힌 옷까지도 미워하며 긍휼히 여기라고 세밀하게 구분하여 가르친다.</div></div></div><div class="flow-item"><div class="flow-range">24-25절</div><div><div class="flow-title">송영 — 능히 지키실 이에게</div><div class="flow-body">편지는 신약성경에서 가장 장엄한 송영 중 하나로 마무리된다 — '너희를 능히 보호하사 거침이 없게 하시고 그 영광 앞에 흠이 없이 기쁨으로 서게 하실 이 곧 우리 구주 홀로 하나이신 하나님께 우리 주 예수 그리스도로 말미암아 영광과 위엄과 권력과 권세가 영원 전부터 이제와 영원토록 있을지어다 아멘.'</div></div></div></div>
-</section>
-<section class="sub">
-<div class="sec-head"><span class="sec-num">02</span><h2>신학적·목회적 교훈</h2></div>
+  <section class="sub">
+    <div class="sec-head"><span class="sec-num">02</span><h3 class="sech">신학적·목회적 교훈</h3></div>
+    <p class="sec-desc">본문에서 오늘의 신앙과 삶으로 이어지는 핵심 통찰.</p>
+    <div class="teach-card"><div class="teach-title"><span class="teach-num">1</span>본래 쓰려던 편지와 실제로 써야 했던 편지</div><div class="teach-body">3절에서 유다는 '우리가 일반으로 받은 구원에 관하여' 쓰려 했으나, 급박한 상황 때문에 경고의 편지를 써야 했다고 고백한다. 때로 목회적 필요는 우리가 원래 하고 싶었던 일을 미루고 더 시급한 일에 응답하도록 요구한다.</div><div class="speech-bubble"><div class="sb-avatar">&#128172;</div><div class="sb-text">유다가 원래 하고 싶었던 건 아마 구원의 풍성함을 노래하는 훈훈한 편지였을 거예요. 그런데 갑자기 방향을 틀어 날 선 경고의 편지를 써야 했죠. 사랑은 때로 하고 싶은 말이 아니라 지금 꼭 필요한 말을 하는 거라는 걸 유다서 첫머리부터 배우게 돼요.</div></div></div><div class="teach-card"><div class="teach-title"><span class="teach-num">2</span>역사 속 심판의 선례는 오늘의 경고다</div><div class="teach-body">애굽, 타락한 천사들, 소돔과 고모라라는 세 가지 사례는 모두 '한때 특권이나 좋은 위치에 있었으나 스스로 그것을 저버린' 존재들이다. 은혜를 받았다는 사실 자체가 심판을 면제해주지 않는다는 엄중한 경고다.</div></div><div class="teach-card"><div class="teach-title"><span class="teach-num">3</span>거짓 교사의 특징은 자기중심성이다</div><div class="teach-body">12절의 이미지들 — 자기 몸만 기르는 목자, 열매 없는 나무, 자기 수치의 거품을 뿜는 물결 — 은 하나같이 겉만 화려하고 실속과 유익이 없는 존재를 그린다. 참된 지도자는 자신이 아니라 양떼를 위해 존재한다.</div></div><div class="teach-card"><div class="teach-title"><span class="teach-num">4</span>믿음 위에 자신을 세운다는 것의 실천적 의미</div><div class="teach-body">20-21절의 권면 — 믿음 위에 세우고, 성령으로 기도하고, 하나님의 사랑 안에 자신을 지키고, 긍휼을 기다리는 것 — 은 거짓 가르침에 대한 최선의 방어가 논쟁이 아니라 견고한 영적 훈련임을 보여준다.</div></div><div class="teach-card"><div class="teach-title"><span class="teach-num">5</span>긍휼의 세 단계 — 분별 있는 사랑의 실천</div><div class="teach-body">22-23절은 모든 사람을 같은 방식으로 대하지 말라고 가르친다. 의심하는 자에게는 긍휼을, 위험에 처한 자에게는 적극적 구조를, 더 깊이 물든 자에게는 신중한 경계와 함께하는 긍휼을 — 사랑은 획일적이지 않고 상황을 분별하는 지혜를 요구한다.</div></div>
+  </section>
 
-<div class="teach-grid"><div class="teach-card"><div class="teach-title">① 본래 쓰려던 편지와 실제로 써야 했던 편지</div><div class="teach-body">3절에서 유다는 '우리가 일반으로 받은 구원에 관하여' 쓰려 했으나, 급박한 상황 때문에 경고의 편지를 써야 했다고 고백한다. 때로 목회적 필요는 우리가 원래 하고 싶었던 일을 미루고 더 시급한 일에 응답하도록 요구한다.</div><div class="speech-bubble"><div class="sb-avatar">💬</div><div class="sb-text">유다가 원래 하고 싶었던 건 아마 구원의 풍성함을 노래하는 훈훈한 편지였을 거예요. 그런데 갑자기 방향을 틀어 날 선 경고의 편지를 써야 했죠. 사랑은 때로 하고 싶은 말이 아니라 지금 꼭 필요한 말을 하는 거라는 걸 유다서 첫머리부터 배우게 돼요.</div></div></div><div class="teach-card"><div class="teach-title">② 역사 속 심판의 선례는 오늘의 경고다</div><div class="teach-body">애굽, 타락한 천사들, 소돔과 고모라라는 세 가지 사례는 모두 '한때 특권이나 좋은 위치에 있었으나 스스로 그것을 저버린' 존재들이다. 은혜를 받았다는 사실 자체가 심판을 면제해주지 않는다는 엄중한 경고다.</div></div><div class="teach-card"><div class="teach-title">③ 거짓 교사의 특징은 자기중심성이다</div><div class="teach-body">12절의 이미지들 — 자기 몸만 기르는 목자, 열매 없는 나무, 자기 수치의 거품을 뿜는 물결 — 은 하나같이 겉만 화려하고 실속과 유익이 없는 존재를 그린다. 참된 지도자는 자신이 아니라 양떼를 위해 존재한다.</div></div><div class="teach-card"><div class="teach-title">④ 믿음 위에 자신을 세운다는 것의 실천적 의미</div><div class="teach-body">20-21절의 권면 — 믿음 위에 세우고, 성령으로 기도하고, 하나님의 사랑 안에 자신을 지키고, 긍휼을 기다리는 것 — 은 거짓 가르침에 대한 최선의 방어가 논쟁이 아니라 견고한 영적 훈련임을 보여준다.</div></div><div class="teach-card"><div class="teach-title">⑤ 긍휼의 세 단계 — 분별 있는 사랑의 실천</div><div class="teach-body">22-23절은 모든 사람을 같은 방식으로 대하지 말라고 가르친다. 의심하는 자에게는 긍휼을, 위험에 처한 자에게는 적극적 구조를, 더 깊이 물든 자에게는 신중한 경계와 함께하는 긍휼을 — 사랑은 획일적이지 않고 상황을 분별하는 지혜를 요구한다.</div></div></div>
-</section>
-<section class="sub">
-<div class="deep-wrap">
-<div class="sec-head"><span class="sec-num">03</span><h2>깊이 생각해볼 문제</h2></div>
-
-<div class="deep-item"><div class="deep-title"><span class="deep-num">1</span>에녹서 인용이 정경론에 던지는 질문</div><div class="deep-body"><b class="hl-insight has-insight" data-insight="1">아담의 칠대 손 에녹의 예언 인용</b>은 유다서가 정경 밖 문헌을 인용한 사례로 오랫동안 논의되어 왔다. 인용 자체가 그 출처 문헌 전체의 영감성을 의미하지 않는다는 것이 일반적 해석이지만, 이 문제는 성경의 영감과 정경화 과정을 이해하는 데 중요한 사례 연구로 남아 있다.</div><div class="verse-box"><div class="verse-ref">유 1:14-15</div><div class="verse-text">아담의 칠대 손 에녹이 이 사람들에 대하여도 예언하여 이르되 보라 주께서 그 거룩한 자 수만 명과 함께 임하셨나니 이는 못 사람을 심판하사 경건하지 않은 모든 자가 경건하지 않게 행한 모든 경건하지 않은 일과 또 경건하지 않은 죄인들이 주를 거슬러 한 모든 완악한 말로 말미암아 그들을 정죄하려 하심이라</div></div></div><div class="deep-item"><div class="deep-title"><span class="deep-num">2</span>모세의 승천서 전승과 미가엘 이야기의 출처 문제</div><div class="deep-body"><b class="hl-insight has-insight" data-insight="2">천사장 미가엘과 마귀의 변론</b>이 어떤 문헌에서 유래했는지는 현재 남아 있는 사본의 소실로 완전히 확정할 수 없다. 그러나 유다가 이 일화를 통해 전달하려는 메시지 — 심판은 인간이나 천사가 아니라 하나님께 속한다는 것 — 는 본문 전체의 논지 안에서 명확하다.</div><div class="verse-box"><div class="verse-ref">유 1:9</div><div class="verse-text">천사장 미가엘이 모세의 시체에 관하여 마귀와 다투어 변론할 때에 감히 비방하는 판결을 내리지 못하고 다만 말하되 주께서 너를 꾸짖으시기를 원하노라 하였거늘</div></div></div>
+  <section class="sub">
+    <div class="deep-wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h3 class="sech">깊이 생각해볼 문제</h3></div>
+      <p class="sec-desc">확정적 답보다 함께 씨름할 가치가 있는 지점들.</p>
+      <div class="deep-item"><div class="deep-title"><span class="deep-num">1</span>에녹서 인용이 정경론에 던지는 질문</div><div class="deep-body"><b class="hl-insight" data-insight="1">아담의 칠대 손 에녹의 예언 인용</b>은 유다서가 정경 밖 문헌을 인용한 사례로 오랫동안 논의되어 왔다. 인용 자체가 그 출처 문헌 전체의 영감성을 의미하지 않는다는 것이 일반적 해석이지만, 이 문제는 성경의 영감과 정경화 과정을 이해하는 데 중요한 사례 연구로 남아 있다.</div><div class="verse-box"><div class="verse-ref">유 1:14-15</div><div class="verse-text">아담의 칠대 손 에녹이 이 사람들에 대하여도 예언하여 이르되 보라 주께서 그 거룩한 자 수만 명과 함께 임하셨나니 이는 못 사람을 심판하사 경건하지 않은 모든 자가 경건하지 않게 행한 모든 경건하지 않은 일과 또 경건하지 않은 죄인들이 주를 거슬러 한 모든 완악한 말로 말미암아 그들을 정죄하려 하심이라</div></div></div><div class="deep-item"><div class="deep-title"><span class="deep-num">2</span>모세의 승천서 전승과 미가엘 이야기의 출처 문제</div><div class="deep-body"><b class="hl-insight" data-insight="2">천사장 미가엘과 마귀의 변론</b>이 어떤 문헌에서 유래했는지는 현재 남아 있는 사본의 소실로 완전히 확정할 수 없다. 그러나 유다가 이 일화를 통해 전달하려는 메시지 — 심판은 인간이나 천사가 아니라 하나님께 속한다는 것 — 는 본문 전체의 논지 안에서 명확하다.</div><div class="verse-box"><div class="verse-ref">유 1:9</div><div class="verse-text">천사장 미가엘이 모세의 시체에 관하여 마귀와 다투어 변론할 때에 감히 비방하는 판결을 내리지 못하고 다만 말하되 주께서 너를 꾸짖으시기를 원하노라 하였거늘</div></div></div>
+    </div>
+  </section>
 </div>
-</section>
-  <nav class="pager"><span></span><a class="pn next" role="button" tabindex="0" onclick="goTo(event,'toc')" onkeydown="if(event.key==='Enter')goTo(event,'toc')"><small>다 읽었어요</small>목차로 돌아가기</a></nav>
-</section>
 
+<div class="bottom-nav-spacer"></div>
+<div class="bottom-nav">
+  <button onclick="goTo('toc')" title="목차로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg></button>
+  <button onclick="goTo('top')" title="처음으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+  <button onclick="if(window.goBackHome){goBackHome();}else if(window.backToHome){backToHome();}else{window.location.href='/';}" title="자료실로 가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+</div>
+<div class="footer-brand">기독교한국침례회 은혜교회</div>
+</div>
 <script>
 var INSIGHTS_DATA = [{"title": "유다가 '예수 그리스도의 종이요 야고보의 형제'라고만 소개하는 이유", "body": "유다서 저자는 자신을 '예수 그리스도의 종이요 야고보의 형제인 유다'라고 소개해요(1절). 신약성경에는 유다라는 이름이 여럿 등장하는데, 여기 언급된 '야고보'가 예루살렘 교회 지도자였던 주의 형제 야고보(갈 1:19, 행 15장)를 가리킨다면, 이 유다 역시 예수님의 육신의 형제 중 한 명(마 13:55, 막 6:3)일 가능성이 높아요.\n\n흥미로운 건 유다가 자신을 '예수의 형제'라고 소개하지 않고 굳이 '예수 그리스도의 종'이라고 소개한다는 점이에요. 혈연적 특권을 내세울 수도 있었을 텐데, 오히려 종 됨을 앞세운 거죠. 이는 야고보서 저자(야고보) 역시 자신을 '하나님과 주 예수 그리스도의 종'이라고만 소개하는 것과 같은 패턴이에요(약 1:1).\n\n예수님의 형제들이 부활 이전에는 그분을 믿지 않았다는 것(요 7:5)을 생각하면, 이 겸손한 자기소개는 더욱 의미심장해요. 혈통이 아니라 부활하신 주께 대한 신앙으로 정체성을 재정의한 사람들의 고백인 셈이죠."}, {"title": "에녹서 인용 — 정경 밖의 책을 인용한 것이 문제가 되지 않는가", "body": "14-15절에서 유다는 '아담의 칠대 손 에녹'의 예언을 직접 인용해요. 그런데 이 인용문은 오늘날 <b>에녹1서(1 Enoch)</b>라고 불리는, 구약 정경에 포함되지 않은 유대 묵시문학 작품 1장 9절과 거의 일치해요.\n\n이것이 문제가 되는 이유는, 정경 밖의 책을 인용했다는 사실이 그 책 전체를 '영감된 것'으로 인정한다는 뜻인지에 대한 질문 때문이에요. 하지만 이는 지나친 해석이에요. 바울도 사도행전 17:28에서 헬라 시인의 시구를 인용하고, 디도서 1:12에서 크레타 시인의 말을 인용하지만, 그렇다고 그 시 전체가 영감되었다고 말하는 것은 아니거든요.\n\n성경 저자가 특정 진술을 인용할 때, 그 진술 자체가 참되고 유용하다고 인정하는 것이지, 출처가 된 문서 전체를 정경화하는 것은 아니라는 게 일반적으로 받아들여지는 설명이에요. 유다는 성령의 감동으로 이 특정한 예언적 진술이 참되다고 확증하며 사용한 것으로 이해할 수 있어요."}, {"title": "미가엘과 마귀의 다툼 — 어디서 온 이야기인가", "body": "9절은 매우 낯선 장면을 전해요. '천사장 미가엘이 모세의 시체에 관하여 마귀와 다투어 변론할 때에 감히 훼방하는 판결을 내리지 못하고 다만 말하되 주께서 너를 꾸짖으시기를 원하노라 하였거늘.' 이 이야기는 구약 어디에도 직접적으로 기록되어 있지 않아요.\n\n초대교회 전승에 따르면 이 사건은 <b>'모세의 승천(Assumption of Moses / Testament of Moses)'</b>이라는 유대 묵시문학 작품에서 유래한 것으로 알려져 있는데, 현재 남아 있는 사본에는 이 부분이 소실되어 정확한 원문 대조는 불가능해요. 오리게네스 같은 교부들이 이 전승을 언급한 기록이 남아 있을 뿐이죠.\n\n에녹서 인용과 마찬가지로, 유다가 이 이야기를 인용한다고 해서 그 출처 문서 전체를 영감된 정경으로 인정하는 것은 아니에요. 다만 이 특정 일화를 통해, 유다는 강력한 천사장조차 마귀를 향해 '감히 훼방하는 판결'을 내리지 않고 오직 하나님께 그 심판을 맡겼다는 겸손의 모범을 보여주려는 거예요 — 이는 뒤이어 나오는, 감히 '영광 있는 자들'을 비방하는 거짓 교사들에 대한 날카로운 대조가 됩니다(8-10절)."}];
 
-function goTo(e, id){
-  if(e) e.preventDefault();
+function goTo(id){
   var el = document.getElementById(id);
   if(el){
-    var qn=document.querySelector('.quick-nav');var top = el.getBoundingClientRect().top + window.pageYOffset - (qn?qn.offsetHeight:0) - 12;
+    var bar = document.querySelector('.top-bar');
+    var barH = bar ? bar.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - barH - 10;
     window.scrollTo({top: top, behavior:'smooth'});
   }
-  return false;
 }
 
 document.addEventListener('click', function(e){
-  var tip = document.getElementById('termTip');
-  var insTerm = e.target.closest('.has-insight');
+  var closeBtn = e.target.closest('.insight-close');
+  if(closeBtn){
+    document.getElementById('insightOverlay').classList.remove('open');
+    return;
+  }
+  var insTerm = e.target.closest('.hl-insight');
   if(insTerm){
     var idx = insTerm.getAttribute('data-insight');
     var data = INSIGHTS_DATA[idx];
     if(data){
       document.getElementById('insightTitle').textContent = data.title;
-      document.getElementById('insightBody').textContent = String(data.body).replace(/\\n/g, '\n');
+      document.getElementById('insightBody').textContent = data.body;
       document.getElementById('insightOverlay').classList.add('open');
     }
-    e.stopPropagation();
     return;
   }
-  if(e.target.id === 'insightOverlay' || e.target.closest('.insight-close')){
+  if(e.target.id === 'insightOverlay'){
     document.getElementById('insightOverlay').classList.remove('open');
     return;
   }
   if(e.target.closest('#insightCard')){ return; }
 
-  if(!tip) return;
-  if(e.target.closest('.tip-close')){
+  var tip = document.getElementById('termTip');
+  var tipCloseBtn = e.target.closest('.tip-close');
+  if(tipCloseBtn){
     tip.style.display = 'none';
     return;
   }
   var term = e.target.closest('.has-tip');
   if(term){
     tip.textContent = term.getAttribute('data-tip');
-    var closeBtn = document.createElement('span');
-    closeBtn.className = 'tip-close';
-    closeBtn.textContent = '\u2715';
-    tip.appendChild(closeBtn);
-
+    var cb = document.createElement('span');
+    cb.className = 'tip-close';
+    cb.textContent = '\u2715';
+    tip.appendChild(cb);
     var rect = term.getBoundingClientRect();
-    var tipWidth = 280;
+    var tipWidth = 260;
     var left = rect.left + window.pageXOffset;
     var maxLeft = window.pageXOffset + document.documentElement.clientWidth - tipWidth - 12;
     if(left > maxLeft) left = Math.max(12, maxLeft);
     tip.style.left = left + 'px';
-    tip.style.top = (rect.bottom + window.pageYOffset + 10) + 'px';
+    tip.style.top = (rect.bottom + window.pageYOffset + 8) + 'px';
     tip.style.display = 'block';
-    e.stopPropagation();
-  } else if(!e.target.closest('#termTip')){
+  } else if(tip && !e.target.closest('#termTip')){
     tip.style.display = 'none';
   }
 });
@@ -400,9 +466,6 @@ document.addEventListener('keydown', function(e){
     if(ov) ov.classList.remove('open');
   }
 });
-</script>
-<script>
-(function(){var bar=document.getElementById('qnBar');if(!bar)return;function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}window.addEventListener('scroll',u,{passive:true});u();})();
 </script>
 <script src="/assets/back-home.js"></script>
 </body></html>
