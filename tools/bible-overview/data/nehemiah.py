@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='nehemiah-detailed',
     key='nehemiah', name='느헤미야', dir='nehemiah-chapters', study='느헤미야.html',
     desc='무너진 성벽을 52일 만에 다시 쌓은 사람들 — 기도와 행동이 함께 가는 신앙, 말씀으로 새로워진 공동체',
 )
