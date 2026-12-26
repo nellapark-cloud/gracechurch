@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='numbers-detailed',
     key='numbers', name='민수기', dir='numbers-chapters', study='민수기.html',
     desc='시내산에서 모압 평지까지 40년 — 불평하는 세대와 신실하신 하나님, 그리고 새 세대',
 )
