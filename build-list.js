@@ -131,6 +131,7 @@ const categories = [
   { key: 'samuel2_detailed', dir: 'content/bible-by-book/old-testament/2samuel-detailed' }, // 사무엘하 세부 강해
   { key: 'kings1_detailed', dir: 'content/bible-by-book/old-testament/1kings-detailed' }, // 열왕기상 세부 강해
   { key: 'kings2_detailed', dir: 'content/bible-by-book/old-testament/2kings-detailed' }, // 열왕기하 세부 강해
+  { key: 'leviticus_detailed', dir: 'content/bible-by-book/old-testament/leviticus-detailed' }, // 레위기 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },

@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='leviticus-detailed',
     key='leviticus', name='레위기', dir='leviticus-chapters', study='레위기.html',
     desc='거룩하신 하나님이 백성 가운데 거하시는 법 — 제사로 나아가고, 거룩함으로 살아가는 길',
 )
