@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='job-detailed',
     key='job', name='욥기', dir='job-chapters', study='욥기.html',
     desc='까닭 없는 고난 앞에서 — 묻고, 부르짖고, 마침내 하나님을 눈으로 뵈온 사람',
 )
