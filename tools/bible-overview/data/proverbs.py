@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='proverbs-detailed',
     key='proverbs', name='잠언', dir='proverbs-chapters', study='잠언.html',
     desc='여호와를 경외하는 것이 지식의 근본 — 아버지가 자녀에게 들려주는 일상의 지혜',
 )
