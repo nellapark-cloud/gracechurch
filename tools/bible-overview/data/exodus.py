@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='exodus-detailed',
     key='exodus', name='출애굽기', dir='exodus-chapters', study='출애굽기.html',
     desc='종살이에서 예배로 — 백성을 건지시고, 언약을 맺으시고, 그들 가운데 거하시는 하나님',
 )

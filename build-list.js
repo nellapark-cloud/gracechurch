@@ -138,6 +138,7 @@ const categories = [
   { key: 'deuteronomy_detailed', dir: 'content/bible-by-book/old-testament/deuteronomy-detailed' }, // 신명기 세부 강해
   { key: 'numbers_detailed', dir: 'content/bible-by-book/old-testament/numbers-detailed' }, // 민수기 세부 강해
   { key: 'chronicles2_detailed', dir: 'content/bible-by-book/old-testament/2chronicles-detailed' }, // 역대하 세부 강해
+  { key: 'exodus_detailed', dir: 'content/bible-by-book/old-testament/exodus-detailed' }, // 출애굽기 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
