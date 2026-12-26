@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='joshua-detailed',
     key='joshua', name='여호수아', dir='joshua-chapters', study='여호수아.html',
     desc='요단강에서 세겜까지 — 약속의 땅에 들어가 차지하고 나누며, 하나님의 말씀이 하나도 틀리지 않음을 확인한 이야기',
 )

@@ -127,6 +127,7 @@ const categories = [
   { key: 'matthew_detailed', dir: 'content/bible-by-book/new-testament/matthew-detailed' }, // 마태복음 세부 강해
   { key: 'luke_detailed', dir: 'content/bible-by-book/new-testament/luke-detailed' }, // 누가복음 세부 강해
   { key: 'acts_detailed', dir: 'content/bible-by-book/new-testament/acts-detailed' }, // 사도행전 세부 강해
+  { key: 'joshua_detailed', dir: 'content/bible-by-book/old-testament/joshua-detailed' }, // 여호수아 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
