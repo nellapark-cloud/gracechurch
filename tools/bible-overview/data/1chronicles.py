@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='1chronicles-detailed',
     key='1chronicles', name='역대상', dir='1chronicles-chapters', study='역대상.html',
     desc='포로에서 돌아온 백성에게 다시 들려준 이야기 — 아담부터 다윗까지, 예배하는 백성의 뿌리',
 )
