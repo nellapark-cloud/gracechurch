@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='deuteronomy-detailed',
     key='deuteronomy', name='신명기', dir='deuteronomy-chapters', study='신명기.html',
     desc='요단을 건너기 전 모세의 마지막 설교 — 기억하라, 사랑하라, 생명을 택하라',
 )
