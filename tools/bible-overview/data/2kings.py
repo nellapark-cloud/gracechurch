@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='2kings-detailed',
     key='2kings', name='열왕기하', dir='2kings-chapters', study='열왕기하.html',
     desc='엘리사의 기적에서 두 왕국의 멸망까지 — 끝까지 돌아오라 부르신 하나님과 꺼지지 않은 다윗의 등불',
 )
