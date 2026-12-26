@@ -144,6 +144,7 @@ const categories = [
   { key: 'genesis_detailed', dir: 'content/bible-by-book/old-testament/genesis-detailed' }, // 창세기 세부 강해
   { key: 'jeremiah_detailed', dir: 'content/bible-by-book/old-testament/jeremiah-detailed' }, // 예레미야 세부 강해
   { key: 'isaiah_detailed', dir: 'content/bible-by-book/old-testament/isaiah-detailed' }, // 이사야 세부 강해
+  { key: 'psalms_detailed', dir: 'content/bible-by-book/old-testament/psalms-detailed' }, // 시편 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },

@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='psalms-detailed',
     key='psalms', name='시편', dir='psalms-chapters', study='시편.html', unit='편',
     desc='눈물과 찬양으로 드린 이스라엘의 기도 — 150편의 노래로 배우는 하나님과의 대화',
 )
