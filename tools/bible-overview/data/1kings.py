@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='1kings-detailed',
     key='1kings', name='열왕기상', dir='1kings-chapters', study='열왕기상.html',
     desc='솔로몬의 영광에서 왕국의 분열과 엘리야까지 — 마음이 나뉘면 나라도 나뉜다',
 )
