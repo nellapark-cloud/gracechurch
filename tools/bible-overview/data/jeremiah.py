@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='jeremiah-detailed',
     key='jeremiah', name='예레미야', dir='jeremiah-chapters', study='예레미야.html',
     desc='무너지는 나라 앞에서 울며 외친 선지자 — 심판의 말씀과 새 언약의 소망',
 )

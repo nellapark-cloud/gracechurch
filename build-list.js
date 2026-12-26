@@ -142,6 +142,7 @@ const categories = [
   { key: 'job_detailed', dir: 'content/bible-by-book/old-testament/job-detailed' }, // 욥기 세부 강해
   { key: 'ezekiel_detailed', dir: 'content/bible-by-book/old-testament/ezekiel-detailed' }, // 에스겔 세부 강해
   { key: 'genesis_detailed', dir: 'content/bible-by-book/old-testament/genesis-detailed' }, // 창세기 세부 강해
+  { key: 'jeremiah_detailed', dir: 'content/bible-by-book/old-testament/jeremiah-detailed' }, // 예레미야 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
