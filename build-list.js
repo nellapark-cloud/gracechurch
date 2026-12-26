@@ -122,6 +122,7 @@ const categories = [
   { key: 'zechariah_detailed', dir: 'content/bible-by-book/old-testament/zechariah-detailed' }, // 스가랴 세부 강해
   { key: 'hebrews_detailed', dir: 'content/bible-by-book/new-testament/hebrews-detailed' }, // 히브리서 세부 강해
   { key: 'corinthians1_detailed', dir: 'content/bible-by-book/new-testament/1corinthians-detailed' }, // 고린도전서 세부 강해
+  { key: 'mark_detailed', dir: 'content/bible-by-book/new-testament/mark-detailed' }, // 마가복음 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
