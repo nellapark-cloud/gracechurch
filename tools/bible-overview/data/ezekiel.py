@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='ezekiel-detailed',
     key='ezekiel', name='에스겔', dir='ezekiel-chapters', study='에스겔.html',
     desc='포로의 땅에서 본 하나님의 영광 — 떠나신 영광과 돌아오시는 영광',
 )
