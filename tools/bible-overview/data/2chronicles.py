@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='2chronicles-detailed',
     key='2chronicles', name='역대하', dir='2chronicles-chapters', study='역대하.html',
     desc='솔로몬의 성전에서 고레스의 칙령까지 — 겸비하고 기도하여 하나님의 얼굴을 구하는 백성',
 )
