@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='genesis-detailed',
     key='genesis', name='창세기', dir='genesis-chapters', study='창세기 1부(원역사).html',
     study_parts=[
         (1, 11, '창세기 1부(원역사).html', '창세기 1부 원역사'),
