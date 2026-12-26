@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='isaiah-detailed',
     key='isaiah', name='이사야', dir='isaiah-chapters', study='이사야.html',
     desc='거룩하신 이를 본 선지자 — 심판 너머의 위로, 고난받는 종, 새 하늘과 새 땅',
 )
