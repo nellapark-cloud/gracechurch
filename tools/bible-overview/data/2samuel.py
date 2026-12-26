@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='2samuel-detailed',
     key='2samuel', name='사무엘하', dir='2samuel-chapters', study='사무엘하.html',
     desc='다윗의 영광과 눈물 — 영원한 왕조의 약속, 무너진 죄, 그리고 끝까지 하나님을 피난처 삼은 왕',
 )
