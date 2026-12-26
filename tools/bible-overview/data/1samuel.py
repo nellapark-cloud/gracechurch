@@ -1,4 +1,5 @@
 BOOK = dict(
+    detailed='1samuel-detailed',
     key='1samuel', name='사무엘상', dir='1samuel-chapters', study='사무엘상.html',
     desc='사무엘, 사울, 다윗 — 왕을 구한 백성과 중심을 보시는 하나님, 순종이 제사보다 나은 이야기',
 )
