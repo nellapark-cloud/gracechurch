@@ -30,6 +30,10 @@ INFO['revelation'] = dict(name='요한계시록', t='nt', study='요한계시록
 FIRST = '1%EC%9E%A5.html'  # 1장.html
 
 
+def first(k):
+    return '1%ED%8E%B8.html' if k == 'psalms' else FIRST  # 시편은 1편.html
+
+
 def tdir(k):
     return 'old-testament' if INFO[k]['t'] == 'ot' else 'new-testament'
 
@@ -123,13 +127,13 @@ def sync_links(ks):
             if not p:
                 continue
             s = open(p, encoding='utf-8').read()
-            s, ch = add_link(s, f'{k}-detailed/{FIRST}', f'세부 강해 · {name} ›', 'read-more')
+            s, ch = add_link(s, f'{k}-detailed/{first(k)}', f'세부 강해 · {name} ›', 'read-more')
             if ch:
                 open(p, 'w', encoding='utf-8').write(s); n += 1
         idx = os.path.join(folder, f'{k}-chapters', 'index.html')
         if os.path.exists(idx):
             s = open(idx, encoding='utf-8').read()
-            s, ch = add_link(s, f'../{k}-detailed/{FIRST}', f'세부 강해 · {name}', 'more')
+            s, ch = add_link(s, f'../{k}-detailed/{first(k)}', f'세부 강해 · {name}', 'more')
             if ch:
                 open(idx, 'w', encoding='utf-8').write(s); n += 1
         od = os.path.join(R, 'tools/bible-overview/data', f'{k}.py')

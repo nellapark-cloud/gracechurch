@@ -109,7 +109,7 @@ def render(D):
 
     cards = ''.join(f'<div class="icard"><span class="k">{k}</span><h4>{h}</h4><p>{mk(p)}</p></div>' for k, h, p in D.get('cards', []))
     intro = (f'<div class="wrap" id="intro">{lab("Introduction · 들어가며")}'
-             f'<h2 class="title">{n}장 들어가며</h2>{f'<div class="sub">{D["intro_sub"]}</div>' if D.get("intro_sub") else ''}'
+             f'<h2 class="title">{n}{B.get('unit','장')} 들어가며</h2>{f'<div class="sub">{D["intro_sub"]}</div>' if D.get("intro_sub") else ''}'
              f'<div class="prose">{paras(D["intro"])}</div>'
              + (f'<div class="grid2">{cards}</div>' if cards else '')
              + (table(D['intro_table']) if D.get('intro_table') else '')
@@ -119,7 +119,7 @@ def render(D):
     if D.get('trans'):
         rows = {'head': ['번역상 짚어 둘 곳', '무엇을 알아야 하나'], 'rows': D['trans']}
         guide = (f'<div class="wrap" id="guide" style="padding-top:0;">{lab("Reading Guide · 읽기 안내")}'
-                 f'<h2 class="title">이 장을 읽기 전에</h2><div class="sub">본문은 저작권이 만료된 『개역한글』입니다. 『개역개정』과 다른 표현은 노트에서 짚었습니다. 노트는 눌러서 펼치거나 위 메뉴의 "노트 모두 펼치기"로 한 번에 열 수 있습니다.</div>'
+                 f'<h2 class="title">이 {B.get('unit','장')}을 읽기 전에</h2><div class="sub">본문은 저작권이 만료된 『개역한글』입니다. 『개역개정』과 다른 표현은 노트에서 짚었습니다. 노트는 눌러서 펼치거나 위 메뉴의 "노트 모두 펼치기"로 한 번에 열 수 있습니다.</div>'
                  + table(rows) + '</div>')
 
     legend = ('<div class="wrap" id="legend" style="padding-top:0;"><div class="legend-box">'
@@ -144,7 +144,7 @@ def render(D):
     if D.get('glossary'):
         items = ''.join(f'<div class="gi"><span class="w">{w}</span><span class="h">{h}</span><p>{p}</p></div>' for w, h, p in D['glossary'])
         gl = (f'<div class="wrap" id="words" style="padding-top:0;">{lab("Glossary · 단어 사전")}'
-              f'<h2 class="title">{n}장 어려운 단어 사전</h2><div class="sub">옛 한자어와 원어를 오늘의 말로 풀었습니다</div><div class="gl">{items}</div></div>')
+              f'<h2 class="title">{n}{B.get('unit','장')} 어려운 단어 사전</h2><div class="sub">옛 한자어와 원어를 오늘의 말로 풀었습니다</div><div class="gl">{items}</div></div>')
 
     qs = ''
     if D.get('questions'):
@@ -152,8 +152,8 @@ def render(D):
         qs = (f'<div class="wrap" id="share" style="padding-top:0;">{lab("For Reflection · 묵상과 나눔")}'
               f'<h2 class="title">묵상과 나눔을 위한 질문</h2><ol class="qlist">{lis}</ol></div>')
 
-    prev_l = f'<a class="cp prev" href="{n-1}장.html"><small>이전 장</small>{n-1}장</a>' if n > 1 else '<span class="cp"></span>'
-    next_l = f'<a class="cp next" href="{n+1}장.html"><small>다음 장</small>{n+1}장</a>' if n < B['last'] else '<span class="cp"></span>'
+    prev_l = f'<a class="cp prev" href="{n-1}{B.get('unit','장')}.html"><small>이전 {B.get('unit','장')}</small>{n-1}{B.get('unit','장')}</a>' if n > 1 else '<span class="cp"></span>'
+    next_l = f'<a class="cp next" href="{n+1}{B.get('unit','장')}.html"><small>다음 {B.get('unit','장')}</small>{n+1}{B.get('unit','장')}</a>' if n < B['last'] else '<span class="cp"></span>'
     mid = (f'<a class="cp mid" href="{B["overview_href"]}"><small>전체 흐름</small>{B["overview_label"]}</a>'
            if B.get('overview_href') else '<span class="cp mid"></span>')
     chnav = f'<nav class="chnav">{prev_l}{mid}{next_l}</nav>'
@@ -164,24 +164,24 @@ def render(D):
     import json
     ins_js = 'const INSIGHTS = ' + json.dumps(insights, ensure_ascii=False) + ';\n'
 
-    desc = f'{title} · {B['name']} {n}장 절별 세부 강해 · 기독교한국침례회 은혜교회'
+    desc = f'{title} · {B['name']} {n}{B.get('unit','장')} 절별 세부 강해 · 기독교한국침례회 은혜교회'
     tv, tref = D['theme_verse']
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{B['name']} 세부 강해 | {n}장 — {title.replace("<br>", " ")}</title>
+<title>{B['name']} 세부 강해 | {n}{B.get('unit','장')} — {title.replace("<br>", " ")}</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="은혜교회 — 말씀 코이노니아">
-<meta property="og:title" content="말씀 코이노니아 — {B['name']} 세부 강해 {n}장">
+<meta property="og:title" content="말씀 코이노니아 — {B['name']} 세부 강해 {n}{B.get('unit','장')}">
 <meta property="og:description" content="{html.escape(desc.replace("<br>", " "))}">
 <meta property="og:image" content="{B['og']}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="{B['base']}{n}장.html">
+<meta property="og:url" content="{B['base']}{n}{B.get('unit','장')}.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="말씀 코이노니아 — {B['name']} 세부 강해 {n}장">
+<meta name="twitter:title" content="말씀 코이노니아 — {B['name']} 세부 강해 {n}{B.get('unit','장')}">
 <meta name="twitter:description" content="{html.escape(desc.replace("<br>", " "))}">
 <meta name="twitter:image" content="{B['og']}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,7 +216,7 @@ def render(D):
 <div class="wrap" style="padding-top:0; padding-bottom:0;">{chnav}</div>
 
 <footer>
-  <div class="fline">{B['name']} 세부 강해 · {n}장 · 본문 『개역한글』 · 원문 직역과 번역 노트는 {B.get('orig', '헬라어')} 원문을 바탕으로 풀이함</div>
+  <div class="fline">{B['name']} 세부 강해 · {n}{B.get('unit','장')} · 본문 『개역한글』 · 원문 직역과 번역 노트는 {B.get('orig', '헬라어')} 원문을 바탕으로 풀이함</div>
   <div class="fline">기독교한국침례회 은혜교회 · 담임목사 박동준</div>
 </footer>
 
