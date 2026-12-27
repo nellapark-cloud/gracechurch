@@ -147,6 +147,7 @@ const categories = [
   { key: 'psalms_detailed', dir: 'content/bible-by-book/old-testament/psalms-detailed' }, // 시편 세부 강해
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
+  { key: 'backstreet_stories', dir: 'content/bible-by-book/backstreet-stories' }, // 성경의 뒷골목 이야기 1000선
   { key: 'bible_qt', dir: 'content/bible-by-book/qt' },
   { key: 'bible_history', dir: 'content/bible-by-book/bible-history' },
   { key: 'newcomers', dir: 'content/newcomers', pin: ['함께 걷는 믿음의 첫걸음'], hide: ['새가족 양육 교재(english)', '新しい家族 養育教材(JA)'] },
