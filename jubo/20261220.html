@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>은혜교회 주보 — 2026년 12월 20일</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1814;
+    --ink-light: #4a4540;
+    --ink-muted: #8a8480;
+    --cream: #faf8f4;
+    --warm: #f2ede4;
+    --gold: #b8986a;
+    --gold-light: #d4b98a;
+    --rule: #d8d0c4;
+    --accent: #2c4a3e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e3dc;
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--cream);
+    box-shadow: 0 8px 48px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--accent);
+    padding: 44px 52px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(184,152,106,0.12);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .church-name {
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    line-height: 1.9;
+  }
+  .church-name strong {
+    display: block;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .issue-badge {
+    text-align: right;
+    color: rgba(255,255,255,0.35);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    line-height: 2;
+  }
+
+  .header-title {
+    position: relative;
+    z-index: 1;
+  }
+  .header-date {
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    color: var(--gold-light);
+    font-size: 15px;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  .header-verse {
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .header-ref {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+
+  .header-tagline {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-align: center;
+  }
+
+  /* ── ORDER OF WORSHIP ── */
+  .order-section {
+    background: var(--warm);
+    padding: 36px 52px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .order-item {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: baseline;
+    gap: 12px 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .order-item:last-child { border-bottom: none; }
+  .order-num {
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .order-title {
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .order-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-align: right;
+    letter-spacing: 0.02em;
+  }
+  .sermon-note {
+    margin-top: 14px;
+    padding: 14px 18px;
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    font-size: 12px;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (max-width: 620px) {
+    .body-grid { grid-template-columns: 1fr; }
+  }
+
+  .col {
+    padding: 36px 40px;
+  }
+  .col:first-child {
+    border-right: 1px solid var(--rule);
+  }
+
+  /* ── SERMON ── */
+  .sermon-section {}
+  .sermon-title-block {
+    margin-bottom: 24px;
+  }
+  .sermon-scripture {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .sermon-main-title {
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .sermon-point {
+    margin-bottom: 20px;
+  }
+  .point-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .point-num {
+    width: 22px; height: 22px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .point-title {
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .point-tag {
+    margin-left: auto;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    border: 1px solid var(--gold);
+    padding: 2px 7px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .point-body {
+    font-size: 11.5px;
+    line-height: 1.85;
+    color: var(--ink-light);
+    padding-left: 32px;
+  }
+
+  /* ── 목장나눔 ── */
+  .moktjang-section {}
+  .moktjang-header {
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .moktjang-title {
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .q-item {
+    margin-bottom: 16px;
+  }
+  .q-num {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .q-text {
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--ink-light);
+  }
+
+  .closing-prayer {
+    margin-top: 22px;
+    padding: 18px;
+    background: var(--warm);
+    border-radius: 2px;
+  }
+  .prayer-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .prayer-text {
+    font-family: 'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;
+    font-size: 11px;
+    line-height: 1.85;
+    color: var(--ink-light);
+  }
+
+  /* ── NOTICES ── */
+  .notices-section {
+    padding: 32px 52px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .notice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 40px;
+    margin-top: 16px;
+  }
+  @media (max-width: 600px) {
+    .notice-grid { grid-template-columns: 1fr; }
+  }
+  .notice-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--ink-light);
+  }
+  .notice-dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .notice-highlight {
+    grid-column: 1 / -1;
+    padding: 14px 16px;
+    background: var(--warm);
+    border-left: 3px solid var(--accent);
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--ink-light);
+  }
+  .notice-highlight strong { color: var(--accent); }
+
+  /* ── MISSIONS ── */
+  .mission-section {
+    padding: 24px 52px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--warm);
+  }
+  .mission-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 20px;
+  }
+  @media (max-width: 600px) {
+    .mission-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .mission-item {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--ink-light);
+  }
+  .mission-name { font-weight: 600; color: var(--ink); font-size: 11.5px; }
+  .mission-place {
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SCHEDULE TABLE ── */
+  .schedule-section {
+    padding: 28px 52px;
+    border-bottom: 1px solid var(--rule);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-top: 14px;
+  }
+  thead tr {
+    background: var(--accent);
+    color: #fff;
+  }
+  thead th {
+    padding: 9px 10px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+  tbody tr:nth-child(even) { background: var(--warm); }
+  tbody td {
+    padding: 9px 10px;
+    text-align: center;
+    color: var(--ink-light);
+    border-bottom: 1px solid var(--rule);
+  }
+  tbody td:first-child { font-weight: 600; color: var(--ink); }
+  tbody td:last-child { font-weight: 600; color: var(--accent); }
+
+  /* ── DEPARTMENT ── */
+  .dept-section {
+    padding: 24px 52px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dept-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0;
+    margin-top: 14px;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  @media (max-width: 600px) {
+    .dept-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .dept-cell {
+    padding: 10px 8px;
+    text-align: center;
+    border-right: 1px solid var(--rule);
+  }
+  .dept-cell:last-child { border-right: none; }
+  .dept-name { font-size: 10px; color: var(--ink-muted); margin-bottom: 4px; letter-spacing: 0.04em; }
+  .dept-person { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .dept-header-row .dept-cell {
+    background: var(--warm);
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── OFFERING ── */
+  .offering-section {
+    padding: 24px 52px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .offering-scroll {
+    margin-top: 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .offering-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .offering-table th,
+  .offering-table td { white-space: nowrap; }
+  .offering-table th {
+    background: var(--warm);
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+    border: 1px solid var(--rule);
+    text-align: center;
+  }
+  .offering-table td {
+    padding: 8px 12px;
+    border: 1px solid var(--rule);
+    text-align: right;
+    color: var(--ink-light);
+  }
+  .offering-table td:first-child { text-align: center; font-weight: 600; color: var(--ink); }
+  .total-cell { font-weight: 700; color: var(--accent); font-size: 13px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 24px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-info {
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    line-height: 1.9;
+  }
+  .footer-info a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .footer-account {
+    background: var(--warm);
+    padding: 12px 18px;
+    border-radius: 2px;
+    font-size: 11px;
+    color: var(--ink-light);
+    line-height: 1.75;
+    text-align: right;
+  }
+  .footer-account strong { color: var(--accent); font-size: 12px; }
+
+  /* ── CLOSING ── */
+  .closing-banner {
+    background: var(--accent);
+    padding: 16px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.15em;
+  }
+  .closing-banner span { color: rgba(255,255,255,0.7); }
+
+  /* ── SCHEDULE GRID ── */
+  .sched-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 28px;
+    margin-top: 14px;
+  }
+  .sched-grid table { margin-top: 0; }
+  .sched-grid td, .sched-grid th { padding-left: 6px; padding-right: 6px; }
+  @media (max-width: 700px) {
+    .sched-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    body { padding: 12px 8px; }
+    .header, .order-section, .notices-section, .mission-section,
+    .schedule-section, .dept-section, .offering-section,
+    .footer, .closing-banner { padding-left: 24px; padding-right: 24px; }
+    .col { padding: 28px 24px; }
+    .col:first-child { border-right: none; border-bottom: 1px solid var(--rule); }
+    .closing-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .footer-account { text-align: left; }
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; }
+  }
+
+  /* 읽기 편한 크기 */
+  .section-label { font-size: 13px; letter-spacing: .04em; }
+  .order-sub { font-size: 13px; } .sermon-note { font-size: 14px; }
+  .sermon-scripture, .q-num, .prayer-label { font-size: 12px; letter-spacing: .04em; }
+  .point-title { font-size: 15px; line-height: 1.5; word-break: keep-all; }
+  .point-body, .q-text { font-size: 14px; word-break: keep-all; }
+  .prayer-text { font-size: 13.5px; word-break: keep-all; }
+  .point-tag { display: none; }
+  .notice-item { font-size: 14px; word-break: keep-all; } .notice-dot { margin-top: 9px; }
+  table { font-size: 13px; } .dept-name { font-size: 12px; } .dept-person { font-size: 13px; }
+  .closing-banner { gap: 32px; }
+  @media (max-width: 600px) { .point-body { padding-left: 0; } }
+</style>
+</head>
+<body><div class="jubo-back-bar" style="max-width:820px;margin:0 auto 14px"><a class="jubo-back" href="/bulletin.html" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid #DDEDF8;box-shadow:0 4px 12px rgba(15,42,74,.08);font:700 14px/1 Pretendard,'Noto Sans KR',sans-serif;color:#1F7AB8;text-decoration:none">← 주보 목록</a></div>
+<div class="page">
+<!-- HEADER -->
+<div class="header">
+<div class="header-top">
+<div class="church-name">
+        기독교한국침례회
+        <strong>은혜교회</strong>
+        Sejong Grace Church
+      </div>
+<div class="issue-badge">SINCE 20140420<br/>통권 620호</div>
+</div>
+<div class="header-title">
+<div class="header-date">2026년 12월 20일 주일예배</div>
+<div class="header-verse">보라, 새 일을 행하리라</div>
+<div class="header-ref">이사야 43:18–21</div>
+</div>
+<div class="header-tagline">예수님을 사랑합니다  ·  교회를 사랑합니다</div>
+</div>
+<!-- ORDER OF WORSHIP -->
+<div class="order-section">
+<div class="section-label">예배순서</div>
+<div class="order-list">
+</div>
+<div class="sermon-note">이번 주는 익산 푸른나무교회와 연합예배 순서에 따라 예배드립니다.</div>
+</div>
+<!-- SERMON + MOKTJANG -->
+<div class="body-grid">
+<!-- SERMON -->
+<div class="col sermon-section">
+<div class="section-label">말씀요약</div>
+<div class="sermon-title-block">
+<div class="sermon-scripture">누가복음 1:39–56</div>
+<div class="sermon-main-title">낮은 자에게 먼저 오시는 하나님</div>
+</div>
+<div class="sermon-point">
+<div class="point-header">
+<div class="point-num">1</div>
+<div class="point-title">하나님의 은혜는 아무도 눈여겨보지 않는 낮은 자리를 먼저 찾아갑니다</div>
+</div>
+<div class="point-body">마리아가 찾아간 곳은 성전도 큰 도시도 아닌 이름 없는 '유대 한 동네'였습니다(39절). 손가락질받을 처지의 시골 처녀와, 아이가 없어 '부끄러움'을 안고 살던 엘리사벳(25절)이 거기서 만났습니다. 엘리사벳은 "내 주의 어머니가 내게 나아오니 이 어찌 된 일인가"(43절) 하고 고백합니다. 은혜는 자격 없다고 고개 숙인 자리에 먼저 찾아옵니다.</div>
+</div><div class="sermon-point">
+<div class="point-header">
+<div class="point-num">2</div>
+<div class="point-title">하나님은 낮은 자를 돌아보시고, 높은 자리를 뒤집으십니다</div>
+</div>
+<div class="point-body">마리아는 자신을 "비천한 여종"이라 부르며, 그런 자신을 하나님이 돌보셨다고 노래합니다(48절). 노래의 주어는 처음부터 끝까지 하나님입니다. 하나님은 교만한 자를 흩으시고 낮은 자를 높이십니다(51–52절). 자기 힘으로 가득 찬 사람은 선물을 받을 빈손이 없기 때문입니다. 크리스마스는 하나님이 말구유까지 내려오신 날입니다.</div>
+</div><div class="sermon-point">
+<div class="point-header">
+<div class="point-num">3</div>
+<div class="point-title">하나님은 오래전에 하신 약속을 기억하시고, 반드시 지키십니다</div>
+</div>
+<div class="point-body">마리아의 노래는 하나님이 "기억하시되" 일하신다고 끝납니다(54–55절). 아브라함에게 하신 약속은 이천 년쯤 거슬러 올라가지만, 하나님은 잊지 않으시고 때가 되자 행동을 시작하셨습니다. 마리아는 엘리사벳과 석 달을 함께 지내며 같이 기다렸습니다(56절). 혼자 기다리면 길게 느껴지는 시간도 함께 기다리면 노래가 됩니다.</div>
+</div></div>
+<!-- MOKTJANG -->
+<div class="col moktjang-section">
+<div class="section-label">목장나눔</div>
+<div class="moktjang-header">
+<div class="moktjang-title">목장나눔 질문</div>
+</div>
+<div class="q-item">
+<div class="q-num">질문 1</div>
+<div class="q-text">내가 작고 부족하다고 느끼던 자리, "제가 뭐라고" 싶었던 순간에 하나님의 은혜가 찾아왔던 경험을 나눠 봅시다.</div>
+</div><div class="q-item">
+<div class="q-num">질문 2</div>
+<div class="q-text">지금 내 손은 무엇으로 가득 차 있어 하나님의 선물을 받지 못하고 있나요? 이번 주 내려놓을 한 가지를 나눠 봅시다.</div>
+</div><div class="q-item">
+<div class="q-num">질문 3</div>
+<div class="q-text">오래 기다리는 기도 제목이 있나요? 그 기다림을 함께 나눌 사람과, 성탄 전에 먼저 손을 내밀 한 사람을 정해 봅시다.</div>
+</div><div class="closing-prayer">
+<div class="prayer-label">마침기도</div>
+<div class="prayer-text">낮은 곳으로 오신 하나님, 마리아와 엘리사벳을 찾아가신 것처럼 우리도 찾아와 주셔서 감사합니다. 낮은 자리에 임하는 은혜를 누리게 하시고, 우리의 빈손을 부끄러워하지 않게 하소서. 약속을 기억하시는 주님을 함께 기다리며 서로에게 먼저 손을 내미는 목장이 되게 하옵소서. 예수님의 이름으로 기도합니다. 아멘.</div>
+</div>
+</div>
+</div>
+<!-- NOTICES -->
+<div class="notices-section">
+<div class="section-label">교회소식</div>
+<div class="notice-grid">
+<div class="notice-item"><div class="notice-dot"></div><div><strong>12월 20일(주일)</strong> 익산에서 푸른나무교회와 연합예배 및 성탄파티</div></div>
+<div class="notice-item"><div class="notice-dot"></div><div>이번 주일은 교회 예배가 없고, 익산 연합예배 순서를 따릅니다.</div></div>
+<div class="notice-item"><div class="notice-dot"></div><div><strong>12월 24일(목)</strong> 저녁 8시 크리스마스이브 예배가 있습니다.</div></div>
+<div class="notice-item"><div class="notice-dot"></div><div><strong>12월 27일(주일)</strong> 목자 모임이 있습니다.</div></div>
+<div class="notice-item"><div class="notice-dot"></div><div><strong>12월 31일(목)</strong> 송구영신예배가 있습니다.</div></div>
+</div>
+</div>
+
+<!-- SCHEDULE -->
+<div class="schedule-section">
+<div class="section-label">예배 및 섬김 일정</div>
+<div class="sched-grid">
+<table>
+<thead><tr><th colspan="2">기도순서</th></tr></thead>
+<tbody><tr><td>12월 20일</td><td>연합예배</td></tr><tr><td>12월 24일</td><td>남지구</td></tr><tr><td>12월 27일</td><td>이성미</td></tr><tr><td>12월 31일</td><td>박채성</td></tr><tr><td>1월 3일</td><td>임도형</td></tr></tbody>
+</table>
+<table>
+<thead><tr><th>예배팀</th><th>담당자</th></tr></thead>
+<tbody>
+<tr><td>찬양인도</td><td>박동준</td></tr>
+<tr><td>키보드</td><td>박채은</td></tr>
+<tr><td>드럼</td><td>신수아</td></tr>
+<tr><td>기타</td><td>박채성(AG) / 임건후(BG)</td></tr>
+<tr><td>자막</td><td>박채경</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>예배</th><th>시간</th></tr></thead>
+<tbody>
+<tr><td>주일예배</td><td>오전 11시</td></tr>
+<tr><td>수요말씀코이노니아</td><td>수요일 오후 7시</td></tr>
+<tr><td>금요기도</td><td>오후 9시</td></tr>
+<tr><td>말씀통독</td><td>오전 7시(월–토)</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- DEPARTMENT -->
+<div class="dept-section">
+<div class="section-label">부서 및 담당</div>
+<div class="dept-grid">
+<div class="dept-cell">
+<div class="dept-name">유초등부</div>
+<div class="dept-person">박영희</div>
+</div>
+<div class="dept-cell">
+<div class="dept-name">청청년</div>
+<div class="dept-person">임도형</div>
+</div>
+<div class="dept-cell">
+<div class="dept-name">청장년부</div>
+<div class="dept-person">이지욱</div>
+</div>
+<div class="dept-cell">
+<div class="dept-name">장년(남)</div>
+<div class="dept-person">김덕호</div>
+</div>
+<div class="dept-cell">
+<div class="dept-name">장년(여)</div>
+<div class="dept-person">이혜정</div>
+</div>
+<div class="dept-cell">
+<div class="dept-name">지혜부</div>
+<div class="dept-person">최은애</div>
+</div>
+<div class="dept-cell">
+<div class="dept-name">재정부(운영위원)</div>
+<div class="dept-person">김덕호·이지욱</div>
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<div class="footer-info">
+      담임목사 박동준  /  전도사 임도형  /  장로 김덕호<br/>
+      YouTube <a href="https://youtube.com/@sejonggrace">@sejonggrace</a>  |  
+      홈페이지 <a href="https://www.sejonggrace.com">www.sejonggrace.com</a><br/>
+      대전시 유성구 안금로 15번길 49-26
+    </div>
+<div class="footer-account">
+      온라인 헌금계좌<br/>
+<strong>농협 351-2233-6688-93</strong><br/>
+      기독교한국침례회은혜교회
+    </div>
+</div>
+<!-- CLOSING BANNER -->
+<div class="closing-banner">
+<span>하나님이 시작하셨고, 하나님이 인도하시며, 하나님이 열매 맺으십니다</span>
+<span>걸어 온 모든 길이 우리교회에 주신 이름처럼 '은혜'입니다. 이제 세종으로 향한 새로운 역사, 광야에 길과 사막에 강을 내시는 주님의 역사를 믿음의 눈으로 바라보며 함께 걸어갑시다</span>
+</div>
+</div>
+</body>
+</html>
