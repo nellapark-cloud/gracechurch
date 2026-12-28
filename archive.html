@@ -1175,6 +1175,25 @@ html body ul.doclist.doclist--chips.doclist--chips.doclist--chips li.is-wide a{p
 html body ul.doclist.doclist--chips.doclist--chips.doclist--chips li.is-wide a .title{font-size:14px !important;color:#023265 !important}
 html body ul.doclist.doclist--chips.doclist--chips.doclist--chips li a.is-returned{background:#E7F0F9 !important;border-color:#519CEC !important}
 @media (max-width:719px){html body ul.doclist.doclist--chips.doclist--chips.doclist--chips{gap:7px !important}html body ul.doclist.doclist--chips.doclist--chips.doclist--chips li a{min-width:44px !important;height:44px !important}}
+
+/* 펼침 표시: 바로 아래 묶음만 따라가게 (바깥 묶음이 열려 있으면 안쪽도 '–'로 보이던 문제) */
+details.doc-group:not([open]) > summary::after{content:"+" !important}
+/* 개괄·세부 강해: 책을 여러 칸 버튼으로, 누른 책의 장 번호는 그 줄 아래에 펼침 */
+html body .bk-grid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:start;padding:2px 0 14px}
+@media (max-width:1023px){html body .bk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:767px){html body .bk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:479px){html body .bk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
+html body .bk-grid > details.bk.doc-group.doc-group--nested{position:relative;min-width:0;background:transparent !important;border:0 !important;border-radius:0 !important;padding:0 0 var(--bk-pb,0px) !important;margin:0 !important;box-shadow:none !important}
+html body .bk-grid > details.bk.doc-group.doc-group--nested > summary{display:flex !important;align-items:center;gap:8px;min-height:46px;box-sizing:border-box;padding:0 10px !important;background:#FFFFFF;border:1px solid #D3E1F1;border-radius:12px;color:#023265 !important;font:700 14.5px/1.25 Pretendard,'Noto Sans KR',sans-serif !important;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;transition:border-color .15s,background .15s,color .15s}
+html body .bk-grid > details.bk.doc-group.doc-group--nested > summary::after{content:none !important;display:none !important}
+html body .bk-grid > details.bk.doc-group.doc-group--nested > summary:hover{border-color:#519CEC;background:#F5F9FE}
+html body .bk-grid > details.bk.doc-group.doc-group--nested > summary .bk__no{order:-1;flex:none;width:24px;height:24px;border-radius:7px;background:#EEF4FB;color:#0360C2;font:700 11.5px/24px Pretendard,'Noto Sans KR',sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+html body .bk-grid > details.bk.doc-group.doc-group--nested[open] > summary{background:#0360C2;border-color:#0360C2;color:#FFFFFF !important}
+html body .bk-grid > details.bk.doc-group.doc-group--nested[open] > summary .bk__no{background:rgba(255,255,255,.22);color:#FFFFFF}
+html body .bk-grid > details.bk.doc-group > ul.doclist,html body .bk-grid > details.bk.doc-group > ul.doclist.doclist--chips.doclist--chips.doclist--chips.doclist--chips{position:absolute !important;z-index:2;left:var(--bk-left,0px) !important;top:var(--bk-top,54px) !important;width:var(--bk-w,100%) !important;box-sizing:border-box !important;margin:0 !important;padding:14px !important;background:#F3F8FD !important;border:1px solid #CFE0F3 !important;border-radius:14px !important}
+html body .bk-grid > details.bk.doc-group > ul.doclist::before{content:"";position:absolute;top:-7px;left:var(--bk-caret,24px);width:12px;height:12px;margin-left:-6px;background:#F3F8FD;border-left:1px solid #CFE0F3;border-top:1px solid #CFE0F3;transform:rotate(45deg)}
+html body .bk-grid > details.bk.doc-group > ul.doclist.doclist--chips.doclist--chips.doclist--chips.doclist--chips{display:flex !important;flex-wrap:wrap !important;gap:7px !important}
+@media (max-width:479px){html body .bk-grid > details.bk.doc-group.doc-group--nested > summary{gap:6px;padding:0 8px !important;font-size:14px !important}html body .bk-grid > details.bk.doc-group > ul.doclist.doclist--chips.doclist--chips.doclist--chips.doclist--chips{padding:12px !important}}
 </style>
 </head>
 <body>
@@ -2168,6 +2187,54 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
   }
 })();
 </script>
+<script>
+// 개괄·세부 강해: 책 이름을 여러 칸 버튼으로 나란히 놓고, 누른 책의 장 번호는 그 줄 바로 아래에 펼칩니다.
+(function(){
+  var ORDER = ['창세기','출애굽기','레위기','민수기','신명기','여호수아','사사기','룻기','사무엘상','사무엘하','열왕기상','열왕기하','역대상','역대하','에스라','느헤미야','에스더','욥기','시편','잠언','전도서','아가','이사야','예레미야','예레미야애가','에스겔','다니엘','호세아','요엘','아모스','오바댜','요나','미가','나훔','하박국','스바냐','학개','스가랴','말라기','마태복음','마가복음','누가복음','요한복음','사도행전','로마서','고린도전서','고린도후서','갈라디아서','에베소서','빌립보서','골로새서','데살로니가전서','데살로니가후서','디모데전서','디모데후서','디도서','빌레몬서','히브리서','야고보서','베드로전서','베드로후서','요한1서','요한2서','요한3서','유다서','요한계시록'];
+  var ALIAS = {'요한일서':'요한1서','요한이서':'요한2서','요한삼서':'요한3서'};
+  var all = [];
+  function place(d){
+    var ul = d.querySelector(':scope > .doclist'), s = d.querySelector(':scope > summary'), grid = d.parentNode;
+    if (!ul || !s || !d.open) return;
+    d.style.setProperty('--bk-left', (-d.offsetLeft) + 'px');
+    d.style.setProperty('--bk-w', grid.clientWidth + 'px');
+    d.style.setProperty('--bk-top', (s.offsetHeight + 10) + 'px');
+    d.style.setProperty('--bk-caret', (d.offsetLeft + d.offsetWidth / 2) + 'px');
+    d.style.setProperty('--bk-pb', (ul.offsetHeight + 18) + 'px');
+  }
+  ['grp-overview-old','grp-overview-new','grp-detailed-old','grp-detailed-new'].forEach(function(id){
+    var g = document.getElementById(id); if (!g) return;
+    var books = Array.prototype.filter.call(g.children, function(c){ return c.matches('details.doc-group--nested'); });
+    if (!books.length) return;
+    var grid = document.createElement('div'); grid.className = 'bk-grid';
+    g.insertBefore(grid, books[0]);
+    books.forEach(function(d){
+      d.classList.add('bk'); grid.appendChild(d); all.push(d);
+      var s = d.querySelector(':scope > summary'), t = s && s.firstChild;
+      if (t && t.nodeType === 3) {
+        var full = t.textContent.trim(), short = full.replace(/\s*(세부|개괄)\s*강해$/, '');
+        s.setAttribute('data-name', full); s.setAttribute('title', full);
+        t.textContent = short;
+        var no = ORDER.indexOf(ALIAS[short] || short) + 1;
+        if (no) { var b = document.createElement('span'); b.className = 'bk__no'; b.textContent = no; s.appendChild(b); }
+      }
+      d.addEventListener('toggle', function(){
+        if (d.open) {
+          books.forEach(function(o){ if (o !== d && o.open) o.open = false; });
+          place(d);
+          var ul = d.querySelector(':scope > .doclist');
+          if (ul) setTimeout(function(){ var r = ul.getBoundingClientRect(); if (r.bottom > window.innerHeight) window.scrollBy({ top: Math.min(r.bottom - window.innerHeight + 16, r.top - 90), behavior: 'smooth' }); }, 30);
+        } else { d.style.removeProperty('--bk-pb'); }
+      });
+      var ul = d.querySelector(':scope > .doclist');
+      if (ul && window.ResizeObserver) new ResizeObserver(function(){ place(d); }).observe(ul);
+    });
+    // 강해 쪽을 열면 구약·신약 책 목록을 처음부터 펼쳐 둡니다.
+    if (document.body.classList.contains('sub-mode') && g.closest('details.is-sub')) g.open = true;
+  });
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ all.forEach(place); }, 80); });
+})();
+</script>
 <nav class="float-nav" aria-label="빠른 이동">
   <a href="#toc" id="btn-toc" title="목차 보기"><span class="icon">≡</span><span class="label">목차</span></a>
   <a href="#top" id="btn-top" title="처음으로"><span class="icon">↑</span><span class="label">처음</span></a>
@@ -2281,7 +2348,7 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
           return;
         }
         // 장 번호 목록(개괄·세부 강해 등): 번호 버튼을 옆으로 나란히
-        const chNo = (t) => { const m = String(t || '').normalize('NFC').trim().match(/^(\d+)\s*장?$/); return m ? +m[1] : null; };
+        const chNo = (t) => { const m = String(t || '').normalize('NFC').trim().match(/^(\d+)\s*(장|편)?$/); return m ? +m[1] : null; };
         const numCount = items.filter((it) => chNo(it.title) !== null).length;
         if (numCount >= 1 && numCount >= items.length / 2) {
           list.classList.add('doclist--chips');
@@ -2296,7 +2363,7 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
           nums.sort((a, b) => a[0] - b[0]);
           const chip = (it, label, aria, wide) => `<li${wide ? ' class="is-wide"' : ''}><a href="${it.file || '#'}" aria-label="${aria}"><span class="title">${label}</span></a></li>`;
           list.innerHTML = first.map((it) => chip(it, extra(it.title.normalize('NFC')), extra(it.title.normalize('NFC')), true)).join('')
-            + nums.map(([n, it]) => chip(it, n, n + '장', false)).join('')
+            + nums.map(([n, it]) => chip(it, n, n + (/편$/.test(String(it.title || '').normalize('NFC').trim()) ? '편' : '장'), false)).join('')
             + last.map((it) => chip(it, extra(it.title.normalize('NFC')), extra(it.title.normalize('NFC')), true)).join('');
           return;
         }
@@ -2379,13 +2446,13 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
     var parts = [];
     var rt = room.querySelector('.room__title'); if (rt) parts.push(rt.textContent.trim());
     var d = a.closest('details'), groups = [];
-    while (d) { var s = d.querySelector(':scope > summary'); if (s) groups.unshift((s.firstChild && s.firstChild.nodeType === 3 ? s.firstChild.textContent : s.textContent).replace(/\(\d+건\)/,'').trim()); d = d.parentElement && d.parentElement.closest('details'); }
+    while (d) { var s = d.querySelector(':scope > summary'); if (s) groups.unshift((s.getAttribute('data-name') || (s.firstChild && s.firstChild.nodeType === 3 ? s.firstChild.textContent : s.textContent)).replace(/\(\d+건\)/,'').trim()); d = d.parentElement && d.parentElement.closest('details'); }
     return parts.concat(groups).join(' › ');
   }
   function label(a, title){
-    if (/^(\d+(-\d+)?\s*장?|index)$/i.test(title)) {
+    if (/^(\d+(-\d+)?\s*(장|편)?|index)$/i.test(title)) {
       var d = a.closest('details'), s = d && d.querySelector(':scope > summary');
-      var g = s ? (s.firstChild && s.firstChild.nodeType === 3 ? s.firstChild.textContent : s.textContent).replace(/\(\d+건\)/,'').trim() : '';
+      var g = s ? (s.getAttribute('data-name') || (s.firstChild && s.firstChild.nodeType === 3 ? s.firstChild.textContent : s.textContent)).replace(/\(\d+건\)/,'').trim() : '';
       if (g) return /index/i.test(title) ? g + ' · 안내' : g + ' ' + title.replace(/^(\d+(-\d+)?)$/, '$1편');
     }
     return title;
