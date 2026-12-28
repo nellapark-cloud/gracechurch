@@ -145,6 +145,7 @@ const categories = [
   { key: 'jeremiah_detailed', dir: 'content/bible-by-book/old-testament/jeremiah-detailed' }, // 예레미야 세부 강해
   { key: 'isaiah_detailed', dir: 'content/bible-by-book/old-testament/isaiah-detailed' }, // 이사야 세부 강해
   { key: 'psalms_detailed', dir: 'content/bible-by-book/old-testament/psalms-detailed' }, // 시편 세부 강해
+  { key: 'people_places', dir: 'content/bible-by-book/people-places' }, // 꼭 알아야 할 인물 100 · 지명 100
   { key: 'bible_by_person', dir: 'content/bible-by-book/bible-by-person' },
   { key: 'bible_hidden_stories', dir: 'content/bible-by-book/hidden-stories', bookLabel: true },
   { key: 'backstreet_stories', dir: 'content/bible-by-book/backstreet-stories' }, // 성경의 뒷골목 이야기 1000선
