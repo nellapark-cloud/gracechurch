@@ -31,10 +31,18 @@ def mk(s):
 def paras(ps):
     return ''.join(f'<p>{mk(p)}</p>' for p in ps)
 
+def vtitle(v):
+    # 절 제목이 본문 앞부분에서 잘린 경우(말이 중간에 끊김) 본문 전체를 제목으로 쓴다
+    t = v.get('title') or ''
+    plain = MARK.sub(lambda m: m.group(1), v.get('text', ''))
+    if t and t != plain and plain.startswith(t):
+        return plain
+    return t
+
 def verse(v):
     key = ' key' if v.get('key') else ''
     out = [f'<article class="vc{key}" id="v{v["n"]}">',
-           f'<div class="vh"><span class="vn">{v["n"]}</span><span class="vtitle">{v["title"]}</span></div>',
+           f'<div class="vh"><span class="vn">{v["n"]}</span><span class="vtitle">{vtitle(v)}</span></div>',
            f'<p class="vt">{mk(v["text"])}</p>']
     if v.get('lit'):
         out.append(f'<p class="lit"><b>직역</b> {v["lit"]}</p>')
