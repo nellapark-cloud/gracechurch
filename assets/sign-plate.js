@@ -3,7 +3,7 @@
 // 1) 모임 시간에는 "진행 중" 안내를 보여 줍니다(LIVE).
 //    휴강하는 날(off)에는 그 시간에 휴강 안내를 보여 줍니다.
 // 2) 그 밖의 시간에는 주일 말씀(날짜 · 제목 · 본문 · 절기)을 보여 줍니다.
-//    월~목: 지난 주일 말씀 / 금·토: 다가오는 주일 말씀 / 주일: 그날 말씀
+//    월~수: 지난 주일 말씀 / 목·금·토(설교 3일 전부터): 다가오는 주일 말씀 / 주일: 그날 말씀
 //    다가오는 주일 말씀이 아직 없으면 지난 주일 말씀을 그대로 보여 줍니다.
 // 말씀 목록은 주보 페이지(bulletin.html)와 assets/sermons-data.js에서 가져옵니다.
 (function (root) {
@@ -41,7 +41,7 @@
       }
     }
     var last = iso(n.date - n.day * D);              // 지난(또는 오늘) 주일
-    var target = n.day >= 5 ? iso(n.date + (7 - n.day) * D) : last;
+    var target = n.day >= 4 ? iso(n.date + (7 - n.day) * D) : last;
     var by = {};
     list.forEach(function (e) { if (e && e.date && e.title && !by[e.date]) by[e.date] = e; });
     var today = iso(n.date), e = null;
