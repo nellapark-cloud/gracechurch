@@ -94,19 +94,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .btn-gold:hover{background:var(--gold-soft)}
 .btn-line{border:1px solid rgba(255,255,255,.55);color:#FFFFFF}
 .btn-line:hover{background:rgba(255,255,255,.08)}
-/* 배경이 천천히 바뀌기: 청년 사진 ↔ 성탄 카드 (글씨·문패·버튼은 고정) */
-.hero-img,.hero-xmas{transition:opacity 2s ease}
-.hero-xmas{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none}
-#top.xmas .hero-xmas{opacity:1}
-#top.xmas .hero-img{opacity:0}
-.hx-fill{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(20px);-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 62%);mask-image:linear-gradient(90deg,transparent 22%,#000 62%)}
-.hx-card{position:absolute;top:0;left:max(320px,calc(50% - 270px));width:min(900px,calc(100% - 320px));aspect-ratio:3/2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 88%,transparent),linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 88%,transparent),linear-gradient(180deg,#000 82%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
-.hx-card img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:52% 34%;animation:hxMove 14s ease-in-out infinite alternate}
-.hx-card{container-type:size}
-.hx-word{position:absolute;left:0;right:0;top:51%;text-align:center;font-weight:700;font-size:3.7cqh;letter-spacing:-.01em;color:#3a2a20;text-shadow:0 0 10px rgba(255,255,255,.85),0 0 3px rgba(255,255,255,.9)}
-.hx-word i{font-style:normal;font-weight:500;margin-left:.6em;opacity:.85}
-@keyframes hxMove{from{transform:scale(1)}to{transform:scale(1.07) translate(-.8%,.6%)}}
-@media (prefers-reduced-motion:reduce){.hx-card img{animation:none}}
+/* 배경이 천천히 바뀌기: 청년 사진 → 예배·표어 그림들 (글씨·문패·버튼은 고정) */
+.hero-img,.hero-bgs{transition:opacity 2s ease}
+.hero-bgs{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;--l:max(450px,calc(50% - 150px))}
+.hero-bgs.on{opacity:1}
+#top.alt .hero-img{opacity:0}
+.hx-fill{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent var(--l),#000 calc(var(--l) + 85px));mask-image:linear-gradient(90deg,transparent var(--l),#000 calc(var(--l) + 85px))}
+.hx-card{container-type:size;position:absolute;top:0;left:var(--l);width:min(980px,calc(100% - var(--l)));aspect-ratio:16/9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 94%,transparent),linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 94%,transparent),linear-gradient(180deg,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hx-card img{display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:701px){.hx-sm{width:min(760px,calc(100% - var(--l)));left:calc(var(--l) + max(0px,(100vw - var(--l) - 760px)/3))}}
+.hs-dark .hs-dots button:not(.on){background:rgba(255,255,255,.5)}
+.hx-time{position:absolute;left:10%;width:41.4%;top:65%;display:grid;grid-template-columns:auto auto;justify-content:center;gap:.35em .9em;font-size:4.3cqh;line-height:1.3;color:#F1E3CB;letter-spacing:-.01em}
+.hx-time b{font-weight:700;color:#F3C987;font-variant-numeric:tabular-nums;text-align:right}
 .hs-dots{position:absolute;left:0;right:0;bottom:104px;display:flex;justify-content:center;gap:8px;z-index:3}
 .hs-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(11,42,85,.22);cursor:pointer;transition:width .3s ease,background .3s ease}
 .hs-dots button.on{width:26px;background:var(--gold)}
@@ -115,8 +114,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
  .hero-img img{object-position:24% 22%}.hero-img{width:100%;height:460px;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
  .hero-glow{background:linear-gradient(180deg,rgba(0,36,75,.3) 0,rgba(0,36,75,0) 110px)}
  .hero-in{padding:440px 20px 150px}
- .hx-fill{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 75%);mask-image:linear-gradient(180deg,#000 55%,transparent 75%)}
- .hx-card{top:76px;left:0;width:100%;height:360px;aspect-ratio:auto;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+ .hx-fill{height:470px;bottom:auto;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+ .hx-card{top:76px;left:0;width:100%;-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent)}
+ .hx-sm{top:152px}
+ .hx-over{container-type:normal;top:calc(76px + 56.25vw + 6px);aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
+ .hx-time{position:static;width:auto;font-size:16px}
  .hs-dots{bottom:100px}
         }
 
@@ -269,7 +271,8 @@ a.ev-item:hover .ev-t{color:#0360C2}
 <section id="top">
 <div class="hs-track">
 <div class="hs-slide hs-main">
-<div class="hero-xmas" data-until="2026-12-25T23:59:59+09:00" aria-hidden="true"><span class="hx-fill" style="background-image:url(assets/home/christmas-2026-blur.jpg)"></span><span class="hx-card"><img src="assets/home/christmas-2026.jpg" alt="성탄감사예배 · 2026년 12월 25일(금) 오전 11시"><span class="hx-word">「목자로 오신 왕」<i>누가복음 2:1–14</i></span></span></div>
+<div class="hero-bgs" data-until="2027-01-01T00:59:59+09:00" data-label="송구영신예배 안내" data-dark aria-hidden="true"><span class="hx-fill" style="background:linear-gradient(180deg,#0E2136 0,#1B3549 40%,#13202C 62%,#0B151F 100%)"></span><span class="hx-card"><img src="assets/home/newyear-eve-2026.jpg" alt="송구영신예배 「너는 작지 아니하다」 미가 5:2, 마태복음 2:6"></span><span class="hx-card hx-over"><span class="hx-time"><b>저녁 9:30</b><span>간식과 교제</span><b>밤 11:00</b><span>송구영신예배</span></span></span></div>
+<div class="hero-bgs" data-until="2027-01-31T23:59:59+09:00" data-label="2027년 표어" aria-hidden="true"><span class="hx-fill" style="background:linear-gradient(180deg,#EDF6FD 0,#EDF6FD 180px,#FFFFFF 420px)"></span><span class="hx-card hx-sm"><img src="assets/home/motto-2027.jpg" alt="2027년 표어 「하나님의 일 이제 미루지 않겠습니다」 학개 2:4"></span></div>
 <div class="hero-img"><img class="ha-bg" src="assets/home/hero-bg.jpg" fetchpriority="high" alt=""><img class="ha-p" src="assets/home/hero-person.webp" fetchpriority="high" alt="도심 한가운데에서 성경을 품고 하늘을 바라보는 청년"></div>
 <div class="hero-glow" aria-hidden="true"></div>
 <div class="signwrap" aria-label="12.13 주일 말씀: 말씀대로 내게 이루어지이다, 누가복음 1:26–38"><svg class="cord" viewBox="0 0 120 38" aria-hidden="true"><path d="M14 38 L60 6 L106 38" fill="none" stroke="#E7F0F9" stroke-width="1.8"/><circle cx="60" cy="6" r="4.5" fill="#FFFFFF" stroke="#519CEC" stroke-width="1.5"/></svg><div class="plate"><i class="l"></i><i class="r"></i><small>12.13</small><strong>말씀대로 내게 이루어지이다</strong><span>누가복음 1:26–38</span><em>대림절 셋째 주일</em></div></div>
@@ -284,7 +287,7 @@ a.ev-item:hover .ev-t{color:#0360C2}
 </div>
 </div>
 </div>
-<div class="hs-dots" role="tablist" aria-label="첫 화면 넘기기"><button type="button" class="on" aria-label="첫 번째 화면"></button><button type="button" aria-label="성탄감사예배 안내"></button></div>
+<div class="hs-dots" role="tablist" aria-label="첫 화면 넘기기"></div>
 </section>
 
 <!-- 예배 시간 -->
@@ -382,24 +385,36 @@ window.addEventListener('scroll',f,{passive:true});document.body.addEventListene
 <script src="assets/svc-notes.js"></script>
 <script src="assets/events-data.js"></script>
 <script>
-/* 첫 화면 배경만 7초마다 천천히 겹쳐 바꾸기 */
+/* 첫 화면 배경만 7초마다 천천히 겹쳐 바꾸기 (hero-bgs를 더 넣으면 차례로 돌아갑니다) */
 (function(){
-  var top = document.getElementById('top'), xmas = top && top.querySelector('.hero-xmas');
-  var bar = top && top.querySelector('.hs-dots');
-  if (!xmas) return;
-  // 날짜가 지나면 성탄 배경과 점을 자동으로 내림
-  if (Date.now() > Date.parse(xmas.getAttribute('data-until'))) { xmas.remove(); if (bar) bar.remove(); return; }
-  var dots = Array.prototype.slice.call(bar.querySelectorAll('button'));
-  var cur = 0, timer, DELAY = 7000;
-  function go(i){ cur = i; top.classList.toggle('xmas', i === 1); dots.forEach(function(d, k){ d.classList.toggle('on', k === i); }); }
+  var top = document.getElementById('top'), bar = top && top.querySelector('.hs-dots');
+  if (!bar) return;
+  var layers = [], dots = [], cur = 0, timer, DELAY = 7000;
+  function late(e){ return Date.now() > Date.parse(e.getAttribute('data-until')); }
+  function setup(){
+    // 날짜가 지난 그림은 자동으로 내림
+    layers = Array.prototype.slice.call(top.querySelectorAll('.hero-bgs')).filter(function(e){ if (late(e)) { e.remove(); return false; } return true; });
+    bar.innerHTML = '';
+    dots = layers.length ? ['첫 번째 화면'].concat(layers.map(function(e){ return e.getAttribute('data-label'); })).map(function(t, i){
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', t);
+      b.addEventListener('click', function(){ go(i); start(); }); bar.appendChild(b); return b;
+    }) : [];
+  }
+  function go(i){
+    if (layers.some(late)) { setup(); i = 0; }
+    var n = layers.length + 1; cur = (i + n) % n;
+    top.classList.toggle('alt', cur > 0);
+    layers.forEach(function(e, k){ e.classList.toggle('on', k + 1 === cur); });
+    dots.forEach(function(d, k){ d.classList.toggle('on', k === cur); });
+    top.classList.toggle('hs-dark', cur > 0 && layers[cur - 1].hasAttribute('data-dark'));
+  }
   function stop(){ clearInterval(timer); }
-  function start(){ stop(); timer = setInterval(function(){ go(1 - cur); }, DELAY); }
-  dots.forEach(function(d, i){ d.addEventListener('click', function(){ go(i); start(); }); });
+  function start(){ stop(); if (layers.length) timer = setInterval(function(){ go(cur + 1); }, DELAY); }
   document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
   var x0 = null;
   top.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive: true });
-  top.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { go(1 - cur); start(); } });
-  start();
+  top.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); start(); } });
+  setup(); go(0); start();
 })();
 </script>
 <style>
