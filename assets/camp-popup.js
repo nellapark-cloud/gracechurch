@@ -38,7 +38,7 @@
     pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-label', '2027 세종옹달샘캠프 안내');
     pop.innerHTML =
       '<div class="cp-box" tabindex="-1" style="outline:none"><button type="button" class="cp-x" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
-      '<img class="cp-art" src="/assets/home/camp-2027.jpg" width="864" height="826" alt="2027 세종옹달샘캠프, 주께 가까이. 야고보서 4장 8절">' +
+      '<img class="cp-art" src="/assets/home/camp-2027.jpg?v=2" width="864" height="826" alt="2027 세종옹달샘캠프, 주께 가까이. 야고보서 4장 8절">' +
       '<div class="cp-side"><div class="cp-info" tabindex="0"><dl>' +
       '<div><dt>일시</dt><dd><b>2027년 1월 29일(금) – 30일(토)</b></dd></div>' +
       '<div><dt>장소</dt><dd><b>세종생명샘교회</b><small>세종특별자치시 금남면 황용1길 54-62</small></dd></div>' +
