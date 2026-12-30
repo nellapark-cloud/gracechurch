@@ -43,7 +43,7 @@
       '<div><dt>일시</dt><dd><b>2027년 1월 29일(금) – 30일(토)</b></dd></div>' +
       '<div><dt>장소</dt><dd><b>세종생명샘교회</b><small>세종특별자치시 금남면 황용1길 54-62</small></dd></div>' +
       '<div><dt>강사</dt><dd>유임근 목사, 김관성 목사<br>CCM 그룹 히노디버, 비트박서 이진영</dd></div>' +
-      '<div><dt>선택 강의</dt><dd>김석헌, 김명승, 문가숙, 허윤기</dd></div>' +
+      '<div><dt>선택 강의</dt><dd>김석현, 김명승, 문기숙, 허윤기</dd></div>' +
       '<div><dt>회비</dt><dd><span' + (second ? ' class="past"' : '') + '>1차 <b>30,000원</b> (1월 10일까지)</span><br>2차 <b>40,000원</b> (1월 11일부터 현장 등록까지)</dd></div>' +
       '</dl></div><div class="cp-act"><a class="cp-go" href="' + APPLY + '" target="_blank" rel="noopener">캠프 신청하기</a>' +
       '<div class="cp-row"><button type="button" class="cp-today">오늘 그만 보기</button><button type="button" class="cp-close">닫기</button></div></div></div></div>';
