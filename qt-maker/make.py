@@ -26,7 +26,9 @@ def page(n, d):
 <meta name="description" content="{d['desc']}">
 <meta property="og:title" content="{n}일차 · {d['read']}, {p['ref']}">
 <meta property="og:description" content="{d['desc']}">
-<meta property="og:image" content="https://sejonggrace.com/content/bible-by-book/images/qt-thumb-v2.png">
+<meta property="og:image" content="https://sejonggrace.com/content/bible-by-book/images/qt-og/{n}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
