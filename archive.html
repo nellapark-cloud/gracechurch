@@ -965,6 +965,8 @@ body,body.room-mode{background:var(--paper) !important;color:var(--txt) !importa
 .lib-results .s mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}
 .lib-results .b{display:inline-block;font-size:11px;font-weight:700;color:var(--acc-ink);background:#EEF4FB;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
 .lib-results__note{padding:8px 16px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--hair)}
+.lib-results .s[hidden]{display:none}
+.lib-results__more{display:block;width:100%;padding:12px;border:0;border-radius:10px;background:#F1F5FA;color:var(--acc-ink);font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer}
 .lib-results__empty{padding:22px 16px;font-size:14px;color:var(--mut)}
 .lib-stats{margin:18px 0 0 !important;min-height:1em;font-size:13px;color:#A9B8CB !important}
 .lib-stats b{color:#FFFFFF}
@@ -2465,65 +2467,141 @@ footer .visit-count b{font-weight:500;color:rgba(255,255,255,.75);font-variant-n
     return Array.prototype.slice.call(document.querySelectorAll('.room .doclist a[href]'))
       .filter(function(a){ var h = a.getAttribute('href'); return h && h !== '#' && !a.closest('#admin-content'); });
   }
-  function norm(s){ return (s || '').toLowerCase().replace(/\s+/g, ''); }
-  // 본문 검색 색인(data/search.json): 처음 검색할 때 한 번만 불러옴
-  var IDX = null, idxState = 0; // 0 아직, 1 불러오는 중, 2 완료, 3 실패
-  function keyOf(h){ try { return decodeURIComponent(h).normalize('NFC').replace(/^\.?\//, ''); } catch (e) { return h; } }
-  function loadIdx(){
-    if (idxState) return; idxState = 1;
-    fetch('data/search.json', { cache: 'force-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(list){
-      IDX = {}; list.forEach(function(d){ IDX[d.p] = { t: d.t, n: norm(d.t) }; });
-      idxState = 2; if (q.value.trim()) run();
-    }).catch(function(){ idxState = 3; if (q.value.trim()) run(); });
+  // 글자 다듬기와 조각 번호는 build-search.js와 똑같아야 합니다.
+  function norm(s){ return (s || '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}:]+/gu, ''); }
+  function bucket(g){ return ((g.charCodeAt(0) * 31 + g.charCodeAt(1)) * 2654435761 >>> 0) % 4096; }
+  function rx(c){ return c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function keyOf(h){ try { return decodeURIComponent(h).normalize('NFC').replace(/^\.?\//, '').replace(/[?#].*$/, ''); } catch (e) { return h; } }
+  // 낱말 글자 사이에 띄어쓰기·문장부호가 있어도 찾고, 아직 덜 친 끝 글자(라 → 랑)도 미리 찾음
+  function pattern(t, loose){
+    var L = t.split('').map(rx), c = t.charCodeAt(t.length - 1);
+    if (loose && c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 === 0) L[L.length - 1] = '[' + t[t.length - 1] + '-' + String.fromCharCode(c + 27) + ']';
+    return L.join('[^\\p{L}\\p{N}:]*');
   }
-  q.addEventListener('focus', loadIdx);
+  // 1) 제목: 한 번만 모아 두고 바로 찾음
+  var LIST = null, listN = -1;
+  function items(){
+    var as = allDocs(); if (LIST && as.length === listN) return LIST;
+    listN = as.length; var seen = {}; LIST = [];
+    as.forEach(function(a){
+      var href = a.getAttribute('href'); if (seen[href]) return; seen[href] = 1;
+      var tEl = a.querySelector('.title'), title = label(a, (tEl ? tEl.textContent : a.textContent).trim()), w = where(a);
+      LIST.push({ a: a, href: href, key: keyOf(href), title: title, w: w, nt: norm(title), hay: norm(title + ' ' + w) });
+    });
+    return LIST;
+  }
+  // 2) 본문: 친 낱말에 필요한 작은 조각만 받음 (data/s, 배포할 때 build-search.js가 만듦)
+  var docsP = null, grams = {}, texts = {};
+  function loadDocs(){
+    return docsP || (docsP = fetch('data/s/docs.json', { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+      var id = {}; j.d.forEach(function(p, i){ id[p] = i; }); return { v: j.v, id: id };
+    }).catch(function(e){ docsP = null; throw e; }));
+  }
+  function loadGram(g, v){
+    var b = bucket(g);
+    return (grams[b] || (grams[b] = fetch('data/s/g/' + b + '.json?v=' + v).then(function(r){ if (!r.ok) throw 0; return r.json(); }).catch(function(e){ delete grams[b]; throw e; })))
+      .then(function(o){
+        var m = new Map(), id = 0, s = Object.prototype.hasOwnProperty.call(o, g) ? o[g] : '';
+        if (s) s.split(',').forEach(function(x){ var p = x.split('.'); id += parseInt(p[0], 36); m.set(id, p[1] ? parseInt(p[1], 36) : 1); });
+        return m;
+      });
+  }
+  function loadText(id, v){ return texts[id] || (texts[id] = fetch('data/s/t/' + id + '.txt?v=' + v).then(function(r){ if (!r.ok) throw 0; return r.text(); }).catch(function(e){ delete texts[id]; throw e; })); }
+  function findBody(term, D){
+    var gs = []; for (var i = 0; i + 1 < term.length; i++) { var g = term[i] + term[i + 1]; if (gs.indexOf(g) < 0) gs.push(g); }
+    return Promise.all(gs.map(function(g){ return loadGram(g, D.v); })).then(function(ms){
+      ms.sort(function(x, y){ return x.size - y.size; });
+      var out = new Map(); ms[0].forEach(function(c, id){ for (var k = 1; k < ms.length; k++) { var n = ms[k].get(id); if (!n) return; if (n < c) c = n; } out.set(id, c); });
+      return out;
+    });
+  }
   function snippet(text, terms){
-    var lo = text.toLowerCase(), at = -1, len = 0;
-    for (var i = 0; i < terms.length && at < 0; i++) {
-      var re = new RegExp(terms[i].split('').map(function(c){ return c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('\\s*'));
-      var m = re.exec(lo); if (m) { at = m.index; len = m[0].length; }
+    for (var i = 0; i < terms.length; i++) {
+      var m = new RegExp(pattern(terms[i]), 'iu').exec(text);
+      if (m) { var st = Math.max(0, m.index - 40), en = Math.min(text.length, m.index + m[0].length + 70); return (st > 0 ? '…' : '') + text.slice(st, en) + (en < text.length ? '…' : ''); }
     }
-    if (at < 0) return '';
-    var st = Math.max(0, at - 40), en = Math.min(text.length, at + len + 70);
-    return (st > 0 ? '…' : '') + text.slice(st, en) + (en < text.length ? '…' : '');
+    return '';
+  }
+  var PAGE = 20, turn = 0, cur = null;
+  function row(h, re){
+    var a = h.it.a, attrs = '';
+    if (a.target) attrs += ' target="' + esc(a.target) + '" rel="noopener"';
+    if (a.hasAttribute('download')) attrs += ' download';
+    return '<li><a href="' + esc(h.it.href) + '"' + attrs + '><span class="t">' + esc(h.it.title).replace(re, '<mark>$1</mark>') + '</span><span class="s"' + (h.snip ? '' : ' hidden') + '>' + snipHtml(h, re) + '</span><span class="w">' + esc(h.it.w) + '</span></a></li>';
+  }
+  function snipHtml(h, re){ return h.snip ? (h.body ? '<span class="b">본문</span>' : '') + esc(h.snip).replace(re, '<mark>$1</mark>') : ''; }
+  function draw(S){
+    var n = S.hits.length, ol = box.querySelector('ol'), top = ol && box.getAttribute('data-q') === S.raw ? ol.scrollTop : 0;
+    var html = '<div class="lib-results__head"><span>“' + esc(S.raw) + '” 검색 결과 <b>' + (S.rough && n ? '약 ' : '') + n + '건</b></span><button type="button" data-clear>지우기</button></div>';
+    if (S.state === 1) html += '<div class="lib-results__note">본문에서도 찾는 중이에요…</div>';
+    if (S.state === 3) html += '<div class="lib-results__note">지금은 제목으로만 찾았어요. 본문 검색 목록을 불러오지 못했어요.</div>';
+    if (!n) html += S.state === 1 ? '' : '<div class="lib-results__empty">찾는 자료가 없어요. 다른 낱말로 찾아보거나 아래 과정을 둘러보세요.</div>';
+    else html += '<ol>' + S.hits.slice(0, S.show).map(function(h){ return row(h, S.re); }).join('') + (n > S.show ? '<li><button type="button" class="lib-results__more" data-more>더 보기</button></li>' : '') + '</ol>';
+    box.innerHTML = html; box.hidden = false; box.setAttribute('data-q', S.raw);
+    if (top) box.querySelector('ol').scrollTop = top;
+  }
+  // 보이는 결과만 글을 받아 앞뒤 문장을 붙임. 낱말이 이어져 있지 않은 자료는 여기서 걸러 냄
+  function fill(S){
+    var need = S.hits.slice(0, S.show).filter(function(h){ return h.id != null && !h.done; });
+    if (!need.length) return;
+    Promise.all(need.map(function(h){
+      return loadText(h.id, S.D.v).then(function(t){
+        h.done = 1; h.snip = snippet(t, S.terms);
+        if (h.body) h.bad = !S.terms.every(function(x){ return h.it.hay.indexOf(x) > -1 || new RegExp(pattern(x), 'iu').test(t); });
+      }).catch(function(){ h.done = 1; });
+    })).then(function(){
+      if (S.turn !== turn) return;
+      var bad = S.hits.some(function(h){ return h.bad; });
+      S.hits = S.hits.filter(function(h){ return !h.bad; });
+      if (S.hits.every(function(h){ return !h.body || h.done; })) S.rough = false;
+      draw(S); if (bad) fill(S);
+    });
   }
   function run(){
-    var raw = q.value.trim();
+    var raw = q.value.normalize('NFC').trim(), me = ++turn;
     document.querySelectorAll('.lib-chips button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-q') === raw); });
-    if (!raw) { box.hidden = true; box.innerHTML = ''; return; }
-    var terms = raw.split(/\s+/).map(norm).filter(Boolean), seen = {}, hits = [];
-    allDocs().forEach(function(a){
-      var tEl = a.querySelector('.title'); var title = label(a, (tEl ? tEl.textContent : a.textContent).trim());
-      var w = where(a), hay = norm(title + ' ' + w), href = a.getAttribute('href');
-      if (seen[href]) return;
-      var doc = IDX && IDX[keyOf(href)], body = doc ? doc.n : '';
-      var inMeta = terms.every(function(x){ return hay.indexOf(x) > -1; });
-      var inBody = !inMeta && body && terms.every(function(x){ return hay.indexOf(x) > -1 || body.indexOf(x) > -1; });
-      if (inMeta || inBody) {
-        seen[href] = 1;
-        var cnt = 0; if (body) terms.forEach(function(x){ var i = -1; while ((i = body.indexOf(x, i + 1)) > -1 && cnt < 99) cnt++; });
-        hits.push({ a: a, title: title, w: w, inTitle: norm(title).indexOf(terms[0]) > -1 ? 2 : (inMeta ? 1 : 0), cnt: cnt, body: !inMeta, snip: doc ? snippet(doc.t, terms) : '' });
-      }
+    // 한글을 치는 도중의 낱자(ㅅ, ㅏ)는 빼고 찾음
+    var terms = raw.replace(/[\u3131-\u318E]+/g, ' ').split(/\s+/).map(norm).filter(Boolean);
+    if (!terms.length) { box.hidden = true; box.innerHTML = ''; cur = null; return; }
+    var last = terms.length - 1, tre = terms.map(function(t, i){ return new RegExp(pattern(t, i === last), 'iu'); });
+    var S = cur = { turn: me, raw: raw, terms: terms, show: PAGE, state: 1, hits: [], rough: false,
+      re: new RegExp('(' + terms.map(function(t, i){ return pattern(t, i === last); }).join('|') + ')', 'giu') };
+    var inMeta = {};
+    items().forEach(function(it){
+      if (tre.every(function(r){ return r.test(it.hay); })) { inMeta[it.href] = 1; S.hits.push({ it: it, rank: tre[0].test(it.nt) ? 2 : 1, cnt: 0 }); }
     });
-    hits.sort(function(x, y){ return (y.inTitle - x.inTitle) || (y.cnt - x.cnt); });
-    var re = new RegExp('(' + raw.split(/\s+/).filter(Boolean).map(function(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
-    var html = '<div class="lib-results__head"><span>“' + esc(raw) + '” 검색 결과 <b>' + hits.length + '건</b></span><button type="button" data-clear>지우기</button></div>';
-    if (idxState === 1) html += '<div class="lib-results__note">자료 본문까지 찾는 중이에요…</div>';
-    if (idxState === 3) html += '<div class="lib-results__note">지금은 제목으로만 찾았어요. 본문 검색 목록을 불러오지 못했어요.</div>';
-    if (!hits.length) html += '<div class="lib-results__empty">찾는 자료가 없어요. 다른 낱말로 찾아보거나 아래 과정을 둘러보세요.</div>';
-    else html += '<ol>' + hits.slice(0, 60).map(function(h){
-      var a = h.a, attrs = '';
-      if (a.target) attrs += ' target="' + esc(a.target) + '" rel="noopener"';
-      if (a.hasAttribute('download')) attrs += ' download';
-      var sn = h.snip ? '<span class="s">' + (h.body ? '<span class="b">본문</span>' : '') + esc(h.snip).replace(re, '<mark>$1</mark>') + '</span>' : '';
-      return '<li><a href="' + esc(a.getAttribute('href')) + '"' + attrs + '><span class="t">' + esc(h.title).replace(re, '<mark>$1</mark>') + '</span>' + sn + '<span class="w">' + esc(h.w) + '</span></a></li>';
-    }).join('') + '</ol>';
-    box.innerHTML = html; box.hidden = false;
+    S.hits.sort(function(x, y){ return y.rank - x.rank; });
+    var long = terms.filter(function(t){ return t.length > 1; });
+    if (!long.length) { S.state = 2; draw(S); return; }
+    draw(S);
+    loadDocs().then(function(D){ S.D = D; return S.turn === turn ? Promise.all(long.map(function(t){ return findBody(t, D); })) : null; }).then(function(ms){
+      if (!ms || S.turn !== turn) return;
+      S.hits.forEach(function(h){ h.id = S.D.id[h.it.key]; if (h.id != null) ms.forEach(function(m){ h.cnt += m.get(h.id) || 0; }); });
+      items().forEach(function(it){
+        if (inMeta[it.href]) return;
+        var id = S.D.id[it.key], cnt = 0; if (id == null) return;
+        for (var i = 0; i < terms.length; i++) {
+          var k = long.indexOf(terms[i]); if (k < 0) continue; // 한 글자 낱말은 fill에서 글을 보고 거름
+          var c = ms[k].get(id) || 0;
+          if (!c && it.hay.indexOf(terms[i]) < 0) return;
+          cnt += c;
+        }
+        S.hits.push({ it: it, rank: 0, cnt: cnt, body: true, id: id });
+      });
+      S.hits.sort(function(x, y){ return (y.rank - x.rank) || (y.cnt - x.cnt); });
+      S.rough = terms.some(function(t){ return t.length !== 2; }) && S.hits.some(function(h){ return h.body; });
+      S.state = 2; draw(S); fill(S);
+    }).catch(function(){ if (S.turn === turn) { S.state = 3; draw(S); } });
   }
-  var timer; q.addEventListener('input', function(){ loadIdx(); clearTimeout(timer); timer = setTimeout(run, 160); });
+  // 글자를 칠 때마다 바로 찾음 (엔터나 클릭을 기다리지 않음)
+  function warm(){ items(); loadDocs().catch(function(){}); }
+  q.addEventListener('focus', warm);
+  (window.requestIdleCallback || function(f){ setTimeout(f, 800); })(warm);
+  var timer; function soon(){ clearTimeout(timer); timer = setTimeout(run, 40); }
+  q.addEventListener('input', soon); q.addEventListener('compositionupdate', soon); q.addEventListener('compositionend', soon);
   q.addEventListener('keydown', function(e){ if (e.key === 'Escape') { q.value = ''; run(); } });
-  box.addEventListener('click', function(e){ if (e.target.closest('[data-clear]')) { q.value = ''; run(); q.focus(); } });
-  document.querySelectorAll('.lib-chips button').forEach(function(b){ b.addEventListener('click', function(){ q.value = q.value.trim() === b.getAttribute('data-q') ? '' : b.getAttribute('data-q'); loadIdx(); run(); }); });
+  box.addEventListener('click', function(e){ if (e.target.closest('[data-clear]')) { q.value = ''; run(); q.focus(); } else if (cur && e.target.closest('[data-more]')) { cur.show += PAGE; draw(cur); fill(cur); } });
+  document.querySelectorAll('.lib-chips button').forEach(function(b){ b.addEventListener('click', function(){ q.value = q.value.trim() === b.getAttribute('data-q') ? '' : b.getAttribute('data-q'); run(); }); });
   function focusSearch(){
     if (document.body.classList.contains('room-mode')) { location.href = 'archive.html#find'; return; }
     setTimeout(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); q.focus(); }, 30);
